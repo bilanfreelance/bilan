@@ -81,6 +81,56 @@ section{position:relative}
 </style>
 </head>
 <body>
+<div class="ldr" id="ldr" aria-hidden="true">
+  <div class="ldr-cols"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></div>
+  <div class="ldr-in">
+    <div class="ldr-logo"><span class="ser">Bilan</span><span class="ldr-d">Design<span class="hi">Design</span><span class="cr"></span></span></div>
+    <div class="ldr-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ldr-st" id="ldrst"><span>Grid</span></div>
+  </div>
+</div>
+<script>
+(function () {
+  var pl = document.getElementById('ldr'), de = document.documentElement;
+  if (!pl) return;
+  var skip = matchMedia('(prefers-reduced-motion: reduce)').matches || (sessionStorage.getItem('bd-pl') && !/[?&]pl\b/.test(location.search));
+  if (skip) { pl.remove(); return; }
+  de.classList.add('ldr-wait');
+  addEventListener('DOMContentLoaded', function () { if (!done && window.lenis) lenis.stop(); });
+  try { sessionStorage.setItem('bd-pl', '1'); } catch (e) {}
+  var bars = pl.querySelectorAll('.ldr-bar i'), d = pl.querySelector('.ldr-d'), st = document.getElementById('ldrst');
+  var WORDS = ['Grid', 'Type', 'Cases', 'Motion', 'Ready'], wi = 0;
+  var real = 0, shown = 0, t0 = performance.now(), MIN = 1500, MAX = 6000, done = false;
+  var fontsOk = false, loadOk = false;
+  document.fonts && document.fonts.ready.then(function () { fontsOk = true; });
+  addEventListener('load', function () { loadOk = true; });
+  function measure() {
+    var imgs = document.images, n = imgs.length, c = 0;
+    for (var i = 0; i < n; i++) if (imgs[i].complete || imgs[i].loading === 'lazy') c++;
+    var p = (n ? c / n : 1) * .6 + (fontsOk ? .2 : 0) + (loadOk ? .2 : 0);
+    return Math.min(p, (performance.now() - t0) / MIN); // never faster than MIN
+  }
+  function tick(now) {
+    real = Math.max(real, measure());
+    if (now - t0 > MAX) real = 1;
+    shown += (real - shown) * .085;
+    if (real >= 1 && shown > .995) shown = 1;
+    d.style.setProperty('--p', shown.toFixed(4));
+    for (var i = 0; i < 12; i++) bars[i].style.setProperty('--f', Math.min(1, Math.max(0, shown * 12 - i)).toFixed(3));
+    var w = Math.min(WORDS.length - 1, Math.floor(shown * (WORDS.length - 1) + .02));
+    if (w !== wi) { wi = w; st.innerHTML = '<span>' + WORDS[w] + '</span>'; }
+    if (shown < 1) return requestAnimationFrame(tick);
+    if (done) return; done = true;
+    setTimeout(function () {
+      pl.classList.add('out');
+      de.classList.remove('ldr-wait');
+      if (window.lenis) lenis.start();
+      setTimeout(function () { pl.remove(); }, 1700);
+    }, 380);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
 
 <style>
 .hdr{position:fixed;inset:16px 0 auto;z-index:50;pointer-events:none}
@@ -100,6 +150,28 @@ section{position:relative}
 .burger{display:none}
 @media (max-width:1100px){.nav{display:none}.logo{grid-column:1/4}.hdr-r{grid-column:4/-1}}
 @media (max-width:600px){.hdr-r .btn{display:none}}
+/* ---------- preloader ---------- */
+.ldr{position:fixed;inset:0;z-index:200;display:grid;place-items:center;color:var(--ink);pointer-events:auto}
+.ldr-cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr)}
+.ldr-cols i{background:#060606;box-shadow:inset -1px 0 #121212;transform-origin:top;transition:transform 1s cubic-bezier(.77,0,.18,1);transition-delay:calc(var(--n) * 45ms)}
+.ldr-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(26px,3vw,44px);transition:opacity .5s,transform .8s var(--ease)}
+.ldr-logo{display:flex;align-items:baseline;gap:.22em;font-size:clamp(44px,6.4vw,112px);line-height:1;letter-spacing:-.04em}
+.ldr-logo .ser{font-family:"Ser",serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+.ldr-d{position:relative;font-weight:850;padding:.04em .16em .08em}
+.ldr-d .hi{position:absolute;inset:0;padding:inherit;background:var(--acc);color:#050505;border-radius:.06em;clip-path:inset(0 calc(100% - var(--p,0) * 100%) 0 0 round .06em)}
+.ldr-d .cr{position:absolute;top:.1em;bottom:.1em;left:calc(var(--p,0) * 100%);width:.05em;margin-left:.04em;background:var(--ink);animation:blink 1.05s steps(1) infinite}
+.ldr-bar{display:flex;gap:6px;width:min(340px,62vw)}
+.ldr-bar i{flex:1;height:3px;border-radius:2px;background:#222;position:relative;overflow:hidden}
+.ldr-bar i::after{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(var(--f,0));transform-origin:left}
+.ldr-st{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);height:1.2em;overflow:hidden}
+.ldr-st span{display:block;animation:ldrst .45s var(--ease)}
+@keyframes ldrst{from{transform:translateY(100%);opacity:0}}
+.ldr.out{pointer-events:none}.ldr.out .ldr-in{opacity:0;transform:translateY(-30px)}.ldr.out .ldr-cols i{transform:scaleY(0)}
+.ldr-wait .hero .hl .l,.ldr-wait .hero .pills,.ldr-wait .hero .hs,.ldr-wait .hero-b>*{opacity:0;transform:translateY(40px)}
+.hero .hl .l,.hero .pills,.hero .hs,.hero-b>*{transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.hero .hl .l:nth-child(2),.hero .hs{transition-delay:.08s}.hero-b>*{transition-delay:.16s}
+html.ldr-wait,html.ldr-wait body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.ldr{display:none}}
 </style>
 <header class="hdr">
   <div class="wrap grid">
@@ -840,6 +912,6 @@ section{position:relative}
 <script src="vendor/lenis.min.js" defer></script>
 <script src="vendor/smooth.js" defer></script>
 <script>document.documentElement.classList.add('js')</script>
-<script src="app.js?v=19" defer></script>
+<script src="app.js?v=20" defer></script>
 </body>
 </html>
