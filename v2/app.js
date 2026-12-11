@@ -244,7 +244,7 @@ const HOLD = 2600;
 
 /* ---------- hero cases slider ---------- */
 const CASES = [
-  ['IMMORTALITY', 'img:assets/cases/immortality/cover-sm.webp', { en: 'Creative agency website · concept', uk: 'Сайт креативної агенції · концепт' }, 'case-immortality.html'],
+  ['IMMORTALITY', 'img:assets/cases/immortality/cover-sm.webp?v=2', { en: 'Creative agency website · concept', uk: 'Сайт креативної агенції · концепт' }, 'case-immortality.html'],
   ['NEXUM M1', 'a2', { en: 'Product landing · concept', uk: 'Лендінг продукту · концепт' }],
   ['AKUMORI', 'a3', { en: 'Fashion drop · concept', uk: 'Колекція одягу · концепт' }],
   ['RAVEN Lab', 'a4', { en: 'Car care store · concept', uk: 'Магазин догляду за авто · концепт' }],
