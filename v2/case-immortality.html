@@ -71,6 +71,11 @@ section{position:relative}
 .link:hover{color:var(--ink)}.link:hover::after{transform:scaleX(1);transform-origin:left}
 .brk{color:var(--mute);transition:color .3s}.brk b{font-weight:500;color:var(--ink);transition:color .3s}.brk:hover{color:var(--acc)}.brk:hover b{color:var(--acc)}
 </style>
+<style>
+@property --acc{syntax:"<color>";inherits:true;initial-value:#6aa6ff}
+html{transition:--acc 1.4s cubic-bezier(.2,.7,.1,1)}
+html.case-theme{--acc:#eafd06}
+</style>
 </head>
 <body>
 
@@ -165,6 +170,9 @@ section{position:relative}
 .vph b{font-size:clamp(18px,1.6vw,28px);font-weight:700;letter-spacing:-.02em}
 .vph small{max-width:52ch;font-size:13.5px;line-height:1.5;color:var(--mute)}
 .vph .tag{position:absolute;left:18px;top:18px;padding:6px 11px;border-radius:999px;background:rgba(6,6,6,.7);box-shadow:inset 0 0 0 1px var(--line2);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--case)}
+.vph.poster{background:linear-gradient(rgba(6,6,6,.55),rgba(6,6,6,.7)),var(--poster) center/cover no-repeat}
+.vph.poster small{color:#cfcfcf}
+.hvid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);background:#0a0a0a}
 .vtxt{margin:16px 0 0;max-width:62ch;font-size:clamp(16px,1.15vw,19px);line-height:1.55;color:var(--mute)}
 
 .shots{row-gap:clamp(24px,2.6vw,48px)}
@@ -199,7 +207,8 @@ section{position:relative}
 .gal{position:relative}
 .gtrack{display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-inline:var(--m);scroll-padding-inline:var(--m)}
 .gtrack::-webkit-scrollbar{display:none}
-.gtrack .fig{flex:0 0 min(78vw,1300px);scroll-snap-align:start}
+.gtrack .fig{flex:0 0 auto;height:clamp(260px,46vw,760px);scroll-snap-align:start}
+.gtrack .fig img{height:100%;width:auto}
 .gctl{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px}
 .gctl .cnt{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.gctl .cnt b{color:var(--ink);font-weight:500}
 .arw{width:52px;height:52px;border:0;border-radius:50%;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;cursor:pointer;transition:box-shadow .3s,transform .4s var(--ease)}
@@ -229,6 +238,15 @@ section{position:relative}
 .endcta{padding-block:clamp(70px,7vw,140px);text-align:center;display:grid;justify-items:center;gap:26px}
 .endcta .h2{font-size:clamp(40px,5.4vw,104px);line-height:1}
 .endcta p{margin:0;color:var(--mute);font-size:clamp(16px,1.2vw,20px);max-width:52ch}
+
+.fpw{border-radius:var(--r);overflow:hidden;background:#0a0a0a;box-shadow:inset 0 0 0 1px var(--line2),0 40px 120px -40px rgba(234,253,6,.18)}
+.fpbar{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-bottom:1px solid var(--line2);font-size:13px;color:var(--mute)}
+.fpbar i{width:11px;height:11px;border-radius:50%;background:var(--line2)}
+.fpbar span{margin-left:12px;flex:1;text-align:center}
+.fpbtn{border:0;border-radius:999px;padding:7px 14px;min-height:34px;background:var(--acc);color:#050505;font-size:12.5px;font-weight:600;cursor:pointer;transition:transform .4s var(--ease)}
+.fpbtn:hover{transform:translateY(-2px)}
+.fpv{height:min(78vh,860px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.fpv img{width:100%;height:auto}
 .cft{padding-block:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 </style>
 
@@ -250,8 +268,13 @@ section{position:relative}
   </div>
 </section>
 
-<section class="hero-v" aria-label="Key visual">
-  <figure class="fig" data-r><picture><source media="(max-width:900px)" srcset="assets/cases/immortality/laptop-sm.webp"><img src="assets/cases/immortality/laptop.webp" width="1920" height="1080" alt="IMMORTALITY website on a laptop on a marble pedestal splashed with acid-lime paint" fetchpriority="high"></picture></figure>
+<section class="hero-v" aria-label="Case video">
+  <!-- Replace the .vph block with:
+  <video class="hvid" src="assets/cases/immortality/hero.mp4" poster="assets/cases/immortality/laptop.webp" autoplay muted loop playsinline></video> -->
+  <div class="vph poster" data-r style="--poster:url(assets/cases/immortality/laptop-sm.webp)">
+    <span class="tag" data-i="v1.tag">Video 01 — placeholder</span>
+    <div class="in"><span class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><b data-i="v1.b">Hero intro video</b><small data-i="v1.s">Replace with your MP4: 16:9, 1920×1080, 10–20 s, autoplay · muted · loop. Show the liquid-paint reveal, kinetic wordmark and marble parallax.</small></div>
+  </div>
 </section>
 
 <section class="sec wrap" aria-labelledby="ov-h">
@@ -271,10 +294,7 @@ section{position:relative}
     <div class="lbl sq">(02) — <span data-i="v1.l">Motion</span></div>
     <h2 class="h2" id="v1-h" data-r data-i="v1.h">The first three seconds <span class="ser">decide everything.</span></h2>
   </div>
-  <div class="vph" data-r>
-    <span class="tag" data-i="v1.tag">Video 01 — placeholder</span>
-    <div class="in"><span class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><b data-i="v1.b">Hero intro video</b><small data-i="v1.s">Replace with your MP4: 16:9, 1920×1080, 10–20 s, autoplay · muted · loop. Show the liquid-paint reveal, kinetic wordmark and marble parallax.</small></div>
-  </div>
+  <figure class="fig" data-r><picture><img src="assets/cases/immortality/laptop.webp" srcset="assets/cases/immortality/laptop-sm.webp 1200w, assets/cases/immortality/laptop.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1080" alt="IMMORTALITY website on a laptop on a marble pedestal splashed with acid-lime paint" loading="lazy"></picture></figure>
   <p class="vtxt" data-i="v1.p">Liquid-paint reveal, kinetic wordmark and parallax marble — the first three seconds that decide everything.</p>
 </section>
 
@@ -284,17 +304,30 @@ section{position:relative}
     <h2 class="h2" id="ld-h" data-r data-i="ld.h">Nine sections. <span class="ser">One story.</span></h2>
   </div>
   <div class="grid shots">
-    <div class="w12" data-r><figure class="fig"><picture><source media="(max-width:900px)" srcset="assets/cases/immortality/b-hero-sm.webp"><img src="assets/cases/immortality/b-hero.webp" width="1680" height="989" loading="lazy" alt="Hero section of the IMMORTALITY website"></picture></figure><div class="cap"><b>Hero</b><span data-i="cap.hero">Statue, paint stroke and a giant wordmark in one frame</span></div></div>
+    <div class="w12" data-r><figure class="fig"><picture><img src="assets/cases/immortality/b-hero.webp" srcset="assets/cases/immortality/b-hero-sm.webp 1200w, assets/cases/immortality/b-hero.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1680" height="989" loading="lazy" alt="Hero section of the IMMORTALITY website"></picture></figure><div class="cap"><b>Hero</b><span data-i="cap.hero">Statue, paint stroke and a giant wordmark in one frame</span></div></div>
     <div class="w6" data-r><figure class="fig"><img src="assets/cases/immortality/b-manifesto.webp" width="810" height="784" loading="lazy" alt="Manifesto section"></figure><div class="cap"><b>Manifesto</b><span data-i="cap.man">Type with image pills inside the words</span></div></div>
     <div class="w6" data-r><figure class="fig"><img src="assets/cases/immortality/b-services.webp" width="810" height="953" loading="lazy" alt="Services section"></figure><div class="cap"><b>Services</b><span data-i="cap.svc">Accordion with hover image reveal</span></div></div>
     <div class="w6" data-r><figure class="fig"><img src="assets/cases/immortality/b-works.webp" width="810" height="1044" loading="lazy" alt="Selected works section"></figure><div class="cap"><b>Works</b><span data-i="cap.wrk">Asymmetric case grid with a sticky “view case” badge</span></div></div>
     <div class="w6" data-r><figure class="fig"><img src="assets/cases/immortality/b-process.webp" width="810" height="862" loading="lazy" alt="Process section"></figure><div class="cap"><b>Process</b><span data-i="cap.prc">Sticky statue and a scroll progress rail</span></div></div>
-    <div class="w12" data-r><figure class="fig"><picture><source media="(max-width:900px)" srcset="assets/cases/immortality/b-lab-sm.webp"><img src="assets/cases/immortality/b-lab.webp" width="1680" height="972" loading="lazy" alt="Lab section with experimental marble visuals"></picture></figure><div class="cap"><b>Lab</b><span data-i="cap.lab">Experiments in marble — the R&amp;D gallery</span></div></div>
+    <div class="w12" data-r><figure class="fig"><picture><img src="assets/cases/immortality/b-lab.webp" srcset="assets/cases/immortality/b-lab-sm.webp 1200w, assets/cases/immortality/b-lab.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1680" height="972" loading="lazy" alt="Lab section with experimental marble visuals"></picture></figure><div class="cap"><b>Lab</b><span data-i="cap.lab">Experiments in marble — the R&amp;D gallery</span></div></div>
   </div>
 </section>
 
+
+<section class="wrap" aria-labelledby="fp-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="grid sec-head">
+    <div class="lbl sq">(03b) — <span data-i="fp.l">Full page</span></div>
+    <h2 class="h2" id="fp-h" data-r data-i="fp.h">Scroll the whole <span class="ser">landing.</span></h2>
+  </div>
+  <div class="fpw" data-r>
+    <div class="fpbar"><i></i><i></i><i></i><span>immortality.agency</span><button type="button" class="fpbtn" id="fpbtn" data-i="fp.b">Auto-scroll ↓</button></div>
+    <div class="fpv" id="fpv" tabindex="0" aria-label="Full landing page preview, scrollable"><img src="assets/cases/immortality/fullpage.webp" width="1440" height="10700" loading="lazy" alt="Full IMMORTALITY landing page from hero to footer"></div>
+  </div>
+  <p class="vtxt" data-i="fp.p">The complete landing page, top to bottom: hero, manifesto, stats, services, works, process, lab, testimonial, final call and footer. Scroll inside the frame or press auto-scroll.</p>
+</section>
+
 <section aria-label="Phones mockup">
-  <figure class="fig bleed" data-r><picture><source media="(max-width:900px)" srcset="assets/cases/immortality/phones-sm.webp"><img src="assets/cases/immortality/phones.webp" width="1920" height="1080" loading="lazy" alt="Three phones with the mobile version on a marble column"></picture></figure>
+  <figure class="fig bleed" data-r><picture><img src="assets/cases/immortality/phones.webp" srcset="assets/cases/immortality/phones-sm.webp 1200w, assets/cases/immortality/phones.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1080" loading="lazy" alt="Three phones with the mobile version on a marble column"></picture></figure>
 </section>
 
 <section class="sec wrap" aria-labelledby="mb-h">
@@ -331,7 +364,7 @@ section{position:relative}
       <div class="fnt"><span data-i="f.m">Labels &amp; system</span><b>Geist Mono</b><p>N°001 — 50.4501° N — 30.5234° E — (Scroll) ↓</p></div>
     </div>
   </div>
-  <figure class="fig" data-r style="margin-top:var(--g)"><picture><source media="(max-width:900px)" srcset="assets/cases/immortality/type-sm.webp"><img src="assets/cases/immortality/type.webp" width="1920" height="1005" loading="lazy" alt="Typography board with Nastup Basic, Manrope and Geist Mono"></picture></figure>
+  <figure class="fig" data-r style="margin-top:var(--g)"><picture><img src="assets/cases/immortality/type.webp" srcset="assets/cases/immortality/type-sm.webp 1200w, assets/cases/immortality/type.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1005" loading="lazy" alt="Typography board with Nastup Basic, Manrope and Geist Mono"></picture></figure>
 </section>
 
 <section class="wrap" aria-labelledby="v2-h" style="padding-bottom:clamp(80px,8vw,150px)">
@@ -352,11 +385,13 @@ section{position:relative}
     <h2 class="h2" id="gl-h" data-r data-i="gl.h">The brand, <span class="ser">everywhere.</span></h2>
   </div></div>
   <div class="gtrack" id="gtr" tabindex="0" aria-label="Mockup gallery">
-    <figure class="fig"><picture><source media="(max-width:900px)" srcset="assets/cases/immortality/monitor-sm.webp"><img src="assets/cases/immortality/monitor.webp" width="1920" height="1080" loading="lazy" alt="Website on a monitor in a marble studio"></picture></figure>
-    <figure class="fig"><picture><source media="(max-width:900px)" srcset="assets/cases/immortality/billboard-sm.webp"><img src="assets/cases/immortality/billboard.webp" width="1920" height="1080" loading="lazy" alt="IMMORTALITY billboard on a building at dusk"></picture></figure>
-    <figure class="fig"><picture><source media="(max-width:900px)" srcset="assets/cases/immortality/flatlay-sm.webp"><img src="assets/cases/immortality/flatlay.webp" width="1920" height="1080" loading="lazy" alt="Flat lay with laptop and phones on acid-lime background"></picture></figure>
+    <figure class="fig"><picture><img src="assets/cases/immortality/monitor.webp" srcset="assets/cases/immortality/monitor-sm.webp 1200w, assets/cases/immortality/monitor.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1080" loading="lazy" alt="Website on a monitor in a marble studio"></picture></figure>
+    <figure class="fig"><picture><img src="assets/cases/immortality/billboard.webp" srcset="assets/cases/immortality/billboard-sm.webp 1200w, assets/cases/immortality/billboard.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1080" loading="lazy" alt="IMMORTALITY billboard on a building at dusk"></picture></figure>
+    <figure class="fig"><picture><img src="assets/cases/immortality/flatlay.webp" srcset="assets/cases/immortality/flatlay-sm.webp 1200w, assets/cases/immortality/flatlay.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1080" loading="lazy" alt="Flat lay with laptop and phones on acid-lime background"></picture></figure>
+      <figure class="fig"><picture><img src="assets/cases/immortality/cover.webp" srcset="assets/cases/immortality/cover-sm.webp 1200w, assets/cases/immortality/cover.webp 2400w" sizes="(max-width:900px) 100vw, 78vw" width="1920" height="1500" loading="lazy" alt="IMMORTALITY Behance cover"></picture></figure>
+    <figure class="fig"><picture><img src="assets/cases/immortality/titan.webp" srcset="assets/cases/immortality/titan-sm.webp 1200w, assets/cases/immortality/titan.webp 2400w" sizes="(max-width:900px) 100vw, 78vw" width="1920" height="1500" loading="lazy" alt="Titan colossus key visual"></picture></figure>
   </div>
-  <div class="wrap"><div class="gctl"><span class="cnt" id="gcnt"><b>01</b> / 03</span><div class="nav3"><button class="arw" type="button" id="gp" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg></button><button class="arw" type="button" id="gn" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div></div></div>
+  <div class="wrap"><div class="gctl"><span class="cnt" id="gcnt"><b>01</b> / 05</span><div class="nav3"><button class="arw" type="button" id="gp" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg></button><button class="arw" type="button" id="gn" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div></div></div>
 </section>
 
 <section class="wrap" aria-labelledby="ad-h" style="padding-bottom:clamp(80px,8vw,150px)">
@@ -366,12 +401,12 @@ section{position:relative}
   </div>
   <p class="vtxt" style="margin:0 0 clamp(28px,3vw,56px)" data-i="ad.p">A custom AI-generated visual library: classical marble, cracked and reborn under acid-lime paint. One light, one palette, one myth.</p>
   <div class="grid art">
-    <figure class="fig a7" data-r><img src="assets/cases/immortality/a-head.webp" width="1040" height="700" loading="lazy" alt="Shattered marble head"><span class="figc">Fig. 03 — Shattered head</span></figure>
+    <figure class="fig a7" data-r><img src="assets/cases/immortality/a-head.webp" srcset="assets/cases/immortality/a-head-sm.webp 1040w, assets/cases/immortality/a-head.webp 2080w" sizes="(max-width:900px) 100vw, 58vw" width="1040" height="700" loading="lazy" alt="Shattered marble head"><span class="figc">Fig. 03 — Shattered head</span></figure>
     <figure class="fig a5" data-r><img src="assets/cases/immortality/a-hourglass.webp" width="600" height="700" loading="lazy" alt="Hand holding an hourglass"><span class="figc">Fig. 04 — Hand &amp; hourglass</span></figure>
     <figure class="fig a4" data-r><img src="assets/cases/immortality/a-ouroboros.webp" width="520" height="660" loading="lazy" alt="Marble ouroboros"><span class="figc">Fig. 05 — Ouroboros</span></figure>
     <figure class="fig a4" data-r><img src="assets/cases/immortality/a-phoenix.webp" width="520" height="660" loading="lazy" alt="Marble phoenix"><span class="figc">Fig. 06 — Phoenix</span></figure>
     <figure class="fig a4" data-r><img src="assets/cases/immortality/a-victory.webp" width="560" height="660" loading="lazy" alt="Winged victory statue"><span class="figc">Fig. 07 — Winged victory</span></figure>
-    <figure class="fig a12" data-r><picture><source media="(max-width:900px)" srcset="assets/cases/immortality/a-fist-sm.webp"><img src="assets/cases/immortality/a-fist.webp" width="1680" height="600" loading="lazy" alt="Marble fist crushing an acid crystal"></picture><span class="figc">Fig. 08 — Fist &amp; crystal</span></figure>
+    <figure class="fig a12" data-r><picture><img src="assets/cases/immortality/a-fist.webp" srcset="assets/cases/immortality/a-fist-sm.webp 1200w, assets/cases/immortality/a-fist.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1680" height="600" loading="lazy" alt="Marble fist crushing an acid crystal"></picture><span class="figc">Fig. 08 — Fist &amp; crystal</span></figure>
   </div>
 </section>
 
@@ -429,7 +464,7 @@ const UK = {
   'cr.l': 'Що я зробив', 'cr.h': 'Моя роль <span class="ser">у проєкті.</span>', 'cr.1': 'Дизайн', 'cr.1a': 'Концепція й арт-дирекшн', 'cr.1b': 'UI/UX для десктопа й мобільних', 'cr.1c': 'Дизайн-система',
   'cr.2': 'Візуали', 'cr.2a': 'Бібліотека AI-зображень', 'cr.2b': 'Мокапи й ключові візуали', 'cr.2c': 'Презентація для Behance',
   'cr.3': 'Моушн', 'cr.3a': 'Сторітелінг на скролі', 'cr.3b': 'План анімацій на GSAP / ScrollTrigger', 'cr.3c': 'Ховери й мікровзаємодії',
-  'nx.l': 'Наступний кейс', 'ec.h': 'Хочете такий сайт <span class="ser">для себе?</span>', 'ec.p': 'Розкажіть про проєкт — відповім протягом 24 годин з ідеями, термінами й ціною.', 'ft.top': 'Нагору ↑'
+  'nx.l': 'Наступний кейс', 'fp.l': 'Уся сторінка', 'fp.h': 'Прокрутіть увесь <span class="ser">лендінг.</span>', 'fp.b': 'Автоскрол ↓', 'fp.p': 'Повний лендінг згори донизу: hero, маніфест, статистика, послуги, роботи, процес, лабораторія, відгук, фінальний заклик і футер. Гортайте всередині рамки або натисніть автоскрол.', 'ec.h': 'Хочете такий сайт <span class="ser">для себе?</span>', 'ec.p': 'Розкажіть про проєкт — відповім протягом 24 годин з ідеями, термінами й ціною.', 'ft.top': 'Нагору ↑'
 };
 const nodes = $$('[data-i]'), EN = {};
 nodes.forEach(n => { if (!(n.dataset.i in EN)) EN[n.dataset.i] = n.innerHTML; });
@@ -447,6 +482,17 @@ const hdr = $('.hdr'); const sc = () => hdr && hdr.classList.toggle('sc', scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .06 });
 $$('[data-r]').forEach(el => io.observe(el));
 document.addEventListener('pointermove', e => { const t = e.target.closest('.btn'); if (!t) return; const r = t.getBoundingClientRect(); t.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100) + '%'); t.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100) + '%'); }, { passive: true });
+
+requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('case-theme'), 250));
+const fpv = $('#fpv'), fpb = $('#fpbtn'); let fpA = null;
+const stopFP = () => { cancelAnimationFrame(fpA); fpA = null; };
+fpb.addEventListener('click', () => {
+  if (fpA) { stopFP(); return; }
+  if (fpv.scrollTop >= fpv.scrollHeight - fpv.clientHeight - 2) fpv.scrollTop = 0;
+  const step = () => { fpv.scrollTop += Math.max(2, fpv.clientHeight / 260); if (fpv.scrollTop < fpv.scrollHeight - fpv.clientHeight - 1) fpA = requestAnimationFrame(step); else stopFP(); };
+  fpA = requestAnimationFrame(step);
+});
+['wheel', 'touchstart', 'keydown'].forEach(ev => fpv.addEventListener(ev, stopFP, { passive: true }));
 const tr = $('#gtr'), items = $$('.fig', tr), cnt = $('#gcnt'); let gi = 0;
 const go = i => { gi = Math.max(0, Math.min(items.length - 1, i)); tr.scrollTo({ left: items[gi].offsetLeft - tr.offsetLeft - parseFloat(getComputedStyle(tr).paddingLeft), behavior: 'smooth' }); };
 $('#gp').addEventListener('click', () => go(gi - 1)); $('#gn').addEventListener('click', () => go(gi + 1));
