@@ -29,7 +29,7 @@ const TECH = [
 ];
 
 const UK = {
-  'hero.loc': 'Волинь, Україна', 'hs.l': 'Вибрані кейси', 'pk.note': 'Стартові ціни. Точну оцінку ви отримаєте протягом 24 годин після короткого брифу.',
+  'hero.loc': 'Волинь, Україна', 'hs.l': 'Вибрані кейси', 'pk.note': 'Стартові ціни. Точну оцінку ви отримаєте протягом 24 годин після короткого брифу. Потрібно швидше? Запитайте про експрес-запуск.', 'fm.urg': 'терміново',
   'hero.l2': '<span class="ser">що</span> продають<span class="acc">.</span>',
   'cta.start': 'Почати проєкт', 'cta.work': 'Дивитись роботи',
   'ab.t1': 'Дизайнер', 'ab.t2': 'Розробник',
@@ -92,7 +92,7 @@ const UK = {
   'f1': 'країни, з якими працюю', 'f2': 'AI-асистент на кожному сайті', 'f3': 'тижнів від брифу до запуску',
   'fq.h': 'Добрі <span class="ser">питання.</span>',
   'q1': 'Скільки коштує сайт?', 'a1': 'Залежить від обсягу. Пакети вище показують стартові ціни; точну оцінку ви отримаєте протягом 24 годин після короткого брифу.',
-  'q2': 'Скільки часу займає розробка?', 'a2': 'Лендінг — 1–2 тижні, інтернет-магазин — 3–5 тижнів, флагманський сайт з анімацією — 4–6 тижнів.',
+  'q2': 'Скільки часу займає розробка?', 'a2': 'Зазвичай лендінг — 1–2 тижні, інтернет-магазин — 3–5 тижнів, флагманський сайт з анімацією — 4–6 тижнів. Якщо терміново, є експрес-формат: лендінг від 2 днів і простий магазин від 5 днів, коли тексти й фото готові.',
   'q3': 'Чи зможу я сам редагувати сайт?', 'a3': 'Так. Ви отримуєте просту адмінку WordPress чи Shopify, а на сайтах з кастомним кодом — редагування текстів, фото й відео прямо на сторінці.',
   'q4': 'Як AI-асистент дізнається про мій бізнес?', 'a4': 'Я завантажую в нього ваші ціни, каталог, умови доставки й FAQ. Він відповідає лише з цих даних, а незрозуміле передає вам.',
   'q5': 'Чи працюєте з клієнтами з-за кордону?', 'a5': 'Так — клієнти з України, Польщі та США. Спілкуємося українською чи англійською, міжнародна оплата не проблема.',
@@ -107,7 +107,7 @@ const MSG = {
     q: ['How much is a store?', 'How fast?', 'What can AI do?', 'How to start?'],
     a: [
       [/(price|cost|much|budget|\$)/i, 'Landing from $450, online store from $1,400, signature website from $2,200. You get an exact quote within 24h after a short brief.'],
-      [/(fast|long|time|week|deadline)/i, 'Landing: 1–2 weeks. Store: 3–5 weeks. Signature motion site: 4–6 weeks.'],
+      [/(fast|long|time|week|deadline|urgent)/i, 'Landing: 1–2 weeks. Store: 3–5 weeks. Signature motion site: 4–6 weeks. Urgent? Express launch: landing from 2 days, simple store from 5 days, when content is ready.'],
       [/(ai|bot|assistant|chat)/i, 'An assistant like me answers clients 24/7 from your prices, catalog and FAQ, collects leads to your Telegram and passes tricky questions to you.'],
       [/(store|shop|woo|shopify|commerce)/i, 'Stores are built on WooCommerce or Shopify: payments, Nova Poshta / InPost delivery, order alerts, an admin you can use alone.'],
       [/(start|contact|hire|talk|call|telegram)/i, 'Fill in the form below or write on Telegram @bilan_valentyn — a 20-minute call is the first step.']
@@ -119,7 +119,7 @@ const MSG = {
     q: ['Скільки коштує магазин?', 'Як швидко?', 'Що вміє AI?', 'З чого почати?'],
     a: [
       [/(ціна|цін|кошт|скільки|бюджет|\$)/i, 'Лендінг від $450, інтернет-магазин від $1 400, флагманський сайт від $2 200. Точну оцінку отримаєте протягом 24 год після брифу.'],
-      [/(швидко|термін|час|тижн|дедлайн)/i, 'Лендінг: 1–2 тижні. Магазин: 3–5 тижнів. Флагманський сайт з анімацією: 4–6 тижнів.'],
+      [/(швидко|термін|час|тижн|дедлайн)/i, 'Лендінг: 1–2 тижні. Магазин: 3–5 тижнів. Флагманський сайт з анімацією: 4–6 тижнів. Терміново? Експрес: лендінг від 2 днів, простий магазин від 5 днів, коли контент готовий.'],
       [/(ai|аі|бот|асистент|чат|вміє)/i, 'Асистент, як я, відповідає клієнтам 24/7 з ваших цін, каталогу й FAQ, збирає заявки у ваш Telegram і передає складні питання вам.'],
       [/(магазин|woo|shopify|товар)/i, 'Магазини роблю на WooCommerce або Shopify: оплата, доставка Новою поштою / InPost, сповіщення про замовлення, проста адмінка.'],
       [/(почат|старт|зв.яз|telegram|телеграм|написати)/i, 'Заповніть форму нижче або напишіть у Telegram @bilan_valentyn — першим кроком буде дзвінок на 20 хвилин.']
@@ -158,14 +158,14 @@ $$('.lang button').forEach(b => b.addEventListener('click', () => { if (b.datase
 const CHECK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 8.5 3 3 7-7"/></svg>';
 const PKG = [
   { id: 'launch', form: 't1', name: 'Launch',
-    en: { k: 'landing page', pr: 'from $450', tm: '1–2 weeks', ds: 'A focused landing page for a product, service or ad campaign. One goal: turn visitors into leads.',
+    en: { k: 'landing page', pr: 'from $450', tm: '1–2 weeks', xp: 'Express launch available', ds: 'A focused landing page for a product, service or ad campaign. One goal: turn visitors into leads.',
       inc: ['Custom design for desktop & mobile', 'Scroll animation', 'Lead form → Telegram', 'Basic SEO & analytics', 'PageSpeed 90+'], fr: 'Product launches, ad campaigns, new services.' },
-    uk: { k: 'лендінг', pr: 'від $450', tm: '1–2 тижні', ds: 'Лендінг для продукту, послуги чи рекламної кампанії. Одна мета — перетворити відвідувачів на заявки.',
+    uk: { k: 'лендінг', pr: 'від $450', tm: '1–2 тижні', xp: 'Можливий експрес-запуск', ds: 'Лендінг для продукту, послуги чи рекламної кампанії. Одна мета — перетворити відвідувачів на заявки.',
       inc: ['Індивідуальний дизайн для десктопа й мобільних', 'Анімація на скролі', 'Форма заявки → Telegram', 'Базове SEO й аналітика', 'PageSpeed 90+'], fr: 'Запуск продукту, рекламні кампанії, нові послуги.' } },
   { id: 'store', form: 't2', name: 'Store',
-    en: { k: 'online shop', pr: 'from $1,400', tm: '3–5 weeks', ds: 'A WooCommerce or Shopify store you can run on your own — from catalog to delivery.',
+    en: { k: 'online shop', pr: 'from $1,400', tm: '3–5 weeks', xp: 'Express launch available', ds: 'A WooCommerce or Shopify store you can run on your own — from catalog to delivery.',
       inc: ['Catalog, filters, cart & checkout', 'Online payments', 'Nova Poshta / InPost delivery', 'Order alerts in Telegram', 'Simple admin + training'], fr: 'Brands, shops and Instagram stores moving to their own site.' },
-    uk: { k: 'інтернет-магазин', pr: 'від $1 400', tm: '3–5 тижнів', ds: 'Магазин на WooCommerce чи Shopify, яким ви керуєте самі — від каталогу до доставки.',
+    uk: { k: 'інтернет-магазин', pr: 'від $1 400', tm: '3–5 тижнів', xp: 'Можливий експрес-запуск', ds: 'Магазин на WooCommerce чи Shopify, яким ви керуєте самі — від каталогу до доставки.',
       inc: ['Каталог, фільтри, кошик і оформлення', 'Онлайн-оплата', 'Доставка Новою поштою / InPost', 'Сповіщення про замовлення в Telegram', 'Проста адмінка + навчання'], fr: 'Бренди, магазини та Instagram-магазини, що переходять на власний сайт.' } },
   { id: 'signature', form: 't3', name: 'Signature', badge: { en: 'Flagship', uk: 'Флагман' },
     en: { k: 'creative website', pr: 'from $2,200', tm: '4–6 weeks', ds: 'A premium multi-page website with motion — the one people remember and share.',
@@ -196,7 +196,7 @@ function panelHTML() {
   <h3 class="anim">${p.name}<span class="ser">${d.k}</span></h3>
   <p class="ds anim">${d.ds}</p>
   <div class="pp-cols anim"><div><h4>${t.inc}</h4><ul>${d.inc.map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul></div>
-  <div><h4>${t.fr}</h4><p class="for">${d.fr}</p><div class="tm"><h4 style="margin:0">${t.tm}</h4><b>${d.tm}</b></div></div></div>
+  <div><h4>${t.fr}</h4><p class="for">${d.fr}</p><div class="tm"><h4 style="margin:0">${t.tm}</h4><b>${d.tm}</b>${d.xp ? `<span class="xp">${d.xp}</span>` : ''}</div></div></div>
   <div class="pp-bot anim"><div class="price"><span>${t.start}</span><b>${d.pr}</b></div>
   <div class="nav2"><button type="button" class="arw" data-step="-1" aria-label="${t.prev}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg></button><button type="button" class="arw" data-step="1" aria-label="${t.next}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
   <a class="btn" href="#contact" data-choose="${pi}"><span class="t"><span>${t.ch} ${p.name}</span><span>${t.ch} ${p.name}</span></span><span class="ic">${ar}${ar}</span></a></div></div>`;

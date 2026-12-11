@@ -319,6 +319,8 @@ section{position:relative}
 .pp .for{margin:0;font-size:15.5px;line-height:1.45}
 .pp .tm{margin-top:16px;display:flex;flex-direction:column;gap:4px}
 .pp .tm b{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.pp .xp{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 12px;border-radius:999px;background:rgba(106,166,255,.12);color:var(--acc);font-size:13px;font-weight:500;align-self:flex-start}
+.pp .xp::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
 .pp-bot{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;padding-top:clamp(20px,2vw,30px);border-top:1px solid var(--line)}
 .pp .price span{display:block;font-size:13px;color:var(--mute)}
 .pp .price b{display:block;font-size:clamp(40px,3.6vw,68px);line-height:1.05;font-weight:800;letter-spacing:-.045em;padding-top:.04em}
@@ -342,7 +344,7 @@ section{position:relative}
   <div class="grid pk" data-r>
     <div class="pl" id="pl" role="tablist" aria-label="Packages"></div>
     <div class="pp" id="pp" role="tabpanel" aria-live="polite"></div>
-    <p class="pk-note" data-i="pk.note">Starting prices. The exact quote comes within 24 hours after a short brief.</p>
+    <p class="pk-note" data-i="pk.note">Starting prices. The exact quote comes within 24 hours after a short brief. Need it faster? Ask about an express launch.</p>
   </div>
 </section>
 
@@ -575,7 +577,7 @@ section{position:relative}
     </div>
     <div class="faq-r">
       <details class="qa" data-r open><summary><span class="n">01</span><span class="q" data-i="q1">How much does a website cost?</span><span class="x" aria-hidden="true"></span></summary><div class="a"><p data-i="a1">It depends on scope. The packages above show starting prices; you get an exact quote within 24 hours after a short brief.</p></div></details>
-      <details class="qa" data-r><summary><span class="n">02</span><span class="q" data-i="q2">How long does it take?</span><span class="x" aria-hidden="true"></span></summary><div class="a"><p data-i="a2">A landing page takes 1–2 weeks, an online store 3–5 weeks, a signature motion website 4–6 weeks.</p></div></details>
+      <details class="qa" data-r><summary><span class="n">02</span><span class="q" data-i="q2">How long does it take?</span><span class="x" aria-hidden="true"></span></summary><div class="a"><p data-i="a2">Usually a landing page takes 1–2 weeks, an online store 3–5 weeks, a signature motion website 4–6 weeks. If it's urgent, there is an express format: a landing page from 2 days and a simple store from 5 days, when texts and photos are ready.</p></div></details>
       <details class="qa" data-r><summary><span class="n">03</span><span class="q" data-i="q3">Can I edit the site myself?</span><span class="x" aria-hidden="true"></span></summary><div class="a"><p data-i="a3">Yes. You get a simple WordPress or Shopify admin, and on custom-coded sites — on-page editing of texts, images and video.</p></div></details>
       <details class="qa" data-r><summary><span class="n">04</span><span class="q" data-i="q4">How does the AI assistant learn about my business?</span><span class="x" aria-hidden="true"></span></summary><div class="a"><p data-i="a4">I give it your prices, catalog, delivery terms and FAQ. It answers only from that data and passes anything unclear to you.</p></div></details>
       <details class="qa" data-r><summary><span class="n">05</span><span class="q" data-i="q5">Do you work with clients abroad?</span><span class="x" aria-hidden="true"></span></summary><div class="a"><p data-i="a5">Yes — clients in Ukraine, Poland and the US. We talk in English or Ukrainian, and international payment is not a problem.</p></div></details>
@@ -602,6 +604,9 @@ section{position:relative}
 .sent .grp label{padding:.42em .8em;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--mute);cursor:pointer;font-weight:500;transition:background .3s,color .3s,box-shadow .3s}
 .sent .grp label:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--mute)}
 .sent .grp input:checked+label{background:var(--acc);color:#050505;box-shadow:none}
+.sent .grp .urg{margin-left:.35em;border-style:dashed}
+.sent .grp .urg::before{content:"";display:inline-block;width:.42em;height:.42em;margin-right:.4em;border-radius:50%;background:var(--acc);vertical-align:.08em}
+.sent .grp input:checked+.urg::before{background:#050505}
 .sent .grp input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
 .sent textarea{display:block;width:100%;margin-top:.3em;min-height:2.6em;border:0;border-bottom:2px solid var(--line2);background:transparent;color:var(--ink);font:inherit;font-size:.62em;line-height:1.4;letter-spacing:-.02em;padding:.2em .1em;outline:none;resize:vertical;transition:border-color .3s}
 .sent textarea:focus{border-bottom-color:var(--acc)}
@@ -647,8 +652,9 @@ section{position:relative}
           <input type="radio" name="budget" id="b1" value="<1k" checked><label for="b1">&lt; $1k</label>
           <input type="radio" name="budget" id="b2" value="1-3k"><label for="b2">$1–3k</label>
           <input type="radio" name="budget" id="b3" value="3k+"><label for="b3">$3k+</label>
+          <input type="checkbox" name="urgent" id="u1" value="yes"><label for="u1" class="urg" data-i="fm.urg">it's urgent</label>
         </span><span class="pd2">.</span> <span data-i="fm.s4">You can reach me at</span>
-        <span class="fx"><input id="fc" name="contact" autocomplete="email" aria-label="Telegram or email" data-ph="fm.pc" placeholder="@telegram or email" style="--w:8.6em"><span class="pd">.</span></span>
+        <span class="fx"><input id="fc" name="contact" autocomplete="email" aria-label="Telegram or email" data-ph="fm.pc" placeholder="@telegram or email" style="--w:9.8em"><span class="pd">.</span></span>
         <textarea id="fm" name="msg" rows="2" aria-label="About the project" data-ph="fm.pm" placeholder="A few words about the project (optional)"></textarea>
       </p>
       <div class="mad-f">
@@ -692,6 +698,6 @@ section{position:relative}
 <div class="gov" id="gov" aria-hidden="true"><div class="wrap"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
 
 <script>document.documentElement.classList.add('js')</script>
-<script src="app.js?v=10" defer></script>
+<script src="app.js?v=12" defer></script>
 </body>
 </html>
