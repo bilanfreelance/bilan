@@ -172,6 +172,8 @@ html.case-theme{--acc:#eafd06}
 .vph .tag{position:absolute;left:18px;top:18px;padding:6px 11px;border-radius:999px;background:rgba(6,6,6,.7);box-shadow:inset 0 0 0 1px var(--line2);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--case)}
 .vph.poster{background:linear-gradient(rgba(6,6,6,.55),rgba(6,6,6,.7)),var(--poster) center/cover no-repeat}
 .vph.poster small{color:#cfcfcf}
+.vid{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#0a0a0a;box-shadow:inset 0 0 0 1px var(--line2)}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hvid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);background:#0a0a0a}
 .vtxt{margin:16px 0 0;max-width:62ch;font-size:clamp(16px,1.15vw,19px);line-height:1.55;color:var(--mute)}
 
@@ -269,12 +271,7 @@ html.case-theme{--acc:#eafd06}
 </section>
 
 <section class="hero-v" aria-label="Case video">
-  <!-- Replace the .vph block with:
-  <video class="hvid" src="assets/cases/immortality/hero.mp4" poster="assets/cases/immortality/laptop.webp" autoplay muted loop playsinline></video> -->
-  <div class="vph poster" data-r style="--poster:url(assets/cases/immortality/laptop-sm.webp)">
-    <span class="tag" data-i="v1.tag">Video 01 — placeholder</span>
-    <div class="in"><span class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><b data-i="v1.b">Hero intro video</b><small data-i="v1.s">Replace with your MP4: 16:9, 1920×1080, 10–20 s, autoplay · muted · loop. Show the liquid-paint reveal, kinetic wordmark and marble parallax.</small></div>
-  </div>
+  <div class="vid" data-r><video class="cv" src="assets/cases/immortality/showreel.mp4" poster="assets/cases/immortality/showreel-poster.webp" muted loop playsinline preload="auto" data-start="0" aria-label="IMMORTALITY showreel"></video></div>
 </section>
 
 <section class="sec wrap" aria-labelledby="ov-h">
@@ -372,10 +369,7 @@ html.case-theme{--acc:#eafd06}
     <div class="lbl sq">(06) — <span data-i="v2.l">Scroll experience</span></div>
     <h2 class="h2" id="v2-h" data-r data-i="v2.h">Pinned, scrubbed, <span class="ser">60 fps.</span></h2>
   </div>
-  <div class="vph" data-r>
-    <span class="tag" data-i="v2.tag">Video 02 — placeholder</span>
-    <div class="in"><span class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><b data-i="v2.b">Full scroll-through video</b><small data-i="v2.s">Replace with your MP4: 16:9, 1920×1080, 30–60 s screen recording of the whole page with pinned sections, parallax and hover reveals.</small></div>
-  </div>
+  <div class="vid" data-r><video class="cv" src="assets/cases/immortality/showreel.mp4#t=24" poster="assets/cases/immortality/showreel-poster2.webp" muted loop playsinline preload="metadata" data-start="24" aria-label="IMMORTALITY scroll experience"></video></div>
   <p class="vtxt" data-i="v2.p">Pinned sections, scrubbed marble parallax, marquee tapes and hover reveals — GSAP + ScrollTrigger, 60 fps.</p>
 </section>
 
@@ -499,6 +493,8 @@ $('#gp').addEventListener('click', () => go(gi - 1)); $('#gn').addEventListener(
 tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(gi + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(gi - 1); } });
 let st; tr.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const x = tr.scrollLeft; let b = 0; items.forEach((f, i) => { if (Math.abs(f.offsetLeft - tr.offsetLeft - x - parseFloat(getComputedStyle(tr).paddingLeft)) < Math.abs(items[b].offsetLeft - tr.offsetLeft - x - parseFloat(getComputedStyle(tr).paddingLeft))) b = i; }); gi = b; cnt.innerHTML = `<b>0${b + 1}</b> / 0${items.length}`; }, 100); }, { passive: true });
 }
+
+(function(){var vs=document.querySelectorAll('video.cv');var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v._s){v._s=1;var t=+v.dataset.start||0;if(t){var go=function(){try{v.currentTime=t}catch(_){}};v.readyState>0?go():v.addEventListener('loadedmetadata',go,{once:true})}}var p=v.play();p&&p.catch(function(){})}else v.pause()})},{threshold:.25});vs.forEach(function(v){io.observe(v)})})();
 </script>
 </body>
 </html>
