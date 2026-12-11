@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RONIN — Case study · Bilan Design</title>
+<meta name="claude:search" content="Case study page for RONIN, a concept website for a creative agency, presented on the Bilan Design portfolio. It shows the overview, challenge and solution, website screens in browser frames, mockups, a design system, AI art direction and placeholders for two videos. Dark layout with giant type, acid-lime case accent and a horizontal mockup gallery.">
+<meta name="description" content="RONIN — concept website for a masterless creative studio from Tokyo. Case study by Valentyn Bilan.">
+<meta name="theme-color" content="#060606">
+<meta property="og:title" content="RONIN® — case study by Bilan Design">
+<meta property="og:description" content="Websites, online stores and AI assistants for brands in Europe and the US.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060606'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='40' fill='%236aa6ff'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: calm, confident studio; IDEA: a case-study board laid on a strict 12-col grid;
+   PICTURE: giant heavy headline with a rotating italic serif word; COLOUR: near-black, greys, one powder-blue accent;
+   TYPE: Inter Tight 300–900 + Instrument Serif italic (Cormorant italic for Cyrillic); LAYOUT: 1920 = 80px margins, 20px gutters */
+@font-face{font-family:"Grot";src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Grot";src:url(fonts/inter-tight-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Ser";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Ser";src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+@font-face{font-family:"Mono";src:url(fonts/ibm-plex-mono-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{color-scheme:dark;--bg:#060606;--s1:#0d0d0d;--s2:#131313;--s3:#1a1a1a;--line:#1e1e1e;--line2:#2b2b2b;--ink:#ededed;--mute:#8b8b8b;--dim:#555;--acc:#6aa6ff;--acc-d:#3f86f5;--mono:"Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+--m:clamp(20px,4.1667vw,80px);--g:clamp(12px,1.0417vw,20px);--r:clamp(18px,1.6vw,28px);--ease:cubic-bezier(.2,.7,.1,1)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html:not(.lenis){scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}
+html{overflow-x:clip;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Grot",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,textarea,select{font:inherit;color:inherit}
+::selection{background:var(--acc);color:#000}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{padding-inline:var(--m);max-width:1920px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.ser{font-family:"Ser",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lbl{font-size:12px;line-height:1.35;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.lbl.sq{display:flex;gap:9px}.lbl.sq::before{content:"";flex:none;width:6px;height:6px;margin-top:4px;background:currentColor}
+.mute{color:var(--mute)}
+.h2{font-weight:800;font-size:clamp(40px,4.7vw,90px);line-height:.95;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.h2 .ser{font-weight:400;color:var(--dim);letter-spacing:-.02em}
+section{position:relative}
+.sec{padding-block:clamp(80px,8.5vw,160px)}
+.sec-head{align-items:end;margin-bottom:clamp(40px,4vw,72px)}
+.sec-head .lbl{grid-column:1/4;align-self:start}.sec-head .h2{grid-column:4/11}.sec-head .idx{grid-column:11/13;justify-self:end;align-self:start}
+.js [data-r]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-r]{opacity:1;transform:none}}
+@media (max-width:900px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.sec-head .lbl,.sec-head .h2,.sec-head .idx{grid-column:1/-1;justify-self:start}.sec-head .h2{margin-top:18px}.sec-head .idx{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{--h:52px;position:relative;display:inline-flex;align-items:center;gap:12px;height:var(--h);padding:0 6px 0 24px;border-radius:999px;background:var(--acc);color:#050505;font-weight:600;font-size:15px;border:0;cursor:pointer;overflow:hidden;isolation:isolate;white-space:nowrap;transition:transform .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:circle(0% at var(--x,50%) var(--y,50%));transition:clip-path .6s var(--ease)}
+.btn:hover::before{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+.btn .t{position:relative;display:block;height:1.4em;overflow:hidden;line-height:1.4}
+.btn .t span{display:block;transition:transform .55s var(--ease)}
+.btn .t span+span{position:absolute;left:0;top:100%}
+.btn:hover .t span{transform:translateY(-100%)}
+.btn .ic{width:40px;height:40px;border-radius:50%;background:#050505;color:var(--acc);display:grid;place-items:center;overflow:hidden;position:relative;flex:none}
+.btn .ic svg{width:16px;height:16px;transition:transform .55s var(--ease)}
+.btn .ic svg+svg{position:absolute;transform:translate(-160%,160%)}
+.btn:hover .ic svg:first-child{transform:translate(160%,-160%)}
+.btn:hover .ic svg+svg{transform:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost::before{background:var(--acc)}
+.btn.ghost:hover{color:#050505}
+.btn.ghost .ic{background:var(--s3);color:var(--ink)}
+.btn.sm{--h:44px;font-size:14px;padding-left:20px}.btn.sm .ic{width:34px;height:34px}
+.link{position:relative;display:inline-flex;gap:.35em;color:var(--mute);transition:color .3s}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.link:hover{color:var(--ink)}.link:hover::after{transform:scaleX(1);transform-origin:left}
+.brk{color:var(--mute);transition:color .3s}.brk b{font-weight:500;color:var(--ink);transition:color .3s}.brk:hover{color:var(--acc)}.brk:hover b{color:var(--acc)}
+/* red accent → light text on accent fills */
+.case-theme .btn{color:#fff}.case-theme .btn:hover{color:#050505}.case-theme .btn .ic{color:#fff}.case-theme .btn:hover .ic{color:var(--acc)}
+.case-theme .ch .crumbs .pill.c,.case-theme .next .na,.case-theme .fpbtn{color:#fff}
+.case-theme ::selection{color:#fff}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);align-items:start}
+.cols>div{display:grid;gap:clamp(24px,2.6vw,48px)}
+.bsh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.bsh .st b{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;color:var(--case)}
+@media (max-width:900px){.cols{grid-template-columns:1fr}.bsh{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+@property --acc{syntax:"<color>";inherits:true;initial-value:#6aa6ff}
+html{transition:--acc 1.4s cubic-bezier(.2,.7,.1,1)}
+html.case-theme{--acc:#e30100}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{position:fixed;inset:16px 0 auto;z-index:50;pointer-events:none}
+.hdr .grid{align-items:center;position:relative}
+.hdr::before{content:"";position:absolute;inset:-16px 0 -34px;background:linear-gradient(#060606 45%,rgba(6,6,6,0));opacity:0;transition:opacity .4s;pointer-events:none}
+.hdr.sc::before{opacity:1}
+.logo{grid-column:1/3;pointer-events:auto;display:flex;align-items:baseline;gap:8px;font-size:30px;line-height:1}
+.logo .ser{color:var(--ink)}.logo b{font-size:21px;font-weight:800;letter-spacing:-.04em}
+.nav{grid-column:4/10;justify-self:center;pointer-events:auto;position:relative;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.nav a{position:relative;z-index:1;padding:9px 16px;border-radius:999px;font-size:14px;color:var(--mute);transition:color .3s}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav i{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--s3);box-shadow:inset 0 0 0 1px var(--line2);opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s}
+.hdr-r{grid-column:10/13;justify-self:end;display:flex;gap:10px;align-items:center;pointer-events:auto}
+.lang{display:flex;padding:4px;border-radius:999px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.lang button{border:0;background:none;padding:8px 11px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mute);cursor:pointer;min-height:36px;transition:.3s}
+.lang button[aria-pressed=true]{background:var(--ink);color:#050505}
+.burger{display:none}
+@media (max-width:1100px){.nav{display:none}.logo{grid-column:1/4}.hdr-r{grid-column:4/-1}}
+@media (max-width:600px){.hdr-r .btn{display:none}}
+</style>
+<header class="hdr">
+  <div class="wrap grid">
+    <a class="logo" href="index.html" aria-label="Bilan Design, home"><span class="ser">Bilan</span><b>Design</b></a>
+    <nav class="nav" aria-label="Main">
+      <i aria-hidden="true"></i>
+      <a href="index.html#work" data-i="nav.work">Work</a>
+      <a href="index.html#services" data-i="nav.services">Services</a>
+      <a href="index.html#ai" data-i="nav.ai">AI</a>
+      <a href="index.html#stack" data-i="nav.stack">Stack</a>
+      <a href="index.html#process" data-i="nav.process">Process</a>
+      <a href="index.html#about" data-i="nav.about">About</a>
+    </nav>
+    <div class="hdr-r">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="uk" aria-pressed="false">UA</button>
+      </div>
+      <a class="btn sm" href="index.html#contact"><span class="t"><span data-i="cta.talk">Let's talk</span><span data-i="cta.talk">Let's talk</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+    </div>
+  </div>
+</header>
+<style>
+/* case page */
+.ch{padding-top:clamp(120px,10vw,180px);padding-bottom:clamp(30px,3vw,56px)}
+.ch .crumbs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:var(--mute)}
+.ch .crumbs a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);transition:color .3s}.ch .crumbs a:hover{color:var(--acc)}
+.ch .crumbs .pill{display:inline-flex;padding:7px 12px;border-radius:999px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase}
+.ch .crumbs .pill.c{color:#050505;background:var(--case);box-shadow:none}
+.ct1{grid-column:1/-1;margin:clamp(24px,3vw,56px) 0 0;font-weight:900;font-size:clamp(52px,12.6vw,244px);line-height:.94;letter-spacing:-.06em;padding-block:.02em;white-space:nowrap}
+.ct1 sup{font-size:.22em;font-weight:500;vertical-align:.25em;margin-left:.06em;letter-spacing:0}
+.ct2{grid-column:1/9;margin:clamp(14px,1.4vw,24px) 0 0;font-size:clamp(26px,3vw,58px);line-height:1.08;letter-spacing:-.03em;color:#6a6a6a}
+.ct2 b{font-family:"Grot";font-style:normal;font-weight:700;color:var(--ink);letter-spacing:-.04em}
+.live{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:clamp(28px,3vw,48px)}
+.live small{font-size:13px;color:var(--mute)}
+.cmeta{margin-top:clamp(40px,4.4vw,84px);row-gap:22px}
+.cm{grid-column:span 3;padding-top:16px;border-top:1px solid var(--line2);display:grid;gap:8px}
+.cm span{font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.cm b{font-size:clamp(16px,1.2vw,20px);font-weight:600;letter-spacing:-.02em;line-height:1.3}
+@media (max-width:900px){.cm{grid-column:span 3}.ct2{grid-column:1/-1}}
+@media (max-width:600px){.cm{grid-column:1/-1}.ct1{font-size:clamp(34px,12.2vw,80px)}}
+
+.fig{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--s2)}
+.fig img{width:100%;height:auto;transition:transform 1.4s var(--ease)}
+.fig:hover img{transform:scale(1.02)}
+.fig.bleed{border-radius:0}
+.cap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:13px;color:var(--mute)}
+.cap b{font-weight:500;color:var(--ink)}
+.hero-v{padding-inline:var(--m)}
+.hero-v .fig{border-radius:var(--r)}
+
+.ov{row-gap:var(--g);align-items:start}
+.ov .lbl{grid-column:1/4}
+.ov .big{grid-column:4/12;margin:0;font-size:clamp(26px,2.8vw,54px);line-height:1.14;letter-spacing:-.03em;font-weight:500;color:#5a5a5a;text-wrap:pretty}
+.ov .big b{font-weight:500;color:var(--ink)}
+.ov .big mark{background:none;color:var(--case)}
+.ts{margin-top:clamp(48px,5vw,96px);row-gap:var(--g)}
+.tsc{grid-column:span 6;padding:clamp(24px,2.6vw,44px);border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:16px}
+.tsc .n{font-size:13px;color:var(--acc)}
+.tsc h3{margin:0;font-size:clamp(26px,2.2vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.04em}
+.tsc p{margin:0;font-size:clamp(16px,1.15vw,19px);line-height:1.55;color:var(--mute)}
+.tsc ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.tsc li{display:flex;gap:10px;font-size:15.5px;line-height:1.45}
+.tsc li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--case)}
+.hg{grid-column:1/4;align-self:stretch}
+@media (max-width:1100px){.tsc{grid-column:1/-1}}
+@media (max-width:900px){.ov .lbl,.ov .big{grid-column:1/-1}}
+
+.vph{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:repeating-linear-gradient(135deg,#0e0e0e 0 14px,#121212 14px 28px);box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;text-align:center}
+.vph .in{display:grid;justify-items:center;gap:14px;padding:24px}
+.vph .play{width:clamp(64px,6vw,104px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:#050505;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.vph:hover .play{transform:scale(1.08)}
+.vph b{font-size:clamp(18px,1.6vw,28px);font-weight:700;letter-spacing:-.02em}
+.vph small{max-width:52ch;font-size:13.5px;line-height:1.5;color:var(--mute)}
+.vph .tag{position:absolute;left:18px;top:18px;padding:6px 11px;border-radius:999px;background:rgba(6,6,6,.7);box-shadow:inset 0 0 0 1px var(--line2);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--case)}
+.vph.poster{background:linear-gradient(rgba(6,6,6,.55),rgba(6,6,6,.7)),var(--poster) center/cover no-repeat}
+.vph.poster small{color:#cfcfcf}
+.vid{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#0a0a0a;box-shadow:inset 0 0 0 1px var(--line2)}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hvid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);background:#0a0a0a}
+.vtxt{margin:16px 0 0;max-width:62ch;font-size:clamp(16px,1.15vw,19px);line-height:1.55;color:var(--mute)}
+
+.shots{row-gap:clamp(24px,2.6vw,48px)}
+.shots .w12{grid-column:1/-1}.shots .w6{grid-column:span 6}
+@media (max-width:900px){.shots .w6{grid-column:1/-1}}
+
+.mob{row-gap:var(--g);align-items:center}
+.mob .fig{grid-column:1/6}
+.mob .tx{grid-column:7/13;display:flex;flex-direction:column;gap:26px}
+.mob .tx p{margin:0;font-size:clamp(17px,1.3vw,22px);line-height:1.5;color:var(--mute);max-width:46ch}
+.stt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.st{padding-top:14px;border-top:1px solid var(--line2);display:grid;gap:6px}
+.st b{font-size:clamp(44px,4.4vw,84px);line-height:1;font-weight:900;letter-spacing:-.05em;padding-top:.04em}
+.st span{font-size:14px;color:var(--mute)}
+.st i{font-style:normal;color:var(--case)}
+@media (max-width:1100px){.mob .fig{grid-column:1/-1;max-width:520px}.mob .tx{grid-column:1/-1}}
+
+.pal{row-gap:var(--g)}
+.sw{grid-column:span 3;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(240px,22vw,400px);padding:22px;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line2);transition:transform .6s var(--ease)}
+.sw:hover{transform:translateY(-6px)}
+.sw b{font-size:clamp(22px,1.8vw,32px);font-weight:800;letter-spacing:-.03em}
+.sw span{display:block;font-size:13px;opacity:.75;margin-top:4px}
+.sw.w5{grid-column:span 5}.sw.w3{grid-column:span 3}.sw.w2{grid-column:span 2}
+.fonts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:var(--g)}
+.fnt{padding:22px;border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px}
+.fnt span{font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.fnt b{font-size:clamp(22px,1.8vw,32px);font-weight:700;letter-spacing:-.03em}
+.fnt p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.45}
+@media (max-width:900px){.sw.w5,.sw.w3,.sw.w2{grid-column:span 3}.fonts{grid-template-columns:1fr}}
+@media (max-width:600px){.sw.w5,.sw.w3,.sw.w2{grid-column:1/-1;min-height:160px}}
+
+.gal{position:relative}
+.gtrack{display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-inline:var(--m);scroll-padding-inline:var(--m)}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack .fig{flex:0 0 auto;height:clamp(260px,46vw,760px);scroll-snap-align:start}
+.gtrack .fig img{height:100%;width:auto}
+.gctl{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px}
+.gctl .cnt{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.gctl .cnt b{color:var(--ink);font-weight:500}
+.arw{width:52px;height:52px;border:0;border-radius:50%;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;cursor:pointer;transition:box-shadow .3s,transform .4s var(--ease)}
+.arw:hover{box-shadow:inset 0 0 0 1px var(--acc);transform:translateY(-2px)}
+.gctl .nav3{display:flex;gap:8px}
+
+.art{row-gap:var(--g)}
+.art .a7{grid-column:span 7}.art .a5{grid-column:span 5}.art .a4{grid-column:span 4}.art .a12{grid-column:1/-1}
+.art .fig img{height:100%;object-fit:cover}
+.art .a7,.art .a5{aspect-ratio:auto}
+.art .figc{position:absolute;left:16px;bottom:14px;padding:6px 10px;border-radius:8px;background:rgba(6,6,6,.7);font-size:11.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+@media (max-width:900px){.art .a7,.art .a5,.art .a4{grid-column:1/-1}}
+
+.cred{row-gap:var(--g)}
+.cr{grid-column:span 4;padding:24px;border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:14px;align-content:start}
+.cr span{font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.cr ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}
+@media (max-width:900px){.cr{grid-column:1/-1}}
+
+.next{display:block;padding-block:clamp(60px,6vw,120px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .5s}
+.next:hover{background:var(--s1)}
+.next .lbl{color:var(--mute)}
+.next .nt{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:18px}
+.next .nt b{font-size:clamp(52px,10vw,200px);line-height:.96;font-weight:900;letter-spacing:-.06em;padding-block:.02em}
+.next .na{flex:none;width:clamp(64px,7vw,130px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:#050505;display:grid;place-items:center;transition:transform .6s var(--ease)}
+.next:hover .na{transform:rotate(-45deg)}
+.endcta{padding-block:clamp(70px,7vw,140px);text-align:center;display:grid;justify-items:center;gap:26px}
+.endcta .h2{font-size:clamp(40px,5.4vw,104px);line-height:1}
+.endcta p{margin:0;color:var(--mute);font-size:clamp(16px,1.2vw,20px);max-width:52ch}
+
+.fpw{border-radius:var(--r);overflow:hidden;background:#0a0a0a;box-shadow:inset 0 0 0 1px var(--line2),0 40px 120px -40px rgba(227,1,0,.25)}
+.fpbar{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-bottom:1px solid var(--line2);font-size:13px;color:var(--mute)}
+.fpbar i{width:11px;height:11px;border-radius:50%;background:var(--line2)}
+.fpbar span{margin-left:12px;flex:1;text-align:center}
+.fpbtn{border:0;border-radius:999px;padding:7px 14px;min-height:34px;background:var(--acc);color:#050505;font-size:12.5px;font-weight:600;cursor:pointer;transition:transform .4s var(--ease)}
+.fpbtn:hover{transform:translateY(-2px)}
+.fpv{height:min(78vh,860px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.fpv img{width:100%;height:auto}
+.cft{padding-block:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+
+<main id="top" style="--case:#e30100">
+<section class="ch wrap" aria-label="Case intro">
+  <div class="grid">
+    <div class="crumbs">
+      <a href="index.html#work"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg><span data-i="c.back">All work</span></a>
+      <span class="pill c" data-i="c.n">Case 02</span><span class="pill" data-i="c.t">Concept</span><span class="pill">2026</span>
+    </div>
+    <h1 class="ct1">RONIN<sup>®</sup></h1>
+    <p class="ct2 ser" data-i="c.sub">a website for a masterless creative studio <b>forged by Japanese culture.</b></p>
+  </div>
+  <div class="grid cmeta">
+    <div class="cm"><span data-i="m.client">Client</span><b data-i="m.client.v">Ronin Studio — concept</b></div>
+    <div class="cm"><span data-i="m.type">Type</span><b data-i="m.type.v">Creative studio website · Landing</b></div>
+    <div class="cm"><span data-i="m.role">Role</span><b data-i="m.role.v">UI/UX · Art direction · AI visuals · Motion</b></div>
+    <div class="cm"><span data-i="m.tools">Tools</span><b>Figma · Figma AI · GSAP / ScrollTrigger</b></div>
+  </div>
+</section>
+
+<section class="hero-v" aria-label="Case video">
+  <div class="vid" data-r><video class="cv" src="assets/cases/ronin/showreel.mp4" poster="assets/cases/ronin/showreel-poster.webp" muted loop playsinline preload="auto" data-start="0" aria-label="RONIN showreel"></video></div>
+</section>
+
+<section class="sec wrap" aria-labelledby="ov-h">
+  <div class="grid ov">
+    <div class="lbl sq">(01) — <span data-i="ov.l">The brief</span></div>
+    <p class="big" id="ov-h" data-r data-i="ov.t">RONIN® is a concept landing page for a masterless creative studio from Tokyo. The goal — a digital identity that feels like <b>a blade: raw, fast and precise.</b> Ink-black surfaces, ultra-wide type and <mark>blood-red strikes</mark> collide with <b>sakura, torii, oni masks and the bushido code.</b></p>
+  </div>
+  <div class="grid ts">
+    <figure class="fig hg" data-r style="margin:0"><img src="assets/cases/ronin/mask.webp" width="760" height="790" loading="lazy" style="height:100%;object-fit:cover" alt="Cyber oni mask with glowing red eyes"></figure>
+    <div class="tsc" data-r style="grid-column:4/9"><span class="n">01</span><h3 data-i="ch.t">The challenge</h3><p data-i="ch.p">Studio sites with a “Japanese” theme often slide into cliché — paper textures, soft pastels, decoration for its own sake. The brief was the opposite: an aggressive, modern identity where every section is a cut — one idea, one strike, no decoration without purpose.</p></div>
+    <div class="tsc" data-r style="grid-column:9/13"><span class="n">02</span><h3 data-i="so.t">The solution</h3><ul><li data-i="so.1">One idea: a masterless blade — independent by nature</li><li data-i="so.2">Ultra-wide display type, brutal 2px rules</li><li data-i="so.3">Blood red as the only colour of action</li><li data-i="so.4">Kanji as structural accents, not ornament</li><li data-i="so.5">Eleven sections with one rhythm</li></ul></div>
+  </div>
+  <figure class="fig" data-r style="margin-top:clamp(40px,4vw,80px)"><img src="assets/cases/ronin/brief.webp" srcset="assets/cases/ronin/brief-sm.webp 1200w, assets/cases/ronin/brief.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1240" loading="lazy" alt="RONIN brief board with role, scope, tools and the bushido strip"></figure>
+</section>
+
+<section class="wrap" aria-labelledby="v1-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="grid sec-head">
+    <div class="lbl sq">(02) — <span data-i="v1.l">Motion</span></div>
+    <h2 class="h2" id="v1-h" data-r data-i="v1.h">Every scroll <span class="ser">is a strike.</span></h2>
+  </div>
+  <figure class="fig" data-r><img src="assets/cases/ronin/laptop.webp" srcset="assets/cases/ronin/laptop-sm.webp 1200w, assets/cases/ronin/laptop.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1080" loading="lazy" alt="RONIN website on a laptop on a black stone pedestal with falling sakura"></figure>
+  <p class="vtxt" data-i="v1.p">Preloader, blade-cut reveal of the wordmark and falling sakura petals — the hero sets the tone in the first second.</p>
+</section>
+
+<section class="wrap" aria-labelledby="ld-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="grid sec-head">
+    <div class="lbl sq">(03) — <span data-i="ld.l">Screens</span></div>
+    <h2 class="h2" id="ld-h" data-r data-i="ld.h">The full cut. <span class="ser">Eleven sections.</span></h2>
+  </div>
+  <div data-r style="margin-bottom:clamp(24px,2.6vw,48px)"><figure class="fig"><img src="assets/cases/ronin/b-hero.webp" srcset="assets/cases/ronin/b-hero-sm.webp 1200w, assets/cases/ronin/b-hero.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1754" height="1404" loading="lazy" alt="Hero section of the RONIN website in a browser frame"></figure><div class="cap"><b>Hero</b><span data-i="cap.hero">Eastern soul, urban edge — portrait, sakura and a giant red wordmark</span></div></div>
+  <div class="cols">
+    <div>
+      <div data-r><figure class="fig"><img src="assets/cases/ronin/s-man.webp" width="860" height="609" loading="lazy" alt="Manifesto section"></figure><div class="cap"><b>Manifesto</b><span data-i="cap.man">Independent creative &amp; digital studio — kanji as a stamp</span></div></div>
+      <div data-r><figure class="fig"><img src="assets/cases/ronin/s-svc.webp" width="860" height="900" loading="lazy" alt="Services section"></figure><div class="cap"><b>Services</b><span data-i="cap.svc">Service rows with a red active strip and hover preview</span></div></div>
+      <div data-r><figure class="fig"><img src="assets/cases/ronin/s-founder.webp" width="860" height="688" loading="lazy" alt="Founder section"></figure><div class="cap"><b>Founder</b><span data-i="cap.fnd">“A ronin has no master — only a code.”</span></div></div>
+    </div>
+    <div>
+      <div data-r><figure class="fig"><img src="assets/cases/ronin/s-wrk.webp" width="860" height="1363" loading="lazy" alt="Selected work section"></figure><div class="cap"><b>Selected cuts</b><span data-i="cap.wrk">Case cards with red frames and a 斬 badge</span></div></div>
+      <div data-r><figure class="fig"><img src="assets/cases/ronin/s-code.webp" width="860" height="837" loading="lazy" alt="The code section"></figure><div class="cap"><b>The code</b><span data-i="cap.code">Bushido values as cards under a torii corridor</span></div></div>
+      <div data-r><figure class="fig"><img src="assets/cases/ronin/s-contact.webp" width="860" height="763" loading="lazy" alt="Contact section"></figure><div class="cap"><b>Contact</b><span data-i="cap.ct">“Let's cut something bold” — the final call</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Phones mockup">
+  <figure class="fig bleed" data-r><img src="assets/cases/ronin/phones.webp" srcset="assets/cases/ronin/phones-sm.webp 1200w, assets/cases/ronin/phones.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1080" loading="lazy" alt="Three phones with the RONIN mobile site on a red background"></figure>
+</section>
+
+<section class="sec wrap" aria-labelledby="mb-h">
+  <div class="grid mob">
+    <figure class="fig" data-r><img src="assets/cases/ronin/mobile.webp" width="960" height="1440" loading="lazy" alt="Hand holding a phone with the RONIN mobile site"></figure>
+    <div class="tx">
+      <div class="lbl sq">(04) — <span data-i="mb.l">Mobile</span></div>
+      <h2 class="h2" id="mb-h" data-r data-i="mb.h">A pocket <span class="ser">blade.</span></h2>
+      <p data-r data-i="mb.p">Mobile-first rhythm: the same brutal grid collapses into one sharp column. Kanji stay as anchors, red stays as the strike.</p>
+      <div class="bsh" data-r>
+        <div class="st"><b>義</b><span data-i="bs.1">Gi — integrity</span></div>
+        <div class="st"><b>勇</b><span data-i="bs.2">Yu — courage</span></div>
+        <div class="st"><b>誠</b><span data-i="bs.3">Makoto — honesty</span></div>
+        <div class="st"><b>道</b><span data-i="bs.4">Do — the way</span></div>
+      </div>
+      <p class="mute" style="font-size:13px" data-i="bs.n">The code from the concept: four values that run through the whole site.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="ds-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="grid sec-head">
+    <div class="lbl sq">(05) — <span data-i="ds.l">Design system</span></div>
+    <h2 class="h2" id="ds-h" data-r data-i="ds.h">Ink &amp; blood. <span class="ser">Three typefaces.</span></h2>
+  </div>
+  <div class="grid pal" data-r>
+    <div class="sw w5" style="background:#e30100;color:#fff"><b>Blood red</b><div><b style="font-size:16px">#E30100</b><span data-i="sw.1">Accent · CTA · strikes</span></div></div>
+    <div class="sw w3" style="background:#0a0a0a;color:#eeeeeb"><b>Ink</b><div><b style="font-size:16px">#0A0A0A</b><span data-i="sw.2">Backgrounds</span></div></div>
+    <div class="sw w2" style="background:#eeeeeb;color:#0a0a0a"><b>Bone</b><div><b style="font-size:16px">#EEEEEB</b><span data-i="sw.3">Text · cards</span></div></div>
+    <div class="sw w2" style="background:#bdbdb8;color:#0a0a0a"><b>Ash</b><div><b style="font-size:16px">#BDBDB8</b><span data-i="sw.4">Secondary</span></div></div>
+    <div class="fonts">
+      <div class="fnt"><span data-i="f.d">Display</span><b>Druk Wide Bold</b><p data-i="f.dp">Headlines, display and wordmark — ultra-wide and heavy.</p></div>
+      <div class="fnt"><span data-i="f.b">Body</span><b>Inter</b><p data-i="f.bp">Body, UI and labels — calm and readable.</p></div>
+      <div class="fnt"><span data-i="f.m">Kanji accents</span><b>Noto Sans JP Black</b><p>浪人道斬 · 義勇誠</p></div>
+    </div>
+  </div>
+  <figure class="fig" data-r style="margin-top:var(--g)"><img src="assets/cases/ronin/type.webp" srcset="assets/cases/ronin/type-sm.webp 1200w, assets/cases/ronin/type.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1360" loading="lazy" alt="Typography board with Druk Wide Bold, Inter and Noto Sans JP"></figure>
+</section>
+
+<section class="wrap" aria-labelledby="dt-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="grid sec-head">
+    <div class="lbl sq">(06) — <span data-i="dt.l">Details</span></div>
+    <h2 class="h2" id="dt-h" data-r data-i="dt.h">Crafted <span class="ser">to the pixel.</span></h2>
+  </div>
+  <figure class="fig" data-r><img src="assets/cases/ronin/details.webp" srcset="assets/cases/ronin/details-sm.webp 1200w, assets/cases/ronin/details.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1700" loading="lazy" alt="Close-ups of the hero heading, CTA button, value card and active service row"></figure>
+  <p class="vtxt" data-i="dt.p">Every headline, kanji and button is built to be read in one strike — heavy ultra-wide type, brush-kanji accents and blood red as the only colour of action.</p>
+</section>
+
+<section class="wrap" aria-labelledby="v2-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="grid sec-head">
+    <div class="lbl sq">(07) — <span data-i="v2.l">Scroll walkthrough</span></div>
+    <h2 class="h2" id="v2-h" data-r data-i="v2.h">Pinned, sliced, <span class="ser">60 fps.</span></h2>
+  </div>
+  <div class="vid" data-r><video class="cv" src="assets/cases/ronin/showreel.mp4#t=28" poster="assets/cases/ronin/showreel-poster2.webp" muted loop playsinline preload="metadata" data-start="28" aria-label="RONIN scroll walkthrough"></video></div>
+  <p class="vtxt" data-i="v2.p">Full-page scroll with pinned sections, horizontal service strips and parallax sakura.</p>
+</section>
+
+<section class="gal" aria-labelledby="gl-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="wrap"><div class="grid sec-head">
+    <div class="lbl sq">(08) — <span data-i="gl.l">Beyond the screen</span></div>
+    <h2 class="h2" id="gl-h" data-r data-i="gl.h">From 390 px <span class="ser">to a façade.</span></h2>
+  </div></div>
+  <div class="gtrack" id="gtr" tabindex="0" aria-label="Mockup gallery">
+    <figure class="fig"><img src="assets/cases/ronin/billboard.webp" srcset="assets/cases/ronin/billboard-sm.webp 1200w, assets/cases/ronin/billboard.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1080" loading="lazy" alt="RONIN billboard on a rainy Tokyo street"></figure>
+    <figure class="fig"><img src="assets/cases/ronin/monitor.webp" srcset="assets/cases/ronin/monitor-sm.webp 1200w, assets/cases/ronin/monitor.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1080" loading="lazy" alt="RONIN manifesto on a desktop monitor with a red neon light"></figure>
+    <figure class="fig"><img src="assets/cases/ronin/ipad.webp" srcset="assets/cases/ronin/ipad-sm.webp 1200w, assets/cases/ronin/ipad.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1080" loading="lazy" alt="RONIN code section on a tablet"></figure>
+    <figure class="fig"><img src="assets/cases/ronin/phone-svc.webp" srcset="assets/cases/ronin/phone-svc-sm.webp 1200w, assets/cases/ronin/phone-svc.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1080" loading="lazy" alt="RONIN services on a phone"></figure>
+    <figure class="fig"><img src="assets/cases/ronin/flatlay.webp" srcset="assets/cases/ronin/flatlay-sm.webp 1200w, assets/cases/ronin/flatlay.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1080" loading="lazy" alt="Laptop, phone and katana flat lay"></figure>
+    <figure class="fig"><img src="assets/cases/ronin/cover.webp" srcset="assets/cases/ronin/cover-sm.webp 1200w, assets/cases/ronin/cover.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="1920" height="1200" loading="lazy" alt="RONIN Behance cover"></figure>
+  </div>
+  <div class="wrap"><div class="gctl"><span class="cnt" id="gcnt"><b>01</b> / 06</span><div class="nav3"><button class="arw" type="button" id="gp" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg></button><button class="arw" type="button" id="gn" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div></div></div>
+</section>
+
+<section class="wrap" aria-labelledby="cr-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="grid sec-head">
+    <div class="lbl sq">(09) — <span data-i="cr.l">Credits</span></div>
+    <h2 class="h2" id="cr-h" data-r data-i="cr.h">What I did <span class="ser">on this project.</span></h2>
+  </div>
+  <div class="grid cred" data-r>
+    <div class="cr"><span data-i="cr.1">Design</span><ul><li data-i="cr.1a">Concept &amp; art direction</li><li data-i="cr.1b">UI/UX for desktop &amp; mobile</li><li data-i="cr.1c">Design system</li></ul></div>
+    <div class="cr"><span data-i="cr.2">Visuals</span><ul><li data-i="cr.2a">AI-generated image library</li><li data-i="cr.2b">Mockups &amp; key visuals</li><li data-i="cr.2c">Behance presentation</li></ul></div>
+    <div class="cr"><span data-i="cr.3">Motion</span><ul><li data-i="cr.3a">Preloader &amp; blade-cut reveals</li><li data-i="cr.3b">GSAP / ScrollTrigger animation plan</li><li data-i="cr.3c">Hover &amp; micro-interactions</li></ul></div>
+  </div>
+</section>
+
+<a class="next wrap" href="index.html#case-3" aria-label="Next case: NEXUM M1">
+  <span class="lbl sq" data-i="nx.l">Next case</span>
+  <span class="nt"><b>NEXUM M1</b><span class="na"><svg width="34" height="34" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+</a>
+<section class="endcta wrap" aria-labelledby="ec-h">
+  <h2 class="h2" id="ec-h" data-i="ec.h">Want a site <span class="ser">like this?</span></h2>
+  <p data-i="ec.p">Tell me about your project — I'll reply within 24 hours with ideas, timeline and price.</p>
+  <a class="btn" href="index.html#contact"><span class="t"><span data-i="cta.start">Start a project</span><span data-i="cta.start">Start a project</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+</section>
+</main>
+<footer class="cft wrap"><span>© 2026 Bilan Design · Valentyn Bilan</span><a class="link" href="index.html">bilandesign.site</a><a class="link" href="#top" data-i="ft.top">Back to top ↑</a></footer>
+
+<script src="vendor/lenis.min.js" defer></script>
+<script src="vendor/smooth.js" defer></script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const UK = {
+  'nav.work': 'Роботи', 'nav.services': 'Послуги', 'nav.ai': 'AI', 'nav.stack': 'Стек', 'nav.process': 'Процес', 'nav.about': 'Про мене', 'cta.talk': 'Обговорити', 'cta.start': 'Почати проєкт',
+  'c.back': 'Усі роботи', 'c.n': 'Кейс 02', 'c.t': 'Концепт', 'c.live': 'Переглянути сайт',
+  'c.sub': 'сайт для незалежної креативної студії, <b>викуваної японською культурою.</b>',
+  'm.client': 'Клієнт', 'm.client.v': 'Ronin Studio — концепт', 'm.type': 'Тип', 'm.type.v': 'Сайт креативної студії · Лендінг', 'm.role': 'Роль', 'm.role.v': 'UI/UX · Арт-дирекшн · AI-візуали · Моушн', 'm.tools': 'Інструменти',
+  'ov.l': 'Бриф',
+  'ov.t': 'RONIN® — концепт лендінгу для незалежної креативної студії з Токіо. Мета — цифрова айдентика, що відчувається як <b>клинок: сира, швидка й точна.</b> Чорні як туш поверхні, ультраширока типографіка й <mark>криваво-червоні удари</mark> зіштовхуються з <b>сакурою, торії, масками óні та кодексом бусідо.</b>',
+  'ch.t': 'Задача', 'ch.p': 'Сайти студій у «японському» стилі часто скочуються в кліше — паперові текстури, ніжна пастель, декор заради декору. Задача була протилежна: агресивна сучасна айдентика, де кожна секція — це удар: одна ідея, один розріз, жодного декору без мети.',
+  'so.t': 'Рішення', 'so.1': 'Одна ідея: клинок без господаря — незалежність за природою', 'so.2': 'Ультраширока типографіка й жорсткі лінії 2px', 'so.3': 'Криваво-червоний — єдиний колір дії', 'so.4': 'Кандзі як елемент структури, а не орнамент', 'so.5': 'Одинадцять секцій в одному ритмі',
+  'v1.l': 'Моушн', 'v1.h': 'Кожен скрол <span class="ser">— це удар.</span>', 'v1.p': 'Прелоадер, поява логотипу розрізом клинка й падаючі пелюстки сакури — hero задає тон з першої секунди.',
+  'ld.l': 'Екрани', 'ld.h': 'Повний розріз. <span class="ser">Одинадцять секцій.</span>',
+  'cap.hero': 'Східна душа, міська гострота — портрет, сакура й гігантський червоний логотип', 'cap.man': 'Незалежна креативна й digital-студія — кандзі як печатка', 'cap.svc': 'Рядки послуг з червоною активною смугою й превʼю при наведенні', 'cap.fnd': '«У роніна немає господаря — лише кодекс.»', 'cap.wrk': 'Картки кейсів у червоних рамках з бейджем 斬', 'cap.code': 'Цінності бусідо картками під коридором торії', 'cap.ct': '«Let\'s cut something bold» — фінальний заклик',
+  'mb.l': 'Мобільна версія', 'mb.h': 'Кишеньковий <span class="ser">клинок.</span>', 'mb.p': 'Ритм mobile-first: та сама брутальна сітка складається в одну гостру колонку. Кандзі лишаються якорями, червоний — ударом.',
+  'bs.1': 'Ґі — чесність', 'bs.2': 'Ю — мужність', 'bs.3': 'Макото — щирість', 'bs.4': 'До — шлях', 'bs.n': 'Кодекс із концепту: чотири цінності, що проходять крізь увесь сайт.',
+  'ds.l': 'Дизайн-система', 'ds.h': 'Туш і кров. <span class="ser">Три шрифти.</span>', 'sw.1': 'Акцент · CTA · удари', 'sw.2': 'Фони', 'sw.3': 'Текст · картки', 'sw.4': 'Другорядний',
+  'f.d': 'Заголовки', 'f.dp': 'Заголовки, дисплей і логотип — ультраширокий і важкий.', 'f.b': 'Основний текст', 'f.bp': 'Текст, інтерфейс і лейбли — спокійний і читабельний.', 'f.m': 'Акценти кандзі',
+  'dt.l': 'Деталі', 'dt.h': 'Вивірено <span class="ser">до пікселя.</span>', 'dt.p': 'Кожен заголовок, кандзі й кнопка читаються з одного погляду — важка ультраширока типографіка, кандзі пензлем і криваво-червоний як єдиний колір дії.',
+  'v2.l': 'Прохід скролом', 'v2.h': 'Закріплено, розрізано, <span class="ser">60 fps.</span>', 'v2.p': 'Скрол усією сторінкою: закріплені секції, горизонтальні смуги послуг і паралакс сакури.',
+  'gl.l': 'За межами екрана', 'gl.h': 'Від 390 px <span class="ser">до фасаду.</span>',
+  'cr.l': 'Що я зробив', 'cr.h': 'Моя роль <span class="ser">у проєкті.</span>', 'cr.1': 'Дизайн', 'cr.1a': 'Концепція й арт-дирекшн', 'cr.1b': 'UI/UX для десктопа й мобільних', 'cr.1c': 'Дизайн-система',
+  'cr.2': 'Візуали', 'cr.2a': 'Бібліотека AI-зображень', 'cr.2b': 'Мокапи й ключові візуали', 'cr.2c': 'Презентація для Behance',
+  'cr.3': 'Моушн', 'cr.3a': 'Прелоадер і поява розрізом', 'cr.3b': 'План анімацій на GSAP / ScrollTrigger', 'cr.3c': 'Ховери й мікровзаємодії',
+  'nx.l': 'Наступний кейс', 'ec.h': 'Хочете такий сайт <span class="ser">для себе?</span>', 'ec.p': 'Розкажіть про проєкт — відповім протягом 24 годин з ідеями, термінами й ціною.', 'ft.top': 'Нагору ↑'
+};
+const nodes = $$('[data-i]'), EN = {};
+nodes.forEach(n => { if (!(n.dataset.i in EN)) EN[n.dataset.i] = n.innerHTML; });
+function apply(l) {
+  document.documentElement.lang = l === 'uk' ? 'uk' : 'en';
+  const d = l === 'uk' ? UK : EN;
+  nodes.forEach(n => { const v = d[n.dataset.i]; if (v != null) n.innerHTML = v; });
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  try { localStorage.setItem('lang', l); } catch (e) {}
+}
+let lang = 'en'; try { lang = localStorage.getItem('lang') === 'uk' ? 'uk' : 'en'; } catch (e) {}
+$$('.lang button').forEach(b => b.addEventListener('click', () => apply(b.dataset.lang)));
+apply(lang);
+const hdr = $('.hdr'); const sc = () => hdr && hdr.classList.toggle('sc', scrollY > 40); addEventListener('scroll', sc, { passive: true }); sc();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+$$('[data-r]').forEach(el => io.observe(el));
+document.addEventListener('pointermove', e => { const t = e.target.closest('.btn'); if (!t) return; const r = t.getBoundingClientRect(); t.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100) + '%'); t.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100) + '%'); }, { passive: true });
+
+requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('case-theme'), 250));
+const tr = $('#gtr'), items = $$('.fig', tr), cnt = $('#gcnt'); let gi = 0;
+const go = i => { gi = Math.max(0, Math.min(items.length - 1, i)); tr.scrollTo({ left: items[gi].offsetLeft - tr.offsetLeft - parseFloat(getComputedStyle(tr).paddingLeft), behavior: 'smooth' }); };
+$('#gp').addEventListener('click', () => go(gi - 1)); $('#gn').addEventListener('click', () => go(gi + 1));
+tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(gi + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(gi - 1); } });
+let st; tr.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const x = tr.scrollLeft; let b = 0; items.forEach((f, i) => { if (Math.abs(f.offsetLeft - tr.offsetLeft - x - parseFloat(getComputedStyle(tr).paddingLeft)) < Math.abs(items[b].offsetLeft - tr.offsetLeft - x - parseFloat(getComputedStyle(tr).paddingLeft))) b = i; }); gi = b; cnt.innerHTML = `<b>0${b + 1}</b> / 0${items.length}`; }, 100); }, { passive: true });
+}
+
+(function(){var vs=document.querySelectorAll('video.cv');var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v._s){v._s=1;var t=+v.dataset.start||0;if(t){var go=function(){try{v.currentTime=t}catch(_){}};v.readyState>0?go():v.addEventListener('loadedmetadata',go,{once:true})}}var p=v.play();p&&p.catch(function(){})}else v.pause()})},{threshold:.25});vs.forEach(function(v){io.observe(v)})})();
+</script>
+</body>
+</html>

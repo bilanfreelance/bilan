@@ -28,7 +28,7 @@
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html:not(.lenis){scroll-behavior:smooth}
 html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}
-html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+html{overflow-x:clip;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Grot",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,textarea,select{font:inherit;color:inherit}
 ::selection{background:var(--acc);color:#000}
@@ -132,6 +132,8 @@ html.case-theme{--acc:#eafd06}
 .ct1 sup{font-size:.22em;font-weight:500;vertical-align:.25em;margin-left:.06em;letter-spacing:0}
 .ct2{grid-column:1/9;margin:clamp(14px,1.4vw,24px) 0 0;font-size:clamp(26px,3vw,58px);line-height:1.08;letter-spacing:-.03em;color:#6a6a6a}
 .ct2 b{font-family:"Grot";font-style:normal;font-weight:700;color:var(--ink);letter-spacing:-.04em}
+.live{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:clamp(28px,3vw,48px)}
+.live small{font-size:13px;color:var(--mute)}
 .cmeta{margin-top:clamp(40px,4.4vw,84px);row-gap:22px}
 .cm{grid-column:span 3;padding-top:16px;border-top:1px solid var(--line2);display:grid;gap:8px}
 .cm span{font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
@@ -270,6 +272,7 @@ html.case-theme{--acc:#eafd06}
     <div class="cm"><span data-i="m.role">Role</span><b data-i="m.role.v">UI/UX · Art direction · AI visuals · Motion</b></div>
     <div class="cm"><span data-i="m.tools">Tools</span><b>Figma · Figma AI · GSAP / ScrollTrigger</b></div>
   </div>
+  <div class="grid"><div class="live"><a class="btn" href="https://bilanfreelance.github.io/IMMORTALITY/" target="_blank" rel="noopener"><span class="t"><span data-i="c.live">View live site</span><span data-i="c.live">View live site</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a><small>bilanfreelance.github.io/IMMORTALITY</small></div></div>
 </section>
 
 <section class="hero-v" aria-label="Case video">
@@ -319,7 +322,7 @@ html.case-theme{--acc:#eafd06}
     <h2 class="h2" id="fp-h" data-r data-i="fp.h">Scroll the whole <span class="ser">landing.</span></h2>
   </div>
   <div class="fpw" data-r>
-    <div class="fpbar"><i></i><i></i><i></i><span>immortality.agency</span><button type="button" class="fpbtn" id="fpbtn" data-i="fp.b">Auto-scroll ↓</button></div>
+    <div class="fpbar"><i></i><i></i><i></i><span><a href="https://bilanfreelance.github.io/IMMORTALITY/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">immortality.agency ↗</a></span><button type="button" class="fpbtn" id="fpbtn" data-i="fp.b">Auto-scroll ↓</button></div>
     <div class="fpv" id="fpv" data-lenis-prevent tabindex="0" aria-label="Full landing page preview, scrollable"><img src="assets/cases/immortality/fullpage.webp?v=2" width="1440" height="10700" loading="lazy" alt="Full IMMORTALITY landing page from hero to footer"></div>
   </div>
   <p class="vtxt" data-i="fp.p">The complete landing page, top to bottom: hero, manifesto, stats, services, works, process, lab, testimonial, final call and footer. Scroll inside the frame or press auto-scroll.</p>
@@ -418,9 +421,9 @@ html.case-theme{--acc:#eafd06}
   </div>
 </section>
 
-<a class="next wrap" href="index.html#case-2" aria-label="Next case: NEXUM M1">
+<a class="next wrap" href="case-ronin.html" aria-label="Next case: RONIN">
   <span class="lbl sq" data-i="nx.l">Next case</span>
-  <span class="nt"><b>NEXUM M1</b><span class="na"><svg width="34" height="34" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+  <span class="nt"><b>RONIN</b><span class="na"><svg width="34" height="34" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
 </a>
 
 <section class="endcta wrap" aria-labelledby="ec-h">
@@ -438,7 +441,7 @@ html.case-theme{--acc:#eafd06}
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const UK = {
   'nav.work': 'Роботи', 'nav.services': 'Послуги', 'nav.ai': 'AI', 'nav.stack': 'Стек', 'nav.process': 'Процес', 'nav.about': 'Про мене', 'cta.talk': 'Обговорити', 'cta.start': 'Почати проєкт',
-  'c.back': 'Усі роботи', 'c.n': 'Кейс 01', 'c.t': 'Концепт',
+  'c.back': 'Усі роботи', 'c.live': 'Переглянути сайт', 'c.n': 'Кейс 01', 'c.t': 'Концепт',
   'c.sub': 'сайт для креативної агенції, <b>що створює бренди, які переживуть тренди.</b>',
   'm.client': 'Клієнт', 'm.client.v': 'Immortality® — концепт', 'm.type': 'Тип', 'm.type.v': 'Сайт креативної агенції · Лендінг', 'm.role': 'Роль', 'm.role.v': 'UI/UX · Арт-дирекшн · AI-візуали · Моушн', 'm.tools': 'Інструменти',
   'ov.l': 'Огляд',

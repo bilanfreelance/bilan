@@ -71,6 +71,7 @@ const UK = {
   'work.l': 'Вибрані роботи', 'work.h': 'Кейси, що <span class="ser">виглядають сміливо</span> і працюють.',
   't.concept': 'Концепт', 't.client': 'Клієнт',
   'c1.t': 'Сайт креативної агенції', 'c1.p': 'IMMORTALITY® — мармурова скульптура проти кислотно-лаймової фарби, гігантська типографіка й кінематографічний скрол.',
+  'c6.t': 'Сайт креативної студії', 'c6.p': 'RONIN® — туш, кров і бусідо: незалежна студія з Токіо.',
   'c2.t': 'Цифровий мікроскоп', 'c2.p': 'Подорож у мікросвіт на скролі для сторінки запуску продукту.',
   'c3.t': 'Лімітована колекція одягу', 'c3.p': 'Необруталістичний дизайн магазину на поєднанні культур.',
   'c4.t': 'Бренд догляду за авто', 'c4.p': 'Інтернет-магазин засобів для детейлінгу в темному технічному стилі.',
@@ -245,6 +246,7 @@ const HOLD = 2600;
 /* ---------- hero cases slider ---------- */
 const CASES = [
   ['IMMORTALITY', 'img:assets/cases/immortality/cover-sm.webp?v=2', { en: 'Creative agency website · concept', uk: 'Сайт креативної агенції · концепт' }, 'case-immortality.html', '#eafd06'],
+  ['RONIN', 'img:assets/cases/ronin/cover-sm.webp', { en: 'Creative studio website · concept', uk: 'Сайт креативної студії · концепт' }, 'case-ronin.html', '#e30100'],
   ['NEXUM M1', 'a2', { en: 'Product landing · concept', uk: 'Лендінг продукту · концепт' }, '', '#7cb4ff'],
   ['AKUMORI', 'a3', { en: 'Fashion drop · concept', uk: 'Колекція одягу · концепт' }, '', '#ff4d3d'],
   ['RAVEN Lab', 'a4', { en: 'Car care store · concept', uk: 'Магазин догляду за авто · концепт' }, '', '#ff8a1f'],
