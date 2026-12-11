@@ -325,6 +325,23 @@ const endDrag = e => {
 hst.addEventListener('pointerup', endDrag);
 hst.addEventListener('pointercancel', endDrag);
 hst.addEventListener('click', e => { if (drMoved) { e.preventDefault(); e.stopPropagation(); drMoved = false; } }, true);
+// hover: cover zooms in and drifts with the cursor
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const drift = (sel) => {
+    document.addEventListener('pointermove', e => {
+      const c = e.target.closest && e.target.closest(sel); if (!c) return;
+      const a = c.querySelector('.cv .art'); if (!a) return;
+      const r = c.querySelector('.cv').getBoundingClientRect();
+      a.style.setProperty('--mx', (((e.clientX - r.left) / r.width - .5) * -3).toFixed(2) + '%');
+      a.style.setProperty('--my', (((e.clientY - r.top) / r.height - .5) * -3).toFixed(2) + '%');
+    }, { passive: true });
+    document.addEventListener('pointerout', e => {
+      const c = e.target.closest && e.target.closest(sel);
+      if (c && !c.contains(e.relatedTarget)) { const a = c.querySelector('.cv .art'); if (a) { a.style.removeProperty('--mx'); a.style.removeProperty('--my'); } }
+    });
+  };
+  drift('.hs-c'); drift('.ft-k');
+}
 const hsIO = new IntersectionObserver(es => { es.forEach(e => pause(!e.isIntersecting)); });
 hsIO.observe(hs);
 
