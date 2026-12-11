@@ -91,7 +91,7 @@ const UK = {
   'ai.tools': 'Працює на', 'ai.stat': 'Відповіді, поки ви спите чи працюєте',
   'chat.n': 'Асистент Bilan', 'chat.s': 'Питайте про послуги, ціни, терміни', 'chat.ph': 'Питання про ціну, терміни, магазин…',
   'chat.demo': 'Демо з підготовленими відповідями. Робоча версія підключається до AI-моделі, навченої на вашому бізнесі.',
-  'st.l': 'Стек', 'st.h': 'Інструменти, з якими <span class="ser">працюю щодня.</span>',
+  'st.l': 'Інструменти', 'st.s': 'На чому будуються проєкти',
   'pr.l': 'Процес', 'pr.h': 'Зрозумілі кроки. <span class="ser">Без сюрпризів.</span>',
   'p1.t': 'Бриф', 'p1.p': 'Дзвінок на 20 хвилин: цілі, аудиторія, бюджет, дедлайн.',
   'p2.t': 'Концепція', 'p2.p': 'Структура, референси й перший екран.',
@@ -99,6 +99,7 @@ const UK = {
   'p4.t': 'Розробка', 'p4.p': 'Чиста верстка, анімації, інтеграції, AI-асистент.',
   'p5.t': 'Запуск', 'p5.p': 'Тестування, швидкість, базове SEO — і в ефір.',
   'p6.t': 'Підтримка', 'p6.p': 'Оновлення, правки й щотижневі звіти.',
+  'pd1': 'День 1', 'pd2': 'Дні 2–4', 'pd3': 'Тиждень 1–2', 'pd4': 'Тиждень 2–4', 'pd5': 'День запуску', 'pd6': 'Постійно',
   'ab.l': 'Про мене', 'ab.loc': 'Волинь, Україна',
   'f1': 'років проєктую й розробляю сайти', 'f2': 'запущених проєктів', 'f3': 'тижнів від брифу до запуску',
   'fq.h': 'Добрі <span class="ser">питання.</span>',
@@ -153,6 +154,7 @@ function applyLang(l) {
   document.documentElement.lang = l === 'uk' ? 'uk' : 'en';
   const d = l === 'uk' ? UK : EN;
   nodes.forEach(n => { const v = d[n.dataset.i]; if (v != null) n.innerHTML = v; });
+  dispatchEvent(new Event('langchange'));
   ph.forEach((n, i) => { n.placeholder = l === 'uk' ? (UK[n.dataset.ph] || PH_EN[i]) : PH_EN[i]; });
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   $('.hl').setAttribute('aria-label', l === 'uk'
@@ -389,11 +391,8 @@ tick(); setInterval(tick, 20000);
 /* ---------- tech cards ---------- */
 const tcs = $('#tcs');
 function renderTech() {
-  tcs.innerHTML = TECH.map(([m, n, k, d, lv]) =>
-    `<article class="tc in"><div class="top"><span class="mono">${m}</span><span class="kind">${k}</span></div>` +
-    `<div><h3>${n}</h3><p>${d[lang]}</p></div>` +
-    `<div class="lv" aria-label="${lv} of 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= lv ? 'f' : ''}"></i>`).join('')}</div></article>`
-  ).join('');
+  const one = TECH.map(([m, n, k]) => `<span class="tk-i">${n}<small>${k}</small></span>`).join('');
+  tcs.innerHTML = one + one.replace(/class="tk-i"/g, 'class="tk-i" aria-hidden="true"');
 }
 
 /* ---------- pointer-driven hovers ---------- */
@@ -404,6 +403,27 @@ document.addEventListener('pointermove', e => {
   t.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100) + '%');
   t.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100) + '%');
 }, { passive: true });
+
+/* ---------- process: the browser mock follows the step in view ---------- */
+(function () {
+  const pw = $('#pw'), list = $('#prl'); if (!pw || !list) return;
+  const items = $$('.ps', list), URL = ['brief — call notes', 'wireframe.fig', 'figma.com/design/homepage', 'localhost:3000', 'yourbrand.com', 'yourbrand.com/report'];
+  let cur = 0;
+  function set(n) {
+    if (n === cur) return; cur = n;
+    pw.dataset.s = n;
+    items.forEach((li, i) => li.classList.toggle('on', i === n - 1));
+    $('#pwu').textContent = URL[n - 1];
+    $('#prn').textContent = '0' + n;
+    $('#prt').style.setProperty('--pg', (n / items.length).toFixed(4));
+    const d = items[n - 1].querySelector('.ps-d'); $('#prd').textContent = d ? d.textContent : '';
+  }
+  set(1);
+  const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) set(+e.target.dataset.s); }); }, { rootMargin: '-45% 0px -45% 0px' });
+  items.forEach(li => io.observe(li));
+  items.forEach(li => $('.ps-b', li).addEventListener('click', () => set(+li.dataset.s)));
+  addEventListener('langchange', () => { const n = cur; cur = 0; set(n); });
+})();
 
 /* ---------- nav indicator + active section ---------- */
 const nav = $('.nav'), ind = nav && $('i', nav), links = nav ? $$('a', nav) : [];
