@@ -29,7 +29,7 @@ const TECH = [
 ];
 
 const UK = {
-  'hero.loc': 'Волинь, Україна', 'pk.note': 'Стартові ціни. Точну оцінку ви отримаєте протягом 24 годин після короткого брифу.',
+  'hero.loc': 'Волинь, Україна', 'hs.l': 'Вибрані кейси', 'pk.note': 'Стартові ціни. Точну оцінку ви отримаєте протягом 24 годин після короткого брифу.',
   'hero.l2': '<span class="ser">що</span> продають<span class="acc">.</span>',
   'cta.start': 'Почати проєкт', 'cta.work': 'Дивитись роботи',
   'ab.t1': 'Дизайнер', 'ab.t2': 'Розробник',
@@ -226,21 +226,61 @@ pp.addEventListener('click', e => {
 });
 
 /* ---------- hero: typed word + services index ---------- */
-const ROT_PKG = [2, 1, 0, 3];
-const sel = $('#sel'), hl = $('#hl'), six = $('#six');
+const sel = $('#sel'), hl = $('#hl');
 let wi = 0, tTimer = null, tGen = 0;
 const HOLD = 2600;
-function renderSix() {
-  six.innerHTML = ROT[lang].map((w, i) => `<button type="button" data-w="${i}"><span class="n">0${i + 1}</span><span>${w}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>`).join('');
+
+/* ---------- hero cases slider ---------- */
+const CASES = [
+  ['MONOLIT', 'a1', { en: 'Design & build studio · concept', uk: 'Студія design & build · концепт' }],
+  ['NEXUM M1', 'a2', { en: 'Product landing · concept', uk: 'Лендінг продукту · концепт' }],
+  ['AKUMORI', 'a3', { en: 'Fashion drop · concept', uk: 'Колекція одягу · концепт' }],
+  ['RAVEN Lab', 'a4', { en: 'Car care store · concept', uk: 'Магазин догляду за авто · концепт' }],
+  ['pochoinke.pl', 'a5', { en: 'WooCommerce store · client', uk: 'Магазин на WooCommerce · клієнт' }]
+];
+$$('#work .case').forEach((c, i) => { c.id = 'case-' + (i + 1); });
+const hs = $('#hs'), hst = $('#hst'), hsb = $('#hsb'), hsc = $('#hsc');
+const SLIDE = 5000;
+let hi = 0, hsTimer = null, hsPaused = false;
+const GO = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
+function renderHS() {
+  const lbl = lang === 'uk' ? 'Кейс' : 'Case';
+  hst.innerHTML = CASES.map(([n, art, sub], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" href="#case-${i + 1}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${CASES.length}"><div class="cv"><div class="art ${art}"></div><div class="tg"><span>${lbl} 0${i + 1}</span></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div></div><div class="r2"><div><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></div></a>`).join('');
+  hsb.innerHTML = CASES.map((c, i) => `<button type="button" aria-label="${lbl} ${i + 1}"></button>`).join('');
+  markHS(false);
 }
-function markSix(i) {
-  $$('button', six).forEach((b, n) => { b.classList.remove('on'); if (n === i) { void b.offsetWidth; b.style.setProperty('--dur', (HOLD + 900) + 'ms'); b.classList.add('on'); } });
+function markHS(scroll) {
+  $$('.hs-c', hst).forEach((c, i) => c.classList.toggle('cur', i === hi));
+  $$('button', hsb).forEach((b, i) => { b.classList.remove('on'); b.classList.toggle('done', i < hi); });
+  const cur = $$('button', hsb)[hi];
+  if (cur && !reduce) { void cur.offsetWidth; cur.style.setProperty('--dur', SLIDE + 'ms'); cur.classList.add('on'); }
+  else if (cur) cur.classList.add('done');
+  hsc.innerHTML = `<b>0${hi + 1}</b> / 0${CASES.length}`;
+  if (scroll) { const c = $$('.hs-c', hst)[hi]; hst.scrollTo({ left: c.offsetLeft - hst.offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); }
 }
-six.addEventListener('click', e => {
-  const b = e.target.closest('[data-w]'); if (!b) return;
-  selectPkg(ROT_PKG[+b.dataset.w]);
-  document.getElementById('services').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-});
+function goHS(i) { hi = (i + CASES.length) % CASES.length; markHS(true); armHS(); }
+function armHS() { clearTimeout(hsTimer); if (!reduce && !hsPaused) hsTimer = setTimeout(() => goHS(hi + 1), SLIDE); }
+$('#hsp').addEventListener('click', () => goHS(hi - 1));
+$('#hsn').addEventListener('click', () => goHS(hi + 1));
+hsb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) goHS($$('button', hsb).indexOf(b)); });
+hst.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); goHS(hi + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); goHS(hi - 1); } });
+const pause = v => { hsPaused = v; hs.classList.toggle('paused', v); if (v) clearTimeout(hsTimer); else armHS(); };
+hs.addEventListener('pointerenter', () => pause(true));
+hs.addEventListener('pointerleave', () => pause(false));
+hs.addEventListener('focusin', () => pause(true));
+hs.addEventListener('focusout', () => pause(false));
+let scT;
+hst.addEventListener('scroll', () => {
+  clearTimeout(scT);
+  scT = setTimeout(() => {
+    const cards = $$('.hs-c', hst), x = hst.scrollLeft;
+    let best = 0; cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - hst.offsetLeft - x) < Math.abs(cards[best].offsetLeft - hst.offsetLeft - x)) best = i; });
+    if (best !== hi) { hi = best; markHS(false); armHS(); }
+  }, 120);
+}, { passive: true });
+const hsIO = new IntersectionObserver(es => { es.forEach(e => pause(!e.isIntersecting)); });
+hsIO.observe(hs);
+
 const wait = ms => new Promise(r => { tTimer = setTimeout(r, ms); });
 async function loop(gen) {
   while (gen === tGen) {
@@ -253,14 +293,13 @@ async function loop(gen) {
     const nx = ROT[lang][wi];
     for (let i = 1; i <= nx.length && gen === tGen; i++) { sel.textContent = nx.slice(0, i); await wait(68); }
     hl.classList.remove('typing');
-    markSix(wi);
   }
 }
 function resetRot() {
   tGen++; clearTimeout(tTimer); clearInterval(tTimer); wi = 0;
   sel.textContent = ROT[lang][0];
   hl.classList.remove('typing');
-  renderSix(); markSix(0);
+  renderHS(); armHS();
   renderPkgs();
   if (!reduce) loop(tGen);
 }

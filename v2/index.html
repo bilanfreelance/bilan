@@ -122,15 +122,32 @@ section{position:relative}
 .pill.on{color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(106,166,255,.6);animation:ping 2.2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 9px rgba(106,166,255,0)}100%{box-shadow:0 0 0 0 rgba(106,166,255,0)}}
-.six{grid-column:10/13;align-self:end;display:flex;flex-direction:column;border-top:1px solid var(--line);margin-bottom:.6vw}
-.six button{position:relative;display:grid;grid-template-columns:34px 1fr 18px;align-items:center;gap:10px;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:16px;color:var(--dim);cursor:pointer;transition:color .35s}
-.six button .n{font-family:var(--mono);font-size:12px;transition:color .35s}
-.six button svg{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .4s var(--ease)}
-.six button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left}
-.six button:hover{color:var(--ink)}.six button:hover svg{opacity:1;transform:none}
-.six button.on{color:var(--ink)}.six button.on .n{color:var(--acc)}
-.six button.on::after{animation:fill var(--dur,4s) linear forwards}
-@keyframes fill{to{transform:scaleX(1)}}
+.hs{grid-column:9/13;align-self:end;display:flex;flex-direction:column;gap:12px;margin-bottom:.4vw}
+.hs-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.hs-top .cnt{font-variant-numeric:tabular-nums}.hs-top .cnt b{color:var(--ink);font-weight:500}
+.hs-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:22px}
+.hs-track::-webkit-scrollbar{display:none}
+.hs-c{flex:0 0 86%;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;padding:10px 10px 16px;border-radius:22px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);transition:background .4s,box-shadow .4s,opacity .5s;opacity:.45}
+.hs-c.cur{opacity:1}
+.hs-c:hover{background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2)}
+.hs-c .cv{aspect-ratio:16/9.4;border-radius:14px}
+.hs-c .cv .nm{left:6%;bottom:9%;font-size:clamp(24px,2vw,38px)}
+.hs-c .cv .tg{left:5%;top:7%}
+.hs-c .r2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 6px}
+.hs-c b{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em}.hs-c small{font-size:13px;color:var(--mute)}
+.hs-c .go2{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s,color .3s,box-shadow .3s}
+.hs-c:hover .go2{transform:rotate(45deg);background:var(--acc);color:#050505;box-shadow:none}
+.hs-ctl{display:flex;align-items:center;gap:14px}
+.hs-bars{flex:1;display:flex;gap:6px}
+.hs-bars button{flex:1;position:relative;height:18px;border:0;background:none;padding:0;cursor:pointer}
+.hs-bars button::before,.hs-bars button::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:var(--line2)}
+.hs-bars button::after{background:var(--acc);transform:scaleX(0);transform-origin:left}
+.hs-bars button.done::after{transform:scaleX(1)}
+.hs-bars button.on::after{animation:hsfill var(--dur,5s) linear forwards}
+.hs.paused .hs-bars button.on::after{animation-play-state:paused}
+@keyframes hsfill{to{transform:scaleX(1)}}
+.hs-ctl .arw{width:40px;height:40px;border:0;border-radius:50%;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;cursor:pointer;transition:box-shadow .3s,transform .4s var(--ease)}
+.hs-ctl .arw:hover{box-shadow:inset 0 0 0 1px var(--acc);transform:translateY(-2px)}
 .hl{grid-column:1/9;margin:clamp(22px,2.6vw,48px) 0 0;font-weight:850;font-size:clamp(46px,8.4vw,162px);line-height:1.04;letter-spacing:-.05em}
 .hl .l{display:block;padding-block:.02em}
 .sel{display:inline-block;padding:0 .09em .03em;margin-left:-.09em;background:var(--acc);color:#050505;border-radius:.06em;white-space:nowrap;line-height:1.04;min-width:.3em}
@@ -149,7 +166,7 @@ section{position:relative}
 .status .lbl{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px}
 .status .lbl::before{content:"";width:7px;height:7px;border-radius:50%;background:#43d39e;box-shadow:0 0 0 4px rgba(67,211,158,.16)}
 .status span:last-child{color:var(--mute);font-variant-numeric:tabular-nums}
-@media (max-width:1100px){.pills,.hl{grid-column:1/-1}.six{display:none}.lead,.acts{grid-column:1/-1}.status{grid-column:1/-1;justify-self:start;justify-items:start;text-align:left}}
+@media (max-width:1100px){.pills,.hl{grid-column:1/-1}.hs{grid-column:1/-1;max-width:560px;margin-top:34px}.lead,.acts{grid-column:1/-1}.status{grid-column:1/-1;justify-self:start;justify-items:start;text-align:left}}
 @media (max-width:600px){.hl{font-size:clamp(38px,12.8vw,82px)}}
 </style>
 <main id="top">
@@ -163,7 +180,11 @@ section{position:relative}
       <span class="l" aria-hidden="true"><span class="sel" id="sel">Websites</span><span class="caret"></span></span>
       <span class="l" aria-hidden="true" data-i="hero.l2"><span class="ser">that</span> sell<span class="acc">.</span></span>
     </h1>
-    <nav class="six" id="six" aria-label="Services index"></nav>
+    <div class="hs" id="hs" role="region" aria-roledescription="carousel" aria-label="Selected cases">
+      <div class="hs-top"><span data-i="hs.l">Selected cases</span><span class="cnt" id="hsc"><b>01</b> / 05</span></div>
+      <div class="hs-track" id="hst" tabindex="0"></div>
+      <div class="hs-ctl"><div class="hs-bars" id="hsb"></div><button type="button" class="arw" id="hsp" aria-label="Previous case"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg></button><button type="button" class="arw" id="hsn" aria-label="Next case"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div>
+    </div>
   </div>
   </div>
   <div class="grid hero-b">
