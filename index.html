@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valentyn Bilan — Web design, development & AI assistants</title>
+<meta name="claude:search" content="Personal portfolio and services website of a freelance web designer and developer. Visitors browse selected work, service packages with starting prices, a technology stack, a scripted AI assistant demo, the work process, FAQ and a contact form. Dark, minimal layout on a strict 12-column grid with a powder-blue accent, heavy grotesk headlines paired with italic serif words. Bilingual English / Ukrainian.">
+<meta name="description" content="Freelance web designer & developer from Ukraine. Bold websites, online stores, landing pages and AI assistants that work 24/7.">
+<meta name="theme-color" content="#060606">
+<meta property="og:title" content="Valentyn Bilan — Websites built to sell">
+<meta property="og:description" content="Websites, online stores and AI assistants for brands in Europe and the US.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060606'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='40' fill='%23c5d6e3'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: calm, confident studio; IDEA: a case-study board laid on a strict 12-col grid;
+   PICTURE: giant heavy headline with a rotating italic serif word; COLOUR: near-black, greys, one powder-blue accent;
+   TYPE: Inter Tight 300–900 + Instrument Serif italic (Cormorant italic for Cyrillic); LAYOUT: 1920 = 80px margins, 20px gutters */
+@font-face{font-family:"Grot";src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Grot";src:url(fonts/inter-tight-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Ser";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Ser";src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{color-scheme:dark;--bg:#060606;--s1:#0d0d0d;--s2:#131313;--s3:#1a1a1a;--line:#1e1e1e;--line2:#2b2b2b;--ink:#ededed;--mute:#8b8b8b;--dim:#555;--acc:#c5d6e3;--acc-d:#9db4c6;
+--m:clamp(20px,4.1667vw,80px);--g:clamp(12px,1.0417vw,20px);--r:clamp(18px,1.6vw,28px);--ease:cubic-bezier(.2,.7,.1,1)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Grot",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,textarea,select{font:inherit;color:inherit}
+::selection{background:var(--acc);color:#000}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{padding-inline:var(--m);max-width:1920px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.ser{font-family:"Ser",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lbl{font-size:12px;line-height:1.35;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.lbl.sq{display:flex;gap:9px}.lbl.sq::before{content:"";flex:none;width:6px;height:6px;margin-top:4px;background:currentColor}
+.mute{color:var(--mute)}
+.h2{font-weight:800;font-size:clamp(40px,4.7vw,90px);line-height:.95;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.h2 .ser{font-weight:400;color:var(--dim);letter-spacing:-.02em}
+section{position:relative}
+.sec{padding-block:clamp(80px,8.5vw,160px)}
+.sec-head{align-items:end;margin-bottom:clamp(40px,4vw,72px)}
+.sec-head .lbl{grid-column:1/4;align-self:start}.sec-head .h2{grid-column:4/11}.sec-head .idx{grid-column:11/13;justify-self:end;align-self:start}
+.js [data-r]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-r]{opacity:1;transform:none}}
+@media (max-width:900px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.sec-head .lbl,.sec-head .h2,.sec-head .idx{grid-column:1/-1;justify-self:start}.sec-head .h2{margin-top:18px}.sec-head .idx{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{--h:52px;position:relative;display:inline-flex;align-items:center;gap:12px;height:var(--h);padding:0 6px 0 24px;border-radius:999px;background:var(--acc);color:#050505;font-weight:600;font-size:15px;border:0;cursor:pointer;overflow:hidden;isolation:isolate;white-space:nowrap;transition:transform .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:circle(0% at var(--x,50%) var(--y,50%));transition:clip-path .6s var(--ease)}
+.btn:hover::before{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+.btn .t{position:relative;display:block;height:1.3em;overflow:hidden;line-height:1.3}
+.btn .t span{display:block;transition:transform .55s var(--ease)}
+.btn .t span+span{position:absolute;left:0;top:100%}
+.btn:hover .t span{transform:translateY(-100%)}
+.btn .ic{width:40px;height:40px;border-radius:50%;background:#050505;color:var(--acc);display:grid;place-items:center;overflow:hidden;position:relative;flex:none}
+.btn .ic svg{width:16px;height:16px;transition:transform .55s var(--ease)}
+.btn .ic svg+svg{position:absolute;transform:translate(-160%,160%)}
+.btn:hover .ic svg:first-child{transform:translate(160%,-160%)}
+.btn:hover .ic svg+svg{transform:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost::before{background:var(--acc)}
+.btn.ghost:hover{color:#050505}
+.btn.ghost .ic{background:var(--s3);color:var(--ink)}
+.btn.sm{--h:44px;font-size:14px;padding-left:20px}.btn.sm .ic{width:34px;height:34px}
+.link{position:relative;display:inline-flex;gap:.35em;color:var(--mute);transition:color .3s}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.link:hover{color:var(--ink)}.link:hover::after{transform:scaleX(1);transform-origin:left}
+.brk{color:var(--mute);transition:color .3s}.brk b{font-weight:500;color:var(--ink);transition:color .3s}.brk:hover{color:var(--acc)}.brk:hover b{color:var(--acc)}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{position:fixed;inset:16px 0 auto;z-index:50;pointer-events:none}
+.hdr .grid{align-items:center;position:relative}
+.hdr::before{content:"";position:absolute;inset:-16px 0 -34px;background:linear-gradient(#060606 45%,rgba(6,6,6,0));opacity:0;transition:opacity .4s;pointer-events:none}
+.hdr.sc::before{opacity:1}
+.logo{grid-column:1/3;pointer-events:auto;display:flex;align-items:baseline;gap:8px;font-size:30px;line-height:1}
+.logo .ser{color:var(--ink)}.logo small{font-size:11px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.nav{grid-column:4/10;justify-self:center;pointer-events:auto;position:relative;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.nav a{position:relative;z-index:1;padding:9px 16px;border-radius:999px;font-size:14px;color:var(--mute);transition:color .3s}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav i{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--s3);box-shadow:inset 0 0 0 1px var(--line2);opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s}
+.hdr-r{grid-column:10/13;justify-self:end;display:flex;gap:10px;align-items:center;pointer-events:auto}
+.lang{display:flex;padding:4px;border-radius:999px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.lang button{border:0;background:none;padding:8px 11px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mute);cursor:pointer;min-height:36px;transition:.3s}
+.lang button[aria-pressed=true]{background:var(--ink);color:#050505}
+.burger{display:none}
+@media (max-width:1100px){.nav{display:none}.logo{grid-column:1/4}.hdr-r{grid-column:4/-1}}
+@media (max-width:600px){.hdr-r .btn{display:none}.logo small{display:none}}
+</style>
+<header class="hdr">
+  <div class="wrap grid">
+    <a class="logo" href="#top" aria-label="Valentyn Bilan, home"><span class="ser">Bilan</span><small>Valentyn Bilan</small></a>
+    <nav class="nav" aria-label="Main">
+      <i aria-hidden="true"></i>
+      <a href="#work" data-i="nav.work">Work</a>
+      <a href="#services" data-i="nav.services">Services</a>
+      <a href="#ai" data-i="nav.ai">AI</a>
+      <a href="#stack" data-i="nav.stack">Stack</a>
+      <a href="#process" data-i="nav.process">Process</a>
+      <a href="#about" data-i="nav.about">About</a>
+    </nav>
+    <div class="hdr-r">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="uk" aria-pressed="false">UA</button>
+      </div>
+      <a class="btn sm" href="#contact"><span class="t"><span data-i="cta.talk">Let's talk</span><span data-i="cta.talk">Let's talk</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column;padding-top:110px;padding-bottom:clamp(28px,3vw,56px);overflow:hidden}
+.hero .meta{row-gap:14px}
+.hero .meta>*:nth-child(1){grid-column:1/4}.hero .meta>*:nth-child(2){grid-column:4/7}.hero .meta>*:nth-child(3){grid-column:7/10}.hero .meta>*:nth-child(4){grid-column:10/13;justify-self:end}
+.pills{grid-column:1/7;display:flex;gap:6px;margin-top:clamp(32px,4vw,72px)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.pill.on{color:var(--ink)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(197,214,227,.6);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(197,214,227,0)}100%{box-shadow:0 0 0 0 rgba(197,214,227,0)}}
+.hl{grid-column:1/-1;margin:clamp(18px,2vw,32px) 0 0;font-size:clamp(60px,10.6vw,204px);line-height:.88;letter-spacing:-.055em;font-weight:850}
+.hl .r1{display:block;font-family:"Ser",Georgia,serif;font-style:italic;font-weight:400;color:#4a4a4a;letter-spacing:-.035em;line-height:1}
+.rot{position:relative;display:inline-block;vertical-align:bottom;height:1.05em;overflow:hidden;transition:width .7s var(--ease)}
+.rot b{position:absolute;left:0;top:0;font-weight:400;white-space:nowrap;transform:translateY(105%);filter:blur(8px);opacity:0;transition:transform .8s var(--ease),filter .8s var(--ease),opacity .6s}
+.rot b.cur{position:relative;transform:none;filter:none;opacity:1}
+.rot b.out{transform:translateY(-105%);filter:blur(8px);opacity:0}
+.hl .r2{display:block;white-space:nowrap}
+.hl .dash{display:inline-block;vertical-align:.24em;width:.95em;height:.13em;background:var(--acc);margin-right:.1em;transform-origin:left;transform:scaleX(var(--d,1));transition:transform 1.2s var(--ease) .2s}
+.js .hl .dash{--d:0}.js .loaded .hl .dash{--d:1}
+.hl .acc{color:var(--acc)}
+.hcard{grid-column:10/13;align-self:end;justify-self:end;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px;padding:10px 10px 16px;border-radius:22px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);transition:background .4s,box-shadow .4s}
+.hcard:hover{background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2)}
+.hcard .cv{aspect-ratio:2/1;border-radius:14px}
+.hcard .row2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 6px}
+.hcard b{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em}.hcard small{font-size:13px;color:var(--mute)}
+.hcard .ar2{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s,color .3s}
+.hcard:hover .ar2{transform:rotate(-45deg);background:var(--acc);color:#050505;box-shadow:none}
+.hero-b{margin-top:auto;padding-top:clamp(28px,3vw,56px);align-items:end;row-gap:28px}
+.lw{grid-column:1/6;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.lead{margin:0;font-size:clamp(17px,1.25vw,22px);line-height:1.4;color:var(--mute);letter-spacing:-.01em}
+.lead b{font-weight:500;color:var(--ink)}
+.clock{grid-column:7/10;display:flex;gap:26px;align-self:end}
+.clock div{display:grid;gap:4px}.clock span:last-child{font-size:15px;font-variant-numeric:tabular-nums}
+.what{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:16px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);font-size:15px;transition:background .4s,box-shadow .4s}
+.what:hover{background:var(--s3);box-shadow:inset 0 0 0 1px var(--line2)}
+.eq{display:flex;gap:3px;align-items:center;justify-content:center;width:42px;height:34px;border-radius:10px;background:var(--ink)}
+.eq i{width:2px;height:12px;background:#050505;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}.eq i:nth-child(5){animation-delay:-.45s}
+@keyframes eq{50%{height:4px}}
+.what:hover .eq{background:var(--acc)}
+@media (max-width:1100px) and (min-width:901px){.lw{grid-column:1/7}.clock{grid-column:7/10}.hcard{grid-column:10/13}}
+@media (max-width:900px){.hero .meta>*:nth-child(n){grid-column:span 3;justify-self:start}.hero .meta>*:nth-child(3),.hero .meta>*:nth-child(4){display:none}.pills{grid-column:1/-1}.lw{grid-column:1/-1}.clock{grid-column:1/-1}.hcard{grid-column:1/-1;justify-self:start}}
+@media (max-width:600px){.hl{font-size:clamp(44px,15.2vw,100px)}.hl .dash{width:.55em}.hl .r2{white-space:normal}.hcard{max-width:none}.hero .meta>*:nth-child(2){display:none}.hero .meta>*:nth-child(1){grid-column:1/-1}}
+</style>
+<main id="top">
+<section class="hero wrap" aria-label="Intro">
+  <div class="grid meta">
+    <div class="lbl sq">bilandesign.site</div>
+    <div class="lbl sq" data-i="hero.m2">Web design<br>Development<br>AI assistants</div>
+    <div class="lbl sq" data-i="hero.m3">Freelance studio<br>Ukraine → Worldwide</div>
+    <div class="lbl">VB ©2026</div>
+  </div>
+  <div class="grid">
+    <div class="pills">
+      <span class="pill on"><span class="dot" aria-hidden="true"></span><span data-i="hero.avail">Available for projects</span></span>
+      <span class="pill" data-i="hero.world">Worldwide</span>
+    </div>
+    <h1 class="hl" aria-label="Websites, online stores, landing pages and AI assistants — built to sell.">
+      <span class="r1" aria-hidden="true"><span class="rot" id="rot"><b class="cur">Websites</b></span></span>
+      <span class="r2" aria-hidden="true"><span class="dash"></span><span data-i="hero.h2">built to <span class="acc">sell.</span></span></span>
+    </h1>
+  </div>
+  <div class="grid hero-b">
+    <div class="lw"><p class="lead" data-i="hero.lead">A freelance web designer &amp; developer from Ukraine. I build <b>bold websites, online stores and AI assistants</b> for brands in Europe and the US — fast, clean and made to bring clients.</p>
+<a class="what" href="#services"><span data-i="hero.what">What I do</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a></div>
+    <div class="clock">
+      <div><span class="lbl mute" data-i="hero.local">Local time</span><span id="time">--:--</span></div>
+      <div><span class="lbl mute" data-i="hero.reply">Replies</span><span data-i="hero.reply2">within 24h</span></div>
+    </div>
+    <a class="hcard" href="#work">
+      <div class="cv"><div class="art a2"></div><div class="tg"><span data-i="hc.tag">Latest case</span></div></div>
+      <div class="row2"><div><b>NEXUM M1</b><small data-i="hc.s">Product landing · concept</small></div><span class="ar2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+    </a>
+  </div>
+</section>
+
+<style>
+.brief{border-top:1px solid var(--line)}
+.chip{grid-column:1/3;align-self:start;width:max-content;padding:12px 16px;border-radius:12px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);text-align:center;font-size:12px;line-height:1.3;color:var(--mute);letter-spacing:.04em}
+.big{grid-column:4/13;margin:0;font-size:clamp(28px,3.1vw,58px);line-height:1.12;letter-spacing:-.035em;font-weight:500;color:#4c4c4c;text-wrap:pretty}
+.big b{font-weight:500;color:var(--ink)}.big em{font-style:normal;color:var(--acc)}
+.sig{grid-column:4/9;display:flex;gap:14px;align-items:center;margin-top:36px}
+.sig .av{width:48px;height:48px;border-radius:12px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-size:26px}
+.sig b{display:block;font-weight:600;font-size:15px}.sig span{font-size:14px;color:var(--mute)}
+@media (max-width:900px){.chip{grid-column:1/-1;margin-bottom:28px}.big,.sig{grid-column:1/-1}}
+</style>
+<section class="sec brief wrap" aria-label="Approach">
+  <div class="grid">
+    <div class="chip" data-r>VOLYN<br>2026</div>
+    <p class="big" data-r data-i="brief.t">Turn <b>an idea, a product or a growing business</b> into a website that <b>looks premium, loads fast</b> and brings clients — with <em>an AI assistant that answers them 24/7.</em></p>
+    <div class="sig" data-r><span class="av ser">B</span><div><b data-i="brief.s1">The approach</b><span>Valentyn Bilan / bilandesign.site</span></div></div>
+  </div>
+</section>
+
+<style>
+.cards{row-gap:var(--g)}
+.case{position:relative;display:flex;flex-direction:column;gap:18px;padding:12px 12px 22px;border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .5s,background .5s}
+.case:hover{background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2)}
+.case.w7{grid-column:span 7}.case.w5{grid-column:span 5}.case.w4{grid-column:span 4}
+.cv{position:relative;aspect-ratio:16/10;border-radius:calc(var(--r) - 8px);overflow:hidden;background:var(--s3);isolation:isolate}
+.case.w5 .cv,.case.w4 .cv{aspect-ratio:4/3.2}
+.case.w7 .cv{aspect-ratio:16/10.5}
+.cv .art{position:absolute;inset:0;transition:transform 1.2s var(--ease)}
+.case:hover .art{transform:scale(1.045)}
+.cv .nm{position:absolute;left:6%;bottom:8%;font-size:clamp(34px,4.2vw,84px);line-height:.9;letter-spacing:-.05em;font-weight:850;color:#fff;mix-blend-mode:normal}
+.cv .nm .ser{font-weight:400;letter-spacing:-.02em}
+.cv .tg{position:absolute;left:6%;top:7%;display:flex;gap:6px;flex-wrap:wrap}
+.cv .tg span{padding:6px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.cv .go{position:absolute;right:5%;top:6%;width:52px;height:52px;border-radius:50%;background:var(--acc);color:#050505;display:grid;place-items:center;transform:scale(.4) rotate(-45deg);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+.case:hover .go{transform:none;opacity:1}
+.cinfo{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:0 10px}
+.cinfo h3{margin:0;font-size:20px;font-weight:650;letter-spacing:-.02em}
+.cinfo p{grid-column:1/-1;margin:0;color:var(--mute);font-size:15px;line-height:1.45;max-width:46ch}
+.cinfo .n{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+/* covers */
+.a1{background:radial-gradient(120% 90% at 85% 10%,#3b4b57 0%,transparent 55%),linear-gradient(160deg,#151a1e,#08090a 70%)}
+.a1::after{content:"";position:absolute;inset:14% 8% 30% 46%;border:1px solid rgba(197,214,227,.35);border-radius:6px;background:repeating-linear-gradient(90deg,transparent 0 11.5%,rgba(197,214,227,.12) 11.5% 12%)}
+.a2{background:radial-gradient(60% 70% at 70% 45%,#c5d6e3 0%,#6f8798 22%,#1a2229 48%,#070809 72%)}
+.a2::after{content:"";position:absolute;width:38%;aspect-ratio:1;right:16%;top:20%;border-radius:50%;border:1px dashed rgba(255,255,255,.45);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.a3{background:#e7e4dd}
+.a3::before{content:"";position:absolute;right:0;top:0;width:46%;height:64%;background:#0b0b0b}
+.a3::after{content:"秋";position:absolute;right:9%;top:8%;font-size:clamp(70px,7vw,140px);line-height:1;color:#b8c9d6;font-weight:900}
+.a4{background:radial-gradient(90% 70% at 20% 0%,#2a2f33,transparent 60%),repeating-linear-gradient(115deg,#0c0c0c 0 22px,#111 22px 23px)}
+.a4::after{content:"";position:absolute;left:50%;top:50%;width:46%;height:14%;transform:translate(-30%,-80%) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(197,214,227,.5),transparent);filter:blur(12px)}
+.a5{background:radial-gradient(70% 80% at 80% 100%,#1d3a2c,transparent 60%),linear-gradient(180deg,#0e1512,#060807)}
+.a5::after{content:"";position:absolute;right:12%;bottom:0;width:30%;height:70%;background:conic-gradient(from 160deg at 50% 0,transparent 0 10deg,#2f5c45 10deg 40deg,transparent 40deg);opacity:.9}
+.a6{background:#0a0a0a}
+.a6::after{content:"";position:absolute;left:8%;right:8%;top:42%;height:3px;background:#e8d200;box-shadow:0 0 40px rgba(232,210,0,.5)}
+@media (max-width:900px){.case.w7,.case.w5,.case.w4{grid-column:1/-1}}
+</style>
+<section class="sec wrap" id="work" aria-labelledby="work-h">
+  <div class="grid sec-head">
+    <div class="lbl sq" data-i="work.l">Selected work</div>
+    <h2 class="h2" id="work-h" data-r data-i="work.h">Cases that <span class="ser">look bold</span> and work hard.</h2>
+    <div class="lbl mute idx">(01)</div>
+  </div>
+  <div class="grid cards">
+    <article class="case w7" data-r>
+      <div class="cv"><div class="art a1"></div><div class="tg"><span data-i="t.concept">Concept</span><span>Motion website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span><div class="nm">MONOLIT</div></div>
+      <div class="cinfo"><h3 data-i="c1.t">Design &amp; build studio</h3><span class="n">01</span><p data-i="c1.p">Awwwards-style site with scroll storytelling for an architecture and construction studio.</p></div>
+    </article>
+    <article class="case w5" data-r>
+      <div class="cv"><div class="art a2"></div><div class="tg"><span data-i="t.concept">Concept</span><span>Landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span><div class="nm">NEXUM <span class="ser">M1</span></div></div>
+      <div class="cinfo"><h3 data-i="c2.t">Digital microscope</h3><span class="n">02</span><p data-i="c2.p">A scroll journey into the microworld for a product launch page.</p></div>
+    </article>
+    <article class="case w4" data-r>
+      <div class="cv"><div class="art a3"></div><div class="nm" style="color:#0b0b0b">AKUMORI</div><div class="tg"><span data-i="t.concept">Concept</span><span>Fashion</span></div></div>
+      <div class="cinfo"><h3 data-i="c3.t">Limited clothing drop</h3><span class="n">03</span><p data-i="c3.p">Neo-brutalist store design built around cultural fusion.</p></div>
+    </article>
+    <article class="case w4" data-r>
+      <div class="cv"><div class="art a4"></div><div class="tg"><span data-i="t.concept">Concept</span><span>E-commerce</span></div><div class="nm">RAVEN <span class="ser">Lab</span></div></div>
+      <div class="cinfo"><h3 data-i="c4.t">Car care brand</h3><span class="n">04</span><p data-i="c4.p">Online store for detailing products with a dark, technical look.</p></div>
+    </article>
+    <article class="case w4" data-r>
+      <div class="cv"><div class="art a5"></div><div class="tg"><span data-i="t.client">Client</span><span>WooCommerce</span></div><div class="nm">pochoinke<span class="ser">.pl</span></div></div>
+      <div class="cinfo"><h3 data-i="c5.t">Christmas tree delivery</h3><span class="n">05</span><p data-i="c5.p">WooCommerce store with delivery across Warsaw and Wrocław.</p></div>
+    </article>
+  </div>
+</section>
+
+<style>
+.svc{border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center;padding:clamp(24px,2.4vw,40px) 0;border-bottom:1px solid var(--line);isolation:isolate;cursor:default}
+.row::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--m)*-1);background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
+.row:hover::before{transform:scaleY(1)}
+.row>*{transition:color .4s}
+.row:hover>*,.row:hover .mute{color:#050505}
+.row .no{grid-column:1/2;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.row h3{grid-column:2/6;margin:0;font-size:clamp(30px,3.3vw,64px);line-height:.95;font-weight:800;letter-spacing:-.045em}
+.row h3 .ser{font-weight:400;color:var(--dim);transition:color .4s}.row:hover h3 .ser{color:#3d4b55}
+.row p{grid-column:6/10;margin:0;color:var(--mute);font-size:16px;line-height:1.45;max-width:44ch}
+.row .pr{grid-column:10/12;display:grid;gap:3px}.row .pr b{font-size:20px;font-weight:650;letter-spacing:-.02em}.row .pr span{font-size:13px;color:var(--mute)}
+.row .ar{grid-column:12/13;justify-self:end;width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;transition:transform .55s var(--ease),background .4s,box-shadow .4s}
+.row:hover .ar{background:#050505;color:var(--acc);box-shadow:none;transform:rotate(-45deg)}
+.row .tagx{display:inline-block;margin-left:10px;vertical-align:middle;padding:5px 9px;border-radius:999px;font-family:"Grot";font-style:normal;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--s3);color:var(--acc);transform:translateY(-.6em)}
+.row:hover .tagx{background:#050505}
+@media (max-width:900px){.row{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:14px}.row .no{grid-column:1/-1}.row h3{grid-column:1/-1}.row p{grid-column:1/-1}.row .pr{grid-column:1/5}.row .ar{grid-column:5/7;width:44px;height:44px}}
+</style>
+<section class="sec wrap" id="services" aria-labelledby="svc-h">
+  <div class="grid sec-head">
+    <div class="lbl sq" data-i="svc.l">Services &amp; packages</div>
+    <h2 class="h2" id="svc-h" data-r data-i="svc.h">Pick a package. <span class="ser">Start in days.</span></h2>
+    <div class="lbl mute idx">(02)</div>
+  </div>
+  <!-- Prices are sample values: replace with your own -->
+  <div class="svc">
+    <div class="row" data-r><span class="no">01</span><h3>Launch <span class="ser" data-i="s1.k">landing</span></h3><p data-i="s1.p">A landing page for a product, service or ad campaign. Custom design, motion, form → Telegram, basic SEO.</p><div class="pr"><b data-i="s1.pr">from $450</b><span data-i="s1.tm">1–2 weeks</span></div><span class="ar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+    <div class="row" data-r><span class="no">02</span><h3>Store <span class="ser" data-i="s2.k">online shop</span></h3><p data-i="s2.p">WooCommerce or Shopify with payments, Nova Poshta / InPost delivery, order alerts and an admin you manage alone.</p><div class="pr"><b data-i="s2.pr">from $1,400</b><span data-i="s2.tm">3–5 weeks</span></div><span class="ar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+    <div class="row" data-r><span class="no">03</span><h3>Signature <span class="tagx" data-i="s3.tag">Flagship</span></h3><p data-i="s3.p">A premium motion-driven website for brands, studios and architects: scroll storytelling, custom interactions, Awwwards-level finish.</p><div class="pr"><b data-i="s3.pr">from $2,200</b><span data-i="s3.tm">4–6 weeks</span></div><span class="ar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+    <div class="row" data-r><span class="no">04</span><h3>AI <span class="ser" data-i="s4.k">assistant</span></h3><p data-i="s4.p">A 24/7 chatbot on your site or Telegram, trained on your prices, catalog and FAQ. Answers, collects leads, hands complex cases to you.</p><div class="pr"><b data-i="s4.pr">from $350</b><span data-i="s4.tm">+ monthly · 1 week</span></div><span class="ar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+    <div class="row" data-r><span class="no">05</span><h3>Care <span class="ser" data-i="s5.k">support</span></h3><p data-i="s5.p">Hosting, updates, backups, small edits — plus a weekly Telegram report on leads, sales and traffic with a short AI summary.</p><div class="pr"><b data-i="s5.pr">from $60</b><span data-i="s5.tm">per month</span></div><span class="ar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+  </div>
+</section>
+
+<style>
+.ai{row-gap:var(--g)}
+.box{border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);padding:clamp(24px,3vw,56px)}
+.ai-l{grid-column:1/8;display:flex;flex-direction:column;gap:28px}
+.ai-l h3{margin:0;font-size:clamp(30px,2.9vw,56px);line-height:1.02;letter-spacing:-.04em;font-weight:500;color:#555}
+.ai-l h3 b{font-weight:500;color:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.feat li{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);font-size:15px;line-height:1.4;color:var(--mute)}
+.feat li b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.feat svg{flex:none;margin-top:2px;color:var(--acc)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.tools .c{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line2);background:var(--s2);transition:transform .4s var(--ease),background .3s,color .3s}
+.tools .c:hover{transform:translateY(-4px);background:var(--acc);color:#050505}
+.ai-r{grid-column:8/13;display:flex;flex-direction:column;gap:var(--g)}
+.chat{display:flex;flex-direction:column;height:clamp(420px,34vw,560px);padding:0;overflow:hidden}
+.chat-h{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.chat-h .av{width:36px;height:36px;border-radius:50%;background:var(--acc);color:#050505;display:grid;place-items:center;font-size:20px}
+.chat-h b{display:block;font-size:15px;font-weight:600}.chat-h span{font-size:12px;color:var(--mute)}
+.chat-h .on{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mute)}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.m{max-width:84%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.45;animation:pop .45s var(--ease)}
+.m.bot{background:var(--s3);border-bottom-left-radius:5px}
+.m.me{align-self:flex-end;background:var(--acc);color:#050505;border-bottom-right-radius:5px}
+.m.typing{display:flex;gap:4px;padding:15px}.m.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}.m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.qs{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 12px}
+.qs button{border:0;padding:8px 12px;border-radius:999px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);font-size:13px;color:var(--mute);cursor:pointer;transition:.3s}
+.qs button:hover{color:#050505;background:var(--acc);box-shadow:none}
+.cf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cf input{flex:1;height:46px;border:0;border-radius:999px;padding:0 18px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);font-size:16px;outline:none;transition:box-shadow .3s}
+.cf input:focus{box-shadow:inset 0 0 0 1px var(--acc)}
+.cf button{width:46px;height:46px;border:0;border-radius:50%;background:var(--acc);color:#050505;display:grid;place-items:center;cursor:pointer;transition:transform .4s var(--ease)}
+.cf button:hover{transform:rotate(-45deg)}
+.stat{display:flex;justify-content:space-between;align-items:flex-end;background:var(--acc);color:#050505;box-shadow:none;padding:20px 22px}
+.stat b{font-size:clamp(48px,4.4vw,84px);line-height:.9;font-weight:700;letter-spacing:-.05em}
+.stat span{font-size:14px;font-weight:500;max-width:18ch;text-align:right}
+.demo{font-size:12px;color:var(--dim);padding:0 4px}
+@media (max-width:1100px){.ai-l,.ai-r{grid-column:1/-1}}
+@media (max-width:600px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="sec wrap" id="ai" aria-labelledby="ai-h">
+  <div class="grid sec-head">
+    <div class="lbl sq" data-i="ai.l">AI assistants</div>
+    <h2 class="h2" id="ai-h" data-r data-i="ai.h">Don't read about it. <span class="ser">Try it.</span></h2>
+    <div class="lbl mute idx">(03)</div>
+  </div>
+  <div class="grid ai">
+    <div class="box ai-l" data-r>
+      <h3 data-i="ai.t">Your clients ask the same questions every day. <b>An assistant answers them instantly</b> — at 3 a.m., on weekends, in their language.</h3>
+      <ul class="feat">
+        <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8.5 3 3 7-7"/></svg><span data-i="ai.f1"><b>Trained on your data</b>Prices, catalog, delivery, FAQ — and nothing made up.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8.5 3 3 7-7"/></svg><span data-i="ai.f2"><b>Collects leads</b>Name, contact and request go straight to your Telegram.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8.5 3 3 7-7"/></svg><span data-i="ai.f3"><b>Hands off to you</b>Complex questions reach a human, with context.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8.5 3 3 7-7"/></svg><span data-i="ai.f4"><b>Site + Telegram</b>One brain, on your website and in your bot.</span></li>
+      </ul>
+      <div class="tools"><span class="lbl mute" data-i="ai.tools">Built with</span><span class="c" title="OpenAI API">Op</span><span class="c" title="Claude API">Cl</span><span class="c" title="Telegram Bot API">Tg</span><span class="c" title="WordPress">Wp</span><span class="c" title="Shopify">Sh</span></div>
+    </div>
+    <div class="ai-r" data-r>
+      <div class="box chat">
+        <div class="chat-h"><span class="av ser">B</span><div><b data-i="chat.n">Bilan assistant</b><span data-i="chat.s">Asks about services, prices, timing</span></div><span class="on"><span class="dot"></span>Online</span></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="qs" id="qs"></div>
+        <form class="cf" id="cf" autocomplete="off"><input id="ci" type="text" aria-label="Your question" data-ph="chat.ph" placeholder="Ask about price, timing, stores…"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></form>
+      </div>
+      <div class="box stat"><b>24/7</b><span data-i="ai.stat">Replies, while you sleep or work</span></div>
+      <p class="demo" data-i="chat.demo">Demo with scripted replies. The live version connects to an AI model trained on your business.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.stack{row-gap:var(--g)}
+.tc{grid-column:span 3;position:relative;display:flex;flex-direction:column;gap:22px;padding:22px;border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:box-shadow .5s,transform .6s var(--ease)}
+.tc::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--x,50%) var(--y,0%),rgba(197,214,227,.13),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.tc:hover{box-shadow:inset 0 0 0 1px var(--line2);transform:translateY(-4px)}.tc:hover::before{opacity:1}
+.tc .top{display:flex;justify-content:space-between;align-items:flex-start}
+.mono{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:650;letter-spacing:-.02em;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);transition:background .5s,color .5s,transform .7s var(--ease)}
+.tc:hover .mono{background:var(--acc);color:#050505;transform:rotate(-12deg)}
+.tc .kind{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.tc h3{margin:0;font-size:22px;font-weight:650;letter-spacing:-.025em}
+.tc p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--mute)}
+.lv{display:flex;gap:4px;margin-top:auto}.lv i{flex:1;height:3px;border-radius:2px;background:var(--line2)}.lv i.f{background:var(--acc)}
+@media (max-width:1100px){.tc{grid-column:span 6}}@media (max-width:900px){.tc{grid-column:span 3}}@media (max-width:600px){.tc{grid-column:1/-1}}
+</style>
+<section class="sec wrap" id="stack" aria-labelledby="st-h">
+  <div class="grid sec-head">
+    <div class="lbl sq" data-i="st.l">Stack</div>
+    <h2 class="h2" id="st-h" data-r data-i="st.h">Tools I use <span class="ser">every day.</span></h2>
+    <div class="lbl mute idx">(04)</div>
+  </div>
+  <div class="grid stack" id="tcs"></div>
+</section>
+
+<style>
+.steps{counter-reset:s;row-gap:40px}
+.step{grid-column:span 2;position:relative;padding-top:26px;border-top:1px solid var(--line2)}
+.step::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--acc);transition:width 1.2s var(--ease) var(--dl,0s)}
+.step.in::before{width:100%}
+.step .k{font-size:13px;color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.step h3{margin:14px 0 10px;font-size:22px;font-weight:650;letter-spacing:-.025em}
+.step p{margin:0;font-size:15px;line-height:1.45;color:var(--mute)}
+@media (max-width:1100px){.step{grid-column:span 4}}@media (max-width:900px){.step{grid-column:span 3}}@media (max-width:600px){.step{grid-column:1/-1}}
+</style>
+<section class="sec wrap" id="process" aria-labelledby="pr-h">
+  <div class="grid sec-head">
+    <div class="lbl sq" data-i="pr.l">Process</div>
+    <h2 class="h2" id="pr-h" data-r data-i="pr.h">Clear steps. <span class="ser">No surprises.</span></h2>
+    <div class="lbl mute idx">(05)</div>
+  </div>
+  <div class="grid steps">
+    <div class="step" data-r style="--dl:.0s"><span class="k">01 — brief</span><h3 data-i="p1.t">Brief</h3><p data-i="p1.p">A 20-minute call: goals, audience, budget, deadline.</p></div>
+    <div class="step" data-r style="--dl:.1s"><span class="k">02 — concept</span><h3 data-i="p2.t">Concept</h3><p data-i="p2.p">Structure, references and the first hero screen.</p></div>
+    <div class="step" data-r style="--dl:.2s"><span class="k">03 — design</span><h3 data-i="p3.t">Design</h3><p data-i="p3.p">Full design for desktop and mobile in Figma.</p></div>
+    <div class="step" data-r style="--dl:.3s"><span class="k">04 — code</span><h3 data-i="p4.t">Development</h3><p data-i="p4.p">Clean build, motion, integrations, AI assistant.</p></div>
+    <div class="step" data-r style="--dl:.4s"><span class="k">05 — launch</span><h3 data-i="p5.t">Launch</h3><p data-i="p5.p">Testing, speed, basic SEO — and live.</p></div>
+    <div class="step" data-r style="--dl:.5s"><span class="k">06 — care</span><h3 data-i="p6.t">Support</h3><p data-i="p6.p">Updates, edits and weekly reports.</p></div>
+  </div>
+</section>
+
+<style>
+.about{row-gap:var(--g);align-items:stretch}
+.ph{grid-column:1/6;position:relative;border-radius:var(--r);overflow:hidden;background:var(--s2);aspect-ratio:760/900}
+.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform 1.4s var(--ease)}
+.ph:hover img{transform:scale(1.04)}
+.ph .cap{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:14px;background:rgba(6,6,6,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:14px}
+.ab{grid-column:7/13;display:flex;flex-direction:column;gap:32px}
+.ab .h2{font-size:clamp(36px,3.6vw,70px)}
+.ab p{margin:0;font-size:clamp(17px,1.2vw,20px);line-height:1.5;color:var(--mute);max-width:56ch}
+.ab p b{color:var(--ink);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);margin-top:auto}
+.fact{padding:20px;border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:20px}
+.fact b{font-size:clamp(34px,3vw,56px);line-height:.9;font-weight:700;letter-spacing:-.05em}
+.fact span{font-size:14px;color:var(--mute)}
+.fact.hi{background:var(--acc);box-shadow:none;color:#050505}.fact.hi span{color:#2b3740}
+@media (max-width:1100px){.ph{grid-column:1/-1;max-width:560px;aspect-ratio:4/4.4}.ab{grid-column:1/-1}}
+</style>
+<section class="sec wrap" id="about" aria-labelledby="ab-h">
+  <div class="grid sec-head">
+    <div class="lbl sq" data-i="ab.l">About</div>
+    <div class="h2" aria-hidden="true"></div>
+    <div class="lbl mute idx">(06)</div>
+  </div>
+  <div class="grid about">
+    <figure class="ph" data-r style="margin:0">
+      <picture><source media="(max-width:600px)" srcset="assets/valentyn-sm.webp"><img src="assets/valentyn.webp" width="760" height="900" loading="lazy" decoding="async" alt="Valentyn Bilan sitting on the grass"></picture>
+      <figcaption class="cap"><span>Valentyn Bilan</span><span class="mute" data-i="ab.loc">Volyn, Ukraine</span></figcaption>
+    </figure>
+    <div class="ab">
+      <h2 class="h2" id="ab-h" data-r data-i="ab.h">Hi, I'm Valentyn. <span class="ser">I design and build.</span></h2>
+      <p data-r data-i="ab.p1">A freelance web designer and developer from Volyn, Ukraine. I work <b>end to end</b>: from the first sketch in Figma to a fast, animated site that your team can edit without me.</p>
+      <p data-r data-i="ab.p2">Most of my work is <b>WordPress, WooCommerce and Shopify</b>, with custom motion on GSAP and AI assistants on top. Clients in Ukraine, Poland and the US.</p>
+      <div class="facts" data-r>
+        <div class="fact hi"><b>3</b><span data-i="f1">countries I work with</span></div>
+        <div class="fact"><b>24/7</b><span data-i="f2">AI assistant on every site</span></div>
+        <div class="fact"><b>1–6</b><span data-i="f3">weeks from brief to launch</span></div>
+        <div class="fact"><b>EN·UA</b><span data-i="f4">communication</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{row-gap:24px}
+.faq-l{grid-column:1/5;display:flex;flex-direction:column;gap:22px;align-self:start;position:sticky;top:110px}
+.faq-l p{margin:0;color:var(--mute);max-width:32ch}
+.faq-r{grid-column:6/13;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;cursor:pointer;font-size:clamp(18px,1.4vw,24px);font-weight:550;letter-spacing:-.02em;transition:color .3s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--acc)}
+summary .pl{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);position:relative;transition:transform .5s var(--ease),background .3s}
+summary .pl::before,summary .pl::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+summary .pl::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s var(--ease)}
+details[open] summary .pl{background:var(--acc);color:#050505;box-shadow:none;transform:rotate(180deg)}
+details[open] summary .pl::after{transform:translate(-50%,-50%) rotate(0)}
+details p{margin:0 0 26px;max-width:62ch;color:var(--mute);line-height:1.55}
+@media (max-width:900px){.faq-l{grid-column:1/-1;position:static}.faq-r{grid-column:1/-1}}
+</style>
+<section class="sec wrap" id="faq" aria-labelledby="fq-h">
+  <div class="grid faq">
+    <div class="faq-l">
+      <div class="lbl sq">FAQ</div>
+      <h2 class="h2" id="fq-h" data-r data-i="fq.h">Good <span class="ser">questions.</span></h2>
+      <p data-i="fq.p">Didn't find yours? Ask on Telegram — I reply within a day.</p>
+    </div>
+    <div class="faq-r">
+      <details><summary><span data-i="q1">How much does a website cost?</span><span class="pl" aria-hidden="true"></span></summary><p data-i="a1">It depends on scope. The packages above show starting prices; you get an exact quote within 24 hours after a short brief.</p></details>
+      <details><summary><span data-i="q2">How long does it take?</span><span class="pl" aria-hidden="true"></span></summary><p data-i="a2">A landing page takes 1–2 weeks, an online store 3–5 weeks, a signature motion website 4–6 weeks.</p></details>
+      <details><summary><span data-i="q3">Can I edit the site myself?</span><span class="pl" aria-hidden="true"></span></summary><p data-i="a3">Yes. You get a simple WordPress or Shopify admin, and on custom-coded sites — on-page editing of texts, images and video.</p></details>
+      <details><summary><span data-i="q4">How does the AI assistant learn about my business?</span><span class="pl" aria-hidden="true"></span></summary><p data-i="a4">I give it your prices, catalog, delivery terms and FAQ. It answers only from that data and passes anything unclear to you.</p></details>
+      <details><summary><span data-i="q5">Do you work with clients abroad?</span><span class="pl" aria-hidden="true"></span></summary><p data-i="a5">Yes — clients in Ukraine, Poland and the US. We talk in English or Ukrainian, and international payment is not a problem.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct{border-top:1px solid var(--line);row-gap:40px}
+.ct-l{grid-column:1/7;display:flex;flex-direction:column;gap:36px}
+.ct-l .h2{font-size:clamp(56px,7.6vw,148px);line-height:.88}
+.ct-l .h2 .ser{display:block;color:#4a4a4a}
+.ct-links{display:flex;flex-direction:column;gap:10px;font-size:17px}
+.form{grid-column:8/13;display:flex;flex-direction:column;gap:14px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f label{font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.f input,.f textarea{width:100%;min-height:52px;border:0;border-radius:14px;padding:14px 16px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);font-size:16px;outline:none;transition:box-shadow .3s,background .3s;resize:vertical}
+.f input:focus,.f textarea:focus{box-shadow:inset 0 0 0 1px var(--acc);background:var(--s3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips{position:relative}.chips input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.chips label{padding:10px 14px;border-radius:999px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);font-size:14px;text-transform:none;letter-spacing:0;color:var(--mute);cursor:pointer;transition:.3s}
+.chips label:hover{color:var(--ink)}
+.chips input:checked+label{background:var(--acc);color:#050505;box-shadow:none}
+.chips input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.form .btn{align-self:flex-start;margin-top:6px}
+.note{min-height:1.4em;margin:0;font-size:14px;color:var(--acc)}
+@media (max-width:1100px){.ct-l,.form{grid-column:1/-1}}
+</style>
+<section class="sec wrap" id="contact" aria-labelledby="ct-h">
+  <div class="grid ct" style="padding-top:clamp(60px,6vw,110px)">
+    <div class="ct-l">
+      <div class="lbl sq" data-i="ct.l">Contact · (07)</div>
+      <h2 class="h2" id="ct-h" data-r data-i="ct.h">Let's build <span class="ser">something bold.</span></h2>
+      <div class="ct-links">
+        <a class="brk" href="https://t.me/bilan_valentyn" target="_blank" rel="noopener">[ telegram <b>@bilan_valentyn</b> ]</a>
+        <a class="brk" href="https://instagram.com/bilan.valentyn" target="_blank" rel="noopener">[ instagram <b>@bilan.valentyn</b> ]</a>
+        <a class="brk" href="https://www.behance.net/1d002c84" target="_blank" rel="noopener">[ behance <b>Valentyn Bilan</b> ]</a>
+        <a class="brk" href="https://github.com/bilanfreelance" target="_blank" rel="noopener">[ github <b>bilanfreelance</b> ]</a>
+      </div>
+    </div>
+    <form class="box form" id="lead" novalidate data-r>
+      <div class="f"><label for="fn" data-i="fm.n">Name</label><input id="fn" name="name" required autocomplete="name"></div>
+      <div class="f"><label for="fc" data-i="fm.c">Telegram or email</label><input id="fc" name="contact" required autocomplete="email"></div>
+      <div class="f"><span class="lbl mute" style="font-size:12px" data-i="fm.t">Project</span>
+        <div class="chips" role="group" aria-label="Project type">
+          <input type="radio" name="type" id="t1" value="Landing" checked><label for="t1">Landing</label>
+          <input type="radio" name="type" id="t2" value="Store"><label for="t2" data-i="fm.t2">Online store</label>
+          <input type="radio" name="type" id="t3" value="Signature"><label for="t3">Signature</label>
+          <input type="radio" name="type" id="t4" value="AI"><label for="t4" data-i="fm.t4">AI assistant</label>
+        </div>
+      </div>
+      <div class="f"><label for="fm" data-i="fm.m">About the project</label><textarea id="fm" name="msg" rows="3"></textarea></div>
+      <button class="btn" type="submit"><span class="t"><span data-i="fm.s">Send request</span><span data-i="fm.s">Send request</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></button>
+      <p class="note" id="note" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<style>
+.ft{padding-bottom:28px;overflow:hidden}
+.ft .word{font-size:clamp(90px,35vw,676px);line-height:.78;font-weight:900;letter-spacing:-.065em;text-align:center;margin:clamp(40px,5vw,90px) 0 26px;background:linear-gradient(180deg,#1b1f22 0%,#0b0c0d 80%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.ft .grid{row-gap:12px;align-items:center;font-size:14px}
+.ft .grid>*:nth-child(1){grid-column:1/4}.ft .grid>*:nth-child(2){grid-column:4/8}.ft .grid>*:nth-child(3){grid-column:8/11}.ft .grid>*:nth-child(4){grid-column:11/13;justify-self:end}
+.gbtn{border:0;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);cursor:pointer;min-height:36px;transition:.3s}
+.gbtn:hover,.gbtn[aria-pressed=true]{background:var(--acc);color:#050505;box-shadow:none}
+.gov{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;transition:opacity .4s}
+.gov.on{opacity:1}.gov .wrap{height:100%}.gov .grid{height:100%}.gov i{background:rgba(197,214,227,.07);box-shadow:inset 1px 0 rgba(197,214,227,.25),inset -1px 0 rgba(197,214,227,.25)}
+@media (max-width:900px){.ft .grid>*:nth-child(n){grid-column:1/-1;justify-self:start}.gov i:nth-child(n+7){display:none}}
+</style>
+<footer class="ft wrap">
+  <div class="word" aria-hidden="true">BILAN</div>
+  <div class="grid">
+    <span class="mute">© 2026 Valentyn Bilan</span>
+    <span class="mute" data-i="ft.m">Web design · Development · AI assistants</span>
+    <a class="link" href="#top" data-i="ft.top">Back to top ↑</a>
+    <button class="gbtn" type="button" id="gbtn" aria-pressed="false" title="Show the 12-column grid (G)">Grid 12</button>
+  </div>
+</footer>
+<div class="gov" id="gov" aria-hidden="true"><div class="wrap"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+
+<script>document.documentElement.classList.add('js')</script>
+<script src="app.js" defer></script>
+</body>
+</html>
