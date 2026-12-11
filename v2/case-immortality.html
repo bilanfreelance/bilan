@@ -26,7 +26,9 @@
 :root{color-scheme:dark;--bg:#060606;--s1:#0d0d0d;--s2:#131313;--s3:#1a1a1a;--line:#1e1e1e;--line2:#2b2b2b;--ink:#ededed;--mute:#8b8b8b;--dim:#555;--acc:#6aa6ff;--acc-d:#3f86f5;--mono:"Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 --m:clamp(20px,4.1667vw,80px);--g:clamp(12px,1.0417vw,20px);--r:clamp(18px,1.6vw,28px);--ease:cubic-bezier(.2,.7,.1,1)}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+html:not(.lenis){scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Grot",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,textarea,select{font:inherit;color:inherit}
 ::selection{background:var(--acc);color:#000}
@@ -318,7 +320,7 @@ html.case-theme{--acc:#eafd06}
   </div>
   <div class="fpw" data-r>
     <div class="fpbar"><i></i><i></i><i></i><span>immortality.agency</span><button type="button" class="fpbtn" id="fpbtn" data-i="fp.b">Auto-scroll ↓</button></div>
-    <div class="fpv" id="fpv" tabindex="0" aria-label="Full landing page preview, scrollable"><img src="assets/cases/immortality/fullpage.webp?v=2" width="1440" height="10700" loading="lazy" alt="Full IMMORTALITY landing page from hero to footer"></div>
+    <div class="fpv" id="fpv" data-lenis-prevent tabindex="0" aria-label="Full landing page preview, scrollable"><img src="assets/cases/immortality/fullpage.webp?v=2" width="1440" height="10700" loading="lazy" alt="Full IMMORTALITY landing page from hero to footer"></div>
   </div>
   <p class="vtxt" data-i="fp.p">The complete landing page, top to bottom: hero, manifesto, stats, services, works, process, lab, testimonial, final call and footer. Scroll inside the frame or press auto-scroll.</p>
 </section>
@@ -429,6 +431,8 @@ html.case-theme{--acc:#eafd06}
 </main>
 <footer class="cft wrap"><span>© 2026 Bilan Design · Valentyn Bilan</span><a class="link" href="index.html">bilandesign.site</a><a class="link" href="#top" data-i="ft.top">Back to top ↑</a></footer>
 
+<script src="vendor/lenis.min.js" defer></script>
+<script src="vendor/smooth.js" defer></script>
 <script>
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];

@@ -23,10 +23,16 @@
 @font-face{font-family:"Ser";src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
 @font-face{font-family:"Mono";src:url(fonts/ibm-plex-mono-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-:root{color-scheme:dark;--bg:#060606;--s1:#0d0d0d;--s2:#131313;--s3:#1a1a1a;--line:#1e1e1e;--line2:#2b2b2b;--ink:#ededed;--mute:#8b8b8b;--dim:#555;--acc:#6aa6ff;--acc-d:#3f86f5;--mono:"Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+:root{color-scheme:dark;--bg0:#060606;--bg:color-mix(in oklch,var(--acc) var(--tint),var(--bg0));--s1:#0d0d0d;--s2:#131313;--s3:#1a1a1a;--line:#1e1e1e;--line2:#2b2b2b;--ink:#ededed;--mute:#8b8b8b;--dim:#555;--acc:var(--sacc,#6aa6ff);--acc-d:#3f86f5;--mono:"Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 --m:clamp(20px,4.1667vw,80px);--g:clamp(12px,1.0417vw,20px);--r:clamp(18px,1.6vw,28px);--ease:cubic-bezier(.2,.7,.1,1)}
+@property --acc{syntax:"<color>";inherits:true;initial-value:#6aa6ff}
+@property --tint{syntax:"<percentage>";inherits:true;initial-value:0%}
+:root{transition:--acc .55s cubic-bezier(.2,.7,.1,1),--tint .9s cubic-bezier(.2,.7,.1,1)}
+:root.hov{--acc:var(--hov);--tint:9%}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+html:not(.lenis){scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Grot",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,textarea,select{font:inherit;color:inherit}
 ::selection{background:var(--acc);color:#000}
@@ -263,23 +269,23 @@ section{position:relative}
     <div class="lbl mute idx">(01)</div>
   </div>
   <div class="grid cards">
-    <a class="case w7" data-r href="case-immortality.html">
+    <a class="case w7" data-r href="case-immortality.html" data-c="#eafd06">
       <div class="cv"><img class="art" src="assets/cases/immortality/cover-sm.webp?v=2" srcset="assets/cases/immortality/cover-sm.webp?v=2 1200w, assets/cases/immortality/cover.webp?v=2 2400w" sizes="(max-width:900px) 100vw, 60vw" width="1920" height="1500" loading="lazy" alt="IMMORTALITY case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Agency website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c1.t">Creative agency website</h3><span class="n">01</span><p data-i="c1.p">IMMORTALITY® — marble sculpture vs. acid-lime paint, giant type and cinematic scroll motion.</p></div>
     </a>
-    <article class="case w5" data-r>
+    <article class="case w5" data-r data-c="#7cb4ff">
       <div class="cv"><div class="art a2"></div><div class="tg"><span data-i="t.concept">Concept</span><span>Landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span><div class="nm">NEXUM <span class="ser">M1</span></div></div>
       <div class="cinfo"><h3 data-i="c2.t">Digital microscope</h3><span class="n">02</span><p data-i="c2.p">A scroll journey into the microworld for a product launch page.</p></div>
     </article>
-    <article class="case w4" data-r>
+    <article class="case w4" data-r data-c="#ff4d3d">
       <div class="cv"><div class="art a3"></div><div class="nm" style="color:#0b0b0b">AKUMORI</div><div class="tg"><span data-i="t.concept">Concept</span><span>Fashion</span></div></div>
       <div class="cinfo"><h3 data-i="c3.t">Limited clothing drop</h3><span class="n">03</span><p data-i="c3.p">Neo-brutalist store design built around cultural fusion.</p></div>
     </article>
-    <article class="case w4" data-r>
+    <article class="case w4" data-r data-c="#ff8a1f">
       <div class="cv"><div class="art a4"></div><div class="tg"><span data-i="t.concept">Concept</span><span>E-commerce</span></div><div class="nm">RAVEN <span class="ser">Lab</span></div></div>
       <div class="cinfo"><h3 data-i="c4.t">Car care brand</h3><span class="n">04</span><p data-i="c4.p">Online store for detailing products with a dark, technical look.</p></div>
     </article>
-    <article class="case w4" data-r>
+    <article class="case w4" data-r data-c="#34e08a">
       <div class="cv"><div class="art a5"></div><div class="tg"><span data-i="t.client">Client</span><span>WooCommerce</span></div><div class="nm">pochoinke<span class="ser">.pl</span></div></div>
       <div class="cinfo"><h3 data-i="c5.t">Christmas tree delivery</h3><span class="n">05</span><p data-i="c5.p">WooCommerce store with delivery across Warsaw and Wrocław.</p></div>
     </article>
@@ -535,7 +541,7 @@ section{position:relative}
     <div class="ai-r" data-r>
       <div class="box chat">
         <div class="chat-h"><span class="av ser">B</span><div><b data-i="chat.n">Bilan assistant</b><span data-i="chat.s">Asks about services, prices, timing</span></div><span class="on"><span class="dot"></span>Online</span></div>
-        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="msgs" id="msgs" aria-live="polite" data-lenis-prevent></div>
         <div class="qs" id="qs"></div>
         <form class="cf" id="cf" autocomplete="off"><input id="ci" type="text" aria-label="Your question" data-ph="chat.ph" placeholder="Ask about price, timing, stores…"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></form>
       </div>
@@ -824,7 +830,9 @@ section{position:relative}
 </footer>
 <div class="gov" id="gov" aria-hidden="true"><div class="wrap"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
 
+<script src="vendor/lenis.min.js" defer></script>
+<script src="vendor/smooth.js" defer></script>
 <script>document.documentElement.classList.add('js')</script>
-<script src="app.js?v=16" defer></script>
+<script src="app.js?v=17" defer></script>
 </body>
 </html>

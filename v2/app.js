@@ -244,11 +244,11 @@ const HOLD = 2600;
 
 /* ---------- hero cases slider ---------- */
 const CASES = [
-  ['IMMORTALITY', 'img:assets/cases/immortality/cover-sm.webp?v=2', { en: 'Creative agency website · concept', uk: 'Сайт креативної агенції · концепт' }, 'case-immortality.html'],
-  ['NEXUM M1', 'a2', { en: 'Product landing · concept', uk: 'Лендінг продукту · концепт' }],
-  ['AKUMORI', 'a3', { en: 'Fashion drop · concept', uk: 'Колекція одягу · концепт' }],
-  ['RAVEN Lab', 'a4', { en: 'Car care store · concept', uk: 'Магазин догляду за авто · концепт' }],
-  ['pochoinke.pl', 'a5', { en: 'WooCommerce store · client', uk: 'Магазин на WooCommerce · клієнт' }]
+  ['IMMORTALITY', 'img:assets/cases/immortality/cover-sm.webp?v=2', { en: 'Creative agency website · concept', uk: 'Сайт креативної агенції · концепт' }, 'case-immortality.html', '#eafd06'],
+  ['NEXUM M1', 'a2', { en: 'Product landing · concept', uk: 'Лендінг продукту · концепт' }, '', '#7cb4ff'],
+  ['AKUMORI', 'a3', { en: 'Fashion drop · concept', uk: 'Колекція одягу · концепт' }, '', '#ff4d3d'],
+  ['RAVEN Lab', 'a4', { en: 'Car care store · concept', uk: 'Магазин догляду за авто · концепт' }, '', '#ff8a1f'],
+  ['pochoinke.pl', 'a5', { en: 'WooCommerce store · client', uk: 'Магазин на WooCommerce · клієнт' }, '', '#34e08a']
 ];
 $$('#work .case').forEach((c, i) => { c.id = 'case-' + (i + 1); });
 const hs = $('#hs'), hst = $('#hst'), hsb = $('#hsb'), hsc = $('#hsc');
@@ -257,7 +257,7 @@ let hi = 0, hsTimer = null, hsPaused = false;
 const GO = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
 function renderHS() {
   const lbl = lang === 'uk' ? 'Кейс' : 'Case';
-  hst.innerHTML = CASES.map(([n, art, sub, url], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" href="${url || '#case-' + (i + 1)}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${CASES.length}"><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${art.slice(4)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} 0${i + 1}</span></div></div><div class="row3"><div class="r2"><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></div></a>`).join('');
+  hst.innerHTML = CASES.map(([n, art, sub, url, col], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" data-c="${col}" href="${url || '#case-' + (i + 1)}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${CASES.length}"><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${art.slice(4)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} 0${i + 1}</span></div></div><div class="row3"><div class="r2"><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></div></a>`).join('');
   hsb.innerHTML = CASES.map((c, i) => `<button type="button" aria-label="${lbl} ${i + 1}"></button>`).join('');
   markHS(false);
 }
@@ -595,23 +595,38 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
 }
 
 
-/* ---- Scroll accent: blue → acid yellow → acid lime → acid pink → blue ---- */
+/* ---- Scroll accent: blue → violet → soft pink → acid yellow, with long holds ---- */
 (function () {
-  const STOPS = ['#6aa6ff', '#f2ff00', '#9dff00', '#ff2bd6', '#6aa6ff'];
   const root = document.documentElement;
-  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  // [position on page 0..1, colour]; between neighbours with the same colour it holds.
+  const STOPS = [[0, '#6aa6ff'], [0.2, '#6aa6ff'], [0.32, '#9d8cff'], [0.46, '#9d8cff'], [0.58, '#ff7ab8'], [0.7, '#ff7ab8'], [0.8, '#eafd06'], [1, '#eafd06']];
+  if (!CSS.supports('color', 'color-mix(in oklch, red, blue 50%)') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let raf = 0;
   function paint() {
     raf = 0;
     const max = root.scrollHeight - innerHeight;
     const t = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    const seg = Math.min(STOPS.length - 2, Math.floor(t * (STOPS.length - 1)));
-    const f = t * (STOPS.length - 1) - seg;
-    const e = f * f * (3 - 2 * f); // smooth hand-off between colours
-    root.style.setProperty('--acc', `color-mix(in oklch, ${STOPS[seg]}, ${STOPS[seg + 1]} ${(e * 100).toFixed(2)}%)`);
+    let i = 0; while (i < STOPS.length - 2 && t > STOPS[i + 1][0]) i++;
+    const [p0, c0] = STOPS[i], [p1, c1] = STOPS[i + 1];
+    const f = p1 > p0 ? (t - p0) / (p1 - p0) : 0, e = f * f * (3 - 2 * f);
+    root.style.setProperty('--sacc', c0 === c1 ? c0 : `color-mix(in oklch, ${c0}, ${c1} ${(e * 100).toFixed(1)}%)`);
   }
-  if (!CSS.supports('color', 'color-mix(in oklch, red, blue 50%)') || rm.matches) return;
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
   addEventListener('resize', paint);
   paint();
+})();
+
+/* ---- Hover a case → the whole site takes that case's colour ---- */
+(function () {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const root = document.documentElement;
+  let cur = null;
+  document.addEventListener('pointerover', e => {
+    const el = e.target.closest && e.target.closest('[data-c]');
+    if (el === cur) return;
+    cur = el;
+    if (el) { root.style.setProperty('--hov', el.dataset.c); root.classList.add('hov'); }
+    else root.classList.remove('hov');
+  });
+  document.addEventListener('pointerleave', () => { cur = null; root.classList.remove('hov'); });
 })();
