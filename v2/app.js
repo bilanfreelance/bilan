@@ -523,6 +523,16 @@ addEventListener('keydown', e => {
   if ((e.key === 'g' || e.key === 'G') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !e.metaKey && !e.ctrlKey) toggleGrid();
 });
 
+/* ---------- mobile menu ---------- */
+(function () {
+  const b = $('#bgr'), m = $('#mnav'), de = document.documentElement; if (!b || !m) return;
+  const set = v => { de.classList.toggle('mopen', v); b.setAttribute('aria-expanded', String(v)); m.setAttribute('aria-hidden', String(!v)); if (window.lenis) v ? lenis.stop() : lenis.start(); };
+  b.addEventListener('click', () => set(!de.classList.contains('mopen')));
+  m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth > 1100) set(false); });
+})();
+
 /* ---------- header scrim ---------- */
 const hdr = $('.hdr');
 const onScroll = () => hdr.classList.toggle('sc', scrollY > 40);

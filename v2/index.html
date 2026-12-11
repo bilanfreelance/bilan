@@ -174,8 +174,21 @@ html.ldr-wait,html.ldr-wait body{overflow:hidden}
 .lang{display:flex;padding:4px;border-radius:999px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
 .lang button{border:0;background:none;padding:8px 11px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mute);cursor:pointer;min-height:36px;transition:.3s}
 .lang button[aria-pressed=true]{background:var(--ink);color:#050505}
-.burger{display:none}
-@media (max-width:1100px){.nav{display:none}.logo{grid-column:1/4}.hdr-r{grid-column:4/-1}}
+.burger{display:none;order:3;position:relative;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,20,20,.72);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.burger i{position:absolute;left:14px;right:14px;height:1.6px;border-radius:2px;background:var(--ink);transition:transform .5s var(--ease),top .5s var(--ease)}
+.burger i:first-child{top:17px}.burger i:last-child{top:25px}
+.mopen .burger i:first-child{top:21px;transform:rotate(45deg)}.mopen .burger i:last-child{top:21px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:space-between;padding:110px 0 32px;background:var(--bg0);opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.mopen .mnav{opacity:1;visibility:visible;transition:opacity .45s}
+.mnav-in,.mnav-f{width:100%}
+.mnav-in{display:flex;flex-direction:column}
+.mnav-in a{display:flex;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:clamp(36px,11vw,64px);font-weight:800;letter-spacing:-.045em;line-height:1.05;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease),color .3s}
+.mnav-in a .k{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.06em;color:var(--acc)}
+.mopen .mnav-in a{opacity:1;transform:none;transition-delay:calc(.08s + var(--i) * .05s)}
+.mnav-in a:active{color:var(--acc)}
+.mnav-f{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+html.mopen,html.mopen body{overflow:hidden}
+@media (max-width:1100px){.nav{display:none}.burger{display:block}.logo{grid-column:1/4}.hdr-r{grid-column:4/-1}}
 @media (max-width:600px){.hdr-r .btn{display:none}}
 .ldr-wait .hero .hl .l,.ldr-wait .hero .pills,.ldr-wait .hero .hs,.ldr-wait .hero-b>*{opacity:0;transform:translateY(40px)}
 .hero .hl .l,.hero .pills,.hero .hs,.hero-b>*{transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
@@ -183,6 +196,17 @@ html.ldr-wait,html.ldr-wait body{overflow:hidden}
 html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:#0a0a0a}::-webkit-scrollbar-thumb{background:var(--acc);border-radius:6px}
 </style>
+<div class="mnav" id="mnav" aria-hidden="true">
+  <nav class="wrap mnav-in" aria-label="Mobile">
+    <a href="#work" style="--i:0"><span class="k">01</span><span data-i="nav.work">Work</span></a>
+    <a href="#services" style="--i:1"><span class="k">02</span><span data-i="nav.services">Services</span></a>
+    <a href="#ai" style="--i:2"><span class="k">03</span><span data-i="nav.ai">AI</span></a>
+    <a href="#process" style="--i:3"><span class="k">04</span><span data-i="nav.process">Process</span></a>
+    <a href="#about" style="--i:4"><span class="k">05</span><span data-i="nav.about">About</span></a>
+    <a href="#contact" style="--i:5"><span class="k">06</span><span data-i="ft.ct">Contact</span></a>
+  </nav>
+  <div class="wrap mnav-f"><a href="https://t.me/bilan_valentyn" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/bilan.valentyn" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/380961109073" target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
 <header class="hdr">
   <div class="wrap grid">
     <a class="logo" href="#top" aria-label="Bilan Design, home"><span class="ser">Bilan</span><b>Design</b></a>
@@ -196,6 +220,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
       <a href="#about" data-i="nav.about">About</a>
     </nav>
     <div class="hdr-r">
+      <button class="burger" type="button" id="bgr" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="uk" aria-pressed="false">UA</button>
@@ -431,7 +456,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 .pb::before{display:none}.pb .n,.pb .pr{display:none}.pb .nm{font-size:18px;letter-spacing:-.02em}.pb .nm .ser{display:none}.pb:hover .nm{transform:none}
 .pb[aria-selected=true]{background:var(--acc);color:#050505;box-shadow:none}
 .pp{grid-column:1/-1;min-height:0}}
-@media (max-width:600px){.pp-cols{grid-template-columns:1fr}.pp .arw{width:44px;height:44px}}
+@media (max-width:600px){.pp-cols{grid-template-columns:1fr}.pp .arw{width:44px;height:44px}.pp .nav2{width:100%;flex-wrap:wrap}.pp .nav2 .btn{flex:1 1 100%;order:-1;justify-content:space-between}}
 </style>
 <section class="sec wrap" id="services" aria-labelledby="svc-h">
   <div class="grid sec-head">
@@ -698,11 +723,11 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 .wf i::after{content:attr(data-t);position:absolute;left:8px;top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#555;text-transform:uppercase}
 .wf .n{grid-column:1/-1;height:28px}.wf .h1{grid-column:1/5}.wf .im{grid-column:5/7}.wf .c{grid-column:span 2;height:clamp(54px,7vw,90px)}
 /* 3 design */
-.ds{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;height:100%}
-.ds-h{border-radius:12px;background:var(--acc);color:#050505;padding:clamp(14px,1.6vw,24px);display:flex;flex-direction:column;justify-content:space-between}
-.ds-h b{font-size:clamp(26px,3vw,54px);font-weight:850;letter-spacing:-.05em;line-height:.95}
-.ds-h span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.ds-r{display:grid;grid-template-rows:auto 1fr;gap:12px}
+.pds{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;height:100%}
+.pds-h{border-radius:12px;background:var(--acc);color:#050505;padding:clamp(14px,1.6vw,24px);display:flex;flex-direction:column;justify-content:space-between}
+.pds-h b{font-size:clamp(26px,3vw,54px);font-weight:850;letter-spacing:-.05em;line-height:.95}
+.pds-h span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.pds-r{display:grid;grid-template-rows:auto 1fr;gap:12px}
 .sw{display:flex;gap:6px}.sw i{flex:1;aspect-ratio:1;border-radius:8px}
 .ty{border-radius:12px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);padding:14px;display:flex;flex-direction:column;justify-content:space-between}
 .ty b{font-family:"Ser",serif;font-style:italic;font-weight:400;font-size:clamp(40px,4.6vw,84px);line-height:.9}
@@ -760,7 +785,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
             <div class="bub me a" style="--i:3">Perfect — concept in 3 days ✦</div>
           </div>
           <div class="ly l2"><div class="wf"><i class="n a" data-t="nav" style="--i:0"></i><i class="h1 a" data-t="hero / offer" style="--i:1"></i><i class="im a" data-t="visual" style="--i:2"></i><i class="c a" data-t="case" style="--i:3"></i><i class="c a" data-t="case" style="--i:4"></i><i class="c a" data-t="cta" style="--i:5"></i></div></div>
-          <div class="ly l3"><div class="ds"><div class="ds-h a" style="--i:0"><span>Hero · desktop</span><b>Homes that feel like yours.</b></div><div class="ds-r"><div class="sw a" style="--i:1"><i style="background:var(--acc)"></i><i style="background:#ededed"></i><i style="background:#2b2b2b"></i><i style="background:#9d8cff"></i></div><div class="ty a" style="--i:2"><b>Aa</b><span>Grot 850 · Serif italic</span></div></div></div></div>
+          <div class="ly l3"><div class="pds"><div class="pds-h a" style="--i:0"><span>Hero · desktop</span><b>Homes that feel like yours.</b></div><div class="pds-r"><div class="sw a" style="--i:1"><i style="background:var(--acc)"></i><i style="background:#ededed"></i><i style="background:#2b2b2b"></i><i style="background:#9d8cff"></i></div><div class="ty a" style="--i:2"><b>Aa</b><span>Grot 850 · Serif italic</span></div></div></div></div>
           <div class="ly l4"><div class="cd"><span class="a" style="--i:0"><span class="c">// hero.js</span></span>
 <span class="a" style="--i:1"><span class="kw">gsap</span>.from(<span class="s">'.hero h1'</span>, {</span>
 <span class="a" style="--i:2">  y: <span class="s">80</span>, opacity: <span class="s">0</span>, stagger: <span class="s">.08</span>,</span>
@@ -928,10 +953,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 .side{grid-column:9/13;display:flex;flex-direction:column;gap:var(--g)}
 .cbox{padding:22px;border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
 .clinks{display:grid}
-.clinks a{display:grid;grid-template-columns:96px 1fr 22px;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);transition:padding .45s var(--ease),color .3s}
+.clinks a{display:grid;grid-template-columns:96px minmax(0,1fr) 22px;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);transition:padding .45s var(--ease),color .3s}
 .clinks a:first-child{padding-top:4px}.clinks a:last-child{border-bottom:0;padding-bottom:4px}
 .clinks a .lbl{color:var(--mute)}
-.clinks a b{font-weight:500}
+.clinks a b{font-weight:500;min-width:0;overflow-wrap:anywhere}
 .clinks a svg{color:var(--dim);transition:transform .45s var(--ease),color .3s}
 .clinks a:hover{padding-left:8px;color:var(--acc)}.clinks a:hover svg{transform:rotate(-45deg);color:var(--acc)}
 .cbox.hi{background:var(--acc);box-shadow:none;color:#050505;display:flex;flex-direction:column;gap:10px}
@@ -1015,11 +1040,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 .ft-st{grid-column:1/5}.ft-cols>:nth-child(2){grid-column:6/8}.ft-cols>:nth-child(3){grid-column:8/11}.ft-cols>:nth-child(4){grid-column:11/13}
 .ft-st p{margin:0;color:var(--mute);line-height:1.5;max-width:34ch}
 .ft-av{display:inline-flex;align-items:center;gap:10px;font-weight:500}
-.ft .word{font-size:clamp(40px,13.8vw,266px);white-space:nowrap;word-spacing:.18em;line-height:.92;padding-bottom:.02em;font-weight:900;letter-spacing:-.065em;text-align:center;margin:clamp(30px,4vw,70px) 0 26px;color:var(--acc);user-select:none}
+.ft .word{display:flex;justify-content:center;align-items:baseline;gap:.27em;font-size:clamp(60px,12.5vw,250px);line-height:1;white-space:nowrap;margin:clamp(30px,4vw,70px) 0 clamp(26px,3vw,48px);user-select:none}
+.ft .word .ser{color:var(--ink);letter-spacing:-.02em}
+.ft .word b{font-size:.7em;font-weight:800;letter-spacing:-.04em;padding:.06em .22em .1em;background:var(--acc);color:#050505;border-radius:.14em;line-height:1}
 .ft-bot{row-gap:12px;align-items:center;font-size:14px}
 .ft-bot>*:nth-child(1){grid-column:1/4}.ft-bot>*:nth-child(2){grid-column:4/8}.ft-bot>*:nth-child(3){grid-column:8/11}.ft-bot>*:nth-child(4){grid-column:11/13;justify-self:end}
 @media (max-width:1100px){.ft-h,.ft-act{grid-column:1/-1}.ft-st{grid-column:1/-1}.ft-cols>:nth-child(2){grid-column:1/3}.ft-cols>:nth-child(3){grid-column:3/5}.ft-cols>:nth-child(4){grid-column:5/7}}
-@media (max-width:600px){.ft-cols>:nth-child(n){grid-column:1/-1}}
+@media (max-width:600px){.ft-cols>:nth-child(n){grid-column:1/-1}.ft-cols>:nth-child(2){grid-column:1/4}.ft-cols>:nth-child(4){grid-column:4/7;grid-row:2}.ft-bot .gbtn{display:none}.ft-mail{font-size:16px;word-break:break-all}}
 @media (prefers-reduced-motion:reduce){.ft-tr{animation:none}.ft-mq{overflow-x:auto}}
 .gbtn{border:0;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);cursor:pointer;min-height:36px;transition:.3s}
 .gbtn:hover,.gbtn[aria-pressed=true]{background:var(--acc);color:#050505;box-shadow:none}
@@ -1063,7 +1090,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
         <a href="https://github.com/bilanfreelance" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-    <div class="word" aria-hidden="true">BILAN DESIGN</div>
+    <div class="word" aria-hidden="true"><span class="ser">Bilan</span><b>Design</b></div>
     <div class="grid ft-bot">
       <span class="mute">© 2026 Bilan Design · Valentyn Bilan</span>
       <span class="mute" data-i="ft.m">Web design · Development · AI assistants</span>
@@ -1077,6 +1104,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 <script src="vendor/lenis.min.js" defer></script>
 <script src="vendor/smooth.js" defer></script>
 <script>document.documentElement.classList.add('js')</script>
-<script src="app.js?v=24" defer></script>
+<script src="app.js?v=25" defer></script>
 </body>
 </html>
