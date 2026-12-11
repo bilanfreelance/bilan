@@ -28,3 +28,7 @@ assets/      photo (WebP)
 ## Deploy
 
 GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
+
+## Version 2 (`/v2`)
+
+Same sections as v1, with its own identity: saturated blue accent `#6aa6ff`, a hero where the service word is typed in an editor-style selection next to a live config card, a bigger About section, card-style FAQ, and a large fill-in-the-blanks contact form. Self-contained folder: `v2/index.html`, `v2/app.js`, `v2/fonts`, `v2/assets`.
