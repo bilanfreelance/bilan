@@ -290,32 +290,6 @@ hst.addEventListener('scroll', () => {
     if (best !== hi) { hi = best; markHS(false); armHS(); }
   }, 120);
 }, { passive: true });
-// mouse drag (touch already swipes natively)
-let dr = null, drMoved = false;
-hst.addEventListener('dragstart', e => e.preventDefault());
-hst.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'mouse' || e.button !== 0) return;
-  dr = { x: e.clientX, sl: hst.scrollLeft, i: hi, id: e.pointerId };
-  drMoved = false;
-});
-hst.addEventListener('pointermove', e => {
-  if (!dr || e.pointerId !== dr.id) return;
-  const dx = e.clientX - dr.x;
-  if (!drMoved && Math.abs(dx) < 6) return;
-  if (!drMoved) { drMoved = true; hst.classList.add('drag'); hst.setPointerCapture(dr.id); }
-  hst.scrollLeft = dr.sl - dx;
-});
-const endDrag = e => {
-  if (!dr || e.pointerId !== dr.id) return;
-  const dx = e.clientX - dr.x, start = dr.i; dr = null;
-  if (!drMoved) return;
-  hst.classList.remove('drag');
-  const n = CASES.length, step = Math.abs(dx) > 50 ? (dx < 0 ? 1 : -1) : 0;
-  goHS(Math.max(0, Math.min(n - 1, start + step)));
-};
-hst.addEventListener('pointerup', endDrag);
-hst.addEventListener('pointercancel', endDrag);
-hst.addEventListener('click', e => { if (drMoved) { e.preventDefault(); e.stopPropagation(); drMoved = false; } }, true);
 const hsIO = new IntersectionObserver(es => { es.forEach(e => pause(!e.isIntersecting)); });
 hsIO.observe(hs);
 
