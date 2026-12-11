@@ -346,7 +346,14 @@ const hsIO = new IntersectionObserver(es => { es.forEach(e => pause(!e.isInterse
 hsIO.observe(hs);
 
 const wait = ms => new Promise(r => { tTimer = setTimeout(r, ms); });
-async function loop(gen) {
+async function loop(gen, intro) {
+  if (intro) { // after the preloader: type the first word in from empty
+    hl.classList.add('typing'); sel.textContent = ' ';
+    await wait(450); if (gen !== tGen) return;
+    const w0 = ROT[lang][0];
+    for (let i = 1; i <= w0.length && gen === tGen; i++) { sel.textContent = w0.slice(0, i); await wait(68); }
+    hl.classList.remove('typing');
+  }
   while (gen === tGen) {
     await wait(HOLD); if (gen !== tGen) return;
     hl.classList.add('typing');
@@ -365,7 +372,11 @@ function resetRot() {
   hl.classList.remove('typing');
   renderHS(); armHS(); renderFT();
   renderPkgs();
-  if (!reduce) loop(tGen);
+  if (reduce) return;
+  if (document.documentElement.classList.contains('ldr-wait')) {
+    const g = tGen; sel.textContent = ' '; hl.classList.add('typing');
+    addEventListener('ldr:done', () => { if (g === tGen) loop(g, true); }, { once: true });
+  } else loop(tGen);
 }
 
 /* ---------- clock ---------- */
