@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Valentyn Bilan — Websites built to sell (v2)</title>
+<title>Bilan Design — Websites, online stores &amp; AI assistants</title>
 <meta name="claude:search" content="Personal portfolio and services website of a freelance web designer and developer. Visitors browse selected work, service packages with starting prices, a technology stack, a scripted AI assistant demo, the work process, FAQ and a contact form. Dark, minimal layout on a strict 12-column grid with a powder-blue accent, heavy grotesk headlines paired with italic serif words. Bilingual English / Ukrainian.">
 <meta name="description" content="Freelance web designer & developer from Ukraine. Bold websites, online stores, landing pages and AI assistants that work 24/7.">
 <meta name="theme-color" content="#060606">
-<meta property="og:title" content="Valentyn Bilan — Websites built to sell">
+<meta property="og:title" content="Bilan Design — Websites built to sell">
 <meta property="og:description" content="Websites, online stores and AI assistants for brands in Europe and the US.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060606'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='40' fill='%236aa6ff'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -80,7 +80,7 @@ section{position:relative}
 .hdr::before{content:"";position:absolute;inset:-16px 0 -34px;background:linear-gradient(#060606 45%,rgba(6,6,6,0));opacity:0;transition:opacity .4s;pointer-events:none}
 .hdr.sc::before{opacity:1}
 .logo{grid-column:1/3;pointer-events:auto;display:flex;align-items:baseline;gap:8px;font-size:30px;line-height:1}
-.logo .ser{color:var(--ink)}.logo small{font-size:11px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.logo .ser{color:var(--ink)}.logo b{font-size:21px;font-weight:800;letter-spacing:-.04em}
 .nav{grid-column:4/10;justify-self:center;pointer-events:auto;position:relative;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
 .nav a{position:relative;z-index:1;padding:9px 16px;border-radius:999px;font-size:14px;color:var(--mute);transition:color .3s}
 .nav a:hover,.nav a.on{color:var(--ink)}
@@ -91,11 +91,11 @@ section{position:relative}
 .lang button[aria-pressed=true]{background:var(--ink);color:#050505}
 .burger{display:none}
 @media (max-width:1100px){.nav{display:none}.logo{grid-column:1/4}.hdr-r{grid-column:4/-1}}
-@media (max-width:600px){.hdr-r .btn{display:none}.logo small{display:none}}
+@media (max-width:600px){.hdr-r .btn{display:none}}
 </style>
 <header class="hdr">
   <div class="wrap grid">
-    <a class="logo" href="#top" aria-label="Valentyn Bilan, home"><span class="ser">Bilan</span><small>Valentyn Bilan</small></a>
+    <a class="logo" href="#top" aria-label="Bilan Design, home"><span class="ser">Bilan</span><b>Design</b></a>
     <nav class="nav" aria-label="Main">
       <i aria-hidden="true"></i>
       <a href="#work" data-i="nav.work">Work</a>
@@ -117,10 +117,20 @@ section{position:relative}
 
 <style>
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(118px,9vw,160px);padding-bottom:clamp(28px,3vw,56px)}
-.intro{grid-column:1/9;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:15px;color:var(--mute)}
-.intro .who{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:500}
-.intro .who img{width:34px;height:34px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
-.intro .sep{width:28px;height:1px;background:var(--line2)}
+.pills{grid-column:1/9;display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.pill.on{color:var(--ink)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(106,166,255,.6);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(106,166,255,0)}100%{box-shadow:0 0 0 0 rgba(106,166,255,0)}}
+.six{grid-column:10/13;align-self:end;display:flex;flex-direction:column;border-top:1px solid var(--line);margin-bottom:.6vw}
+.six button{position:relative;display:grid;grid-template-columns:34px 1fr 18px;align-items:center;gap:10px;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:16px;color:var(--dim);cursor:pointer;transition:color .35s}
+.six button .n{font-family:var(--mono);font-size:12px;transition:color .35s}
+.six button svg{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .4s var(--ease)}
+.six button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left}
+.six button:hover{color:var(--ink)}.six button:hover svg{opacity:1;transform:none}
+.six button.on{color:var(--ink)}.six button.on .n{color:var(--acc)}
+.six button.on::after{animation:fill var(--dur,4s) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
 .hl{grid-column:1/9;margin:clamp(22px,2.6vw,48px) 0 0;font-weight:850;font-size:clamp(46px,8.4vw,162px);line-height:1.04;letter-spacing:-.05em}
 .hl .l{display:block;padding-block:.02em}
 .sel{display:inline-block;padding:0 .09em .03em;margin-left:-.09em;background:var(--acc);color:#050505;border-radius:.06em;white-space:nowrap;line-height:1.04;min-width:.3em}
@@ -129,53 +139,39 @@ section{position:relative}
 @keyframes blink{50%{opacity:0}}
 .hl .ser{font-weight:400;color:#5c5c5c;letter-spacing:-.025em}
 .hl .acc{color:var(--acc)}
-.code{grid-column:9/13;align-self:end;border-radius:22px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;font-family:var(--mono);font-size:13.5px;line-height:1.75;margin-bottom:.4vw}
-.code .bar{display:flex;align-items:center;gap:10px;padding:0 16px;height:46px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12.5px}
-.code .bar .f{display:flex;align-items:center;gap:8px;color:var(--ink)}
-.code .bar .f::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
-.code .bar .st{margin-left:auto;display:flex;align-items:center;gap:6px}
-.code .bar .st::before{content:"";width:6px;height:6px;border-radius:50%;background:#43d39e}
-.code pre{margin:0;padding:16px 0;counter-reset:ln;transition:opacity .35s;font:inherit}
-.code pre.fade{opacity:0}
-.code .ln{display:block;padding-right:16px;white-space:pre}
-.code .ln::before{counter-increment:ln;content:counter(ln);display:inline-block;width:42px;padding-right:14px;text-align:right;color:var(--dim)}
-.tk{color:#cfd6df}.ts{color:var(--acc)}.tb{color:#43d39e}.tp{color:var(--dim)}
 .hero>.grid:first-child{margin-block:auto}
 .hero-b{padding-top:clamp(36px,4vw,72px);align-items:end;row-gap:28px}
 .lead{grid-column:1/6;margin:0;font-size:clamp(17px,1.25vw,22px);line-height:1.45;color:var(--mute);letter-spacing:-.01em}
 .lead b{font-weight:500;color:var(--ink)}
 .acts{grid-column:6/10;display:flex;flex-wrap:wrap;gap:10px}
-.status{grid-column:10/13;justify-self:end;display:grid;gap:6px;text-align:right;font-size:15px}
+.status{grid-column:10/13;justify-self:end;display:grid;gap:8px;justify-items:end;text-align:right;font-size:15px}
+.status .who{display:flex;align-items:center;gap:10px;text-align:left}.status .who img{width:38px;height:38px;border-radius:50%;object-fit:cover;filter:grayscale(1)}.status .who>span{display:grid;line-height:1.3;font-weight:500}.status .who small{font-size:13px;font-weight:400;color:var(--mute)}
 .status .lbl{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px}
 .status .lbl::before{content:"";width:7px;height:7px;border-radius:50%;background:#43d39e;box-shadow:0 0 0 4px rgba(67,211,158,.16)}
 .status span:last-child{color:var(--mute);font-variant-numeric:tabular-nums}
-@media (max-width:1100px){.intro,.hl{grid-column:1/-1}.code{grid-column:1/-1;margin-top:34px;max-width:560px}.lead,.acts{grid-column:1/-1}.status{grid-column:1/-1;justify-self:start;text-align:left}.status .lbl{justify-content:flex-start}}
-@media (max-width:600px){.hl{font-size:clamp(38px,11.4vw,78px)}.intro .sep{display:none}.code{font-size:12px}.code .ln::before{width:32px;padding-right:10px}}
+@media (max-width:1100px){.pills,.hl{grid-column:1/-1}.six{display:none}.lead,.acts{grid-column:1/-1}.status{grid-column:1/-1;justify-self:start;justify-items:start;text-align:left}}
+@media (max-width:600px){.hl{font-size:clamp(38px,12.8vw,82px)}}
 </style>
 <main id="top">
 <section class="hero wrap" aria-label="Intro">
   <div class="grid">
-    <div class="intro">
-      <span class="who"><img src="assets/valentyn-sm.webp" alt="" width="34" height="34">Valentyn Bilan</span>
-      <span class="sep" aria-hidden="true"></span>
-      <span data-i="hero.intro">Web designer &amp; developer · Volyn, Ukraine</span>
+    <div class="pills">
+      <span class="pill on"><span class="dot" aria-hidden="true"></span><span data-i="hero.avail">Available for projects</span></span>
+      <span class="pill" data-i="hero.world">Worldwide</span>
     </div>
     <h1 class="hl" id="hl" aria-label="Websites, online stores, landing pages and AI assistants that sell.">
       <span class="l" aria-hidden="true"><span class="sel" id="sel">Websites</span><span class="caret"></span></span>
       <span class="l" aria-hidden="true" data-i="hero.l2"><span class="ser">that</span> sell<span class="acc">.</span></span>
     </h1>
-    <div class="code" role="img" aria-label="Project configuration preview">
-      <div class="bar"><span class="f" id="cfile">website.config.js</span><span class="st" data-i="hero.saved">saved</span></div>
-      <pre id="cpre"></pre>
-    </div>
+    <nav class="six" id="six" aria-label="Services index"></nav>
+  </div>
   </div>
   <div class="grid hero-b">
     <p class="lead" data-i="hero.lead">I design and build <b>websites, online stores and AI assistants</b> for brands in Ukraine, Europe and the US — fast, clean and made to bring you clients.</p>
     <div class="acts">
       <a class="btn" href="#contact"><span class="t"><span data-i="cta.start">Start a project</span><span data-i="cta.start">Start a project</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
-      <a class="btn ghost" href="#work"><span class="t"><span data-i="cta.work">See the work</span><span data-i="cta.work">See the work</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
     </div>
-    <div class="status"><span class="lbl" data-i="hero.avail">Available for projects</span><span id="time">--:--</span></div>
+    <div class="status"><span class="who"><img src="assets/valentyn-sm.webp" alt="" width="34" height="34"><span>Valentyn Bilan<small data-i="hero.loc">Volyn, Ukraine</small></span></span><span id="time">--:--</span></div>
   </div>
 </section>
 
@@ -265,22 +261,51 @@ section{position:relative}
 </section>
 
 <style>
-.svc{border-top:1px solid var(--line)}
-.row{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center;padding:clamp(24px,2.4vw,40px) 0;border-bottom:1px solid var(--line);isolation:isolate;cursor:default}
-.row::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--m)*-1);background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
-.row:hover::before{transform:scaleY(1)}
-.row>*{transition:color .4s}
-.row:hover>*,.row:hover .mute{color:#050505}
-.row .no{grid-column:1/2;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
-.row h3{grid-column:2/6;margin:0;font-size:clamp(30px,3.3vw,64px);line-height:.95;font-weight:800;letter-spacing:-.045em}
-.row h3 .ser{font-weight:400;color:var(--dim);transition:color .4s}.row:hover h3 .ser{color:#3d4b55}
-.row p{grid-column:6/10;margin:0;color:var(--mute);font-size:16px;line-height:1.45;max-width:44ch}
-.row .pr{grid-column:10/12;display:grid;gap:3px}.row .pr b{font-size:20px;font-weight:650;letter-spacing:-.02em}.row .pr span{font-size:13px;color:var(--mute)}
-.row .ar{grid-column:12/13;justify-self:end;width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;transition:transform .55s var(--ease),background .4s,box-shadow .4s}
-.row:hover .ar{background:#050505;color:var(--acc);box-shadow:none;transform:rotate(-45deg)}
-.row .tagx{display:inline-block;margin-left:10px;vertical-align:middle;padding:5px 9px;border-radius:999px;font-family:"Grot";font-style:normal;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--s3);color:var(--acc);transform:translateY(-.6em)}
-.row:hover .tagx{background:#050505}
-@media (max-width:900px){.row{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:14px}.row .no{grid-column:1/-1}.row h3{grid-column:1/-1}.row p{grid-column:1/-1}.row .pr{grid-column:1/5}.row .ar{grid-column:5/7;width:44px;height:44px}}
+.pk{row-gap:var(--g);align-items:stretch}
+.pl{grid-column:1/6;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.pb{position:relative;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;width:100%;padding:clamp(18px,1.7vw,28px) 18px clamp(18px,1.7vw,28px) 20px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--mute);transition:color .35s,background .35s}
+.pb::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:3px;background:var(--acc);transform:scaleY(0);transition:transform .45s var(--ease)}
+.pb .n{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums;transition:color .3s}
+.pb .nm{display:block;font-size:clamp(26px,2.4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.04em;padding-block:.03em;transition:transform .5s var(--ease)}
+.pb .nm .ser{font-weight:400;font-size:.62em;letter-spacing:-.01em;margin-left:.25em;color:var(--dim);transition:color .3s}
+.pb .pr{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pb:hover{color:var(--ink)}.pb:hover .nm{transform:translateX(6px)}
+.pb[aria-selected=true]{color:var(--ink);background:linear-gradient(90deg,rgba(106,166,255,.1),transparent 70%)}
+.pb[aria-selected=true]::before{transform:scaleY(1)}
+.pb[aria-selected=true] .n{color:var(--acc)}
+.pb[aria-selected=true] .nm .ser{color:#7c7c7c}
+.pp{grid-column:6/13;position:relative;display:flex;flex-direction:column;gap:clamp(22px,2.4vw,40px);padding:clamp(24px,3vw,56px);border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;min-height:560px}
+.pp::before{content:"";position:absolute;right:-18%;top:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(106,166,255,.14),transparent);pointer-events:none}
+.pp .in{display:contents}
+.pp .anim{transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.pp.swap .anim{opacity:0;transform:translateY(10px)}
+.pp-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pp-top .cnt{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pp-top .bdg{padding:6px 11px;border-radius:999px;background:var(--acc);color:#050505;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.pp h3{margin:0;font-size:clamp(52px,6vw,116px);line-height:1;font-weight:850;letter-spacing:-.05em;padding-block:.03em}
+.pp h3 .ser{display:block;font-weight:400;font-size:.42em;color:#6c6c6c;letter-spacing:-.02em;margin-top:.1em}
+.pp .ds{margin:0;font-size:clamp(18px,1.35vw,24px);line-height:1.42;color:var(--mute);letter-spacing:-.01em;max-width:44ch}
+.pp-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.pp-cols h4{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.pp ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pp li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15.5px;line-height:1.4}
+.pp li svg{margin-top:2px;color:var(--acc)}
+.pp .for{margin:0;font-size:15.5px;line-height:1.45}
+.pp .tm{margin-top:16px;display:flex;flex-direction:column;gap:4px}
+.pp .tm b{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.pp-bot{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;padding-top:clamp(20px,2vw,30px);border-top:1px solid var(--line)}
+.pp .price span{display:block;font-size:13px;color:var(--mute)}
+.pp .price b{display:block;font-size:clamp(40px,3.6vw,68px);line-height:1.05;font-weight:800;letter-spacing:-.045em;padding-top:.04em}
+.pp .nav2{display:flex;gap:8px;align-items:center}
+.pp .arw{width:52px;height:52px;border:0;border-radius:50%;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;cursor:pointer;transition:background .3s,box-shadow .3s,transform .4s var(--ease)}
+.pp .arw:hover{box-shadow:inset 0 0 0 1px var(--acc);transform:translateY(-2px)}
+.pk-note{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--dim)}
+@media (max-width:1100px){.pl{grid-column:1/-1;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;border:0;gap:8px;padding-bottom:6px;scrollbar-width:none}.pl::-webkit-scrollbar{display:none}
+.pb{flex:none;scroll-snap-align:start;width:auto;grid-template-columns:auto;gap:2px;padding:12px 16px;border:0;border-radius:12px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+.pb::before{display:none}.pb .n,.pb .pr{display:none}.pb .nm{font-size:18px;letter-spacing:-.02em}.pb .nm .ser{display:none}.pb:hover .nm{transform:none}
+.pb[aria-selected=true]{background:var(--acc);color:#050505;box-shadow:none}
+.pp{grid-column:1/-1;min-height:0}}
+@media (max-width:600px){.pp-cols{grid-template-columns:1fr}.pp .arw{width:44px;height:44px}}
 </style>
 <section class="sec wrap" id="services" aria-labelledby="svc-h">
   <div class="grid sec-head">
@@ -288,13 +313,10 @@ section{position:relative}
     <h2 class="h2" id="svc-h" data-r data-i="svc.h">Pick a package. <span class="ser">Start in days.</span></h2>
     <div class="lbl mute idx">(02)</div>
   </div>
-  <!-- Prices are sample values: replace with your own -->
-  <div class="svc">
-    <div class="row" data-r><span class="no">01</span><h3>Launch <span class="ser" data-i="s1.k">landing</span></h3><p data-i="s1.p">A landing page for a product, service or ad campaign. Custom design, motion, form → Telegram, basic SEO.</p><div class="pr"><b data-i="s1.pr">from $450</b><span data-i="s1.tm">1–2 weeks</span></div><span class="ar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-    <div class="row" data-r><span class="no">02</span><h3>Store <span class="ser" data-i="s2.k">online shop</span></h3><p data-i="s2.p">WooCommerce or Shopify with payments, Nova Poshta / InPost delivery, order alerts and an admin you manage alone.</p><div class="pr"><b data-i="s2.pr">from $1,400</b><span data-i="s2.tm">3–5 weeks</span></div><span class="ar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-    <div class="row" data-r><span class="no">03</span><h3>Signature <span class="tagx" data-i="s3.tag">Flagship</span></h3><p data-i="s3.p">A premium motion-driven website for brands, studios and architects: scroll storytelling, custom interactions, Awwwards-level finish.</p><div class="pr"><b data-i="s3.pr">from $2,200</b><span data-i="s3.tm">4–6 weeks</span></div><span class="ar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-    <div class="row" data-r><span class="no">04</span><h3>AI <span class="ser" data-i="s4.k">assistant</span></h3><p data-i="s4.p">A 24/7 chatbot on your site or Telegram, trained on your prices, catalog and FAQ. Answers, collects leads, hands complex cases to you.</p><div class="pr"><b data-i="s4.pr">from $350</b><span data-i="s4.tm">+ monthly · 1 week</span></div><span class="ar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-    <div class="row" data-r><span class="no">05</span><h3>Care <span class="ser" data-i="s5.k">support</span></h3><p data-i="s5.p">Hosting, updates, backups, small edits — plus a weekly Telegram report on leads, sales and traffic with a short AI summary.</p><div class="pr"><b data-i="s5.pr">from $60</b><span data-i="s5.tm">per month</span></div><span class="ar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+  <div class="grid pk" data-r>
+    <div class="pl" id="pl" role="tablist" aria-label="Packages"></div>
+    <div class="pp" id="pp" role="tabpanel" aria-live="polite"></div>
+    <p class="pk-note" data-i="pk.note">Starting prices. The exact quote comes within 24 hours after a short brief.</p>
   </div>
 </section>
 
@@ -623,7 +645,7 @@ section{position:relative}
 
 <style>
 .ft{padding-bottom:28px;overflow:hidden}
-.ft .word{font-size:clamp(90px,35vw,676px);line-height:.92;padding-bottom:.02em;font-weight:900;letter-spacing:-.065em;text-align:center;margin:clamp(40px,5vw,90px) 0 26px;background:linear-gradient(180deg,#1b1f22 0%,#0b0c0d 80%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.ft .word{font-size:clamp(40px,13.8vw,266px);white-space:nowrap;word-spacing:.18em;line-height:.92;padding-bottom:.02em;font-weight:900;letter-spacing:-.065em;text-align:center;margin:clamp(40px,5vw,90px) 0 26px;background:linear-gradient(180deg,#1b1f22 0%,#0b0c0d 80%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 .ft .grid{row-gap:12px;align-items:center;font-size:14px}
 .ft .grid>*:nth-child(1){grid-column:1/4}.ft .grid>*:nth-child(2){grid-column:4/8}.ft .grid>*:nth-child(3){grid-column:8/11}.ft .grid>*:nth-child(4){grid-column:11/13;justify-self:end}
 .gbtn{border:0;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);cursor:pointer;min-height:36px;transition:.3s}
@@ -633,9 +655,9 @@ section{position:relative}
 @media (max-width:900px){.ft .grid>*:nth-child(n){grid-column:1/-1;justify-self:start}.gov i:nth-child(n+7){display:none}}
 </style>
 <footer class="ft wrap">
-  <div class="word" aria-hidden="true">BILAN</div>
+  <div class="word" aria-hidden="true">BILAN DESIGN</div>
   <div class="grid">
-    <span class="mute">© 2026 Valentyn Bilan</span>
+    <span class="mute">© 2026 Bilan Design · Valentyn Bilan</span>
     <span class="mute" data-i="ft.m">Web design · Development · AI assistants</span>
     <a class="link" href="#top" data-i="ft.top">Back to top ↑</a>
     <button class="gbtn" type="button" id="gbtn" aria-pressed="false" title="Show the 12-column grid (G)">Grid 12</button>

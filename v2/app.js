@@ -29,9 +29,8 @@ const TECH = [
 ];
 
 const UK = {
-  'hero.intro': 'Вебдизайнер і розробник · Волинь, Україна',
+  'hero.loc': 'Волинь, Україна', 'pk.note': 'Стартові ціни. Точну оцінку ви отримаєте протягом 24 годин після короткого брифу.',
   'hero.l2': '<span class="ser">що</span> продають<span class="acc">.</span>',
-  'hero.saved': 'збережено',
   'cta.start': 'Почати проєкт', 'cta.work': 'Дивитись роботи',
   'ab.t1': 'Дизайнер', 'ab.t2': 'Розробник',
   'ab.h': 'Привіт, я <span class="face"><img src="assets/valentyn-sm.webp" alt="" width="456" height="540" loading="lazy"></span> Валентин. <span class="ser">Дизайню, кодую й запускаю</span> сайти, що продають.',
@@ -154,48 +153,116 @@ function applyLang(l) {
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== lang) applyLang(b.dataset.lang); }));
 
-/* ---------- hero: typed word + live config card ---------- */
-const CFG = [
-  ['website.config.js', [['type','"website"'],['design','"custom"'],['motion','"gsap"'],['cms','"wordpress"'],['speed','"90+"'],['goal','"more clients"']]],
-  ['store.config.js', [['type','"online store"'],['platform','"woocommerce"'],['payments','true'],['delivery','["nova poshta", "inpost"]'],['alerts','"telegram"'],['admin','"easy"']]],
-  ['landing.config.js', [['type','"landing page"'],['goal','"leads"'],['timeline','"1–2 weeks"'],['form','"→ telegram"'],['seo','true'],['motion','"subtle"']]],
-  ['assistant.config.js', [['type','"ai assistant"'],['model','"openai | claude"'],['trainedOn','["prices", "faq"]'],['uptime','"24/7"'],['leads','"→ telegram"'],['handoff','"human"']]]
+/* ---------- packages ---------- */
+const CHECK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 8.5 3 3 7-7"/></svg>';
+const PKG = [
+  { id: 'launch', form: 't1', name: 'Launch',
+    en: { k: 'landing page', pr: 'from $450', tm: '1–2 weeks', ds: 'A focused landing page for a product, service or ad campaign. One goal: turn visitors into leads.',
+      inc: ['Custom design for desktop & mobile', 'Scroll animation', 'Lead form → Telegram', 'Basic SEO & analytics', 'PageSpeed 90+'], fr: 'Product launches, ad campaigns, new services.' },
+    uk: { k: 'лендінг', pr: 'від $450', tm: '1–2 тижні', ds: 'Лендінг для продукту, послуги чи рекламної кампанії. Одна мета — перетворити відвідувачів на заявки.',
+      inc: ['Індивідуальний дизайн для десктопа й мобільних', 'Анімація на скролі', 'Форма заявки → Telegram', 'Базове SEO й аналітика', 'PageSpeed 90+'], fr: 'Запуск продукту, рекламні кампанії, нові послуги.' } },
+  { id: 'store', form: 't2', name: 'Store',
+    en: { k: 'online shop', pr: 'from $1,400', tm: '3–5 weeks', ds: 'A WooCommerce or Shopify store you can run on your own — from catalog to delivery.',
+      inc: ['Catalog, filters, cart & checkout', 'Online payments', 'Nova Poshta / InPost delivery', 'Order alerts in Telegram', 'Simple admin + training'], fr: 'Brands, shops and Instagram stores moving to their own site.' },
+    uk: { k: 'інтернет-магазин', pr: 'від $1 400', tm: '3–5 тижнів', ds: 'Магазин на WooCommerce чи Shopify, яким ви керуєте самі — від каталогу до доставки.',
+      inc: ['Каталог, фільтри, кошик і оформлення', 'Онлайн-оплата', 'Доставка Новою поштою / InPost', 'Сповіщення про замовлення в Telegram', 'Проста адмінка + навчання'], fr: 'Бренди, магазини та Instagram-магазини, що переходять на власний сайт.' } },
+  { id: 'signature', form: 't3', name: 'Signature', badge: { en: 'Flagship', uk: 'Флагман' },
+    en: { k: 'creative website', pr: 'from $2,200', tm: '4–6 weeks', ds: 'A premium multi-page website with motion — the one people remember and share.',
+      inc: ['Unique art direction', 'Scroll storytelling', 'Custom interactions & cursor', 'Page transitions', 'Multi-page with CMS'], fr: 'Studios, architects and premium brands.' },
+    uk: { k: 'креативний сайт', pr: 'від $2 200', tm: '4–6 тижнів', ds: 'Преміальний багатосторінковий сайт з анімацією — той, який запам\'ятовують і яким діляться.',
+      inc: ['Унікальний арт-дирекшн', 'Сторітелінг на скролі', 'Нестандартні взаємодії й курсор', 'Переходи між сторінками', 'Багатосторінковий з CMS'], fr: 'Студії, архітектори та преміальні бренди.' } },
+  { id: 'assist', form: 't4', name: 'Assist',
+    en: { k: 'AI assistant', pr: 'from $350', tm: '1 week + monthly', ds: 'A 24/7 assistant on your site or in Telegram that answers clients and collects leads.',
+      inc: ['Trained on your prices & FAQ', 'Site widget + Telegram bot', 'Lead capture to Telegram', 'Handoff to a human', 'Monthly tuning'], fr: 'Stores and services that get the same questions every day.' },
+    uk: { k: 'AI-асистент', pr: 'від $350', tm: '1 тиждень + щомісяця', ds: 'Асистент 24/7 на сайті чи в Telegram, який відповідає клієнтам і збирає заявки.',
+      inc: ['Навчений на ваших цінах і FAQ', 'Віджет на сайті + Telegram-бот', 'Заявки у ваш Telegram', 'Передача складних питань людині', 'Щомісячне налаштування'], fr: 'Магазини й сервіси, яким щодня ставлять ті самі питання.' } },
+  { id: 'care', form: null, name: 'Care',
+    en: { k: 'monthly support', pr: 'from $60/mo', tm: 'ongoing', ds: 'Your site stays fast, safe and up to date — and every week you get a short report.',
+      inc: ['Hosting & domain checks', 'Updates & backups', 'Small content edits', 'Uptime monitoring', 'Weekly Telegram report'], fr: 'Any site after launch.' },
+    uk: { k: 'підтримка', pr: 'від $60/міс', tm: 'постійно', ds: 'Сайт залишається швидким, безпечним і оновленим — а щотижня ви отримуєте короткий звіт.',
+      inc: ['Хостинг і домен під контролем', 'Оновлення й бекапи', 'Дрібні правки контенту', 'Моніторинг доступності', 'Щотижневий звіт у Telegram'], fr: 'Будь-який сайт після запуску.' } }
 ];
-const sel = $('#sel'), hl = $('#hl'), cpre = $('#cpre'), cfile = $('#cfile');
-let wi = 0, tTimer = null, tGen = 0;
-function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-function val(v) { return v === 'true' || v === 'false' ? `<span class="tb">${v}</span>` : `<span class="ts">${esc(v)}</span>`; }
-function renderCfg(i, instant) {
-  const [file, rows] = CFG[i];
-  const body = [`<span class="ln"><span class="tk">export default</span> <span class="tp">{</span></span>`]
-    .concat(rows.map(([k, v], n) => `<span class="ln">  <span class="tk">${k}</span><span class="tp">:</span> ${val(v)}${n < rows.length - 1 ? '<span class="tp">,</span>' : ''}</span>`))
-    .concat([`<span class="ln"><span class="tp">};</span></span>`]).join('');
-  if (instant) { cpre.innerHTML = body; cfile.textContent = file; return; }
-  cpre.classList.add('fade');
-  setTimeout(() => { cpre.innerHTML = body; cfile.textContent = file; cpre.classList.remove('fade'); }, 300);
+const T = { en: { inc: "What's included", fr: 'Best for', tm: 'Timeline', ch: 'Choose', start: 'Starting price', prev: 'Previous package', next: 'Next package' },
+            uk: { inc: 'Що входить', fr: 'Для кого', tm: 'Термін', ch: 'Обрати', start: 'Стартова ціна', prev: 'Попередній пакет', next: 'Наступний пакет' } };
+const pl = $('#pl'), pp = $('#pp');
+let pi = 2;
+function renderPkgList() {
+  pl.innerHTML = PKG.map((p, i) => `<button type="button" class="pb" role="tab" id="tab-${p.id}" aria-controls="pp" aria-selected="${i === pi}" tabindex="${i === pi ? 0 : -1}" data-i="${i}"><span class="n">0${i + 1}</span><span class="nm">${p.name}<span class="ser">${p[lang].k}</span></span><span class="pr">${p[lang].pr}</span></button>`).join('');
 }
+function panelHTML() {
+  const p = PKG[pi], d = p[lang], t = T[lang], ar = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
+  return `<div class="pp-top anim"><span class="cnt">0${pi + 1} / 0${PKG.length}</span>${p.badge ? `<span class="bdg">${p.badge[lang]}</span>` : ''}</div>
+  <h3 class="anim">${p.name}<span class="ser">${d.k}</span></h3>
+  <p class="ds anim">${d.ds}</p>
+  <div class="pp-cols anim"><div><h4>${t.inc}</h4><ul>${d.inc.map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul></div>
+  <div><h4>${t.fr}</h4><p class="for">${d.fr}</p><div class="tm"><h4 style="margin:0">${t.tm}</h4><b>${d.tm}</b></div></div></div>
+  <div class="pp-bot anim"><div class="price"><span>${t.start}</span><b>${d.pr}</b></div>
+  <div class="nav2"><button type="button" class="arw" data-step="-1" aria-label="${t.prev}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg></button><button type="button" class="arw" data-step="1" aria-label="${t.next}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
+  <a class="btn" href="#contact" data-choose="${pi}"><span class="t"><span>${t.ch} ${p.name}</span><span>${t.ch} ${p.name}</span></span><span class="ic">${ar}${ar}</span></a></div></div>`;
+}
+function selectPkg(i, focus) {
+  pi = (i + PKG.length) % PKG.length;
+  $$('.pb', pl).forEach((b, n) => { b.setAttribute('aria-selected', String(n === pi)); b.tabIndex = n === pi ? 0 : -1; });
+  pp.setAttribute('aria-labelledby', 'tab-' + PKG[pi].id);
+  const cur = $$('.pb', pl)[pi];
+  if (focus) cur.focus();
+  if (matchMedia('(max-width:1100px)').matches) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  if (reduce || !pp.innerHTML) { pp.innerHTML = panelHTML(); return; }
+  pp.classList.add('swap');
+  setTimeout(() => { pp.innerHTML = panelHTML(); pp.offsetHeight; pp.classList.remove('swap'); }, 220);
+}
+function renderPkgs() { renderPkgList(); pp.innerHTML = panelHTML(); pp.setAttribute('aria-labelledby', 'tab-' + PKG[pi].id); }
+pl.addEventListener('click', e => { const b = e.target.closest('.pb'); if (b) selectPkg(+b.dataset.i); });
+pl.addEventListener('keydown', e => {
+  const k = e.key;
+  if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); selectPkg(pi + 1, true); }
+  else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); selectPkg(pi - 1, true); }
+});
+pp.addEventListener('click', e => {
+  const s = e.target.closest('[data-step]');
+  if (s) { selectPkg(pi + +s.dataset.step); return; }
+  const c = e.target.closest('[data-choose]');
+  if (c) { const f = PKG[+c.dataset.choose].form; if (f) { const r = document.getElementById(f); if (r) r.checked = true; } }
+});
+
+/* ---------- hero: typed word + services index ---------- */
+const ROT_PKG = [2, 1, 0, 3];
+const sel = $('#sel'), hl = $('#hl'), six = $('#six');
+let wi = 0, tTimer = null, tGen = 0;
+const HOLD = 2600;
+function renderSix() {
+  six.innerHTML = ROT[lang].map((w, i) => `<button type="button" data-w="${i}"><span class="n">0${i + 1}</span><span>${w}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>`).join('');
+}
+function markSix(i) {
+  $$('button', six).forEach((b, n) => { b.classList.remove('on'); if (n === i) { void b.offsetWidth; b.style.setProperty('--dur', (HOLD + 900) + 'ms'); b.classList.add('on'); } });
+}
+six.addEventListener('click', e => {
+  const b = e.target.closest('[data-w]'); if (!b) return;
+  selectPkg(ROT_PKG[+b.dataset.w]);
+  document.getElementById('services').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+});
 const wait = ms => new Promise(r => { tTimer = setTimeout(r, ms); });
 async function loop(gen) {
   while (gen === tGen) {
-    await wait(2600); if (gen !== tGen) return;
+    await wait(HOLD); if (gen !== tGen) return;
     hl.classList.add('typing');
     let w = sel.textContent;
-    while (w.length && gen === tGen) { w = w.slice(0, -1); sel.textContent = w || ' '; await wait(38); }
+    while (w.length && gen === tGen) { w = w.slice(0, -1); sel.textContent = w || ' '; await wait(36); }
     if (gen !== tGen) return;
     wi = (wi + 1) % ROT[lang].length;
-    renderCfg(wi);
     const nx = ROT[lang][wi];
-    for (let i = 1; i <= nx.length && gen === tGen; i++) { sel.textContent = nx.slice(0, i); await wait(70); }
+    for (let i = 1; i <= nx.length && gen === tGen; i++) { sel.textContent = nx.slice(0, i); await wait(68); }
     hl.classList.remove('typing');
+    markSix(wi);
   }
 }
 function resetRot() {
-  tGen++; clearTimeout(tTimer); wi = 0;
+  tGen++; clearTimeout(tTimer); clearInterval(tTimer); wi = 0;
   sel.textContent = ROT[lang][0];
   hl.classList.remove('typing');
-  renderCfg(0, true);
+  renderSix(); markSix(0);
+  renderPkgs();
   if (!reduce) loop(tGen);
-  else { tTimer = setInterval(() => { wi = (wi + 1) % ROT[lang].length; sel.textContent = ROT[lang][wi]; renderCfg(wi, true); }, 4000); }
 }
 
 /* ---------- clock ---------- */
