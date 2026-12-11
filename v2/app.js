@@ -245,7 +245,7 @@ let hi = 0, hsTimer = null, hsPaused = false;
 const GO = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
 function renderHS() {
   const lbl = lang === 'uk' ? 'Кейс' : 'Case';
-  hst.innerHTML = CASES.map(([n, art, sub], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" href="#case-${i + 1}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${CASES.length}"><div class="cv"><div class="art ${art}"></div><div class="tg"><span>${lbl} 0${i + 1}</span></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div></div><div class="r2"><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></a>`).join('');
+  hst.innerHTML = CASES.map(([n, art, sub], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" href="#case-${i + 1}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${CASES.length}"><div class="cv"><div class="art ${art}"></div><div class="tg"><span>${lbl} 0${i + 1}</span></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div></div><div class="row3"><div class="r2"><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></div></a>`).join('');
   hsb.innerHTML = CASES.map((c, i) => `<button type="button" aria-label="${lbl} ${i + 1}"></button>`).join('');
   markHS(false);
 }
