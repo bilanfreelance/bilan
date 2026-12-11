@@ -593,3 +593,25 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
 applyLang(lang);
 requestAnimationFrame(() => document.body.classList.add('loaded'));
 }
+
+
+/* ---- Scroll accent: blue → acid yellow → acid lime → acid pink → blue ---- */
+(function () {
+  const STOPS = ['#6aa6ff', '#f2ff00', '#9dff00', '#ff2bd6', '#6aa6ff'];
+  const root = document.documentElement;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0;
+  function paint() {
+    raf = 0;
+    const max = root.scrollHeight - innerHeight;
+    const t = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    const seg = Math.min(STOPS.length - 2, Math.floor(t * (STOPS.length - 1)));
+    const f = t * (STOPS.length - 1) - seg;
+    const e = f * f * (3 - 2 * f); // smooth hand-off between colours
+    root.style.setProperty('--acc', `color-mix(in oklch, ${STOPS[seg]}, ${STOPS[seg + 1]} ${(e * 100).toFixed(2)}%)`);
+  }
+  if (!CSS.supports('color', 'color-mix(in oklch, red, blue 50%)') || rm.matches) return;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  addEventListener('resize', paint);
+  paint();
+})();
