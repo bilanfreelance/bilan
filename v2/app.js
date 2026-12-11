@@ -100,7 +100,7 @@ const UK = {
   'p5.t': 'Запуск', 'p5.p': 'Тестування, швидкість, базове SEO — і в ефір.',
   'p6.t': 'Підтримка', 'p6.p': 'Оновлення, правки й щотижневі звіти.',
   'ab.l': 'Про мене', 'ab.loc': 'Волинь, Україна',
-  'f1': 'країни, з якими працюю', 'f2': 'AI-асистент на кожному сайті', 'f3': 'тижнів від брифу до запуску',
+  'f1': 'років проєктую й розробляю сайти', 'f2': 'запущених проєктів', 'f3': 'тижнів від брифу до запуску',
   'fq.h': 'Добрі <span class="ser">питання.</span>',
   'q1': 'Скільки коштує сайт?', 'a1': 'Залежить від обсягу. Пакети вище показують стартові ціни; точну оцінку ви отримаєте протягом 24 годин після короткого брифу.',
   'q2': 'Скільки часу займає розробка?', 'a2': 'Зазвичай лендінг — 1–2 тижні, інтернет-магазин — 3–5 тижнів, флагманський сайт з анімацією — 4–6 тижнів. Якщо терміново, є експрес-формат: лендінг від 2 днів і простий магазин від 5 днів, коли тексти й фото готові.',
@@ -109,7 +109,8 @@ const UK = {
   'q5': 'Чи працюєте з клієнтами з-за кордону?', 'a5': 'Так — клієнти з України, Польщі та США. Спілкуємося українською чи англійською, міжнародна оплата не проблема.',
   'ct.h': 'Створімо <span class="ser">щось сміливе.</span>',
   'fm.n': 'Ім\'я', 'fm.c': 'Telegram або email', 'fm.t': 'Проєкт', 'fm.t2': 'Інтернет-магазин', 'fm.t4': 'AI-асистент', 'fm.m': 'Про проєкт', 'fm.s': 'Надіслати запит',
-  'ft.m': 'Вебдизайн · Розробка · AI-асистенти', 'ft.top': 'Нагору ↑'
+  'ft.m': 'Вебдизайн · Розробка · AI-асистенти', 'ft.top': 'Нагору ↑',
+  'ft.h': 'Є ідея? <span class="ser">Зробімо її гучною.</span>', 'ft.brief': 'або заповніть бриф за 30 секунд', 'ft.loc': 'Базуюсь на Волині, Україна. Працюю з клієнтами з України, Польщі, США — і звідусіль.', 'ft.nav': 'Меню', 'ft.ct': 'Контакти', 'ft.so': 'Соцмережі'
 };
 
 const MSG = {
@@ -263,6 +264,12 @@ function renderHS() {
   hsb.innerHTML = CASES.map((c, i) => `<button type="button" aria-label="${lbl} ${i + 1}"></button>`).join('');
   markHS(false);
 }
+function renderFT() {
+  const tr = $('#fttr'); if (!tr) return;
+  const lbl = lang === 'uk' ? 'Кейс' : 'Case';
+  const card = ([n, art, sub, url, col], i, dup) => `<a class="ft-k" data-c="${col}" href="${url || '#case-' + (i + 1)}"${dup ? ' tabindex="-1" aria-hidden="true"' : ''}><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${art.slice(4)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} 0${i + 1}</span></div></div><div class="rw"><span><b>${n}</b><br>${sub[lang]}</span><span class="go2" aria-hidden="true">${GO}</span></div></a>`;
+  tr.innerHTML = CASES.map((c, i) => card(c, i, false)).join('') + CASES.map((c, i) => card(c, i, true)).join('');
+}
 function markHS(scroll) {
   $$('.hs-c', hst).forEach((c, i) => c.classList.toggle('cur', i === hi));
   $$('button', hsb).forEach((b, i) => { b.classList.remove('on'); b.classList.toggle('done', i < hi); });
@@ -339,7 +346,7 @@ function resetRot() {
   tGen++; clearTimeout(tTimer); clearInterval(tTimer); wi = 0;
   sel.textContent = ROT[lang][0];
   hl.classList.remove('typing');
-  renderHS(); armHS();
+  renderHS(); armHS(); renderFT();
   renderPkgs();
   if (!reduce) loop(tGen);
 }
@@ -347,7 +354,8 @@ function resetRot() {
 /* ---------- clock ---------- */
 const tEl = $('#time');
 const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' });
-function tick() { try { tEl.textContent = 'Kyiv · ' + fmt.format(new Date()); } catch (e) { tEl.textContent = ''; } }
+const ftT = $('#ft-time');
+function tick() { try { tEl.textContent = 'Kyiv · ' + fmt.format(new Date()); if (ftT) ftT.textContent = tEl.textContent; } catch (e) { tEl.textContent = ''; } }
 tick(); setInterval(tick, 20000);
 
 /* ---------- tech cards ---------- */
