@@ -292,6 +292,32 @@ hst.addEventListener('scroll', () => {
     if (best !== hi) { hi = best; markHS(false); armHS(); }
   }, 120);
 }, { passive: true });
+// mouse drag (touch already swipes natively)
+let dr = null, drMoved = false;
+hst.addEventListener('dragstart', e => e.preventDefault());
+hst.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  dr = { x: e.clientX, sl: hst.scrollLeft, i: hi, id: e.pointerId };
+  drMoved = false;
+});
+hst.addEventListener('pointermove', e => {
+  if (!dr || e.pointerId !== dr.id) return;
+  const dx = e.clientX - dr.x;
+  if (!drMoved && Math.abs(dx) < 6) return;
+  if (!drMoved) { drMoved = true; hst.classList.add('drag'); hst.setPointerCapture(dr.id); }
+  hst.scrollLeft = dr.sl - dx;
+});
+const endDrag = e => {
+  if (!dr || e.pointerId !== dr.id) return;
+  const dx = e.clientX - dr.x, start = dr.i; dr = null;
+  if (!drMoved) return;
+  hst.classList.remove('drag');
+  const n = CASES.length, step = Math.abs(dx) > 50 ? (dx < 0 ? 1 : -1) : 0;
+  goHS(Math.max(0, Math.min(n - 1, start + step)));
+};
+hst.addEventListener('pointerup', endDrag);
+hst.addEventListener('pointercancel', endDrag);
+hst.addEventListener('click', e => { if (drMoved) { e.preventDefault(); e.stopPropagation(); drMoved = false; } }, true);
 const hsIO = new IntersectionObserver(es => { es.forEach(e => pause(!e.isIntersecting)); });
 hsIO.observe(hs);
 
@@ -597,21 +623,21 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
 }
 
 
-/* ---- Scroll accent: blue → violet → soft pink → acid yellow, with long holds ---- */
+/* ---- Scroll accent: blue → violet (long) → acid yellow.
+   Colour switches by zone and eases via a CSS transition (@property --sacc),
+   so scrolling never forces a full-page restyle every frame. ---- */
 (function () {
   const root = document.documentElement;
-  // [position on page 0..1, colour]; between neighbours with the same colour it holds.
-  const STOPS = [[0, '#6aa6ff'], [0.2, '#6aa6ff'], [0.32, '#9d8cff'], [0.46, '#9d8cff'], [0.58, '#ff7ab8'], [0.7, '#ff7ab8'], [0.8, '#eafd06'], [1, '#eafd06']];
-  if (!CSS.supports('color', 'color-mix(in oklch, red, blue 50%)') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let raf = 0;
+  // [zone starts at this page position 0..1, colour]
+  const ZONES = [[0, '#6aa6ff'], [0.24, '#9d8cff'], [0.74, '#eafd06']];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let raf = 0, cur = -1;
   function paint() {
     raf = 0;
     const max = root.scrollHeight - innerHeight;
     const t = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    let i = 0; while (i < STOPS.length - 2 && t > STOPS[i + 1][0]) i++;
-    const [p0, c0] = STOPS[i], [p1, c1] = STOPS[i + 1];
-    const f = p1 > p0 ? (t - p0) / (p1 - p0) : 0, e = f * f * (3 - 2 * f);
-    root.style.setProperty('--sacc', c0 === c1 ? c0 : `color-mix(in oklch, ${c0}, ${c1} ${(e * 100).toFixed(1)}%)`);
+    let i = 0; while (i < ZONES.length - 1 && t >= ZONES[i + 1][0]) i++;
+    if (i !== cur) { cur = i; root.style.setProperty('--sacc', ZONES[i][1]); }
   }
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
   addEventListener('resize', paint);
@@ -622,13 +648,20 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
 (function () {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const root = document.documentElement;
-  let cur = null;
-  document.addEventListener('pointerover', e => {
-    const el = e.target.closest && e.target.closest('[data-c]');
+  let cur = null, scrolling = false, sT = 0, px = -1, py = -1;
+  const set = t => {
+    const el = t && t.closest ? t.closest('[data-c]') : null;
     if (el === cur) return;
     cur = el;
     if (el) { root.style.setProperty('--hov', el.dataset.c); root.classList.add('hov'); }
     else root.classList.remove('hov');
-  });
+  };
+  // While scrolling, cards slide under a still cursor; recolouring the whole site then causes jank.
+  addEventListener('scroll', () => {
+    scrolling = true; clearTimeout(sT);
+    sT = setTimeout(() => { scrolling = false; if (px >= 0) set(document.elementFromPoint(px, py)); }, 160);
+  }, { passive: true });
+  document.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, { passive: true });
+  document.addEventListener('pointerover', e => { if (!scrolling) set(e.target); });
   document.addEventListener('pointerleave', () => { cur = null; root.classList.remove('hov'); });
 })();
