@@ -122,8 +122,8 @@ section{position:relative}
 .pill.on{color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(106,166,255,.6);animation:ping 2.2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 9px rgba(106,166,255,0)}100%{box-shadow:0 0 0 0 rgba(106,166,255,0)}}
-.hs{grid-column:9/13;align-self:end;display:flex;flex-direction:column;gap:12px;min-width:0}
-@media (min-width:1101px){.hs{margin-top:calc(-1 * clamp(90px,10vw,200px))}.hs.narrow{grid-column:10/13}.hs.narrow .hs-c{flex-basis:86%}}
+.hs{grid-column:9/13;align-self:end;justify-self:end;width:calc(100% * var(--ks,1));display:flex;flex-direction:column;gap:12px;min-width:0}
+@media (min-width:1101px){.hero{height:100svh;min-height:560px}.hs{margin-top:calc(-1 * clamp(90px,10vw,200px))}.hs.narrow{grid-column:10/13}.hs.narrow .hs-c{flex-basis:86%}}
 .hs-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
 .hs-top .cnt{font-variant-numeric:tabular-nums}.hs-top .cnt b{color:var(--ink);font-weight:500}
 .hs-track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:16px}
@@ -152,7 +152,7 @@ section{position:relative}
 @keyframes hsfill{to{transform:scaleX(1)}}
 .hs-ctl .arw{width:40px;height:40px;border:0;border-radius:50%;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;cursor:pointer;transition:box-shadow .3s,transform .4s var(--ease)}
 .hs-ctl .arw:hover{box-shadow:inset 0 0 0 1px var(--acc);transform:translateY(-2px)}
-.hl{grid-column:1/-1;margin:clamp(22px,2.6vw,48px) 0 0;font-weight:850;font-size:clamp(46px,min(11.6vw,16.5vh),222px);line-height:1.04;letter-spacing:-.05em}
+.hl{grid-column:1/-1;margin:clamp(22px,2.6vw,48px) 0 0;font-weight:850;font-size:calc(clamp(46px,min(11.6vw,16.5vh),222px) * var(--k,1));line-height:1.04;letter-spacing:-.05em}
 .hl .l{display:block;padding-block:.02em}
 .sel{display:inline-block;padding:0 .09em .03em;margin-left:-.09em;background:var(--acc);color:#050505;border-radius:.06em;white-space:nowrap;line-height:1.04;min-width:.3em}
 .caret{display:inline-block;width:.055em;height:.84em;margin-left:.07em;vertical-align:-.05em;background:var(--ink);animation:blink 1.05s steps(1) infinite}
@@ -692,6 +692,6 @@ section{position:relative}
 <div class="gov" id="gov" aria-hidden="true"><div class="wrap"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
 
 <script>document.documentElement.classList.add('js')</script>
-<script src="app.js?v=9" defer></script>
+<script src="app.js?v=10" defer></script>
 </body>
 </html>

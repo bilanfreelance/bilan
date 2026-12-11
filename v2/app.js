@@ -149,7 +149,7 @@ function applyLang(l) {
   renderTech();
   resetRot();
   resetChat();
-  if (typeof fitHS === 'function') requestAnimationFrame(fitHS);
+  if (typeof fitHero === 'function') requestAnimationFrame(fitHero);
   store.set('lang', l);
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== lang) applyLang(b.dataset.lang); }));
@@ -443,8 +443,23 @@ function fitHS() {
   hs.classList.add('narrow');
   if (hit()) { hs.classList.remove('narrow'); hs.style.marginTop = '0px'; }
 }
-addEventListener('resize', fitHS, { passive: true });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHS);
+const heroEl = $('.hero');
+function fitHero() {
+  heroEl.style.setProperty('--k', 1); heroEl.style.setProperty('--ks', 1);
+  fitHS();
+  if (innerWidth <= 1100) return;
+  const need = () => { heroEl.style.height = 'auto'; const h = heroEl.offsetHeight; heroEl.style.height = ''; return h; };
+  let k = 1, guard = 0;
+  while (need() > innerHeight && k > 0.62 && guard++ < 12) {
+    k = +(k - 0.04).toFixed(2);
+    heroEl.style.setProperty('--k', k);
+    heroEl.style.setProperty('--ks', Math.max(.72, k));
+    fitHS();
+  }
+}
+let fitT;
+addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitHero, 120); }, { passive: true });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
 
 /* ---------- init ---------- */
 applyLang(lang);
