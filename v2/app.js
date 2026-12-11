@@ -149,6 +149,7 @@ function applyLang(l) {
   renderTech();
   resetRot();
   resetChat();
+  if (typeof fitHS === 'function') requestAnimationFrame(fitHS);
   store.set('lang', l);
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== lang) applyLang(b.dataset.lang); }));
@@ -431,6 +432,19 @@ addEventListener('keydown', e => {
 const hdr = $('.hdr');
 const onScroll = () => hdr.classList.toggle('sc', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* ---------- keep hero slider clear of the headline ---------- */
+function fitHS() {
+  hs.style.marginTop = ''; hs.classList.remove('narrow');
+  if (innerWidth <= 1100) return;
+  const l2 = $$('.hl .l')[1]; if (!l2) return;
+  const hit = () => { const r = document.createRange(); r.selectNodeContents(l2); const a = r.getBoundingClientRect(), b = hs.getBoundingClientRect(); return a.right > b.left - 16 && a.bottom > b.top - 16; };
+  if (!hit()) return;
+  hs.classList.add('narrow');
+  if (hit()) { hs.classList.remove('narrow'); hs.style.marginTop = '0px'; }
+}
+addEventListener('resize', fitHS, { passive: true });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHS);
 
 /* ---------- init ---------- */
 applyLang(lang);
