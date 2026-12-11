@@ -29,6 +29,16 @@ const TECH = [
 ];
 
 const UK = {
+  'es.l': 'Калькулятор проєкту', 'es.h': 'Оцініть проєкт <span class="ser">за 20 секунд.</span>',
+  'es.q1': 'Що створюємо?', 'es.q2': 'Який обсяг?', 'es.q3': 'Мови', 'es.q4': 'Додатково', 'es.q5': 'Термін',
+  'es.r': 'Орієнтовна вартість', 'es.tm': 'Термін', 'es.mo': 'Щомісяця', 'es.send': 'Надіслати цю оцінку',
+  'es.disc': 'Це орієнтовна оцінка, а не остаточна ціна. Точну вартість і терміни ми погоджуємо після короткого брифу та розмови про ваш проєкт.',
+  'pk.calc': 'Порахувати свій проєкт →',
+  'ck.l': 'Безкоштовна перевірка', 'ck.h': 'Наскільки швидкий <span class="ser">ваш сайт?</span>',
+  'ck.p': 'Вставте адресу свого сайту — за кілька секунд побачите його <b>оцінку Google PageSpeed</b> і ключові показники завантаження. Повільні сайти втрачають клієнтів ще до першого екрана.',
+  'ck.ph': 'вашсайт.com', 'ck.go': 'Перевірити', 'ck.mob': 'Мобільний', 'ck.desk': 'Десктоп', 'ck.score': 'бал',
+  'ck.fcp': 'Перше відображення', 'ck.lcp': 'Основний контент', 'ck.tbt': 'Час блокування', 'ck.cls': 'Зсув макета',
+  'ck.cta': '<b>Хочете повну картину?</b> Зроблю безкоштовний аудит вашого сайту — дизайн, швидкість, SEO й конверсія — протягом 24 годин.', 'ck.aud': 'Отримати аудит',
   'hero.loc': 'Волинь, Україна', 'hs.l': 'Вибрані кейси', 'pk.note': 'Стартові ціни. Точну оцінку ви отримаєте протягом 24 годин після короткого брифу. Потрібно швидше? Запитайте про експрес-запуск.', 'fm.urg': 'терміново',
   'hero.l2': '<span class="ser">що</span> продають<span class="acc">.</span>',
   'cta.start': 'Почати проєкт', 'cta.work': 'Дивитись роботи',
@@ -42,7 +52,7 @@ const UK = {
   'pi3.t': 'Сайти, що продають', 'pi3.p': 'Зрозумілі оффери й короткий шлях до заявки.',
   'fq.ab': 'Не знайшли свого питання?', 'fq.ap': 'Напишіть мені в Telegram — відповідаю протягом дня, зазвичай набагато швидше.', 'fq.btn': 'Запитати в Telegram',
   'q6': 'Що підготувати перед стартом?', 'a6': 'Лише вашу мету й кілька сайтів, які подобаються. Тексти, фото й структуру опрацюємо разом під час брифу.',
-  'ct.l': 'Контакти · (08)', 'ct.24': '&lt; 24 год', 'ct.24s': 'Середній час відповіді. Перший крок — короткий дзвінок.',
+  'ct.l': 'Контакти · (10)', 'ct.24': '&lt; 24 год', 'ct.24s': 'Середній час відповіді. Перший крок — короткий дзвінок.',
   'fm.l': 'Заповніть пропуски — 30 секунд',
   'fm.s1': 'Привіт, Валентине, мене звати', 'fm.s2': 'Мені потрібен', 'fm.s3': 'з бюджетом', 'fm.s4': 'Мій контакт:',
   'fm.o1': 'лендінг', 'fm.o2': 'інтернет-магазин', 'fm.o3': 'флагманський сайт', 'fm.o4': 'AI-асистент',
@@ -60,7 +70,7 @@ const UK = {
   'brief.s1': 'Підхід',
   'work.l': 'Вибрані роботи', 'work.h': 'Кейси, що <span class="ser">виглядають сміливо</span> і працюють.',
   't.concept': 'Концепт', 't.client': 'Клієнт',
-  'c1.t': 'Студія design &amp; build', 'c1.p': 'Сайт рівня Awwwards зі сторітелінгом на скролі для архітектурно-будівельної студії.',
+  'c1.t': 'Сайт креативної агенції', 'c1.p': 'IMMORTALITY® — мармурова скульптура проти кислотно-лаймової фарби, гігантська типографіка й кінематографічний скрол.',
   'c2.t': 'Цифровий мікроскоп', 'c2.p': 'Подорож у мікросвіт на скролі для сторінки запуску продукту.',
   'c3.t': 'Лімітована колекція одягу', 'c3.p': 'Необруталістичний дизайн магазину на поєднанні культур.',
   'c4.t': 'Бренд догляду за авто', 'c4.p': 'Інтернет-магазин засобів для детейлінгу в темному технічному стилі.',
@@ -149,6 +159,7 @@ function applyLang(l) {
   renderTech();
   resetRot();
   resetChat();
+  if (typeof renderCalc === 'function' && document.getElementById('c-type')) renderCalc();
   if (typeof fitHero === 'function') requestAnimationFrame(fitHero);
   store.set('lang', l);
 }
@@ -233,7 +244,7 @@ const HOLD = 2600;
 
 /* ---------- hero cases slider ---------- */
 const CASES = [
-  ['MONOLIT', 'a1', { en: 'Design & build studio · concept', uk: 'Студія design & build · концепт' }],
+  ['IMMORTALITY', 'img:assets/cases/immortality/cover-sm.webp', { en: 'Creative agency website · concept', uk: 'Сайт креативної агенції · концепт' }, 'case-immortality.html'],
   ['NEXUM M1', 'a2', { en: 'Product landing · concept', uk: 'Лендінг продукту · концепт' }],
   ['AKUMORI', 'a3', { en: 'Fashion drop · concept', uk: 'Колекція одягу · концепт' }],
   ['RAVEN Lab', 'a4', { en: 'Car care store · concept', uk: 'Магазин догляду за авто · концепт' }],
@@ -246,7 +257,7 @@ let hi = 0, hsTimer = null, hsPaused = false;
 const GO = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
 function renderHS() {
   const lbl = lang === 'uk' ? 'Кейс' : 'Case';
-  hst.innerHTML = CASES.map(([n, art, sub], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" href="#case-${i + 1}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${CASES.length}"><div class="cv"><div class="art ${art}"></div><div class="tg"><span>${lbl} 0${i + 1}</span></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div></div><div class="row3"><div class="r2"><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></div></a>`).join('');
+  hst.innerHTML = CASES.map(([n, art, sub, url], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" href="${url || '#case-' + (i + 1)}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${CASES.length}"><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${art.slice(4)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} 0${i + 1}</span></div></div><div class="row3"><div class="r2"><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></div></a>`).join('');
   hsb.innerHTML = CASES.map((c, i) => `<button type="button" aria-label="${lbl} ${i + 1}"></button>`).join('');
   markHS(false);
 }
@@ -432,6 +443,123 @@ addEventListener('keydown', e => {
 const hdr = $('.hdr');
 const onScroll = () => hdr.classList.toggle('sc', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* ---------- project calculator ---------- */
+const CT = [
+  { id: 'launch', form: 't1', p: 450, d: [7, 14], n: { en: 'Landing page', uk: 'Лендінг' }, s: { en: 'from $450', uk: 'від $450' },
+    sz: [{ en: 'Up to 5 sections', uk: 'До 5 блоків' }, { en: '6–10 sections', uk: '6–10 блоків' }, { en: '10+ sections', uk: '10+ блоків' }] },
+  { id: 'store', form: 't2', p: 1400, d: [21, 35], n: { en: 'Online store', uk: 'Інтернет-магазин' }, s: { en: 'from $1,400', uk: 'від $1 400' },
+    sz: [{ en: 'Up to 50 products', uk: 'До 50 товарів' }, { en: '50–300 products', uk: '50–300 товарів' }, { en: '300+ products', uk: '300+ товарів' }] },
+  { id: 'signature', form: 't3', p: 2200, d: [28, 42], n: { en: 'Creative website', uk: 'Креативний сайт' }, s: { en: 'from $2,200', uk: 'від $2 200' },
+    sz: [{ en: 'Up to 5 pages', uk: 'До 5 сторінок' }, { en: '6–10 pages', uk: '6–10 сторінок' }, { en: '10+ pages', uk: '10+ сторінок' }] }
+];
+const CSZ = [[1, 1], [1.35, 1.25], [1.8, 1.5]];
+const CLG = [{ v: 1, t: 0, n: { en: '1 language', uk: '1 мова' } }, { v: 1.2, t: .1, n: { en: '2 languages', uk: '2 мови' } }, { v: 1.35, t: .2, n: { en: '3+ languages', uk: '3+ мови' } }];
+const CEX = [
+  { id: 'ai', add: 350, mo: true, n: { en: 'AI assistant', uk: 'AI-асистент' }, s: { en: '+$350 + monthly', uk: '+$350 + щомісяця' } },
+  { id: 'motion', pct: .2, n: { en: 'Advanced motion', uk: 'Розширена анімація' }, s: { en: '+20%', uk: '+20%' } },
+  { id: 'copy', add: 150, n: { en: 'Copywriting', uk: 'Тексти' }, s: { en: '+$150', uk: '+$150' } },
+  { id: 'seo', add: 200, n: { en: 'Extended SEO', uk: 'Розширене SEO' }, s: { en: '+$200', uk: '+$200' } },
+  { id: 'care', care: 60, n: { en: 'Monthly care', uk: 'Підтримка' }, s: { en: '$60/mo', uk: '$60/міс' } }
+];
+const CTM = [{ id: 'std', n: { en: 'Standard', uk: 'Стандартно' }, s: { en: 'regular timeline', uk: 'звичайний термін' } }, { id: 'exp', n: { en: 'Express', uk: 'Експрес' }, s: { en: 'priority, about 2× faster', uk: 'пріоритет, приблизно вдвічі швидше' } }];
+const CTX = { en: { once: 'one-time', days: 'days', weeks: 'weeks', none: '—', ai: 'AI plan', msg: 'Estimate from the calculator' },
+              uk: { once: 'разово', days: 'днів', weeks: 'тижні', none: '—', ai: 'AI-план', msg: 'Оцінка з калькулятора' } };
+const cs = { type: 0, size: 0, lang: 0, ex: new Set(), time: 0 };
+function opt(name, i, type, checked, b, s2) { const id = `c-${name}-${i}`; return `<input type="${type}" name="c-${name}" id="${id}" value="${i}"${checked ? ' checked' : ''}><label for="${id}"><b>${b}</b>${s2 ? `<small>${s2}</small>` : ''}</label>`; }
+function renderCalc() {
+  $('#c-type').innerHTML = CT.map((t, i) => opt('type', i, 'radio', i === cs.type, t.n[lang], t.s[lang])).join('');
+  $('#c-size').innerHTML = CT[cs.type].sz.map((z, i) => opt('size', i, 'radio', i === cs.size, z[lang])).join('');
+  $('#c-lang').innerHTML = CLG.map((l, i) => opt('lang', i, 'radio', i === cs.lang, l.n[lang])).join('');
+  $('#c-extra').innerHTML = CEX.map((e, i) => opt('extra', i, 'checkbox', cs.ex.has(i), e.n[lang], e.s[lang])).join('');
+  $('#c-time').innerHTML = CTM.map((t, i) => opt('time', i, 'radio', i === cs.time, t.n[lang], t.s[lang])).join('');
+  calcUpdate();
+}
+const r50 = v => Math.round(v / 50) * 50;
+const money = v => '$' + (lang === 'uk' ? v.toLocaleString('uk-UA').replace(/ /g, ' ') : v.toLocaleString('en-US'));
+let calcState = null;
+function calcUpdate() {
+  const t = CT[cs.type], [pm, tm] = CSZ[cs.size], L = CLG[cs.lang], x = CTX[lang];
+  let base = t.p * pm * L.v, pct = 0, add = 0, care = 0, ai = false;
+  cs.ex.forEach(i => { const e = CEX[i]; if (e.pct && !(e.id === 'motion' && t.id === 'signature')) pct += e.pct; if (e.add) add += e.add; if (e.care) care += e.care; if (e.mo) ai = true; });
+  let total = base * (1 + pct) + add;
+  let d0 = t.d[0] * tm * (1 + L.t), d1 = t.d[1] * tm * (1 + L.t);
+  if (cs.time === 1) { total *= 1.3; d0 = Math.max(2, d0 * .3); d1 = Math.max(4, d1 * .5); }
+  const lo = r50(total * .92), hi = r50(total * 1.15);
+  const tl = d1 <= 12 ? `${Math.round(d0)}–${Math.round(d1)} ${x.days}` : `${Math.max(1, Math.round(d0 / 7))}–${Math.round(d1 / 7)} ${x.weeks}`;
+  const mo = [care ? money(care) : '', ai ? x.ai : ''].filter(Boolean).join(' + ') || x.none;
+  $('#c-sum').innerHTML = `${money(lo)} – ${money(hi)}<small>${x.once}</small>`;
+  $('#c-tm').textContent = tl;
+  $('#c-mo').textContent = mo;
+  const tags = [t.n[lang], CT[cs.type].sz[cs.size][lang], L.n[lang]].concat([...cs.ex].map(i => CEX[i].n[lang])).concat(cs.time ? [CTM[1].n[lang]] : []);
+  $('#c-inc').innerHTML = tags.map(v => `<span>${v}</span>`).join('');
+  calcState = { lo, hi, tl, tags };
+}
+$('#calc').addEventListener('change', e => {
+  const el = e.target, v = +el.value;
+  if (el.name === 'c-type') { cs.type = v; cs.size = 0; renderCalc(); return; }
+  if (el.name === 'c-size') cs.size = v;
+  if (el.name === 'c-lang') cs.lang = v;
+  if (el.name === 'c-extra') el.checked ? cs.ex.add(v) : cs.ex.delete(v);
+  if (el.name === 'c-time') cs.time = v;
+  calcUpdate();
+});
+$('#c-send').addEventListener('click', () => {
+  if (!calcState) return;
+  const r = document.getElementById(CT[cs.type].form); if (r) r.checked = true;
+  const avg = (calcState.lo + calcState.hi) / 2;
+  const b = document.getElementById(avg < 1000 ? 'b1' : avg <= 3000 ? 'b2' : 'b3'); if (b) b.checked = true;
+  const u = document.getElementById('u1'); if (u) u.checked = cs.time === 1;
+  const m = document.getElementById('fm');
+  if (m) m.value = `${CTX[lang].msg}: ${calcState.tags.join(', ')} — ${money(calcState.lo)}–${money(calcState.hi)}, ${calcState.tl}.`;
+});
+
+/* ---------- site speed check (Google PageSpeed Insights) ---------- */
+const ckf = $('#ckf'), ckMsg = $('#ck-msg'), ring = $('#ck-ring'), fg = $('#ck-fg');
+const CKT = {
+  en: { bad: 'Please enter a valid address, e.g. yourwebsite.com', run: 'Checking… it usually takes 10–30 seconds.', done: 'Done. Score from Google PageSpeed Insights', fail: 'Could not check this site right now. Google may be busy — try again in a minute.', aud: 'Free audit request for' },
+  uk: { bad: 'Введіть коректну адресу, наприклад yourwebsite.com', run: 'Перевіряю… зазвичай це 10–30 секунд.', done: 'Готово. Оцінка Google PageSpeed Insights', fail: 'Зараз не вдалося перевірити сайт. Можливо, Google перевантажений — спробуйте за хвилину.', aud: 'Запит на безкоштовний аудит для' }
+};
+let lastUrl = '';
+function setMet(id, a) {
+  const el = document.getElementById(id);
+  el.textContent = a && a.displayValue ? a.displayValue.replace(/ /g, ' ') : '—';
+  el.className = !a || a.score == null ? '' : a.score >= .9 ? 'ok' : a.score >= .5 ? 'mid' : 'bad';
+}
+ckf.addEventListener('submit', async e => {
+  e.preventDefault();
+  let v = $('#ck-url').value.trim();
+  if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+  let u; try { u = new URL(v); } catch (er) { u = null; }
+  if (!u || !/\./.test(u.hostname)) { ckMsg.className = 'chk-msg err'; ckMsg.textContent = CKT[lang].bad; return; }
+  lastUrl = u.href;
+  const strategy = ckf.querySelector('input[name=stg]:checked').value;
+  ckMsg.className = 'chk-msg'; ckMsg.textContent = CKT[lang].run;
+  ring.classList.add('loading'); $('#ck-score').textContent = '…';
+  ['m-fcp', 'm-lcp', 'm-tbt', 'm-cls'].forEach(id => setMet(id, null));
+  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 70000);
+  try {
+    const api = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(u.href)}&strategy=${strategy}&category=performance`;
+    const res = await fetch(api, { signal: ctl.signal });
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    const lr = data.lighthouseResult, sc = Math.round((lr.categories.performance.score || 0) * 100), A = lr.audits;
+    ring.classList.remove('loading');
+    fg.style.stroke = sc >= 90 ? '#43d39e' : sc >= 50 ? '#f5c451' : '#ff8a8a';
+    fg.style.strokeDashoffset = 289 - 289 * sc / 100;
+    $('#ck-score').textContent = sc;
+    setMet('m-fcp', A['first-contentful-paint']); setMet('m-lcp', A['largest-contentful-paint']);
+    setMet('m-tbt', A['total-blocking-time']); setMet('m-cls', A['cumulative-layout-shift']);
+    ckMsg.textContent = `${CKT[lang].done} · ${u.hostname} · ${strategy}`;
+  } catch (er) {
+    ring.classList.remove('loading'); $('#ck-score').textContent = '—'; fg.style.strokeDashoffset = 289;
+    ckMsg.className = 'chk-msg err'; ckMsg.textContent = CKT[lang].fail;
+  } finally { clearTimeout(to); }
+});
+$('#ck-audit').addEventListener('click', () => {
+  const m = document.getElementById('fm');
+  if (m) m.value = `${CKT[lang].aud} ${lastUrl || $('#ck-url').value.trim() || '…'}`;
+});
 
 /* ---------- keep hero slider clear of the headline ---------- */
 function fitHS() {

@@ -263,10 +263,10 @@ section{position:relative}
     <div class="lbl mute idx">(01)</div>
   </div>
   <div class="grid cards">
-    <article class="case w7" data-r>
-      <div class="cv"><div class="art a1"></div><div class="tg"><span data-i="t.concept">Concept</span><span>Motion website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span><div class="nm">MONOLIT</div></div>
-      <div class="cinfo"><h3 data-i="c1.t">Design &amp; build studio</h3><span class="n">01</span><p data-i="c1.p">Awwwards-style site with scroll storytelling for an architecture and construction studio.</p></div>
-    </article>
+    <a class="case w7" data-r href="case-immortality.html">
+      <div class="cv"><img class="art" src="assets/cases/immortality/cover-sm.webp" srcset="assets/cases/immortality/cover-sm.webp 960w, assets/cases/immortality/cover.webp 1920w" sizes="(max-width:900px) 100vw, 60vw" width="1920" height="1500" loading="lazy" alt="IMMORTALITY case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Agency website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cinfo"><h3 data-i="c1.t">Creative agency website</h3><span class="n">01</span><p data-i="c1.p">IMMORTALITY® — marble sculpture vs. acid-lime paint, giant type and cinematic scroll motion.</p></div>
+    </a>
     <article class="case w5" data-r>
       <div class="cv"><div class="art a2"></div><div class="tg"><span data-i="t.concept">Concept</span><span>Landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span><div class="nm">NEXUM <span class="ser">M1</span></div></div>
       <div class="cinfo"><h3 data-i="c2.t">Digital microscope</h3><span class="n">02</span><p data-i="c2.p">A scroll journey into the microworld for a product launch page.</p></div>
@@ -344,9 +344,136 @@ section{position:relative}
   <div class="grid pk" data-r>
     <div class="pl" id="pl" role="tablist" aria-label="Packages"></div>
     <div class="pp" id="pp" role="tabpanel" aria-live="polite"></div>
-    <p class="pk-note" data-i="pk.note">Starting prices. The exact quote comes within 24 hours after a short brief. Need it faster? Ask about an express launch.</p>
+    <p class="pk-note"><span data-i="pk.note">Starting prices. The exact quote comes within 24 hours after a short brief. Need it faster? Ask about an express launch.</span> <a class="link" href="#estimate" data-i="pk.calc">Calculate your project →</a></p>
   </div>
 </section>
+
+<style>
+.calc{row-gap:var(--g);align-items:start}
+.cq{grid-column:1/8;display:flex;flex-direction:column;gap:10px}
+.cstep{padding:clamp(20px,2vw,30px);border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+.cstep h3{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;font-size:clamp(18px,1.4vw,22px);font-weight:650;letter-spacing:-.02em}
+.cstep h3 span{font-size:13px;font-weight:500;color:var(--acc);font-variant-numeric:tabular-nums}
+.copts{display:flex;flex-wrap:wrap;gap:8px}
+.copts input{position:absolute;opacity:0;width:1px;height:1px}
+.copts label{position:relative;display:flex;flex-direction:column;gap:2px;letter-spacing:0;padding:12px 16px;border-radius:14px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);cursor:pointer;transition:background .3s,box-shadow .3s,transform .4s var(--ease)}
+.copts label b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.copts label small{font-size:12.5px;color:var(--mute)}
+.copts label:hover{box-shadow:inset 0 0 0 1px var(--mute);transform:translateY(-2px)}
+.copts input:checked+label{background:rgba(106,166,255,.12);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.copts input:checked+label b{color:var(--acc)}
+.copts input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.copts.big label{flex:1 1 180px}
+.cres{grid-column:8/13;position:sticky;top:96px;display:flex;flex-direction:column;gap:22px;padding:clamp(24px,2.6vw,44px);border-radius:var(--r);background:var(--acc);color:#050505;overflow:hidden}
+.cres::after{content:"";position:absolute;right:-30%;bottom:-40%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);pointer-events:none}
+.cres .lbl{color:#16263d}
+.cres .sum{font-size:clamp(44px,4.6vw,88px);line-height:1.02;font-weight:850;letter-spacing:-.05em;font-variant-numeric:tabular-nums;padding-top:.03em}
+.cres .sum small{display:block;margin-top:6px;font-size:15px;font-weight:500;letter-spacing:-.01em;color:#16263d}
+.cres dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:0;padding-top:18px;border-top:1px solid rgba(5,5,5,.15)}
+.cres dt{font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:#2a3d58}
+.cres dd{margin:4px 0 0;font-size:18px;font-weight:650;letter-spacing:-.02em}
+.cres .inc{display:flex;flex-wrap:wrap;gap:6px}
+.cres .inc span{padding:5px 10px;border-radius:999px;background:rgba(5,5,5,.1);font-size:12.5px;font-weight:500}
+.cres .btn{background:#050505;color:var(--ink);align-self:flex-start;position:relative;z-index:1}
+.cres .btn::before{background:#fff}.cres .btn:hover{color:#050505}.cres .btn .ic{background:var(--acc);color:#050505}
+.cres .disc{margin:0;font-size:13px;line-height:1.45;color:#1d2f49;position:relative;z-index:1}
+@media (max-width:1100px){.cq,.cres{grid-column:1/-1}.cres{position:static}}
+@media (max-width:600px){.copts label{flex:1 1 100%}.cres dl{grid-template-columns:1fr 1fr}}
+
+/* site check */
+.chk{row-gap:var(--g);align-items:stretch}
+.chk-l{grid-column:1/7;display:flex;flex-direction:column;gap:22px;padding:clamp(24px,3vw,56px);border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+.chk-l p{margin:0;font-size:clamp(17px,1.25vw,21px);line-height:1.45;color:var(--mute);max-width:46ch}
+.chk-l p b{color:var(--ink);font-weight:500}
+.url{display:flex;gap:8px;padding:6px;border-radius:999px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);transition:box-shadow .3s}
+.url:focus-within{box-shadow:inset 0 0 0 1px var(--acc)}
+.url input{flex:1;min-width:0;height:52px;border:0;background:none;padding:0 18px;font-size:17px;outline:none}
+.url input::placeholder{color:#4a4a4a}
+.url .btn{flex:none}
+.chk-l .stg{display:flex;gap:6px}
+.chk-l .stg input{position:absolute;opacity:0;width:1px;height:1px}
+.chk-l .stg label{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:500;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);color:var(--mute);cursor:pointer;transition:.3s}
+.chk-l .stg input:checked+label{background:var(--ink);color:#050505;box-shadow:none}
+.chk-l .stg input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.chk-msg{margin:0;min-height:1.4em;font-size:14px;color:var(--mute)}
+.chk-msg.err{color:#ff8a8a}
+.chk-r{grid-column:7/13;display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2vw,34px);align-items:center;padding:clamp(24px,3vw,56px);border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+.ring{position:relative;width:clamp(150px,13vw,220px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--line2)}
+.ring .fg{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289;transition:stroke-dashoffset 1.4s var(--ease),stroke .4s}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .val b{display:block;font-size:clamp(44px,4vw,72px);line-height:1;font-weight:850;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ring .val small{display:block;margin-top:4px;font-size:12px;color:var(--mute);letter-spacing:.03em;text-transform:uppercase}
+.ring.loading .fg{stroke-dasharray:60 229;animation:spin2 1s linear infinite;transition:none}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.ring.loading svg{transform-origin:center}
+.mets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.met{padding:14px 16px;border-radius:14px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
+.met span{display:block;font-size:12px;color:var(--mute)}
+.met b{display:block;margin-top:4px;font-size:22px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.met b.ok{color:#43d39e}.met b.mid{color:#f5c451}.met b.bad{color:#ff8a8a}
+.chk-r .cta{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.chk-r .cta p{margin:0;font-size:15px;color:var(--mute);max-width:38ch}
+.chk-r .cta p b{color:var(--ink);font-weight:600}
+@media (max-width:1100px){.chk-l,.chk-r{grid-column:1/-1}}
+@media (max-width:600px){.chk-r{grid-template-columns:1fr;justify-items:center}.mets{width:100%}.url{flex-direction:column;border-radius:18px}.url .btn{align-self:stretch;justify-content:space-between}}
+</style>
+<section class="sec wrap" id="estimate" aria-labelledby="es-h">
+  <div class="grid sec-head">
+    <div class="lbl sq" data-i="es.l">Project calculator</div>
+    <h2 class="h2" id="es-h" data-r data-i="es.h">Estimate your project <span class="ser">in 20 seconds.</span></h2>
+    <div class="lbl mute idx">(03)</div>
+  </div>
+  <div class="grid calc">
+    <form class="cq" id="calc" data-r>
+      <div class="cstep"><h3><span>01</span><b data-i="es.q1" style="font-weight:inherit">What are we building?</b></h3><div class="copts big" id="c-type"></div></div>
+      <div class="cstep"><h3><span>02</span><b data-i="es.q2" style="font-weight:inherit">How big is it?</b></h3><div class="copts" id="c-size"></div></div>
+      <div class="cstep"><h3><span>03</span><b data-i="es.q3" style="font-weight:inherit">Languages</b></h3><div class="copts" id="c-lang"></div></div>
+      <div class="cstep"><h3><span>04</span><b data-i="es.q4" style="font-weight:inherit">Extras</b></h3><div class="copts" id="c-extra"></div></div>
+      <div class="cstep"><h3><span>05</span><b data-i="es.q5" style="font-weight:inherit">Timing</b></h3><div class="copts" id="c-time"></div></div>
+    </form>
+    <aside class="cres" aria-live="polite" data-r>
+      <span class="lbl" data-i="es.r">Approximate estimate</span>
+      <div class="sum" id="c-sum">$450 – $550<small id="c-sub">one-time</small></div>
+      <dl>
+        <div><dt data-i="es.tm">Timeline</dt><dd id="c-tm">1–2 weeks</dd></div>
+        <div><dt data-i="es.mo">Monthly</dt><dd id="c-mo">—</dd></div>
+      </dl>
+      <div class="inc" id="c-inc"></div>
+      <a class="btn" href="#contact" id="c-send"><span class="t"><span data-i="es.send">Send this estimate</span><span data-i="es.send">Send this estimate</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+      <p class="disc" data-i="es.disc">This is a rough estimate, not a final price. The exact cost and timeline are agreed after a short brief and a call about your project.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec wrap" id="check" aria-labelledby="ck-h">
+  <div class="grid sec-head">
+    <div class="lbl sq" data-i="ck.l">Free check</div>
+    <h2 class="h2" id="ck-h" data-r data-i="ck.h">How fast is <span class="ser">your site?</span></h2>
+    <div class="lbl mute idx">(04)</div>
+  </div>
+  <div class="grid chk">
+    <form class="chk-l" id="ckf" data-r novalidate>
+      <p data-i="ck.p">Paste your website address — in a few seconds you'll see its <b>Google PageSpeed score</b> and the key loading metrics. Slow sites lose clients before the first screen even appears.</p>
+      <div class="url"><input id="ck-url" type="text" inputmode="url" autocomplete="url" aria-label="Website address" data-ph="ck.ph" placeholder="yourwebsite.com"><button class="btn" type="submit"><span class="t"><span data-i="ck.go">Check</span><span data-i="ck.go">Check</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></button></div>
+      <div class="stg" role="group" aria-label="Device"><input type="radio" name="stg" id="st-m" value="mobile" checked><label for="st-m" data-i="ck.mob">Mobile</label><input type="radio" name="stg" id="st-d" value="desktop"><label for="st-d" data-i="ck.desk">Desktop</label></div>
+      <p class="chk-msg" id="ck-msg" role="status"></p>
+    </form>
+    <div class="chk-r" data-r>
+      <div class="ring" id="ck-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="46"/><circle class="fg" id="ck-fg" cx="50" cy="50" r="46"/></svg><div class="val"><div><b id="ck-score">—</b><small data-i="ck.score">score</small></div></div></div>
+      <div class="mets">
+        <div class="met"><span data-i="ck.fcp">First paint</span><b id="m-fcp">—</b></div>
+        <div class="met"><span data-i="ck.lcp">Main content</span><b id="m-lcp">—</b></div>
+        <div class="met"><span data-i="ck.tbt">Blocking time</span><b id="m-tbt">—</b></div>
+        <div class="met"><span data-i="ck.cls">Layout shift</span><b id="m-cls">—</b></div>
+      </div>
+      <div class="cta"><p data-i="ck.cta"><b>Want the full picture?</b> I'll make a free audit of your site — design, speed, SEO and conversion — within 24 hours.</p><a class="btn ghost" href="#contact" id="ck-audit"><span class="t"><span data-i="ck.aud">Get a free audit</span><span data-i="ck.aud">Get a free audit</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a></div>
+    </div>
+  </div>
+</section>
+
 
 <style>
 .ai{row-gap:var(--g)}
@@ -392,7 +519,7 @@ section{position:relative}
   <div class="grid sec-head">
     <div class="lbl sq" data-i="ai.l">AI assistants</div>
     <h2 class="h2" id="ai-h" data-r data-i="ai.h">Don't read about it. <span class="ser">Try it.</span></h2>
-    <div class="lbl mute idx">(03)</div>
+    <div class="lbl mute idx">(05)</div>
   </div>
   <div class="grid ai">
     <div class="box ai-l" data-r>
@@ -436,7 +563,7 @@ section{position:relative}
   <div class="grid sec-head">
     <div class="lbl sq" data-i="st.l">Stack</div>
     <h2 class="h2" id="st-h" data-r data-i="st.h">Tools I use <span class="ser">every day.</span></h2>
-    <div class="lbl mute idx">(04)</div>
+    <div class="lbl mute idx">(06)</div>
   </div>
   <div class="grid stack" id="tcs"></div>
 </section>
@@ -455,7 +582,7 @@ section{position:relative}
   <div class="grid sec-head">
     <div class="lbl sq" data-i="pr.l">Process</div>
     <h2 class="h2" id="pr-h" data-r data-i="pr.h">Clear steps. <span class="ser">No surprises.</span></h2>
-    <div class="lbl mute idx">(05)</div>
+    <div class="lbl mute idx">(07)</div>
   </div>
   <div class="grid steps">
     <div class="step" data-r style="--dl:.0s"><span class="k">01 — brief</span><h3 data-i="p1.t">Brief</h3><p data-i="p1.p">A 20-minute call: goals, audience, budget, deadline.</p></div>
@@ -503,7 +630,7 @@ section{position:relative}
   <div class="grid sec-head">
     <div class="lbl sq" data-i="ab.l">About</div>
     <div class="h2" aria-hidden="true"></div>
-    <div class="lbl mute idx">(06)</div>
+    <div class="lbl mute idx">(08)</div>
   </div>
   <div class="grid">
     <h2 class="ab-hl" id="ab-h" data-r data-i="ab.h">Hi, I'm <span class="face"><img src="assets/valentyn-sm.webp" alt="" width="456" height="540" loading="lazy"></span> Valentyn. <span class="ser">I design, code and ship</span> websites that sell.</h2>
@@ -567,7 +694,7 @@ section{position:relative}
 <section class="sec wrap" id="faq" aria-labelledby="fq-h">
   <div class="grid faq">
     <div class="faq-l">
-      <div class="lbl sq">FAQ · (07)</div>
+      <div class="lbl sq">FAQ · (09)</div>
       <h2 class="h2" id="fq-h" data-r data-i="fq.h">Good <span class="ser">questions.</span></h2>
       <div class="ask" data-r>
         <b data-i="fq.ab">Didn't find your question?</b>
@@ -634,7 +761,7 @@ section{position:relative}
   <div class="grid ct">
     <div class="ct-top">
       <h2 class="h2" id="ct-h" data-r data-i="ct.h">Let's build <span class="ser">something bold.</span></h2>
-      <div class="lbl sq" data-i="ct.l">Contact · (08)</div>
+      <div class="lbl sq" data-i="ct.l">Contact · (10)</div>
     </div>
     <form class="mad" id="lead" novalidate data-r>
       <div class="lbl mute" data-i="fm.l">Fill in the blanks — takes 30 seconds</div>
@@ -698,6 +825,6 @@ section{position:relative}
 <div class="gov" id="gov" aria-hidden="true"><div class="wrap"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
 
 <script>document.documentElement.classList.add('js')</script>
-<script src="app.js?v=12" defer></script>
+<script src="app.js?v=14" defer></script>
 </body>
 </html>
