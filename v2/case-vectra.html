@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VECTRA® — Case study · Bilan Design</title>
+<meta name="claude:search" content="Case study page for VECTRA, a concept landing page for a modular FPV drone platform, presented on the Bilan Design portfolio. It shows the overview, challenge and solution, website screens in browser frames, mockups, a design system, AI art direction and placeholders for two videos. Dark layout with giant type, signal-red case accent and a scrollable full-page preview.">
+<meta name="description" content="VECTRA® — concept landing page for a modular FPV drone platform: art direction, UI/UX, web design and motion by Valentyn Bilan.">
+<meta name="theme-color" content="#060606">
+<meta property="og:title" content="VECTRA® — case study by Bilan Design">
+<meta property="og:description" content="Websites, online stores and AI assistants for brands in Europe and the US.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060606'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='40' fill='%236aa6ff'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: calm, confident studio; IDEA: a case-study board laid on a strict 12-col grid;
+   PICTURE: giant heavy headline with a rotating italic serif word; COLOUR: near-black, greys, one powder-blue accent;
+   TYPE: Inter Tight 300–900 + Instrument Serif italic (Cormorant italic for Cyrillic); LAYOUT: 1920 = 80px margins, 20px gutters */
+@font-face{font-family:"Grot";src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Grot";src:url(fonts/inter-tight-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Ser";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Ser";src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+@font-face{font-family:"Mono";src:url(fonts/ibm-plex-mono-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{color-scheme:dark;--bg:#060606;--s1:#0d0d0d;--s2:#131313;--s3:#1a1a1a;--line:#1e1e1e;--line2:#2b2b2b;--ink:#ededed;--mute:#8b8b8b;--dim:#555;--acc:#6aa6ff;--acc-d:#3f86f5;--mono:"Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+--m:clamp(20px,4.1667vw,80px);--g:clamp(12px,1.0417vw,20px);--r:clamp(18px,1.6vw,28px);--ease:cubic-bezier(.2,.7,.1,1)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html:not(.lenis){scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}
+html{overflow-x:clip;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Grot",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,textarea,select{font:inherit;color:inherit}
+::selection{background:var(--acc);color:#000}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{padding-inline:var(--m);max-width:1920px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.ser{font-family:"Ser",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lbl{font-size:12px;line-height:1.35;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.lbl.sq{display:flex;gap:9px}.lbl.sq::before{content:"";flex:none;width:6px;height:6px;margin-top:4px;background:currentColor}
+.mute{color:var(--mute)}
+.h2{font-weight:800;font-size:clamp(40px,4.7vw,90px);line-height:.95;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.h2 .ser{font-weight:400;color:var(--dim);letter-spacing:-.02em}
+section{position:relative}
+.sec{padding-block:clamp(80px,8.5vw,160px)}
+.sec-head{align-items:end;margin-bottom:clamp(40px,4vw,72px)}
+.sec-head .lbl{grid-column:1/4;align-self:start}.sec-head .h2{grid-column:4/11}.sec-head .idx{grid-column:11/13;justify-self:end;align-self:start}
+.js [data-r]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-r]{opacity:1;transform:none}}
+@media (max-width:900px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.sec-head .lbl,.sec-head .h2,.sec-head .idx{grid-column:1/-1;justify-self:start}.sec-head .h2{margin-top:18px}.sec-head .idx{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{--h:52px;position:relative;display:inline-flex;align-items:center;gap:12px;height:var(--h);padding:0 6px 0 24px;border-radius:999px;background:var(--acc);color:#050505;font-weight:600;font-size:15px;border:0;cursor:pointer;overflow:hidden;isolation:isolate;white-space:nowrap;transition:transform .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:circle(0% at var(--x,50%) var(--y,50%));transition:clip-path .6s var(--ease)}
+.btn:hover::before{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+.btn .t{position:relative;display:block;height:1.4em;overflow:hidden;line-height:1.4}
+.btn .t span{display:block;transition:transform .55s var(--ease)}
+.btn .t span+span{position:absolute;left:0;top:100%}
+.btn:hover .t span{transform:translateY(-100%)}
+.btn .ic{width:40px;height:40px;border-radius:50%;background:#050505;color:var(--acc);display:grid;place-items:center;overflow:hidden;position:relative;flex:none}
+.btn .ic svg{width:16px;height:16px;transition:transform .55s var(--ease)}
+.btn .ic svg+svg{position:absolute;transform:translate(-160%,160%)}
+.btn:hover .ic svg:first-child{transform:translate(160%,-160%)}
+.btn:hover .ic svg+svg{transform:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost::before{background:var(--acc)}
+.btn.ghost:hover{color:#050505}
+.btn.ghost .ic{background:var(--s3);color:var(--ink)}
+.btn.sm{--h:44px;font-size:14px;padding-left:20px}.btn.sm .ic{width:34px;height:34px}
+.link{position:relative;display:inline-flex;gap:.35em;color:var(--mute);transition:color .3s}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.link:hover{color:var(--ink)}.link:hover::after{transform:scaleX(1);transform-origin:left}
+.brk{color:var(--mute);transition:color .3s}.brk b{font-weight:500;color:var(--ink);transition:color .3s}.brk:hover{color:var(--acc)}.brk:hover b{color:var(--acc)}
+/* red accent → light text on accent fills */
+.case-theme .btn{color:#fff}.case-theme .btn:hover{color:#050505}.case-theme .btn .ic{color:#fff}.case-theme .btn:hover .ic{color:var(--acc)}
+.case-theme .ch .crumbs .pill.c,.case-theme .next .na,.case-theme .fpbtn{color:#fff}
+.case-theme ::selection{color:#fff}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);align-items:start}
+.cols>div{display:grid;gap:clamp(24px,2.6vw,48px)}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.fonts.f4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:900px){.fonts.f4{grid-template-columns:1fr 1fr}}@media (max-width:600px){.fonts.f4{grid-template-columns:1fr}}
+</style>
+<style>
+@property --acc{syntax:"<color>";inherits:true;initial-value:#6aa6ff}
+html{transition:--acc 1.4s cubic-bezier(.2,.7,.1,1)}
+html.case-theme{--acc:#e5322d}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{position:fixed;inset:16px 0 auto;z-index:50;pointer-events:none}
+.hdr .grid{align-items:center;position:relative}
+.hdr::before{content:"";position:absolute;inset:-16px 0 -34px;background:linear-gradient(#060606 45%,rgba(6,6,6,0));opacity:0;transition:opacity .4s;pointer-events:none}
+.hdr.sc::before{opacity:1}
+.logo{grid-column:1/3;pointer-events:auto;display:flex;align-items:baseline;gap:8px;font-size:30px;line-height:1}
+.logo .ser{color:var(--ink)}.logo b{font-size:21px;font-weight:800;letter-spacing:-.04em}
+.nav{grid-column:4/10;justify-self:center;pointer-events:auto;position:relative;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.nav a{position:relative;z-index:1;padding:9px 16px;border-radius:999px;font-size:14px;color:var(--mute);transition:color .3s}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav i{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--s3);box-shadow:inset 0 0 0 1px var(--line2);opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s}
+.hdr-r{grid-column:10/13;justify-self:end;display:flex;gap:10px;align-items:center;pointer-events:auto}
+.lang{display:flex;padding:4px;border-radius:999px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.lang button{border:0;background:none;padding:8px 11px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mute);cursor:pointer;min-height:36px;transition:.3s}
+.lang button[aria-pressed=true]{background:var(--ink);color:#050505}
+.burger{display:none}
+@media (max-width:1100px){.nav{display:none}.logo{grid-column:1/4}.hdr-r{grid-column:4/-1}}
+@media (max-width:600px){.hdr-r .btn{display:none}}
+</style>
+<header class="hdr">
+  <div class="wrap grid">
+    <a class="logo" href="index.html" aria-label="Bilan Design, home"><span class="ser">Bilan</span><b>Design</b></a>
+    <nav class="nav" aria-label="Main">
+      <i aria-hidden="true"></i>
+      <a href="index.html#work" data-i="nav.work">Work</a>
+      <a href="index.html#services" data-i="nav.services">Services</a>
+      <a href="index.html#ai" data-i="nav.ai">AI</a>
+      <a href="index.html#stack" data-i="nav.stack">Stack</a>
+      <a href="index.html#process" data-i="nav.process">Process</a>
+      <a href="index.html#about" data-i="nav.about">About</a>
+    </nav>
+    <div class="hdr-r">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="uk" aria-pressed="false">UA</button>
+      </div>
+      <a class="btn sm" href="index.html#contact"><span class="t"><span data-i="cta.talk">Let's talk</span><span data-i="cta.talk">Let's talk</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+    </div>
+  </div>
+</header>
+<style>
+/* case page */
+.ch{padding-top:clamp(120px,10vw,180px);padding-bottom:clamp(30px,3vw,56px)}
+.ch .crumbs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:var(--mute)}
+.ch .crumbs a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);transition:color .3s}.ch .crumbs a:hover{color:var(--acc)}
+.ch .crumbs .pill{display:inline-flex;padding:7px 12px;border-radius:999px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase}
+.ch .crumbs .pill.c{color:#050505;background:var(--case);box-shadow:none}
+.ct1{grid-column:1/-1;margin:clamp(24px,3vw,56px) 0 0;font-weight:900;font-size:clamp(52px,12.6vw,244px);line-height:.94;letter-spacing:-.06em;padding-block:.02em;white-space:nowrap}
+.ct1 sup{font-size:.22em;font-weight:500;vertical-align:.25em;margin-left:.06em;letter-spacing:0}
+.ct2{grid-column:1/9;margin:clamp(14px,1.4vw,24px) 0 0;font-size:clamp(26px,3vw,58px);line-height:1.08;letter-spacing:-.03em;color:#6a6a6a}
+.ct2 b{font-family:"Grot";font-style:normal;font-weight:700;color:var(--ink);letter-spacing:-.04em}
+.live{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:clamp(28px,3vw,48px)}
+.live small{font-size:13px;color:var(--mute)}
+.cmeta{margin-top:clamp(40px,4.4vw,84px);row-gap:22px}
+.cm{grid-column:span 3;padding-top:16px;border-top:1px solid var(--line2);display:grid;gap:8px}
+.cm span{font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.cm b{font-size:clamp(16px,1.2vw,20px);font-weight:600;letter-spacing:-.02em;line-height:1.3}
+@media (max-width:900px){.cm{grid-column:span 3}.ct2{grid-column:1/-1}}
+@media (max-width:600px){.cm{grid-column:1/-1}.ct1{font-size:clamp(34px,12.2vw,80px)}}
+
+.fig{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--s2)}
+.fig img{width:100%;height:auto;transition:transform 1.4s var(--ease)}
+.fig:hover img{transform:scale(1.02)}
+.fig.bleed{border-radius:0}
+.cap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:13px;color:var(--mute)}
+.cap b{font-weight:500;color:var(--ink)}
+.hero-v{padding-inline:var(--m)}
+.hero-v .fig{border-radius:var(--r)}
+
+.ov{row-gap:var(--g);align-items:start}
+.ov .lbl{grid-column:1/4}
+.ov .big{grid-column:4/12;margin:0;font-size:clamp(26px,2.8vw,54px);line-height:1.14;letter-spacing:-.03em;font-weight:500;color:#5a5a5a;text-wrap:pretty}
+.ov .big b{font-weight:500;color:var(--ink)}
+.ov .big mark{background:none;color:var(--case)}
+.ts{margin-top:clamp(48px,5vw,96px);row-gap:var(--g)}
+.tsc{grid-column:span 6;padding:clamp(24px,2.6vw,44px);border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:16px}
+.tsc .n{font-size:13px;color:var(--acc)}
+.tsc h3{margin:0;font-size:clamp(26px,2.2vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.04em}
+.tsc p{margin:0;font-size:clamp(16px,1.15vw,19px);line-height:1.55;color:var(--mute)}
+.tsc ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.tsc li{display:flex;gap:10px;font-size:15.5px;line-height:1.45}
+.tsc li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--case)}
+.hg{grid-column:1/4;align-self:stretch}
+@media (max-width:1100px){.tsc{grid-column:1/-1}}
+@media (max-width:900px){.ov .lbl,.ov .big{grid-column:1/-1}}
+
+.vph{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:repeating-linear-gradient(135deg,#0e0e0e 0 14px,#121212 14px 28px);box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;text-align:center}
+.vph .in{display:grid;justify-items:center;gap:14px;padding:24px}
+.vph .play{width:clamp(64px,6vw,104px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:#050505;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.vph:hover .play{transform:scale(1.08)}
+.vph b{font-size:clamp(18px,1.6vw,28px);font-weight:700;letter-spacing:-.02em}
+.vph small{max-width:52ch;font-size:13.5px;line-height:1.5;color:var(--mute)}
+.vph .tag{position:absolute;left:18px;top:18px;padding:6px 11px;border-radius:999px;background:rgba(6,6,6,.7);box-shadow:inset 0 0 0 1px var(--line2);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--case)}
+.vph.poster{background:linear-gradient(rgba(6,6,6,.55),rgba(6,6,6,.7)),var(--poster) center/cover no-repeat}
+.vph.poster small{color:#cfcfcf}
+.vid{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#0a0a0a;box-shadow:inset 0 0 0 1px var(--line2)}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hvid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);background:#0a0a0a}
+.vtxt{margin:16px 0 0;max-width:62ch;font-size:clamp(16px,1.15vw,19px);line-height:1.55;color:var(--mute)}
+
+.shots{row-gap:clamp(24px,2.6vw,48px)}
+.shots .w12{grid-column:1/-1}.shots .w6{grid-column:span 6}
+@media (max-width:900px){.shots .w6{grid-column:1/-1}}
+
+.mob{row-gap:var(--g);align-items:center}
+.mob .fig{grid-column:1/6}
+.mob .tx{grid-column:7/13;display:flex;flex-direction:column;gap:26px}
+.mob .tx p{margin:0;font-size:clamp(17px,1.3vw,22px);line-height:1.5;color:var(--mute);max-width:46ch}
+.stt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.st{padding-top:14px;border-top:1px solid var(--line2);display:grid;gap:6px}
+.st b{font-size:clamp(44px,4.4vw,84px);line-height:1;font-weight:900;letter-spacing:-.05em;padding-top:.04em}
+.st span{font-size:14px;color:var(--mute)}
+.st i{font-style:normal;color:var(--case)}
+@media (max-width:1100px){.mob .fig{grid-column:1/-1;max-width:520px}.mob .tx{grid-column:1/-1}}
+
+.pal{row-gap:var(--g)}
+.sw{grid-column:span 3;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(240px,22vw,400px);padding:22px;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line2);transition:transform .6s var(--ease)}
+.sw:hover{transform:translateY(-6px)}
+.sw b{font-size:clamp(22px,1.8vw,32px);font-weight:800;letter-spacing:-.03em}
+.sw span{display:block;font-size:13px;opacity:.75;margin-top:4px}
+.sw.w5{grid-column:span 5}.sw.w3{grid-column:span 3}.sw.w2{grid-column:span 2}
+.fonts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:var(--g)}
+.fnt{padding:22px;border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px}
+.fnt span{font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.fnt b{font-size:clamp(22px,1.8vw,32px);font-weight:700;letter-spacing:-.03em}
+.fnt p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.45}
+@media (max-width:900px){.sw.w5,.sw.w3,.sw.w2{grid-column:span 3}.fonts{grid-template-columns:1fr}}
+@media (max-width:600px){.sw.w5,.sw.w3,.sw.w2{grid-column:1/-1;min-height:160px}}
+
+.gal{position:relative}
+.gtrack{display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-inline:var(--m);scroll-padding-inline:var(--m)}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack .fig{flex:0 0 auto;height:clamp(260px,46vw,760px);scroll-snap-align:start}
+.gtrack .fig img{height:100%;width:auto}
+.gctl{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px}
+.gctl .cnt{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.gctl .cnt b{color:var(--ink);font-weight:500}
+.arw{width:52px;height:52px;border:0;border-radius:50%;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;cursor:pointer;transition:box-shadow .3s,transform .4s var(--ease)}
+.arw:hover{box-shadow:inset 0 0 0 1px var(--acc);transform:translateY(-2px)}
+.gctl .nav3{display:flex;gap:8px}
+
+.art{row-gap:var(--g)}
+.art .a7{grid-column:span 7}.art .a5{grid-column:span 5}.art .a4{grid-column:span 4}.art .a12{grid-column:1/-1}
+.art .fig img{height:100%;object-fit:cover}
+.art .a7,.art .a5{aspect-ratio:auto}
+.art .figc{position:absolute;left:16px;bottom:14px;padding:6px 10px;border-radius:8px;background:rgba(6,6,6,.7);font-size:11.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+@media (max-width:900px){.art .a7,.art .a5,.art .a4{grid-column:1/-1}}
+
+.cred{row-gap:var(--g)}
+.cr{grid-column:span 4;padding:24px;border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:14px;align-content:start}
+.cr span{font-size:12px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.cr ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}
+@media (max-width:900px){.cr{grid-column:1/-1}}
+
+.next{display:block;padding-block:clamp(60px,6vw,120px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .5s}
+.next:hover{background:var(--s1)}
+.next .lbl{color:var(--mute)}
+.next .nt{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:18px}
+.next .nt b{font-size:clamp(52px,10vw,200px);line-height:.96;font-weight:900;letter-spacing:-.06em;padding-block:.02em}
+.next .na{flex:none;width:clamp(64px,7vw,130px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:#050505;display:grid;place-items:center;transition:transform .6s var(--ease)}
+.next:hover .na{transform:rotate(-45deg)}
+.endcta{padding-block:clamp(70px,7vw,140px);text-align:center;display:grid;justify-items:center;gap:26px}
+.endcta .h2{font-size:clamp(40px,5.4vw,104px);line-height:1}
+.endcta p{margin:0;color:var(--mute);font-size:clamp(16px,1.2vw,20px);max-width:52ch}
+
+.fpw{border-radius:var(--r);overflow:hidden;background:#0a0a0a;box-shadow:inset 0 0 0 1px var(--line2),0 40px 120px -40px rgba(229,50,45,.22)}
+.fpbar{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-bottom:1px solid var(--line2);font-size:13px;color:var(--mute)}
+.fpbar i{width:11px;height:11px;border-radius:50%;background:var(--line2)}
+.fpbar span{margin-left:12px;flex:1;text-align:center}
+.fpbtn{border:0;border-radius:999px;padding:7px 14px;min-height:34px;background:var(--acc);color:#050505;font-size:12.5px;font-weight:600;cursor:pointer;transition:transform .4s var(--ease)}
+.fpbtn:hover{transform:translateY(-2px)}
+.fpv{height:min(78vh,860px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.fpv img{width:100%;height:auto}
+.cft{padding-block:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+
+<main id="top" style="--case:#e5322d">
+<section class="ch wrap" aria-label="Case intro">
+  <div class="grid">
+    <div class="crumbs">
+      <a href="index.html#work"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg><span data-i="c.back">All work</span></a>
+      <span class="pill c" data-i="c.n">Case 05</span><span class="pill" data-i="c.t">Concept</span><span class="pill">2026</span>
+    </div>
+    <h1 class="ct1">VECTRA<sup>®</sup></h1>
+    <p class="ct2 ser" data-i="c.sub">a modular FPV platform — <b>engineering that feels cinematic.</b></p>
+  </div>
+  <div class="grid cmeta">
+    <div class="cm"><span data-i="m.client">Client</span><b data-i="m.client.v">VECTRA Unmanned Systems — concept</b></div>
+    <div class="cm"><span data-i="m.type">Type</span><b data-i="m.type.v">FPV drone platform · Landing</b></div>
+    <div class="cm"><span data-i="m.role">Role</span><b data-i="m.role.v">Art direction · UI/UX · Web design · Motion</b></div>
+    <div class="cm"><span data-i="m.tools">Tools</span><b>Figma · GSAP / ScrollTrigger · AI visuals</b></div>
+  </div>
+</section>
+
+<section class="hero-v" aria-label="Case video">
+  <div class="vid" data-r><video class="cv" src="assets/cases/vectra/hero.mp4" poster="assets/cases/vectra/hero-poster.webp" muted loop playsinline preload="auto" aria-label="VECTRA hero with spinning propellers"></video></div>
+</section>
+
+<section class="sec wrap" aria-labelledby="ov-h">
+  <div class="grid ov">
+    <div class="lbl sq">(01) — <span data-i="ov.l">The brief</span></div>
+    <p class="big" id="ov-h" data-r data-i="ov.t">VECTRA® is a concept landing page for a modular FPV drone — <b>built light, flown precise, serviced in the field in minutes.</b> The goal: make engineering feel cinematic. Precise type, <mark>technical data as ornament</mark> and motion that <b>behaves like flight.</b></p>
+  </div>
+  <div class="grid ts">
+    <div class="tsc" data-r style="grid-column:1/7"><span class="n">01</span><h3 data-i="ch.t">The challenge</h3><p data-i="ch.p">Drone sites usually look like gaming hardware ads or dry spec tables. The brief was to sell a technical product to professionals — and still make the page feel like a product film, not a datasheet.</p></div>
+    <div class="tsc" data-r style="grid-column:7/13"><span class="n">02</span><h3 data-i="so.t">The solution</h3><ul><li data-i="so.1">Precision: a strict 12-column grid, hairlines and mono labels</li><li data-i="so.2">Scale: huge display type against macro photography</li><li data-i="so.3">Motion: spinning props and scroll-driven reveals</li><li data-i="so.4">Signal red only for live data and actions</li><li data-i="so.5">Eleven sections, one rhythm</li></ul></div>
+  </div>
+  <figure class="fig" data-r style="margin-top:clamp(40px,4vw,80px)"><img src="assets/cases/vectra/title.webp" srcset="assets/cases/vectra/title-sm.webp 1200w, assets/cases/vectra/title.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="2400" height="1350" loading="lazy" alt="VECTRA title board: wordmark with a drone and key numbers"></figure>
+  <figure class="fig" data-r style="margin-top:var(--g)"><img src="assets/cases/vectra/concept.webp" srcset="assets/cases/vectra/concept-sm.webp 1200w, assets/cases/vectra/concept.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="2400" height="1290" loading="lazy" alt="Concept: precision, scale, motion"></figure>
+</section>
+
+<section class="wrap" aria-labelledby="v1-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="grid sec-head">
+    <div class="lbl sq">(02) — <span data-i="v1.l">Desktop</span></div>
+    <h2 class="h2" id="v1-h" data-r data-i="v1.h">More than <span class="ser">a drone.</span></h2>
+  </div>
+  <figure class="fig" data-r><img src="assets/cases/vectra/desktop.webp" srcset="assets/cases/vectra/desktop-sm.webp 1200w, assets/cases/vectra/desktop.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="2400" height="1500" loading="lazy" alt="VECTRA hero on a laptop"></figure>
+  <p class="vtxt" data-i="v1.p">The hero is a hovering top-down drone with four spinning props, a compass HUD and live specs — 180 km/h, 20+ km, under 1.2 kg — plus a configuration switcher in the corner.</p>
+</section>
+
+<section aria-label="Macro detail">
+  <figure class="fig bleed" data-r><img src="assets/cases/vectra/detail.webp" srcset="assets/cases/vectra/detail-sm.webp 1200w, assets/cases/vectra/detail.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" alt="Macro of the gold vision cage: every gram earns its place"></figure>
+</section>
+
+<section class="sec wrap" aria-labelledby="ld-h">
+  <div class="grid sec-head">
+    <div class="lbl sq">(03) — <span data-i="ld.l">Key screens</span></div>
+    <h2 class="h2" id="ld-h" data-r data-i="ld.h">Eleven sections. <span class="ser">One rhythm.</span></h2>
+  </div>
+  <figure class="fig" data-r><img src="assets/cases/vectra/screens.webp" srcset="assets/cases/vectra/screens-sm.webp 1200w, assets/cases/vectra/screens.webp 1824w" sizes="(max-width:900px) 100vw, 92vw" width="1824" height="3944" loading="lazy" alt="Key screens: manifesto, anatomy, systems, carbon, applications, pilot and modular kit"></figure>
+  <p class="vtxt" data-i="ld.p">Manifesto with four numbers, a part-by-part anatomy study, four missions on one platform, full-screen field stories, the pilot's view and a modular kit you can take apart in the field.</p>
+</section>
+
+<section class="wrap" aria-labelledby="fp-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="grid sec-head">
+    <div class="lbl sq">(04) — <span data-i="fp.l">Full page</span></div>
+    <h2 class="h2" id="fp-h" data-r data-i="fp.h">Scroll as <span class="ser">a flight path.</span></h2>
+  </div>
+  <div class="fpw" data-r>
+    <div class="fpbar"><i></i><i></i><i></i><span>vectra.systems</span><button type="button" class="fpbtn" id="fpbtn" data-i="fp.b">Auto-scroll ↓</button></div>
+    <div class="fpv" id="fpv" data-lenis-prevent tabindex="0" aria-label="Full landing page preview, scrollable"><img src="assets/cases/vectra/fullpage.webp" width="1440" height="11488" loading="lazy" alt="Full VECTRA landing page from hero to footer"></div>
+  </div>
+  <p class="vtxt" data-i="fp.p">The complete landing, top to bottom: hero, manifesto, anatomy, macro, carbon, applications, systems, pilot, modular kit, specs and contact. Scroll inside the frame or press auto-scroll.</p>
+</section>
+
+<section aria-label="Pilot section on a laptop">
+  <figure class="fig bleed" data-r><img src="assets/cases/vectra/pilot.webp" srcset="assets/cases/vectra/pilot-sm.webp 1200w, assets/cases/vectra/pilot.webp 2304w" sizes="100vw" width="2304" height="1440" loading="lazy" alt="Dark pilot section on a laptop: your eyes, 22 ms behind"></figure>
+</section>
+
+<section class="sec wrap" aria-labelledby="fl-h">
+  <div class="grid sec-head">
+    <div class="lbl sq">(05) — <span data-i="fl.l">Flow</span></div>
+    <h2 class="h2" id="fl-h" data-r data-i="fl.h">Light, dark, <span class="ser">light again.</span></h2>
+  </div>
+  <figure class="fig" data-r><img src="assets/cases/vectra/flightpath.webp" srcset="assets/cases/vectra/flightpath-sm.webp 1200w, assets/cases/vectra/flightpath.webp 2304w" sizes="(max-width:900px) 100vw, 92vw" width="2304" height="2468" loading="lazy" alt="The whole landing in three parts"></figure>
+  <p class="vtxt" data-i="fl.p">The page alternates fog-white spec sections with full-bleed dark field stories — like a flight that climbs above the canopy, goes inside a structure and lands after dark.</p>
+</section>
+
+<section class="wrap" aria-labelledby="ds-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="grid sec-head">
+    <div class="lbl sq">(06) — <span data-i="ds.l">Visual language</span></div>
+    <h2 class="h2" id="ds-h" data-r data-i="ds.h">Engineering, <span class="ser">not decoration.</span></h2>
+  </div>
+  <div class="grid pal" data-r>
+    <div class="sw w3" style="background:#0d0d0d;color:#ececea"><b>Carbon</b><div><b style="font-size:16px">#0D0D0D</b><span data-i="sw.1">60% · type · dark sections</span></div></div>
+    <div class="sw w3" style="background:#ececea;color:#0d0d0d"><b>Fog</b><div><b style="font-size:16px">#ECECEA</b><span data-i="sw.2">25% · backgrounds</span></div></div>
+    <div class="sw w3" style="background:#e5322d;color:#fff"><b>Signal Red</b><div><b style="font-size:16px">#E5322D</b><span data-i="sw.3">5% · live data · CTA</span></div></div>
+    <div class="sw w3" style="background:#fff;color:#0d0d0d"><b>White</b><div><b style="font-size:16px">#FFFFFF</b><span data-i="sw.4">10% · cards · panels</span></div></div>
+    <div class="fonts f4">
+      <div class="fnt"><span data-i="f.d">Display</span><b>Saira</b><p data-i="f.dp">Headlines and the manifesto.</p></div>
+      <div class="fnt"><span data-i="f.n">Data</span><b>Michroma</b><p data-i="f.np">Numbers, specs and model names.</p></div>
+      <div class="fnt"><span data-i="f.m">Labels</span><b>Geist Mono</b><p data-i="f.mp">Meta, indexes and UI captions.</p></div>
+      <div class="fnt"><span data-i="f.b">Body</span><b>Inter</b><p data-i="f.bp">Running text and buttons.</p></div>
+    </div>
+  </div>
+  <figure class="fig" data-r style="margin-top:var(--g)"><img src="assets/cases/vectra/identity.webp" srcset="assets/cases/vectra/identity-sm.webp 1200w, assets/cases/vectra/identity.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="2400" height="1670" loading="lazy" alt="Visual language board: four typefaces and the colour ratio"></figure>
+  <figure class="fig" data-r style="margin-top:var(--g)"><img src="assets/cases/vectra/systems.webp" srcset="assets/cases/vectra/systems-sm.webp 1200w, assets/cases/vectra/systems.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="2400" height="1500" loading="lazy" alt="Systems section on a laptop: four missions, one platform"></figure>
+</section>
+
+<section class="wrap" aria-labelledby="mb-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="grid sec-head">
+    <div class="lbl sq">(07) — <span data-i="mb.l">Mobile</span></div>
+    <h2 class="h2" id="mb-h" data-r data-i="mb.h">390 px, <span class="ser">same flight.</span></h2>
+  </div>
+  <figure class="fig" data-r><img src="assets/cases/vectra/mobile.webp" srcset="assets/cases/vectra/mobile-sm.webp 1200w, assets/cases/vectra/mobile.webp 2400w" sizes="(max-width:900px) 100vw, 92vw" width="2400" height="1350" loading="lazy" alt="Three phones with the VECTRA mobile site"></figure>
+  <p class="vtxt" data-i="mb.p">Three key screens adapted for 390&nbsp;px: the hero, a full-screen application story and the pilot section — the same grid logic in a single column.</p>
+</section>
+
+<section class="wrap" aria-labelledby="cr-h" style="padding-bottom:clamp(80px,8vw,150px)">
+  <div class="grid sec-head">
+    <div class="lbl sq">(08) — <span data-i="cr.l">Credits</span></div>
+    <h2 class="h2" id="cr-h" data-r data-i="cr.h">What I did <span class="ser">on this project.</span></h2>
+  </div>
+  <div class="grid cred" data-r>
+    <div class="cr"><span data-i="cr.1">Design</span><ul><li data-i="cr.1a">Concept &amp; art direction</li><li data-i="cr.1b">UI/UX for desktop &amp; mobile</li><li data-i="cr.1c">Visual language &amp; type system</li></ul></div>
+    <div class="cr"><span data-i="cr.2">Visuals</span><ul><li data-i="cr.2a">AI product &amp; macro imagery</li><li data-i="cr.2b">Mockups &amp; key visuals</li><li data-i="cr.2c">Behance presentation</li></ul></div>
+    <div class="cr"><span data-i="cr.3">Motion</span><ul><li data-i="cr.3a">Hovering hero &amp; spinning props</li><li data-i="cr.3b">GSAP / ScrollTrigger reveals</li><li data-i="cr.3c">Hero motion film</li></ul></div>
+  </div>
+</section>
+
+<a class="next wrap" href="index.html#case-6" aria-label="Next case: NEXUM M1">
+  <span class="lbl sq" data-i="nx.l">Next case</span>
+  <span class="nt"><b>NEXUM M1</b><span class="na"><svg width="34" height="34" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+</a>
+<section class="endcta wrap" aria-labelledby="ec-h">
+  <h2 class="h2" id="ec-h" data-i="ec.h">Want a site <span class="ser">like this?</span></h2>
+  <p data-i="ec.p">Tell me about your project — I'll reply within 24 hours with ideas, timeline and price.</p>
+  <a class="btn" href="index.html#contact"><span class="t"><span data-i="cta.start">Start a project</span><span data-i="cta.start">Start a project</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+</section>
+</main>
+<footer class="cft wrap"><span>© 2026 Bilan Design · Valentyn Bilan</span><a class="link" href="index.html">bilandesign.site</a><a class="link" href="#top" data-i="ft.top">Back to top ↑</a></footer>
+
+<script src="vendor/lenis.min.js" defer></script>
+<script src="vendor/smooth.js" defer></script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const UK = {
+  'nav.work': 'Роботи', 'nav.services': 'Послуги', 'nav.ai': 'AI', 'nav.stack': 'Стек', 'nav.process': 'Процес', 'nav.about': 'Про мене', 'cta.talk': 'Обговорити', 'cta.start': 'Почати проєкт',
+  'c.back': 'Усі роботи', 'c.n': 'Кейс 05', 'c.t': 'Концепт',
+  'c.sub': 'модульна FPV-платформа — <b>інженерія, що відчувається як кіно.</b>',
+  'm.client': 'Клієнт', 'm.client.v': 'VECTRA Unmanned Systems — концепт', 'm.type': 'Тип', 'm.type.v': 'FPV-дрон · Лендінг', 'm.role': 'Роль', 'm.role.v': 'Арт-дирекшн · UI/UX · Веб-дизайн · Моушн', 'm.tools': 'Інструменти',
+  'ov.l': 'Бриф',
+  'ov.t': 'VECTRA® — концепт лендінгу для модульного FPV-дрона: <b>легкий у збірці, точний у польоті, ремонтується в полі за хвилини.</b> Мета — щоб інженерія відчувалася як кіно. Точна типографіка, <mark>технічні дані як орнамент</mark> і моушн, що <b>поводиться як політ.</b>',
+  'ch.t': 'Задача', 'ch.p': 'Сайти дронів зазвичай схожі на рекламу геймерського заліза або на суху таблицю характеристик. Треба було продати технічний продукт професіоналам — і водночас зробити сторінку схожою на продуктовий фільм, а не на даташит.',
+  'so.t': 'Рішення', 'so.1': 'Точність: сувора 12-колонкова сітка, тонкі лінії й моно-лейбли', 'so.2': 'Масштаб: величезна типографіка проти макрофото', 'so.3': 'Рух: пропелери, що обертаються, і поява на скролі', 'so.4': 'Сигнальний червоний — лише для живих даних і дій', 'so.5': 'Одинадцять секцій в одному ритмі',
+  'v1.l': 'Десктоп', 'v1.h': 'Більше, ніж <span class="ser">дрон.</span>', 'v1.p': 'Hero — дрон, що зависає згори, з чотирма пропелерами, що обертаються, HUD-компасом і живими характеристиками (180 км/год, 20+ км, до 1,2 кг) та перемикачем конфігурацій у кутку.',
+  'ld.l': 'Ключові екрани', 'ld.h': 'Одинадцять секцій. <span class="ser">Один ритм.</span>', 'ld.p': 'Маніфест із чотирма цифрами, розбір конструкції по деталях, чотири місії на одній платформі, повноекранні історії з поля, погляд пілота й модульний кит, який можна розібрати просто в полі.',
+  'fp.l': 'Уся сторінка', 'fp.h': 'Скрол як <span class="ser">траєкторія польоту.</span>', 'fp.b': 'Автоскрол ↓', 'fp.p': 'Повний лендінг згори донизу: hero, маніфест, анатомія, макро, карбон, сценарії, системи, пілот, модульний кит, характеристики й контакти. Гортайте всередині рамки або натисніть автоскрол.',
+  'fl.l': 'Ритм', 'fl.h': 'Світло, темрява, <span class="ser">знову світло.</span>', 'fl.p': 'Сторінка чергує світлі секції з характеристиками й темні повноекранні історії з поля — як політ, що піднімається над лісом, залітає всередину конструкції й приземляється вночі.',
+  'ds.l': 'Візуальна мова', 'ds.h': 'Інженерія, <span class="ser">а не декор.</span>', 'sw.1': '60% · текст · темні секції', 'sw.2': '25% · фони', 'sw.3': '5% · живі дані · CTA', 'sw.4': '10% · картки · панелі',
+  'f.d': 'Заголовки', 'f.dp': 'Заголовки й маніфест.', 'f.n': 'Дані', 'f.np': 'Цифри, характеристики й назви моделей.', 'f.m': 'Лейбли', 'f.mp': 'Мета, індекси й підписи в інтерфейсі.', 'f.b': 'Текст', 'f.bp': 'Основний текст і кнопки.',
+  'mb.l': 'Мобільна версія', 'mb.h': '390 px, <span class="ser">той самий політ.</span>', 'mb.p': 'Три ключові екрани під 390&nbsp;px: hero, повноекранна історія застосування й секція пілота — та сама логіка сітки в одну колонку.',
+  'cr.l': 'Що я зробив', 'cr.h': 'Моя роль <span class="ser">у проєкті.</span>', 'cr.1': 'Дизайн', 'cr.1a': 'Концепція й арт-дирекшн', 'cr.1b': 'UI/UX для десктопа й мобільних', 'cr.1c': 'Візуальна мова й типографіка',
+  'cr.2': 'Візуали', 'cr.2a': 'AI-зображення продукту й макро', 'cr.2b': 'Мокапи й ключові візуали', 'cr.2c': 'Презентація для Behance',
+  'cr.3': 'Моушн', 'cr.3a': 'Hero, що зависає, і пропелери', 'cr.3b': 'Поява на GSAP / ScrollTrigger', 'cr.3c': 'Моушн-відео для hero',
+  'nx.l': 'Наступний кейс', 'ec.h': 'Хочете такий сайт <span class="ser">для себе?</span>', 'ec.p': 'Розкажіть про проєкт — відповім протягом 24 годин з ідеями, термінами й ціною.', 'ft.top': 'Нагору ↑'
+};
+const nodes = $$('[data-i]'), EN = {};
+nodes.forEach(n => { if (!(n.dataset.i in EN)) EN[n.dataset.i] = n.innerHTML; });
+function apply(l) {
+  document.documentElement.lang = l === 'uk' ? 'uk' : 'en';
+  const d = l === 'uk' ? UK : EN;
+  nodes.forEach(n => { const v = d[n.dataset.i]; if (v != null) n.innerHTML = v; });
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  try { localStorage.setItem('lang', l); } catch (e) {}
+}
+let lang = 'en'; try { lang = localStorage.getItem('lang') === 'uk' ? 'uk' : 'en'; } catch (e) {}
+$$('.lang button').forEach(b => b.addEventListener('click', () => apply(b.dataset.lang)));
+apply(lang);
+const hdr = $('.hdr'); const sc = () => hdr && hdr.classList.toggle('sc', scrollY > 40); addEventListener('scroll', sc, { passive: true }); sc();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+$$('[data-r]').forEach(el => io.observe(el));
+document.addEventListener('pointermove', e => { const t = e.target.closest('.btn'); if (!t) return; const r = t.getBoundingClientRect(); t.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100) + '%'); t.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100) + '%'); }, { passive: true });
+
+requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('case-theme'), 250));
+const fpv = $('#fpv'), fpb = $('#fpbtn'); let fpA = null;
+const stopFP = () => { cancelAnimationFrame(fpA); fpA = null; };
+fpb.addEventListener('click', () => {
+  if (fpA) { stopFP(); return; }
+  if (fpv.scrollTop >= fpv.scrollHeight - fpv.clientHeight - 2) fpv.scrollTop = 0;
+  const step = () => { fpv.scrollTop += Math.max(2, fpv.clientHeight / 260); if (fpv.scrollTop < fpv.scrollHeight - fpv.clientHeight - 1) fpA = requestAnimationFrame(step); else stopFP(); };
+  fpA = requestAnimationFrame(step);
+});
+['wheel', 'touchstart', 'keydown'].forEach(ev => fpv.addEventListener(ev, stopFP, { passive: true }));
+}
+
+(function(){var vs=document.querySelectorAll('video.cv');var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();p&&p.catch(function(){})}else v.pause()})},{threshold:.25});vs.forEach(function(v){io.observe(v)})})();
+</script>
+</body>
+</html>
