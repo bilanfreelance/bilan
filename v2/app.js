@@ -96,7 +96,7 @@ const UK = {
   'c8.t': 'AI-камера нічного бачення', 'c8.p': 'NOX® — лендінг, що бачить у темряві як кіт: WebGL-hero, тепловізійний слайдер і бурштинові очі.',
   'c9.t': 'FPV-дрон', 'c9.p': 'VECTRA® — інженерія, що відчувається як кіно: точна типографіка, макрофото й пропелери, що обертаються.',
   'c2.t': 'Цифровий мікроскоп', 'c2.p': 'Подорож у мікросвіт на скролі для сторінки запуску продукту.',
-  'c3.t': 'Лімітована колекція одягу', 'c3.p': 'Необруталістичний дизайн магазину на поєднанні культур.',
+  'c3.t': 'Лімітований дроп одягу', 'c3.p': 'AKUMORI® — одне худі, 666 речей: необруталістський магазин, що працює як ритуал.',
   'c4.t': 'Бренд догляду за авто', 'c4.p': 'Інтернет-магазин засобів для детейлінгу в темному технічному стилі.',
   'c5.t': 'Доставка ялинок', 'c5.p': 'Магазин на WooCommerce з доставкою по Варшаві та Вроцлаву.',
   'svc.l': 'Послуги й пакети', 'svc.h': 'Оберіть пакет. <span class="ser">Старт за кілька днів.</span>',
@@ -276,8 +276,8 @@ const CASES = [
   ['GRAFFITON', 'img:assets/cases/graffiton/cover-sm.webp', { en: 'Creative studio website · concept', uk: 'Сайт креативної студії · концепт' }, 'case-graffiton.html', '#f7ff37'],
   ['NOX', 'img:assets/cases/nox/cover-sm.webp', { en: 'AI camera landing · concept', uk: 'Лендінг AI-камери · концепт' }, 'case-nox.html', '#f59e33'],
   ['VECTRA', 'img:assets/cases/vectra/title-sm.webp', { en: 'FPV drone landing · concept', uk: 'Лендінг FPV-дрона · концепт' }, 'case-vectra.html', '#e5322d'],
+  ['AKUMORI', 'img:assets/cases/akumori/cover-sm.webp', { en: 'Streetwear drop · concept', uk: 'Дроп стрітвіру · концепт' }, 'case-akumori.html', '#d62329'],
   ['NEXUM M1', 'a2', { en: 'Product landing · concept', uk: 'Лендінг продукту · концепт' }, '', '#7cb4ff'],
-  ['AKUMORI', 'a3', { en: 'Fashion drop · concept', uk: 'Колекція одягу · концепт' }, '', '#ff4d3d'],
   ['RAVEN Lab', 'a4', { en: 'Car care store · concept', uk: 'Магазин догляду за авто · концепт' }, '', '#ff8a1f'],
   ['pochoinke.pl', 'a5', { en: 'WooCommerce store · client', uk: 'Магазин на WooCommerce · клієнт' }, '', '#34e08a']
 ];
