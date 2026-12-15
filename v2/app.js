@@ -30,6 +30,9 @@ const TECH = [
 ];
 
 const UK = {
+  'bx.l': 'Знайомо?', 'bx.h': 'Що змінюється <span class="ser">на автопілоті.</span>',
+  'dm.l': 'Живий приклад', 'dm.h': 'Одна заявка. <span class="ser">Нуль ручної роботи.</span>', 'dm.p': 'Клієнт пише пізно ввечері. Подивіться, що відбувається, поки ваша команда спить.',
+  'dm.shop': 'ТехноДім', 'dm.ch': 'Instagram · директ', 'dm.re': 'Ще раз',
   'au.l': 'Автоматизація бізнесу', 'au.h': 'Менше рутини. <span class="ser">Більше прибутку.</span>',
   'au.t': 'Щодня ваша команда переписує заявки, відповідає на ті самі питання й вручну збирає звіти. <b>Я налаштую все так, щоб ця робота робилась сама</b> — швидше, без помилок і без нових працівників.',
   'au.live': 'Як це працює · приклад', 'au.247': '24/7 · без вихідних',
@@ -199,34 +202,34 @@ const CHECK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" strok
 const PKG = [
   { id: 'launch', form: 't1', name: 'Launch',
     en: { k: 'landing page', pr: 'from $450', tm: '1–2 weeks', xp: 'Express launch available', ds: 'A focused landing page for a product, service or ad campaign. One goal: turn visitors into leads.',
-      inc: ['Custom design for desktop & mobile', 'Scroll animation', 'Lead form → Telegram', 'Basic SEO & analytics', 'PageSpeed 90+'], fr: 'Product launches, ad campaigns, new services.' },
+      inc: ['Custom design for desktop & mobile', 'Scroll animation', 'Leads → Telegram & client base automatically', 'Basic SEO & analytics', 'PageSpeed 90+'], fr: 'Product launches, ad campaigns, new services.' },
     uk: { k: 'лендінг', pr: 'від $450', tm: '1–2 тижні', xp: 'Можливий експрес-запуск', ds: 'Лендінг для продукту, послуги чи рекламної кампанії. Одна мета — перетворити відвідувачів на заявки.',
-      inc: ['Індивідуальний дизайн для десктопа й мобільних', 'Анімація на скролі', 'Форма заявки → Telegram', 'Базове SEO й аналітика', 'PageSpeed 90+'], fr: 'Запуск продукту, рекламні кампанії, нові послуги.' } },
+      inc: ['Індивідуальний дизайн для десктопа й мобільних', 'Анімація на скролі', 'Заявки автоматично → Telegram і база клієнтів', 'Базове SEO й аналітика', 'PageSpeed 90+'], fr: 'Запуск продукту, рекламні кампанії, нові послуги.' } },
   { id: 'store', form: 't2', name: 'Store',
     en: { k: 'online shop', pr: 'from $1,400', tm: '3–5 weeks', xp: 'Express launch available', ds: 'A WooCommerce or Shopify store you can run on your own — from catalog to delivery.',
-      inc: ['Catalog, filters, cart & checkout', 'Online payments', 'Nova Poshta / InPost delivery', 'Order alerts in Telegram', 'Simple admin + training'], fr: 'Brands, shops and Instagram stores moving to their own site.' },
+      inc: ['Catalog, filters, cart & checkout', 'Online payments', 'Nova Poshta / InPost delivery', 'Order & stock automation', 'Simple admin + training'], fr: 'Brands, shops and Instagram stores moving to their own site.' },
     uk: { k: 'інтернет-магазин', pr: 'від $1 400', tm: '3–5 тижнів', xp: 'Можливий експрес-запуск', ds: 'Магазин на WooCommerce чи Shopify, яким ви керуєте самі — від каталогу до доставки.',
-      inc: ['Каталог, фільтри, кошик і оформлення', 'Онлайн-оплата', 'Доставка Новою поштою / InPost', 'Сповіщення про замовлення в Telegram', 'Проста адмінка + навчання'], fr: 'Бренди, магазини та Instagram-магазини, що переходять на власний сайт.' } },
+      inc: ['Каталог, фільтри, кошик і оформлення', 'Онлайн-оплата', 'Доставка Новою поштою / InPost', 'Автоматизація замовлень і залишків', 'Проста адмінка + навчання'], fr: 'Бренди, магазини та Instagram-магазини, що переходять на власний сайт.' } },
   { id: 'signature', form: 't3', name: 'Signature', badge: { en: 'Flagship', uk: 'Флагман' },
     en: { k: 'creative website', pr: 'from $2,200', tm: '4–6 weeks', ds: 'A premium multi-page website with motion — the one people remember and share.',
       inc: ['Unique art direction', 'Scroll storytelling', 'Custom interactions & cursor', 'Page transitions', 'Multi-page with CMS'], fr: 'Studios, architects and premium brands.' },
     uk: { k: 'креативний сайт', pr: 'від $2 200', tm: '4–6 тижнів', ds: 'Преміальний багатосторінковий сайт з анімацією — той, який запам\'ятовують і яким діляться.',
       inc: ['Унікальний арт-дирекшн', 'Сторітелінг на скролі', 'Нестандартні взаємодії й курсор', 'Переходи між сторінками', 'Багатосторінковий з CMS'], fr: 'Студії, архітектори та преміальні бренди.' } },
-  { id: 'assist', form: 't4', name: 'Assist',
-    en: { k: 'AI assistant', pr: 'from $350', tm: '1 week + monthly', ds: 'A 24/7 assistant on your site or in Telegram that answers clients and collects leads.',
-      inc: ['Trained on your prices & FAQ', 'Site widget + Telegram bot', 'Lead capture to Telegram', 'Handoff to a human', 'Monthly tuning'], fr: 'Stores and services that get the same questions every day.' },
-    uk: { k: 'AI-асистент', pr: 'від $350', tm: '1 тиждень + щомісяця', ds: 'Асистент 24/7 на сайті чи в Telegram, який відповідає клієнтам і збирає заявки.',
-      inc: ['Навчений на ваших цінах і FAQ', 'Віджет на сайті + Telegram-бот', 'Заявки у ваш Telegram', 'Передача складних питань людині', 'Щомісячне налаштування'], fr: 'Магазини й сервіси, яким щодня ставлять ті самі питання.' } },
+  { id: 'autopilot', form: 't5', name: 'Autopilot', badge: { en: 'New', uk: 'Новинка' },
+    en: { k: 'business automation', pr: 'from $500', tm: '1–3 weeks', ds: 'Routine that runs itself: leads from every channel in one place, instant replies, reminders and reports — without extra staff.',
+      inc: ['Free 30-min process review', 'Leads from all channels in one base', 'AI assistant for typical questions', 'Order, payment & stock notifications', 'Weekly report on your phone'], fr: 'Shops, services and teams buried in repetitive work.' },
+    uk: { k: 'автоматизація бізнесу', pr: 'від $500', tm: '1–3 тижні', ds: 'Рутина, що працює сама: заявки з усіх каналів в одному місці, миттєві відповіді, нагадування й звіти — без нових працівників.',
+      inc: ['Безкоштовний розбір процесів (30 хв)', 'Заявки з усіх каналів в одній базі', 'AI-асистент для типових питань', 'Сповіщення про замовлення, оплати й залишки', 'Щотижневий звіт вам на телефон'], fr: 'Магазини, сервіси й команди, які тонуть у повторюваній роботі.' } },
   { id: 'care', form: null, name: 'Care',
-    en: { k: 'monthly support', pr: 'from $60/mo', tm: 'ongoing', ds: 'Your site stays fast, safe and up to date — and every week you get a short report.',
-      inc: ['Hosting & domain checks', 'Updates & backups', 'Small content edits', 'Uptime monitoring', 'Weekly Telegram report'], fr: 'Any site after launch.' },
-    uk: { k: 'підтримка', pr: 'від $60/міс', tm: 'постійно', ds: 'Сайт залишається швидким, безпечним і оновленим — а щотижня ви отримуєте короткий звіт.',
-      inc: ['Хостинг і домен під контролем', 'Оновлення й бекапи', 'Дрібні правки контенту', 'Моніторинг доступності', 'Щотижневий звіт у Telegram'], fr: 'Будь-який сайт після запуску.' } }
+    en: { k: 'site & automation care', pr: 'from $60/mo', tm: 'ongoing', ds: 'Your site and automations keep working, stay fast and get better — and every week you get a short report.',
+      inc: ['Hosting, updates & backups', 'Automations monitored & tuned', 'Small edits and new scenarios', 'Uptime monitoring', 'Weekly Telegram report'], fr: 'Any site or automation after launch.' },
+    uk: { k: 'супровід сайту й автоматизацій', pr: 'від $60/міс', tm: 'постійно', ds: 'Сайт і автоматизації працюють без збоїв, залишаються швидкими й стають кращими — а щотижня ви отримуєте короткий звіт.',
+      inc: ['Хостинг, оновлення й бекапи', 'Моніторинг і налаштування автоматизацій', 'Дрібні правки й нові сценарії', 'Моніторинг доступності', 'Щотижневий звіт у Telegram'], fr: 'Будь-який сайт чи автоматизація після запуску.' } }
 ];
 const T = { en: { inc: "What's included", fr: 'Best for', tm: 'Timeline', ch: 'Choose', start: 'Starting price', prev: 'Previous package', next: 'Next package' },
             uk: { inc: 'Що входить', fr: 'Для кого', tm: 'Термін', ch: 'Обрати', start: 'Стартова ціна', prev: 'Попередній пакет', next: 'Наступний пакет' } };
 const pl = $('#pl'), pp = $('#pp');
-let pi = 2;
+let pi = 3;
 function renderPkgList() {
   pl.innerHTML = PKG.map((p, i) => `<button type="button" class="pb" role="tab" id="tab-${p.id}" aria-controls="pp" aria-selected="${i === pi}" tabindex="${i === pi ? 0 : -1}" data-i="${i}"><span class="n">0${i + 1}</span><span class="nm">${p.name}<span class="ser">${p[lang].k}</span></span><span class="pr">${p[lang].pr}</span></button>`).join('');
 }
@@ -575,16 +578,19 @@ const CT = [
   { id: 'store', form: 't2', p: 1400, d: [21, 35], n: { en: 'Online store', uk: 'Інтернет-магазин' }, s: { en: 'from $1,400', uk: 'від $1 400' },
     sz: [{ en: 'Up to 50 products', uk: 'До 50 товарів' }, { en: '50–300 products', uk: '50–300 товарів' }, { en: '300+ products', uk: '300+ товарів' }] },
   { id: 'signature', form: 't3', p: 2200, d: [28, 42], n: { en: 'Creative website', uk: 'Креативний сайт' }, s: { en: 'from $2,200', uk: 'від $2 200' },
-    sz: [{ en: 'Up to 5 pages', uk: 'До 5 сторінок' }, { en: '6–10 pages', uk: '6–10 сторінок' }, { en: '10+ pages', uk: '10+ сторінок' }] }
+    sz: [{ en: 'Up to 5 pages', uk: 'До 5 сторінок' }, { en: '6–10 pages', uk: '6–10 сторінок' }, { en: '10+ pages', uk: '10+ сторінок' }] },
+  { id: 'autopilot', form: 't5', p: 500, d: [7, 21], n: { en: 'Business automation', uk: 'Автоматизація бізнесу' }, s: { en: 'from $500', uk: 'від $500' },
+    sz: [{ en: '1–2 processes', uk: '1–2 процеси' }, { en: '3–5 processes', uk: '3–5 процесів' }, { en: 'Full system, 6+', uk: 'Уся система, 6+' }] }
 ];
 const CSZ = [[1, 1], [1.35, 1.25], [1.8, 1.5]];
 const CLG = [{ v: 1, t: 0, n: { en: '1 language', uk: '1 мова' } }, { v: 1.2, t: .1, n: { en: '2 languages', uk: '2 мови' } }, { v: 1.35, t: .2, n: { en: '3+ languages', uk: '3+ мови' } }];
 const CEX = [
   { id: 'ai', add: 350, mo: true, n: { en: 'AI assistant', uk: 'AI-асистент' }, s: { en: '+$350 + monthly', uk: '+$350 + щомісяця' } },
+  { id: 'auto', add: 250, n: { en: 'Lead & order automation', uk: 'Автоматизація заявок і замовлень' }, s: { en: '+$250', uk: '+$250' } },
   { id: 'motion', pct: .2, n: { en: 'Advanced motion', uk: 'Розширена анімація' }, s: { en: '+20%', uk: '+20%' } },
   { id: 'copy', add: 150, n: { en: 'Copywriting', uk: 'Тексти' }, s: { en: '+$150', uk: '+$150' } },
   { id: 'seo', add: 200, n: { en: 'Extended SEO', uk: 'Розширене SEO' }, s: { en: '+$200', uk: '+$200' } },
-  { id: 'care', care: 60, n: { en: 'Monthly care', uk: 'Підтримка' }, s: { en: '$60/mo', uk: '$60/міс' } }
+  { id: 'care', care: 60, n: { en: 'Monthly care', uk: 'Супровід' }, s: { en: '$60/mo', uk: '$60/міс' } }
 ];
 const CTM = [{ id: 'std', n: { en: 'Standard', uk: 'Стандартно' }, s: { en: 'regular timeline', uk: 'звичайний термін' } }, { id: 'exp', n: { en: 'Express', uk: 'Експрес' }, s: { en: 'priority, about 2× faster', uk: 'пріоритет, приблизно вдвічі швидше' } }];
 const CTX = { en: { once: 'one-time', days: 'days', weeks: 'weeks', none: '—', ai: 'AI plan', msg: 'Estimate from the calculator' },
@@ -824,6 +830,241 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
   [a, b, c].forEach(r => r.addEventListener('input', calc));
   addEventListener('langchange', calc); calc();
   $('#lc-go').addEventListener('click', () => { const t = $('#t5'); if (t) t.checked = true; });
+})();
+
+/* ---------- automation bento: live mini-scenes ---------- */
+(() => {
+  const root = $('#bx');
+  if (!root) return;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const C = {
+    en: [
+      { was: 'Leads get lost between Instagram, Telegram and calls', t: 'Every request lands <b>in one place</b>', v: 'inbox' },
+      { was: 'Managers answer the same questions all day', t: 'AI replies <b>in a second</b>, people handle the rest', v: 'chat' },
+      { was: 'A client writes at night and buys elsewhere by morning', t: 'Replies <b>24/7</b> — nights and weekends too', v: 'day' },
+      { was: 'Reports are built by hand in Excel', t: 'The weekly report <b>arrives by itself</b>', v: 'rep' },
+      { was: 'Past clients forget about you', t: 'Smart reminders <b>bring them back</b>', v: 'ret' },
+      { was: 'Stock on the site and in the warehouse don’t match', t: 'Stock and orders <b>sync on their own</b>', v: 'stk' }
+    ],
+    uk: [
+      { was: 'Заявки губляться між Instagram, Telegram і дзвінками', t: 'Кожна заявка — <b>в одному місці</b>', v: 'inbox' },
+      { was: 'Менеджер цілий день відповідає на ті самі питання', t: 'AI відповідає <b>за секунду</b>, люди — на складне', v: 'chat' },
+      { was: 'Клієнт пише вночі, а зранку купує в конкурента', t: 'Відповіді <b>24/7</b> — і вночі, і у вихідні', v: 'day' },
+      { was: 'Звіти збирають вручну в Excel', t: 'Тижневий звіт <b>приходить сам</b>', v: 'rep' },
+      { was: 'Старі клієнти про вас забувають', t: 'Розумні нагадування <b>повертають клієнтів</b>', v: 'ret' },
+      { was: 'Залишки на сайті й на складі не збігаються', t: 'Склад і замовлення <b>синхронізуються самі</b>', v: 'stk' }
+    ]
+  };
+  const D = {
+    en: {
+      inbox: [['IG', 'Olena · washing machine'], ['TG', 'Max · fridge delivery?'], ['☎', 'Callback · 2 min ago'], ['WEB', 'Order #1048 · kettle'], ['IG', 'Iryna · price for TV 55"']],
+      inboxT: 'All leads', now: 'now',
+      chat: [['Do you deliver to Lutsk?', 'Yes, tomorrow. Free from $250 🚚'], ['Is the 7 kg washer in stock?', '3 models in stock, from $329'], ['Can I pay on delivery?', 'Sure — cash or card on delivery']],
+      sec: 's', day: ['replied today', 'at night'], ax: ['00:00', '08:00', '12:00', '20:00', '24:00'], night: 'night',
+      rep: ['Weekly report', 'Mon 09:00', 'Revenue', 'Leads', 'Top: washing machines'],
+      ret: [['Oksana', '94 days since last order'], ['Petro', '61 days since last order'], ['Natalia', '120 days since last order']], st: ['waiting', 'reminder sent', 'came back'],
+      stk: ['Warehouse', 'Website', 'pcs', 'Order', 'synced in', 'Delivery'],
+    },
+    uk: {
+      inbox: [['IG', 'Олена · пральна машина'], ['TG', 'Максим · доставка холодильника?'], ['☎', 'Передзвонити · 2 хв тому'], ['WEB', 'Замовлення #1048 · чайник'], ['IG', 'Ірина · ціна на ТВ 55"']],
+      inboxT: 'Усі заявки', now: 'щойно',
+      chat: [['Доставляєте в Луцьк?', 'Так, завтра. Безкоштовно від 10 000 ₴ 🚚'], ['Є пральна машина на 7 кг?', 'Є 3 моделі, від 13 499 ₴'], ['Можна оплатити при отриманні?', 'Так — готівкою чи карткою кур’єру']],
+      sec: 'с', day: ['відповідей сьогодні', 'вночі'], ax: ['00:00', '08:00', '12:00', '20:00', '24:00'], night: 'ніч',
+      rep: ['Тижневий звіт', 'Пн 09:00', 'Виручка', 'Заявки', 'Топ: пральні машини'],
+      ret: [['Оксана', '94 дні від останньої покупки'], ['Петро', '61 день від останньої покупки'], ['Наталія', '120 днів від останньої покупки']], st: ['очікує', 'нагадування надіслано', 'повернулась'],
+      stk: ['Склад', 'Сайт', 'шт', 'Замовлення', 'синхронізовано за', 'Поставка'],
+    }
+  };
+  let gen = 0;
+  const live = new Map(); // card -> running?
+  const alive = (g, el) => g === gen && live.get(el);
+
+  const scenes = {
+    async inbox(v, g, card) {
+      const d = D[lang], S = ['IG', 'TG', '☎', 'WEB'];
+      v.innerHTML = `<div class="v-inbox"><div class="src">${S.map(s => `<span class="bv-chip" data-s="${s}"><i>${s}</i>${s === 'IG' ? 'Instagram' : s === 'TG' ? 'Telegram' : s === '☎' ? (lang === 'uk' ? 'Дзвінок' : 'Call') : (lang === 'uk' ? 'Сайт' : 'Website')}</span>`).join('')}</div><div class="box2"><div class="bv-tag"><span>${d.inboxT}</span><b id="n">0</b></div><div class="ls"></div></div></div>`;
+      const ls = $('.ls', v), n = $('#n', v); let k = 0, c = 0;
+      while (alive(g, card)) {
+        const [s, txt] = d.inbox[k++ % d.inbox.length], chip = $(`[data-s="${s}"]`, v);
+        chip.classList.add('hit');
+        const vr = v.getBoundingClientRect(), a = chip.getBoundingClientRect(), b = ls.getBoundingClientRect();
+        const dot = document.createElement('span'); dot.className = 'fly'; dot.style.left = dot.style.top = '0'; v.appendChild(dot);
+        const x0 = a.right - vr.left, y0 = a.top + a.height / 2 - vr.top, x1 = b.left - vr.left + 20, y1 = b.top - vr.top + 18;
+        dot.animate([{ transform: `translate(${x0}px,${y0}px)` }, { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 20}px)`, offset: .5 }, { transform: `translate(${x1}px,${y1}px)` }], { duration: 700, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
+        await sleep(700); dot.remove(); chip.classList.remove('hit');
+        const r = document.createElement('div'); r.className = 'row'; r.innerHTML = `<i>${s}</i><span></span><small>${d.now}</small>`; r.children[1].textContent = txt;
+        ls.prepend(r); while (ls.children.length > 3) ls.lastChild.remove();
+        n.textContent = ++c;
+        await sleep(1100);
+      }
+    },
+    async chat(v, g, card) {
+      const d = D[lang]; v.innerHTML = '<div class="v-chat"></div>'; const w = v.firstChild; let k = 0;
+      const add = (cls, html) => { const b = document.createElement('div'); b.className = 'b ' + cls; b.innerHTML = html; w.appendChild(b); while (w.children.length > 4) w.firstChild.remove(); return b; };
+      while (alive(g, card)) {
+        const [q, a] = d.chat[k++ % d.chat.length];
+        add('c', '').textContent = q; await sleep(700);
+        const ty = add('a ty', '<i></i><i></i><i></i>'); await sleep(800); ty.remove();
+        const t = (0.6 + Math.random() * .6).toFixed(1);
+        const b = add('a', ''); b.textContent = a; b.insertAdjacentHTML('beforeend', `<small>AI · ${t} ${d.sec}</small>`);
+        await sleep(1900);
+      }
+    },
+    async day(v, g, card) {
+      const d = D[lang];
+      const dots = Array.from({ length: 16 }, () => Math.random() * 98 + 1).sort((a, b) => a - b);
+      v.innerHTML = `<div class="v-day"><div class="hd"><span class="bv-tag">${d.day[0]}</span><b><span class="c1">0</span> · <em class="c2">0</em> <small class="bv-tag">${d.day[1]}</small></b></div><div class="tl"><span class="mn" style="left:10px">☾ ${d.night}</span><span class="mn" style="right:10px">☾ ${d.night}</span>${dots.map(p => `<i class="d" style="left:${p}%;top:${30 + Math.random() * 45}%"></i>`).join('')}<span class="ph"></span></div><div class="ax">${d.ax.map(x => `<span>${x}</span>`).join('')}</div></div>`;
+      const ph = $('.ph', v), ds = $$('.d', v), c1 = $('.c1', v), c2 = $('.c2', v);
+      while (alive(g, card)) {
+        ds.forEach(x => x.classList.remove('ok')); c1.textContent = c2.textContent = 0;
+        let n1 = 0, n2 = 0; const t0 = performance.now(), dur = 6000;
+        await new Promise(res => { (function f(now) {
+          if (!alive(g, card)) return res();
+          const p = Math.min(1, (now - t0) / dur) * 100; ph.style.left = p + '%';
+          ds.forEach((x, i) => { if (!x.classList.contains('ok') && dots[i] <= p) { x.classList.add('ok'); n1++; if (dots[i] < 33.3 || dots[i] > 83.3) n2++; c1.textContent = n1; c2.textContent = n2; } });
+          p < 100 ? requestAnimationFrame(f) : res();
+        })(t0); });
+        await sleep(1500);
+      }
+    },
+    async rep(v, g, card) {
+      const d = D[lang];
+      v.innerHTML = `<div class="v-rep"><div class="nt"><span class="ic">%</span><b>${d.rep[0]}<small>${d.rep[1]}</small></b><span class="tx"></span></div><div class="ch">${'<i></i>'.repeat(9)}</div></div>`;
+      const bars = $$('.ch i', v), nt = $('.nt', v), tx = $('.tx', v);
+      while (alive(g, card)) {
+        nt.classList.remove('in'); bars.forEach(b => { b.style.setProperty('--h', '4%'); b.classList.remove('hi'); });
+        await sleep(600);
+        let h = 25 + Math.random() * 15;
+        bars.forEach((b, i) => setTimeout(() => { h = Math.min(96, h + Math.random() * 14 - 3); b.style.setProperty('--h', h + '%'); if (i === bars.length - 1) b.classList.add('hi'); }, i * 110));
+        await sleep(1500);
+        const rv = 12 + Math.round(Math.random() * 14), ld = 110 + Math.round(Math.random() * 60);
+        tx.innerHTML = `${d.rep[2]} <em>+${rv}%</em> · ${d.rep[3]} <em>${ld}</em> · ${d.rep[4]}`;
+        nt.classList.add('in');
+        await sleep(3200);
+      }
+    },
+    async ret(v, g, card) {
+      const d = D[lang];
+      v.innerHTML = `<div class="v-ret">${d.ret.map(([n, s]) => `<div class="r"><span class="av">${n[0]}</span><div><span>${n}</span><small>${s}</small></div><span class="st">${d.st[0]}</span></div>`).join('')}</div>`;
+      const st = $$('.st', v);
+      while (alive(g, card)) {
+        st.forEach(s => { s.className = 'st'; s.textContent = d.st[0]; });
+        await sleep(700);
+        for (const s of st) {
+          if (!alive(g, card)) return;
+          s.className = 'st snd'; s.textContent = d.st[1]; await sleep(900);
+          s.className = 'st ok'; s.textContent = d.st[2] + ' · ' + (lang === 'uk' ? (2 + Math.round(Math.random() * 9)) * 1000 + ' ₴' : '$' + (60 + Math.round(Math.random() * 240))); await sleep(500);
+        }
+        await sleep(2200);
+      }
+    },
+    async stk(v, g, card) {
+      const d = D[lang]; let q = 12, ord = 1048;
+      v.innerHTML = `<div class="v-stk"><svg></svg><div class="pn a"><small>${d.stk[0]}</small><b>${q}</b><small>${d.stk[2]}</small></div><div class="pn b"><small>${d.stk[1]}</small><b>${q}</b><small>${d.stk[2]}</small></div><span class="ev"></span><span class="sy">—</span></div>`;
+      const svg = $('svg', v), A = $('.pn.a', v), B = $('.pn.b', v), ev = $('.ev', v), sy = $('.sy', v);
+      const path = () => { const r = v.getBoundingClientRect(), a = A.getBoundingClientRect(), b = B.getBoundingClientRect();
+        const x0 = a.right - r.left, x1 = b.left - r.left, y = a.top + a.height / 2 - r.top, m = (x0 + x1) / 2;
+        return `M${x0},${y} C${m},${y - 40} ${m},${y + 40} ${x1},${y}`; };
+      while (alive(g, card)) {
+        const restock = q <= 3;
+        ev.textContent = restock ? `${d.stk[5]} +10` : `${d.stk[3]} #${ord++} · −1`;
+        ev.classList.add('in'); A.classList.add('hit'); await sleep(500);
+        q = restock ? q + 10 : q - 1; $('b', A).textContent = q; A.classList.remove('hit');
+        svg.innerHTML = `<path d="${path()}"/><path class="pk" d="${path()}"/>`;
+        const pk = svg.lastChild, L = pk.getTotalLength(); pk.style.strokeDasharray = `40 ${L + 40}`;
+        await pk.animate([{ strokeDashoffset: 40 }, { strokeDashoffset: -L }], { duration: 600, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }).finished.catch(() => {});
+        $('b', B).textContent = q; B.classList.add('hit');
+        sy.innerHTML = `${d.stk[4]} <em>0.${2 + Math.round(Math.random() * 5)} ${d.sec || 's'}</em>`;
+        await sleep(500); B.classList.remove('hit'); ev.classList.remove('in');
+        await sleep(1400);
+      }
+    }
+  };
+  D.en.sec = 's'; D.uk.sec = 'с';
+
+  function render() {
+    gen++; live.clear();
+    root.innerHTML = C[lang].map((c, i) => `<article class="bx" data-r data-v="${c.v}"><div class="bx-v"><span class="bx-k">0${i + 1}</span></div><div class="bx-t"><span class="bx-was"></span><h4>${c.t}</h4></div></article>`).join('');
+    $$('.bx', root).forEach((card, i) => { $('.bx-was', card).textContent = C[lang][i].was; card.classList.add('in'); io.observe(card); });
+  }
+  const start = card => {
+    if (live.get(card)) return; live.set(card, true);
+    const v = $('.bx-v', card), k = $('.bx-k', v);
+    $$(':scope > :not(.bx-k)', v).forEach(n => n.remove());
+    const holder = document.createElement('div'); holder.style.cssText = 'position:absolute;inset:0'; v.appendChild(holder);
+    scenes[card.dataset.v](holder, gen, card).catch(() => {});
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) start(e.target); else live.set(e.target, false);
+  }), { threshold: .2 });
+  addEventListener('langchange', render);
+  render();
+  if (reduce) $$('.bx', root).forEach(start);
+})();
+
+/* ---------- live demo: one lead, zero manual work ---------- */
+(() => {
+  const box = $('#dm'); if (!box) return;
+  const msgs = $('#dmm'), steps = $('#dms'), out = $('#dmo'), sum = $('#dmsum'), tm = $('#dmt');
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const S = {
+    en: {
+      steps: ['Client writes at 23:47', 'AI replies in 2 seconds', 'Lead saved to the base', 'Manager gets a task'],
+      c1: 'Good evening! Do you have a 7 kg washing machine? Do you deliver to Lutsk?',
+      a1: 'Good evening! Yes — 3 models in stock, from $329. Delivery to Lutsk tomorrow, free over $250. Shall I pick one for your budget?',
+      c2: 'Yes please, up to $380. My number is 067 123 45 67',
+      a2: 'Thank you! A manager will call you at 9:00 with the best options. Have a nice evening!',
+      ai: 'AI assistant', mgr: 'Telegram · Manager', newl: 'New lead · Instagram',
+      dl: [['Client', '067 123 45 67'], ['Request', '7 kg washing machine, up to $380'], ['City', 'Lutsk, delivery tomorrow'], ['Task', 'Call back at 09:00']],
+      tbl: 'Client base', th: ['Time', 'Source', 'Request', 'Budget', 'Status'], tr: ['23:48', 'Instagram', '7 kg washing machine', '$380', 'New'],
+      sum: '<b>8 seconds</b> from message to task · manual actions: <em>0</em>'
+    },
+    uk: {
+      steps: ['Клієнт пише о 23:47', 'AI відповідає за 2 секунди', 'Заявка — в базі', 'Менеджер отримує задачу'],
+      c1: 'Добрий вечір! Є пральна машина на 7 кг? Доставляєте в Луцьк?',
+      a1: 'Добрий вечір! Так — 3 моделі в наявності, від 13 499 ₴. Доставка в Луцьк завтра, безкоштовно від 10 000 ₴. Підібрати під ваш бюджет?',
+      c2: 'Так, до 15 тисяч. Мій номер 067 123 45 67',
+      a2: 'Дякую! Менеджер зателефонує о 9:00 з найкращими варіантами. Гарного вечора!',
+      ai: 'AI-асистент', mgr: 'Telegram · Менеджер', newl: 'Нова заявка · Instagram',
+      dl: [['Клієнт', '067 123 45 67'], ['Запит', 'Пральна машина 7 кг, до 15 000 ₴'], ['Місто', 'Луцьк, доставка завтра'], ['Задача', 'Передзвонити о 09:00']],
+      tbl: 'База клієнтів', th: ['Час', 'Джерело', 'Запит', 'Бюджет', 'Статус'], tr: ['23:48', 'Instagram', 'Пральна 7 кг', '15 000 ₴', 'Нова'],
+      sum: '<b>8 секунд</b> від повідомлення до задачі · ручних дій: <em>0</em>'
+    }
+  };
+  let gen = 0, running = false, inView = false;
+  const ok = g => g === gen;
+  function step(i, f) { $$('li', steps).forEach((li, n) => { li.classList.toggle('done', n < i); li.classList.toggle('on', n === i); li.style.setProperty('--f', n < i ? '100%' : n === i ? f + '%' : '0%'); }); }
+  async function fill(i, ms, g) { const t0 = performance.now(); while (ok(g)) { const k = Math.min(1, (performance.now() - t0) / ms); step(i, k * 100); if (k >= 1) break; await sleep(30); } }
+  function bubble(cls, text, lbl) { const b = document.createElement('div'); b.className = 'b ' + cls; if (lbl) b.innerHTML = `<small>${lbl}</small>`; b.appendChild(document.createTextNode(text)); msgs.appendChild(b); while (msgs.children.length > 5) msgs.firstChild.remove(); return b; }
+  function reset() {
+    const s = S[lang]; msgs.innerHTML = ''; out.innerHTML = ''; sum.innerHTML = '&nbsp;'; tm.textContent = '23:47';
+    steps.innerHTML = s.steps.map((t, i) => `<li><b>0${i + 1}</b>${t}</li>`).join(''); step(-1, 0);
+  }
+  async function play() {
+    const g = ++gen, s = S[lang]; running = true; reset();
+    await sleep(500); if (!ok(g)) return;
+    bubble('c', s.c1); fill(0, 900, g); await sleep(1000); if (!ok(g)) return;
+    const ty = bubble('a ty', ''); ty.innerHTML = '<i></i><i></i><i></i>';
+    await fill(1, 1400, g); ty.remove(); if (!ok(g)) return;
+    bubble('a', s.a1, `${s.ai} · <time>2 ${lang === 'uk' ? 'с' : 's'}</time>`); await sleep(1600); if (!ok(g)) return;
+    bubble('c', s.c2); tm.textContent = '23:48'; await sleep(900); if (!ok(g)) return;
+    const ty2 = bubble('a ty', ''); ty2.innerHTML = '<i></i><i></i><i></i>'; await sleep(900); ty2.remove(); if (!ok(g)) return;
+    bubble('a', s.a2, `${s.ai} · <time>1 ${lang === 'uk' ? 'с' : 's'}</time>`);
+    await fill(2, 900, g); if (!ok(g)) return;
+    out.insertAdjacentHTML('beforeend', `<div class="dm-card"><div class="hd"><i>DB</i>${s.tbl}<time>23:48</time></div><div class="dm-tb">${s.th.map(x => `<span class="h">${x}</span>`).join('')}<span>23:31</span><span>Telegram</span><span>${lang === 'uk' ? 'Холодильник' : 'Fridge'}</span><span>${lang === 'uk' ? '22 000 ₴' : '$560'}</span><span>${lang === 'uk' ? 'В роботі' : 'In progress'}</span>${s.tr.map(x => `<span class="n">${x}</span>`).join('')}</div></div>`);
+    await fill(3, 1000, g); if (!ok(g)) return;
+    out.insertAdjacentHTML('afterbegin', `<div class="dm-card"><div class="hd"><i>TG</i>${s.mgr} · ${s.newl}<time>23:48</time></div><dl>${s.dl.map(([a, b], i) => `<dt>${a}</dt><dd${i === 3 ? ' class="tsk"' : ''}>${b}</dd>`).join('')}</dl></div>`);
+    step(4, 100); sum.innerHTML = s.sum; running = false;
+    await sleep(9000); if (ok(g) && inView) play();
+  }
+  $('#dmr').addEventListener('click', () => play());
+  addEventListener('langchange', () => { gen++; running = false; reset(); if (inView) play(); });
+  reset();
+  if (reduce) return;
+  new IntersectionObserver(es => es.forEach(e => {
+    inView = e.isIntersecting;
+    if (inView && !running) play(); else if (!inView) { gen++; running = false; }
+  }), { threshold: .35 }).observe(box);
 })();
 
 /* ---------- init ---------- */
