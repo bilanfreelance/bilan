@@ -95,6 +95,7 @@ const UK = {
   'c7.t': 'Креативна digital-студія', 'c7.p': 'GRAFFITON® — глибокий чорний, біла типографіка й один кислотно-жовтий акцент для студії з Токіо.',
   'c8.t': 'AI-камера нічного бачення', 'c8.p': 'NOX® — лендінг, що бачить у темряві як кіт: WebGL-hero, тепловізійний слайдер і бурштинові очі.',
   'c9.t': 'FPV-дрон', 'c9.p': 'VECTRA® — інженерія, що відчувається як кіно: точна типографіка, макрофото й пропелери, що обертаються.',
+  'c10.t': 'Гучна креативна студія', 'c10.p': 'NERVE® — левітуючі істоти, гігантська типографіка й одна гарячо-рожева заливка: сайт, повз який не прогорнеш.',
   'c2.t': 'Цифровий мікроскоп', 'c2.p': 'Подорож у мікросвіт на скролі для сторінки запуску продукту.',
   'c3.t': 'Лімітований дроп одягу', 'c3.p': 'AKUMORI® — одне худі, 666 речей: необруталістський магазин, що працює як ритуал.',
   'c4.t': 'Бренд догляду за авто', 'c4.p': 'Інтернет-магазин засобів для детейлінгу в темному технічному стилі.',
@@ -277,6 +278,7 @@ const CASES = [
   ['NOX', 'img:assets/cases/nox/cover-sm.webp', { en: 'AI camera landing · concept', uk: 'Лендінг AI-камери · концепт' }, 'case-nox.html', '#f59e33'],
   ['VECTRA', 'img:assets/cases/vectra/title-sm.webp', { en: 'FPV drone landing · concept', uk: 'Лендінг FPV-дрона · концепт' }, 'case-vectra.html', '#e5322d'],
   ['AKUMORI', 'img:assets/cases/akumori/cover-sm.webp', { en: 'Streetwear drop · concept', uk: 'Дроп стрітвіру · концепт' }, 'case-akumori.html', '#d62329'],
+  ['NERVE', 'img:assets/cases/nerve/hero-sm.webp', { en: 'Creative studio website · concept', uk: 'Сайт креативної студії · концепт' }, 'case-nerve.html', '#ff2e63'],
   ['NEXUM M1', 'a2', { en: 'Product landing · concept', uk: 'Лендінг продукту · концепт' }, '', '#7cb4ff'],
   ['RAVEN Lab', 'a4', { en: 'Car care store · concept', uk: 'Магазин догляду за авто · концепт' }, '', '#ff8a1f'],
   ['pochoinke.pl', 'a5', { en: 'WooCommerce store · client', uk: 'Магазин на WooCommerce · клієнт' }, '', '#34e08a']
