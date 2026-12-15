@@ -9,8 +9,8 @@ const store = {
 
 /* ---------- content ---------- */
 const ROT = {
-  en: ['Websites', 'Online stores', 'Landing pages', 'AI assistants'],
-  uk: ['Сайти', 'Магазини', 'Лендінги', 'AI-асистенти']
+  en: ['Business', 'Sales', 'Leads', 'Website'],
+  uk: ['Бізнес', 'Продажі', 'Заявки', 'Сайт']
 };
 
 const TECH = [
@@ -29,6 +29,25 @@ const TECH = [
 ];
 
 const UK = {
+  'au.l': 'Автоматизація бізнесу', 'au.h': 'Менше рутини. <span class="ser">Більше прибутку.</span>',
+  'au.t': 'Щодня ваша команда переписує заявки, відповідає на ті самі питання й вручну збирає звіти. <b>Я налаштую все так, щоб ця робота робилась сама</b> — швидше, без помилок і без нових працівників.',
+  'au.live': 'Як це працює · приклад', 'au.247': '24/7 · без вихідних',
+  'au.i1': 'Сайт', 'au.i4': 'Пошта й замовлення', 'au.core': 'Автопілот', 'au.core2': 'вашого бізнесу',
+  'au.o1': 'Єдина база клієнтів', 'au.o2': 'Сповіщення менеджеру', 'au.o3': 'Відповідь клієнту', 'au.o4': 'Звіт власнику',
+  'au.c1': 'заявок оброблено сьогодні', 'au.c2': 'ручних дій потрібно', 'au.c3': 'годин роботи зекономлено',
+  'au.ph': 'Знайомо<span class="ser">?</span>',
+  'au.p1': 'Заявки губляться між Instagram, Telegram і телефоном', 'au.s1': 'Кожна заявка потрапляє <b>в одне місце</b> й до менеджера за секунди',
+  'au.p2': 'Менеджер цілий день відповідає на ті самі питання', 'au.s2': 'AI <b>миттєво</b> відповідає на типові питання, а решту передає людині',
+  'au.p3': 'Клієнт пише ввечері, а зранку вже купує в конкурента', 'au.s3': 'Клієнти отримують відповідь <b>24/7</b> — вночі, у вихідні, у свята',
+  'au.p4': 'Звіти збирають вручну в Excel', 'au.s4': 'Звіт про продажі й заявки <b>сам приходить</b> вам на телефон щопонеділка',
+  'au.p5': 'Старі клієнти забувають про вас і не повертаються', 'au.s5': 'Автоматичні нагадування й пропозиції <b>повертають їх</b> за новою покупкою',
+  'au.p6': 'Залишки, замовлення й сайт не збігаються', 'au.s6': 'Склад, замовлення й рахунки <b>синхронізуються самі</b>',
+  'lc.l': 'Калькулятор рутини', 'lc.h': 'Скільки вам коштує <span class="ser">рутина?</span>',
+  'lc.q1': 'Людей на ручній роботі', 'lc.q2': 'Годин рутини на людину за день', 'lc.q3': 'Вартість години роботи',
+  'lc.r': 'Стільки ви платите за рутину щороку', 'lc.r1': 'Годин рутини на місяць', 'lc.r2': 'Вартість на місяць', 'lc.r3': 'Повернете, якщо автоматизувати половину',
+  'lc.go': 'Безкоштовний аудит',
+  'lc.n': 'Орієнтовний розрахунок на 22 робочі дні на місяць. На безкоштовному 30-хвилинному дзвінку покажу, які задачі у вашому бізнесі можуть виконуватись самі.',
+  'q7': 'Що саме можна автоматизувати в моєму бізнесі?', 'a7': 'Усе, що ваша команда повторює щодня: збір заявок з усіх каналів в одне місце, відповіді на типові питання, сповіщення про замовлення й оплати, рахунки, оновлення залишків, нагадування клієнтам і щотижневі звіти. Починаємо з безкоштовного 30-хвилинного розбору — покажу, що може працювати само і скільки часу це звільнить. Міняти програми, якими ви вже користуєтесь, не потрібно.',
   'es.l': 'Калькулятор проєкту', 'es.h': 'Оцініть проєкт <span class="ser">за 20 секунд.</span>',
   'es.q1': 'Що створюємо?', 'es.q2': 'Який обсяг?', 'es.q3': 'Мови', 'es.q4': 'Додатково', 'es.q5': 'Термін',
   'es.r': 'Орієнтовна вартість', 'es.tm': 'Термін', 'es.mo': 'Щомісяця', 'es.send': 'Надіслати цю оцінку',
@@ -40,12 +59,12 @@ const UK = {
   'ck.fcp': 'Перше відображення', 'ck.lcp': 'Основний контент', 'ck.tbt': 'Час блокування', 'ck.cls': 'Зсув макета',
   'ck.cta': '<b>Хочете повну картину?</b> Зроблю безкоштовний аудит вашого сайту — дизайн, швидкість, SEO й конверсія — протягом 24 годин.', 'ck.aud': 'Отримати аудит',
   'hero.loc': 'Волинь, Україна', 'hs.l': 'Вибрані кейси', 'pk.note': 'Стартові ціни. Точну оцінку ви отримаєте протягом 24 годин після короткого брифу. Потрібно швидше? Запитайте про експрес-запуск.', 'fm.urg': 'терміново',
-  'hero.l2': '<span class="ser">що</span> продають<span class="acc">.</span>',
+  'hero.l2': '<span class="ser">на</span> автопілоті<span class="acc">.</span>',
   'cta.start': 'Почати проєкт', 'cta.work': 'Дивитись роботи',
   'ab.t1': 'Дизайнер', 'ab.t2': 'Розробник',
   'ab.h': 'Привіт, я <span class="face"><img src="assets/valentyn-sm.webp" alt="" width="456" height="540" loading="lazy"></span> Валентин. <span class="ser">Дизайню, кодую й запускаю</span> сайти, що продають.',
   'ab.p1': 'Я фриланс вебдизайнер і розробник. Працюю <b>від початку до кінця</b> — від першого ескізу у Figma до швидкого сайту з анімацією, який ваша команда редагує без мене.',
-  'ab.p2': 'Більшість проєктів — на <b>WordPress, WooCommerce і Shopify</b>, з анімацією та AI-асистентами. Клієнти з <b>України, Польщі та США.</b>',
+  'ab.p2': 'Більшість проєктів — на <b>WordPress, WooCommerce і Shopify</b>, з анімацією, AI-асистентами й автоматизацією бізнесу. Клієнти з <b>України, Польщі та США.</b>',
   'f4': 'бал PageSpeed, на який орієнтуюсь',
   'pi1.t': 'Дизайн, що вирізняється', 'pi1.p': 'Жодних шаблонів. Кожен сайт має свій образ.',
   'pi2.t': 'Код, що швидко вантажиться', 'pi2.p': 'Легкі сторінки, оптимізовані фото й шрифти.',
@@ -55,18 +74,18 @@ const UK = {
   'ct.l': 'Контакти · (10)', 'ct.24': '&lt; 24 год', 'ct.24s': 'Середній час відповіді. Перший крок — короткий дзвінок.',
   'fm.l': 'Заповніть пропуски — 30 секунд',
   'fm.s1': 'Привіт, Валентине, мене звати', 'fm.s2': 'Мені потрібен', 'fm.s3': 'з бюджетом', 'fm.s4': 'Мій контакт:',
-  'fm.o1': 'лендінг', 'fm.o2': 'інтернет-магазин', 'fm.o3': 'флагманський сайт', 'fm.o4': 'AI-асистент',
+  'fm.o1': 'лендінг', 'fm.o2': 'інтернет-магазин', 'fm.o3': 'флагманський сайт', 'fm.o4': 'AI-асистент', 'fm.o5': 'автоматизація бізнесу',
   'fm.pn': 'ваше ім\'я', 'fm.pc': '@telegram або email', 'fm.pm': 'Кілька слів про проєкт (необов\'язково)',
-  'nav.work': 'Роботи', 'nav.services': 'Послуги', 'nav.ai': 'AI', 'nav.stack': 'Стек', 'nav.process': 'Процес', 'nav.about': 'Про мене',
+  'nav.work': 'Роботи', 'nav.services': 'Послуги', 'nav.ai': 'AI', 'nav.stack': 'Стек', 'nav.auto': 'Автоматизація', 'nav.process': 'Процес', 'nav.about': 'Про мене',
   'cta.talk': 'Обговорити',
   'hero.m2': 'Вебдизайн<br>Розробка<br>AI-асистенти',
   'hero.m3': 'Фриланс-студія<br>Україна → Світ',
   'hero.avail': 'Приймаю проєкти', 'hero.world': 'Worldwide',
   'hero.h2': 'що <span class="acc">продають.</span>',
-  'hero.lead': 'Фриланс вебдизайнер і розробник з України. Створюю <b>сміливі сайти, інтернет-магазини та AI-асистентів</b> для брендів в Україні, Європі та США — швидкі, чисті й зроблені, щоб приводити клієнтів.',
+  'hero.lead': 'Створюю <b>сайти, інтернет-магазини та автоматизацію</b> для бізнесу — щоб клієнти приходили самі, а рутина більше не з\'їдала день вашої команди.',
   'hc.tag': 'Останній кейс', 'hc.s': 'Лендінг продукту · концепт',
   'hero.local': 'Місцевий час', 'hero.reply': 'Відповідаю', 'hero.reply2': 'протягом 24 год', 'hero.what': 'Що я роблю',
-  'brief.t': 'Перетворюю <b>ідею, продукт чи бізнес, що росте,</b> на сайт, який <b>виглядає преміально, швидко завантажується</b> і приводить клієнтів — з <em>AI-асистентом, що відповідає їм 24/7.</em>',
+  'brief.t': 'Перетворюю <b>бізнес, що росте,</b> на систему, яка <b>виглядає преміально, приводить клієнтів</b> і працює сама — сайт, що продає, і <em>автоматизація, що знімає рутину з вашої команди.</em>',
   'brief.s1': 'Підхід',
   'work.l': 'Вибрані роботи', 'work.h': 'Кейси, що <span class="ser">виглядають сміливо</span> і працюють.',
   't.concept': 'Концепт', 't.client': 'Клієнт',
@@ -112,7 +131,7 @@ const UK = {
   'q5': 'Чи працюєте з клієнтами з-за кордону?', 'a5': 'Так — клієнти з України, Польщі та США. Спілкуємося українською чи англійською, міжнародна оплата не проблема.',
   'ct.h': 'Створімо <span class="ser">щось сміливе.</span>',
   'fm.n': 'Ім\'я', 'fm.c': 'Telegram або email', 'fm.t': 'Проєкт', 'fm.t2': 'Інтернет-магазин', 'fm.t4': 'AI-асистент', 'fm.m': 'Про проєкт', 'fm.s': 'Надіслати запит',
-  'ft.m': 'Вебдизайн · Розробка · AI-асистенти', 'ft.top': 'Нагору ↑',
+  'ft.m': 'Вебдизайн · Розробка · Автоматизація бізнесу', 'ft.top': 'Нагору ↑',
   'ft.h': 'Є ідея? <span class="ser">Зробімо її гучною.</span>', 'ft.brief': 'або заповніть бриф за 30 секунд', 'ft.loc': 'Базуюсь на Волині, Україна. Працюю з клієнтами з України, Польщі, США — і звідусіль.', 'ft.nav': 'Меню', 'ft.ct': 'Контакти', 'ft.so': 'Соцмережі'
 };
 
@@ -160,8 +179,8 @@ function applyLang(l) {
   ph.forEach((n, i) => { n.placeholder = l === 'uk' ? (UK[n.dataset.ph] || PH_EN[i]) : PH_EN[i]; });
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   $('.hl').setAttribute('aria-label', l === 'uk'
-    ? 'Сайти, інтернет-магазини, лендінги та AI-асистенти, що продають.'
-    : 'Websites, online stores, landing pages and AI assistants — built to sell.');
+    ? 'Ваш бізнес, продажі, заявки й сайт — на автопілоті.'
+    : 'Your business, sales, leads and website on autopilot.');
   renderTech();
   resetRot();
   resetChat();
@@ -686,6 +705,119 @@ function fitHero() {
 let fitT;
 addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitHero, 120); }, { passive: true });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
+
+/* ---------- automation flow ---------- */
+(() => {
+  const box = $('#auf'), map = $('#aum'), svg = $('#aus'), core = $('#auc'), log = $('#aul');
+  if (!box) return;
+  const N = {}; $$('.au-n', map).forEach(n => { N[n.dataset.n] = n; });
+  const INS = ['site', 'ig', 'tg', 'mail'], OUTS = ['crm', 'mgr', 'cli', 'own'];
+  const EV = {
+    en: [
+      ['ig', ['crm', 'mgr'], 'New lead from Instagram → saved and sent to a manager'],
+      ['tg', ['cli'], 'Price question at 23:40 → answered in 2 seconds'],
+      ['site', ['cli', 'crm'], 'Delivery question on the website → AI replied instantly'],
+      ['mail', ['crm', 'own'], 'New order → invoice created, stock updated'],
+      ['site', ['mgr', 'crm'], 'Callback request → manager has it in 3 seconds'],
+      ['tg', ['cli', 'crm'], 'Client asked about an order → status sent automatically'],
+      ['mail', ['own'], 'Monday 09:00 → weekly sales report sent to the owner'],
+      ['ig', ['cli'], 'Comment “price?” → reply sent in direct messages']
+    ],
+    uk: [
+      ['ig', ['crm', 'mgr'], 'Нова заявка з Instagram → збережено й передано менеджеру'],
+      ['tg', ['cli'], 'Питання про ціну о 23:40 → відповідь за 2 секунди'],
+      ['site', ['cli', 'crm'], 'Питання про доставку на сайті → AI відповів миттєво'],
+      ['mail', ['crm', 'own'], 'Нове замовлення → рахунок створено, залишки оновлено'],
+      ['site', ['mgr', 'crm'], 'Запит на дзвінок → менеджер отримав за 3 секунди'],
+      ['tg', ['cli', 'crm'], 'Клієнт спитав про замовлення → статус надіслано автоматично'],
+      ['mail', ['own'], 'Понеділок 09:00 → звіт про продажі надіслано власнику'],
+      ['ig', ['cli'], 'Коментар «ціна?» → відповідь надіслано в директ']
+    ]
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  let P = {}, ei = 0, run = false, timer = 0, cnt = 128, hrs = 6.4;
+  const c1 = $('#auc1'), c3 = $('#auc3');
+
+  function pt(el, side) {
+    const m = map.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const x = side === 'l' ? r.left : side === 'r' ? r.right : r.left + r.width / 2;
+    const y = side === 't' ? r.top : side === 'b' ? r.bottom : r.top + r.height / 2;
+    return [x - m.left, y - m.top];
+  }
+  function curve(a, b, vert) {
+    if (vert) { const my = (a[1] + b[1]) / 2; return `M${a[0]},${a[1]} C${a[0]},${my} ${b[0]},${my} ${b[0]},${b[1]}`; }
+    const mx = (a[0] + b[0]) / 2; return `M${a[0]},${a[1]} C${mx},${a[1]} ${mx},${b[1]} ${b[0]},${b[1]}`;
+  }
+  function draw() {
+    const m = map.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${m.width} ${m.height}`);
+    svg.innerHTML = ''; P = {};
+    const vert = core.getBoundingClientRect().top > N.site.getBoundingClientRect().bottom;
+    INS.forEach(k => { P[k] = mk(curve(pt(N[k], vert ? 'b' : 'r'), pt(core, vert ? 't' : 'l'), vert)); });
+    OUTS.forEach(k => { P[k] = mk(curve(pt(core, vert ? 'b' : 'r'), pt(N[k], vert ? 't' : 'l'), vert)); });
+  }
+  function mk(d) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); svg.appendChild(p); return p; }
+
+  function packet(base, dur) {
+    return new Promise(res => {
+      const L = base.getTotalLength(), seg = Math.min(70, L * .35);
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', base.getAttribute('d')); p.setAttribute('class', 'pk');
+      p.style.strokeDasharray = `${seg} ${L + seg}`;
+      svg.appendChild(p);
+      const t0 = performance.now();
+      (function f(now) {
+        const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        p.style.strokeDashoffset = String(seg - e * (L + seg));
+        if (k < 1) requestAnimationFrame(f); else { p.remove(); res(); }
+      })(t0);
+    });
+  }
+  const flash = el => { el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 1100); };
+  function addLog(txt) {
+    const d = new Date(), t = d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const li = document.createElement('li'); li.innerHTML = `<time>${t}</time><span></span>`; li.lastChild.textContent = txt;
+    log.prepend(li); while (log.children.length > 3) log.lastChild.remove();
+  }
+  async function step() {
+    if (!run) return;
+    const [src, outs, txt] = EV[lang][ei++ % EV[lang].length];
+    flash(N[src]);
+    await packet(P[src], 900);
+    core.classList.remove('beat'); void core.offsetWidth; core.classList.add('beat');
+    await Promise.all(outs.map((o, i) => new Promise(r => setTimeout(r, i * 140)).then(() => packet(P[o], 850)).then(() => flash(N[o]))));
+    addLog(txt);
+    cnt += 1; hrs += .1; c1.textContent = cnt; c3.textContent = hrs.toFixed(1);
+    if (run) timer = setTimeout(step, 700);
+  }
+  function seed() { log.innerHTML = ''; for (let i = 2; i >= 0; i--) addLog(EV[lang][(ei + 5 + i) % EV[lang].length][2]); }
+  draw(); seed();
+  addEventListener('resize', () => requestAnimationFrame(draw), { passive: true });
+  addEventListener('langchange', () => requestAnimationFrame(() => { draw(); seed(); }));
+  if (document.fonts) document.fonts.ready.then(draw);
+  if (reduce) return;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !run) { run = true; draw(); step(); }
+    else if (!e.isIntersecting) { run = false; clearTimeout(timer); }
+  }), { threshold: .25 }).observe(box);
+})();
+
+/* ---------- routine calculator ---------- */
+(() => {
+  const a = $('#lc1'), b = $('#lc2'), c = $('#lc3');
+  if (!a) return;
+  const money = v => '$' + Math.round(v).toLocaleString(lang === 'uk' ? 'uk-UA' : 'en-US').replace(/ /g, ' ');
+  function calc() {
+    [a, b, c].forEach(r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'));
+    const h = a.value * b.value * 22, m = h * c.value, y = m * 12, u = lang === 'uk' ? ' год' : ' h', yr = lang === 'uk' ? ' / рік' : ' / yr';
+    $('#lco1').textContent = a.value; $('#lco2').textContent = b.value; $('#lco3').textContent = '$' + c.value;
+    $('#lch').textContent = Math.round(h).toLocaleString('en-US').replace(/,/g, ' ') + u;
+    $('#lcm').textContent = money(m); $('#lcy').textContent = money(y); $('#lcs').textContent = money(y / 2) + yr;
+  }
+  [a, b, c].forEach(r => r.addEventListener('input', calc));
+  addEventListener('langchange', calc); calc();
+  $('#lc-go').addEventListener('click', () => { const t = $('#t5'); if (t) t.checked = true; });
+})();
 
 /* ---------- init ---------- */
 applyLang(lang);
