@@ -137,3 +137,25 @@ html[data-theme=light] .st i{color:var(--acc-t)}
 
 html[data-theme=light]{--acc-t:var(--sacc-t,#2f6fe0)}
 html[data-theme=light].hov{--acc-t:var(--hov-t,var(--sacc-t,#2f6fe0))}
+
+/* ---------- header: no fade gradient behind it (every item already has its own pill) ---------- */
+html .hdr::before{display:none}
+
+/* ---------- language switch: a pill that slides, and stretches toward the option you hover ---------- */
+html .lang{position:relative;isolation:isolate}
+html .lang button{position:relative;z-index:1;width:40px;padding:8px 0;background:none!important;transition:color .35s}
+html .lang button[aria-pressed=false]:hover{color:var(--ink)}
+html .lang::before{content:"";position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:40px;border-radius:999px;background:var(--ink);transition:transform .6s cubic-bezier(.34,1.56,.64,1),width .45s cubic-bezier(.2,.7,.1,1)}
+html .lang:has(button:last-child[aria-pressed=true])::before{transform:translateX(40px)}
+html .lang:has(button:first-child[aria-pressed=true]):has(button:last-child:hover)::before{width:50px}
+html .lang:has(button:last-child[aria-pressed=true]):has(button:first-child:hover)::before{width:50px;transform:translateX(30px)}
+html .lang:active::before{transition-duration:.25s}
+
+/* ---------- theme button: glow + the icon spins in, rays turn ---------- */
+html .thm{overflow:hidden;isolation:isolate}
+html .thm::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--acc) 0,transparent 68%);opacity:0;transform:scale(.4);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.1,1)}
+html .thm:hover::after{opacity:.35;transform:scale(1.15)}
+html .thm svg{transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+html .thm:hover svg{transform:rotate(-30deg) scale(1.12)}
+html:not([data-theme=light]) .thm:hover .rays{transform:rotate(45deg) scale(1.12)}
+html .thm:active svg{transform:scale(.82);transition-duration:.2s}
