@@ -161,3 +161,14 @@ html .thm svg{transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
 html .thm:hover svg{transform:rotate(-30deg) scale(1.12)}
 html:not([data-theme=light]) .thm:hover .rays{transform:rotate(45deg) scale(1.12)}
 html .thm:active svg{transform:scale(.82);transition-duration:.2s}
+
+/* automation page: accent text */
+html[data-theme=light] .ah .crumbs a:hover,
+html[data-theme=light] .con-in .m.a small,
+html[data-theme=light] .con-r li.on em,
+html[data-theme=light] .svc .ic,
+html[data-theme=light] .in-p em,
+html[data-theme=light] .st4 .n,
+html[data-theme=light] .tl span:hover,
+html[data-theme=light] .pz li::before{color:var(--acc-t)}
+html[data-theme=light] .svc:hover .ic{color:#050505}

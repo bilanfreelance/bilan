@@ -30,3 +30,13 @@
 
 AddType font/woff2 .woff2
 AddType image/webp .webp
+
+# Staging copy (new.bilandesign.site) must not compete with the real site in search
+<IfModule mod_headers.c>
+  <If "%{HTTP_HOST} =~ /^new\./">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </If>
+</IfModule>
+
+# /uk/ → /uk/index.html
+DirectoryIndex index.html

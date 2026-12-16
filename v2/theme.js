@@ -40,6 +40,15 @@
   function isLight() { return de.dataset.theme === 'light'; }
   window.bdInk = ink;
   window.bdText = setText;
+  // language = separate URLs (/… ↔ /uk/…) so search engines index both; falls back to in-place swap when /uk/ isn't built
+  window.bdGoLang = function (l, fallback) {
+    var cur = de.lang === 'uk' ? 'uk' : 'en'; if (l === cur) return;
+    var f = location.pathname.split('/').pop(), idx = !f || f === 'index.html';
+    var url = (cur === 'en' ? 'uk/' : '../') + (idx ? '' : f) + location.hash;
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    fetch(url, { method: 'HEAD' }).then(function (r) { if (r.ok) location.href = url; else if (fallback) fallback(l); }, function () { if (fallback) fallback(l); });
+  };
+
 
   // case pages: their accent is `--case`; text uses get a readable tone
   var caseCol = null;
