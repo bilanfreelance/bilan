@@ -20,6 +20,7 @@
 - [NERVE](https://bilandesign.site/case-nerve.html): Concept website for a loud creative studio: floating creatures, giant type and a hot-pink flood. Design, 3D visuals and motion.
 - [MONOLIT](https://bilandesign.site/case-monolit.html): Concept website for a design & build studio: one continuous WebGL take — you walk through the site instead of scrolling past it.
 - [NEXUM M1](https://bilandesign.site/case-nexum.html): Concept website for a digital microscope: a scroll journey through ten orders of magnitude, WebGL particles and pinned chapters. UI/UX, front-end and motion.
+- [SIT.AZ](https://bilandesign.site/case-sitaz.html): Client website for SIT.AZ, a Baku AI automation company: six AI products told as one scroll story, dark glass UI and porcelain AI imagery. UI/UX, art direction and build.
 
 ## Blog
 - [How much does a website cost in 2027: landing page, online store, business site](https://bilandesign.site/blog-website-cost.html): Real prices for a landing page, business website and online store in 2027, what affects the cost and what you pay after launch. A freelancer's honest breakdown.

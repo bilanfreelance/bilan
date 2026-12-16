@@ -54,6 +54,9 @@ CASES = {  # file: (name, og, en type, uk type, en desc, uk desc)
  'case-nexum.html': ('NEXUM M1', 'nexum', 'Digital microscope landing page', 'Лендінг цифрового мікроскопа',
    'Concept website for a digital microscope: a scroll journey through ten orders of magnitude, WebGL particles and pinned chapters. UI/UX, front-end and motion.',
    'Концепт сайту цифрового мікроскопа: подорож на скролі крізь десять порядків величини, WebGL-частинки й закріплені розділи. UI/UX, фронтенд і моушн.'),
+ 'case-sitaz.html': ('SIT.AZ', 'sitaz', 'AI automation company website', 'Сайт компанії AI-автоматизації',
+   'Client website for SIT.AZ, a Baku AI automation company: six AI products told as one scroll story, dark glass UI and porcelain AI imagery. UI/UX, art direction and build.',
+   'Сайт для SIT.AZ — компанії AI-автоматизації з Баку: шість AI-продуктів як одна історія на скролі, темний скляний інтерфейс і порцелянові AI-візуали. UI/UX, арт-дирекшн і розробка.'),
 }
 
 PAGES = {

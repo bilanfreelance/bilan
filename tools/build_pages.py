@@ -32,6 +32,7 @@ CASES = {
  'nerve': ('NERVE', 'case-nerve.html', 'assets/cases/nerve/hero', '', 'Loud creative studio', 'Гучна креативна студія'),
  'monolit': ('MONOLIT', 'case-monolit.html', 'assets/cases/monolit/cover', '', 'Design & build studio', 'Студія design & build'),
  'nexum': ('NEXUM M1', 'case-nexum.html', 'assets/cases/nexum/cover', '', 'Digital microscope landing', 'Лендінг цифрового мікроскопа'),
+ 'sitaz': ('SIT.AZ', 'case-sitaz.html', 'assets/cases/sitaz/cover', '', 'AI automation company website', 'Сайт компанії AI-автоматизації'),
 }
 SERVICES = [('websites.html', 'Websites', 'Створення сайтів'), ('online-store.html', 'Online stores', 'Інтернет-магазини'),
             ('landing-page.html', 'Landing pages', 'Лендінги'), ('chatbots.html', 'Chatbots for business', 'Чат-боти для бізнесу'),

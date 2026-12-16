@@ -104,6 +104,7 @@ const UK = {
   'c9.t': 'FPV-дрон', 'c9.p': 'VECTRA® — інженерія, що відчувається як кіно: точна типографіка, макрофото й пропелери, що обертаються.',
   'c10.t': 'Гучна креативна студія', 'c10.p': 'NERVE® — левітуючі істоти, гігантська типографіка й одна гарячо-рожева заливка: сайт, повз який не прогорнеш.',
   'c11.t': 'Студія design &amp; build', 'c11.p': 'MONOLIT — один безперервний WebGL-дубль: крізь сайт проходиш, а не прогортаєш його.',
+  'c12.t': 'Компанія AI-автоматизації', 'c12.p': 'SIT.AZ — шість AI-продуктів, одна історія на скролі: корпоративний сайт для AI-компанії з Баку трьома мовами.',
   'c2.t': 'Цифровий мікроскоп', 'c2.p': 'NEXUM M1 — десять порядків величини за один скрол: від пристрою до атома.',
   'c3.t': 'Лімітований дроп одягу', 'c3.p': 'AKUMORI® — одне худі, 666 речей: необруталістський магазин, що працює як ритуал.',
   'c4.t': 'Бренд догляду за авто', 'c4.p': 'Інтернет-магазин засобів для детейлінгу в темному технічному стилі.',
@@ -292,6 +293,7 @@ const CASES = [
   ['NERVE', 'img:assets/cases/nerve/hero-sm.webp', { en: 'Creative studio website · concept', uk: 'Сайт креативної студії · концепт' }, 'case-nerve.html', '#ff2e63'],
   ['MONOLIT', 'img:assets/cases/monolit/cover-sm.webp', { en: 'Design & build studio · concept', uk: 'Студія design & build · концепт' }, 'case-monolit.html', '#ecebe6'],
   ['NEXUM M1', 'img:assets/cases/nexum/cover-sm.webp', { en: 'Digital microscope landing · concept', uk: 'Лендінг цифрового мікроскопа · концепт' }, 'case-nexum.html', '#ff6b35'],
+  ['SIT.AZ', 'img:assets/cases/sitaz/cover-sm.webp', { en: 'AI company website · client', uk: 'Сайт AI-компанії · клієнт' }, 'case-sitaz.html', '#4b9fff'],
   ['RAVEN Lab', 'a4', { en: 'Car care store · concept', uk: 'Магазин догляду за авто · концепт' }, '', '#ff8a1f'],
   ['pochoinke.pl', 'a5', { en: 'WooCommerce store · client', uk: 'Магазин на WooCommerce · клієнт' }, '', '#34e08a']
 ];
