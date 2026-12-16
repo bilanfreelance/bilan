@@ -71,7 +71,7 @@ html[data-theme=light] .box,html[data-theme=light] .bx,html[data-theme=light] .f
 
 /* case pages */
 html[data-theme=light] .fpw{background:#fff}
-html[data-theme=light] .ch .crumbs .pill{background:#fff}
+html[data-theme=light] .ch .crumbs .pill:not(.c){background:#fff}
 
 /* elements that sit on an ink-coloured fill: ink is dark now, so their text goes light */
 html[data-theme=light] .lang button[aria-pressed=true],
