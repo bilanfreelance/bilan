@@ -23,6 +23,8 @@ jobs:
       - uses: chetan/git-restore-mtime-action@v2
 
       - name: Build SEO tags + Ukrainian pages (/uk/), sitemap, robots
+        env:
+          SEO_NOINDEX: '1'   # staging copy must not be indexed; production deploy runs without it
         run: python3 tools/seo_i18n.py
 
       - name: Install lftp
