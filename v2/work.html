@@ -79,7 +79,7 @@ section{position:relative}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
 .sw.thermal{background:linear-gradient(180deg,#2a0a5e,#c2185b 40%,#ff4533 65%,#f59e33 82%,#ffe28a)}
 </style>
-<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 
@@ -347,6 +347,6 @@ $$('[data-r]').forEach(el => io.observe(el));
 document.addEventListener('pointermove', e => { const t = e.target.closest('.btn'); if (!t) return; const r = t.getBoundingClientRect(); t.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100) + '%'); t.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100) + '%'); }, { passive: true });
 }
 </script>
-<script src="theme.js?v=1" defer></script>
+<script src="theme.js?v=2" defer></script>
 </body>
 </html>

@@ -1085,7 +1085,7 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
     if (i !== cur) {
       cur = i;
       // instant swap: animating an inherited colour on :root recalcs every node each frame → scroll jank
-      root.classList.add('notr'); root.style.setProperty('--sacc', (window.bdInk || (c => c))(ZONES[i][1]));
+      root.classList.add('notr'); root.style.setProperty('--sacc', ZONES[i][1]); if (window.bdText) bdText('--sacc-t', ZONES[i][1]);
       requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('notr')));
     }
   }
@@ -1104,7 +1104,7 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
     const el = t && t.closest ? t.closest('[data-c]') : null;
     if (el === cur) return;
     cur = el;
-    if (el) { root.style.setProperty('--hov', (window.bdInk || (c => c))(el.dataset.c)); root.classList.add('hov'); }
+    if (el) { root.style.setProperty('--hov', el.dataset.c); if (window.bdText) bdText('--hov-t', el.dataset.c); root.classList.add('hov'); }
     else root.classList.remove('hov');
   };
   // While scrolling, cards slide under a still cursor; recolouring the whole site then causes jank.

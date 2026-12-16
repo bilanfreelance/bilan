@@ -79,7 +79,7 @@ section{position:relative}
 html{transition:--acc 1.4s cubic-bezier(.2,.7,.1,1)}
 html.case-theme{--acc:#eafd06}
 </style>
-<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 
@@ -540,6 +540,6 @@ let st; tr.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(
 
 (function(){var vs=document.querySelectorAll('video.cv');var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v._s){v._s=1;var t=+v.dataset.start||0;if(t){var go=function(){try{v.currentTime=t}catch(_){}};v.readyState>0?go():v.addEventListener('loadedmetadata',go,{once:true})}}var p=v.play();p&&p.catch(function(){})}else v.pause()})},{threshold:.25});vs.forEach(function(v){io.observe(v)})})();
 </script>
-<script src="theme.js?v=1" defer></script>
+<script src="theme.js?v=2" defer></script>
 </body>
 </html>
