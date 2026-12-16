@@ -57,6 +57,9 @@ CASES = {  # file: (name, og, en type, uk type, en desc, uk desc)
  'case-sitaz.html': ('SIT.AZ', 'sitaz', 'AI automation company website', 'Сайт компанії AI-автоматизації',
    'Client website for SIT.AZ, a Baku AI automation company: six AI products told as one scroll story, dark glass UI and porcelain AI imagery. UI/UX, art direction and build.',
    'Сайт для SIT.AZ — компанії AI-автоматизації з Баку: шість AI-продуктів як одна історія на скролі, темний скляний інтерфейс і порцелянові AI-візуали. UI/UX, арт-дирекшн і розробка.'),
+ 'case-meduza.html': ('MEDUZA', 'meduza', 'Branding agency website', 'Сайт брендингової агенції',
+   'Concept landing page for a branding agency: deep-sea mood, glowing jellyfish and a violet glass UI. UX research, wireframes, UI design and motion.',
+   'Концепт лендінгу брендингової агенції: глибоководний настрій, світні медузи й фіолетовий скляний інтерфейс. UX-дослідження, вайрфрейми, UI-дизайн і моушн.'),
 }
 
 PAGES = {
