@@ -286,7 +286,7 @@ const CASES = [
   ['RONIN', 'img:assets/cases/ronin/cover-sm.webp', { en: 'Creative studio website · concept', uk: 'Сайт креативної студії · концепт' }, 'case-ronin.html', '#e30100'],
   ['GRAFFITON', 'img:assets/cases/graffiton/cover-sm.webp', { en: 'Creative studio website · concept', uk: 'Сайт креативної студії · концепт' }, 'case-graffiton.html', '#f7ff37'],
   ['NOX', 'img:assets/cases/nox/cover-sm.webp', { en: 'AI camera landing · concept', uk: 'Лендінг AI-камери · концепт' }, 'case-nox.html', '#f59e33'],
-  ['VECTRA', 'img:assets/cases/vectra/title-sm.webp', { en: 'FPV drone landing · concept', uk: 'Лендінг FPV-дрона · концепт' }, 'case-vectra.html', '#e5322d'],
+  ['VECTRA', 'img:assets/cases/vectra/cover-sm.webp', { en: 'FPV drone landing · concept', uk: 'Лендінг FPV-дрона · концепт' }, 'case-vectra.html', '#e5322d'],
   ['AKUMORI', 'img:assets/cases/akumori/cover-sm.webp', { en: 'Streetwear drop · concept', uk: 'Дроп стрітвіру · концепт' }, 'case-akumori.html', '#d62329'],
   ['NERVE', 'img:assets/cases/nerve/hero-sm.webp', { en: 'Creative studio website · concept', uk: 'Сайт креативної студії · концепт' }, 'case-nerve.html', '#ff2e63'],
   ['MONOLIT', 'img:assets/cases/monolit/cover-sm.webp', { en: 'Design & build studio · concept', uk: 'Студія design & build · концепт' }, 'case-monolit.html', '#ecebe6'],

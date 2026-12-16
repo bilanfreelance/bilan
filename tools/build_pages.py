@@ -27,7 +27,7 @@ CASES = {
  'ronin': ('RONIN', 'case-ronin.html', 'assets/cases/ronin/cover', '', 'Creative studio website', 'Сайт креативної студії'),
  'graffiton': ('GRAFFITON', 'case-graffiton.html', 'assets/cases/graffiton/cover', '', 'Creative digital studio', 'Креативна digital-студія'),
  'nox': ('NOX', 'case-nox.html', 'assets/cases/nox/cover', '', 'AI camera landing page', 'Лендінг AI-камери'),
- 'vectra': ('VECTRA', 'case-vectra.html', 'assets/cases/vectra/title', '', 'FPV drone landing page', 'Лендінг FPV-дрона'),
+ 'vectra': ('VECTRA', 'case-vectra.html', 'assets/cases/vectra/cover', '', 'FPV drone landing page', 'Лендінг FPV-дрона'),
  'akumori': ('AKUMORI', 'case-akumori.html', 'assets/cases/akumori/cover', '', 'Streetwear drop store', 'Магазин дропу одягу'),
  'nerve': ('NERVE', 'case-nerve.html', 'assets/cases/nerve/hero', '', 'Loud creative studio', 'Гучна креативна студія'),
  'monolit': ('MONOLIT', 'case-monolit.html', 'assets/cases/monolit/cover', '', 'Design & build studio', 'Студія design & build'),
