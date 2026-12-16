@@ -272,6 +272,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 .hs{grid-column:9/13;align-self:end;justify-self:end;width:calc(100% * var(--ks,1));display:flex;flex-direction:column;gap:12px;min-width:0}
 @media (min-width:1101px){.hero{height:100svh;min-height:560px}.hs{margin-top:calc(-1 * clamp(90px,10vw,200px))}.hs.narrow{grid-column:10/13}.hs.narrow .hs-c{flex-basis:86%}}
 .hs-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+/* reserve the slider height before JS fills it (no layout shift) */
+.hs{container-type:inline-size}.hs-track{min-height:calc(45cqw + 70px)}
 .hs-top .cnt{font-variant-numeric:tabular-nums}.hs-top .cnt b{color:var(--ink);font-weight:500}
 .hs-track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:16px}
 .hs-track::-webkit-scrollbar{display:none}

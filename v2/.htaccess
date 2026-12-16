@@ -26,6 +26,10 @@
   <FilesMatch "\.(woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+  # images / video / versioned css+js: 30 days (host default was 1 day)
+  <FilesMatch "\.(webp|avif|jpg|jpeg|png|svg|mp4|webm|css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
 </IfModule>
 
 AddType font/woff2 .woff2
