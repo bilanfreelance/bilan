@@ -154,3 +154,7 @@
   .rv-c.long blockquote p+p{display:none}
   .rv-side{gap:18px}
 }
+@media (max-width:700px){
+  body .gle-w{padding-bottom:40px}
+  body .nxc{padding-block:44px}
+}
