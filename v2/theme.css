@@ -32,7 +32,9 @@ html[data-theme=light] .ldr-d .cr{background:#111}
 html[data-theme=light] .ldr-bar i{background:#dcd9d1}
 
 /* buttons: hover fill goes dark instead of white */
-html[data-theme=light] .btn::before{background:#111}
+html[data-theme=light] .btn:not(.ghost)::before{background:#111}
+html[data-theme=light] .btn.ghost::before{background:var(--acc)}
+html[data-theme=light] .btn.ghost:hover .ic{background:#111;color:#fff}
 html[data-theme=light] .btn:not(.ghost):hover{color:#fff}
 html[data-theme=light] .btn:not(.ghost):hover .ic{background:#fff;color:#111}
 html[data-theme=light] .btn.ghost:hover{color:#050505}
