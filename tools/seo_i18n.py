@@ -18,7 +18,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v2')
 BASE = 'https://bilandesign.site/'          # production domain (canonical / hreflang / sitemap)
 TODAY = date.today().isoformat()
 # analytics IDs are public (they are visible in any page source); env overrides let the deploy use repo variables
-CLARITY_ID = os.environ.get('CLARITY_ID', '').strip() or ''
+CLARITY_ID = os.environ.get('CLARITY_ID', '').strip() or 'zu4k9x451x'
 GA4_ID = os.environ.get('GA4_ID', '').strip() or ''
 
 
