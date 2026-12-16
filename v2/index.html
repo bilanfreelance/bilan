@@ -224,7 +224,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
     <a href="#work" style="--i:0"><span class="k">01</span><span data-i="nav.work">Work</span></a>
     <a href="#services" style="--i:1"><span class="k">02</span><span data-i="nav.services">Services</span></a>
     <a href="#automation" style="--i:2"><span class="k">03</span><span data-i="nav.auto">Automation</span></a>
-    <a href="#ai" style="--i:3"><span class="k">04</span><span data-i="nav.ai">AI</span></a>
+    <a href="blog.html" style="--i:3"><span class="k">04</span><span data-i="nav.blog">Blog</span></a>
     <a href="#process" style="--i:4"><span class="k">05</span><span data-i="nav.process">Process</span></a>
     <a href="#about" style="--i:5"><span class="k">06</span><span data-i="nav.about">About</span></a>
     <a href="#contact" style="--i:6"><span class="k">07</span><span data-i="ft.ct">Contact</span></a>
@@ -239,7 +239,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
       <a href="#work" data-i="nav.work">Work</a>
       <a href="#services" data-i="nav.services">Services</a>
       <a href="#automation" data-i="nav.auto">Automation</a>
-      <a href="#ai" data-i="nav.ai">AI</a>
+      <a href="blog.html" data-i="nav.blog">Blog</a>
       <a href="#process" data-i="nav.process">Process</a>
       <a href="#about" data-i="nav.about">About</a>
     </nav>
@@ -500,6 +500,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 .pp .nav2{display:flex;gap:8px;align-items:center}
 .pp .arw{width:52px;height:52px;border:0;border-radius:50%;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;cursor:pointer;transition:background .3s,box-shadow .3s,transform .4s var(--ease)}
 .pp .arw:hover{box-shadow:inset 0 0 0 1px var(--acc);transform:translateY(-2px)}
+.pk-more{display:inline-block;margin-top:8px;font-size:14px}
 .pk-note{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--dim)}
 @media (max-width:1100px){.pl{grid-column:1/-1;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;border:0;gap:8px;padding-bottom:6px;scrollbar-width:none}.pl::-webkit-scrollbar{display:none}
 .pb{flex:none;scroll-snap-align:start;width:auto;grid-template-columns:auto;gap:2px;padding:12px 16px;border:0;border-radius:12px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
@@ -1370,7 +1371,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 .ft-c{display:flex;flex-direction:column;gap:10px;font-size:15px}
 .ft-c a{width:fit-content;color:var(--ink);transition:color .3s}.ft-c a:hover{color:var(--acc)}
 .ft-c .lbl{margin-bottom:6px}
-.ft-st{grid-column:1/5}.ft-cols>:nth-child(2){grid-column:6/8}.ft-cols>:nth-child(3){grid-column:8/11}.ft-cols>:nth-child(4){grid-column:11/13}
+.ft-st{grid-column:1/4}.ft-cols>:nth-child(2){grid-column:5/7}.ft-cols>:nth-child(3){grid-column:7/9}.ft-cols>:nth-child(4){grid-column:9/11}.ft-cols>:nth-child(5){grid-column:11/13}
 .ft-st p{margin:0;color:var(--mute);line-height:1.5;max-width:34ch}
 .ft-av{display:inline-flex;align-items:center;gap:10px;font-weight:500}
 .ft .word{display:flex;justify-content:center;align-items:baseline;gap:.27em;font-size:clamp(60px,12.5vw,250px);line-height:1;white-space:nowrap;margin:clamp(30px,4vw,70px) 0 clamp(26px,3vw,48px);user-select:none}
@@ -1378,8 +1379,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 .ft .word b{font-size:.7em;font-weight:800;letter-spacing:-.04em;padding:.06em .22em .1em;background:var(--acc);color:#050505;border-radius:.14em;line-height:1}
 .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;font-size:14px}
 
-@media (max-width:1100px){.ft-h,.ft-act{grid-column:1/-1}.ft-st{grid-column:1/-1}.ft-cols>:nth-child(2){grid-column:1/3}.ft-cols>:nth-child(3){grid-column:3/5}.ft-cols>:nth-child(4){grid-column:5/7}}
-@media (max-width:600px){.ft-cols>:nth-child(n){grid-column:1/-1}.ft-cols>:nth-child(2){grid-column:1/4}.ft-cols>:nth-child(4){grid-column:4/7;grid-row:2}.ft-mail{font-size:16px;word-break:break-all}}
+@media (max-width:1100px){.ft-h,.ft-act{grid-column:1/-1}.ft-st{grid-column:1/-1}.ft-cols>:nth-child(2){grid-column:1/4}.ft-cols>:nth-child(3){grid-column:4/7;grid-row:2}.ft-cols>:nth-child(4){grid-column:1/4}.ft-cols>:nth-child(5){grid-column:4/7;grid-row:3}}
+@media (max-width:600px){.ft-cols>:nth-child(n){grid-column:1/-1}.ft-cols>:nth-child(2){grid-column:1/4}.ft-cols>:nth-child(3){grid-column:4/7;grid-row:2}.ft-cols>:nth-child(4){grid-column:1/4}.ft-cols>:nth-child(5){grid-column:4/7;grid-row:3}.ft-mail{font-size:16px;word-break:break-all}}
 @media (prefers-reduced-motion:reduce){.ft-tr{animation:none}.ft-mq{overflow-x:auto}}
 @media (max-width:700px){.ft-bot{flex-direction:column;align-items:flex-start}}
 </style>
@@ -1404,6 +1405,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
       <nav class="ft-c" aria-label="Footer">
         <span class="lbl mute" data-i="ft.nav">Menu</span>
         <a href="#work" data-i="nav.work">Work</a><a href="#services" data-i="nav.services">Services</a><a href="#automation" data-i="nav.auto">Automation</a><a href="#ai" data-i="nav.ai">AI</a><a href="#process" data-i="nav.process">Process</a><a href="#about" data-i="nav.about">About</a><a href="#faq">FAQ</a>
+      </nav>
+      <nav class="ft-c" aria-label="Services">
+        <span class="lbl mute" data-i="ft.svc">Services</span>
+        <a href="websites.html" data-i="sv.web">Websites</a><a href="online-store.html" data-i="sv.shop">Online stores</a><a href="landing-page.html" data-i="sv.land">Landing pages</a><a href="chatbots.html" data-i="sv.bot">Chatbots</a><a href="automation.html" data-i="sv.auto">AI automation</a><a href="blog.html" data-i="sv.blog">Blog</a>
       </nav>
       <div class="ft-c">
         <span class="lbl mute" data-i="ft.ct">Contact</span>
@@ -1432,6 +1437,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 <script src="vendor/smooth.js" defer></script>
 <script>document.documentElement.classList.add('js')</script>
 <script src="theme.js?v=2" defer></script>
-<script src="app.js?v=35" defer></script>
+<script src="app.js?v=36" defer></script>
 </body>
 </html>

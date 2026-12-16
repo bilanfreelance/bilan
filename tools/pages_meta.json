@@ -1,0 +1,288 @@
+{
+ "websites.html": {
+  "type": "service",
+  "og": "websites",
+  "en": [
+   "Website Development — Custom Websites for Business | Bilan Design",
+   "Custom website development: unique design, motion, PageSpeed 90+, SEO and a simple admin. Business websites from $1,200, landing pages from $450."
+  ],
+  "uk": [
+   "Створення сайтів під ключ — розробка сайту для бізнесу | Bilan Design",
+   "Створення сайтів під ключ: унікальний дизайн, анімація, швидкість 90+, SEO й проста адмінка. Сайт для бізнесу від $1 200, лендінг від $450. Оцінка за 24 години."
+  ],
+  "name": [
+   "Website development",
+   "Створення сайтів під ключ"
+  ],
+  "price": 450
+ },
+ "online-store.html": {
+  "type": "service",
+  "og": "store",
+  "en": [
+   "Online Store Development — WooCommerce & Shopify | Bilan Design",
+   "Turnkey online store on WooCommerce or Shopify: custom design, online payment, delivery, order notifications and stock automation. From $1,400."
+  ],
+  "uk": [
+   "Інтернет-магазин під ключ — створення на WooCommerce і Shopify | Bilan Design",
+   "Створення інтернет-магазину під ключ на WooCommerce чи Shopify: дизайн, онлайн-оплата, Нова пошта, сповіщення в Telegram і автоматизація залишків. Від $1 400."
+  ],
+  "name": [
+   "Online store development",
+   "Створення інтернет-магазину"
+  ],
+  "price": 1400
+ },
+ "landing-page.html": {
+  "type": "service",
+  "og": "landing",
+  "en": [
+   "Landing Page Design & Development — From $450 | Bilan Design",
+   "Landing page design and development for ads and launches: strong offer, scroll animation, lead form to Telegram, analytics and PageSpeed 90+. From $450, 1–2 weeks."
+  ],
+  "uk": [
+   "Лендінг під ключ — створення landing page від $450 | Bilan Design",
+   "Створення лендінгу під ключ для реклами й запусків: сильна пропозиція, анімація, форма з заявками в Telegram, аналітика й швидкість 90+. Від $450, за 1–2 тижні."
+  ],
+  "name": [
+   "Landing page development",
+   "Створення лендінгу"
+  ],
+  "price": 450
+ },
+ "chatbots.html": {
+  "type": "service",
+  "og": "chatbots",
+  "en": [
+   "AI Chatbots for Business — Telegram, Instagram, WhatsApp | Bilan Design",
+   "AI chatbots for business in Telegram, Instagram, WhatsApp, Viber and on your website: sales, support, booking and lead qualification 24/7. From $350."
+  ],
+  "uk": [
+   "Чат-боти для бізнесу з AI — Telegram, Instagram, WhatsApp | Bilan Design",
+   "Створення чат-ботів для бізнесу з AI в Telegram, Instagram, WhatsApp, Viber і на сайті: продажі, підтримка, запис і кваліфікація заявок 24/7. Від $350."
+  ],
+  "name": [
+   "AI chatbot development",
+   "Створення чат-ботів для бізнесу"
+  ],
+  "price": 350
+ },
+ "blog.html": {
+  "type": "blog",
+  "og": "blog",
+  "en": [
+   "Blog — Websites, AI Chatbots & Business Automation | Bilan Design",
+   "Practical articles about website prices, online stores, landing pages, AI chatbots, AI agents and business automation."
+  ],
+  "uk": [
+   "Блог — сайти, чат-боти та автоматизація бізнесу | Bilan Design",
+   "Практичні статті про ціни на сайти, інтернет-магазини, лендінги, AI чат-боти, AI-агентів і автоматизацію бізнесу."
+  ],
+  "name": [
+   "Blog",
+   "Блог"
+  ],
+  "posts": [
+   "blog-website-cost.html",
+   "blog-business-automation.html",
+   "blog-chatbot-vs-ai-agent.html",
+   "blog-landing-vs-website.html"
+  ]
+ },
+ "blog-website-cost.html": {
+  "type": "article",
+  "og": "blog-website-cost",
+  "en": [
+   "How Much Does a Website Cost in 2027? Real Prices | Bilan Design",
+   "Real prices for a landing page, business website and online store in 2027, what affects the cost and what you pay after launch. A freelancer's honest breakdown."
+  ],
+  "uk": [
+   "Скільки коштує сайт у 2027: реальні ціни на лендінг і магазин | Bilan Design",
+   "Реальні ціни на лендінг, сайт для бізнесу й інтернет-магазин у 2027 році: від чого залежить вартість і що ви платите після запуску. Чесний розбір від розробника."
+  ],
+  "name": [
+   "How much does a website cost in 2027: landing page, online store, business site",
+   "Скільки коштує сайт у 2027 році: лендінг, інтернет-магазин, сайт для бізнесу"
+  ],
+  "date": "2026-12-16",
+  "faq": [
+   [
+    [
+     "How much does a simple website cost?",
+     "Скільки коштує простий сайт?"
+    ],
+    [
+     "A landing page starts at $450, a business website with up to 7 pages at $1,200.",
+     "Лендінг — від $450, сайт для бізнесу до 7 сторінок — від $1 200."
+    ]
+   ],
+   [
+    [
+     "How much does an online store cost?",
+     "Скільки коштує інтернет-магазин?"
+    ],
+    [
+     "A complete store on WooCommerce or Shopify starts at $1,400; a brand store with custom design starts at $2,400.",
+     "Повноцінний магазин на WooCommerce чи Shopify — від $1 400; брендовий магазин з унікальним дизайном — від $2 400."
+    ]
+   ],
+   [
+    [
+     "What do I pay every year?",
+     "Що потрібно платити щороку?"
+    ],
+    [
+     "A domain (about $10–20) and hosting (about $15–40 for a small site). Support is optional.",
+     "Домен (приблизно $10–20) і хостинг (приблизно $15–40 для невеликого сайту). Супровід — за бажанням."
+    ]
+   ]
+  ]
+ },
+ "blog-business-automation.html": {
+  "type": "article",
+  "og": "blog-business-automation",
+  "en": [
+   "Business Automation: 7 Processes to Automate First | Bilan Design",
+   "Which business processes to automate first: lead handling, order notifications, replies to clients, reports and more. Practical examples for small business."
+  ],
+  "uk": [
+   "Автоматизація бізнесу: що автоматизувати першим — 7 процесів | Bilan Design",
+   "Які бізнес-процеси автоматизувати першими: заявки, сповіщення про замовлення, відповіді клієнтам, звіти та інше. Практичні приклади для малого бізнесу."
+  ],
+  "name": [
+   "Business automation: 7 processes to automate first",
+   "Автоматизація бізнесу: 7 процесів, які варто автоматизувати першими"
+  ],
+  "date": "2026-12-16",
+  "faq": [
+   [
+    [
+     "What is business automation?",
+     "Що таке автоматизація бізнесу?"
+    ],
+    [
+     "Setting up services to do repeated tasks automatically: pass leads, send notifications, reply to typical questions, create documents and reports.",
+     "Налаштування сервісів, які автоматично виконують повторювані задачі: передають заявки, надсилають сповіщення, відповідають на типові питання, формують документи й звіти."
+    ]
+   ],
+   [
+    [
+     "How much does automation cost?",
+     "Скільки коштує автоматизація?"
+    ],
+    [
+     "A single flow starts at $250; a set of flows with an AI assistant starts at $500.",
+     "Один процес — від $250; набір процесів з AI-асистентом — від $500."
+    ]
+   ],
+   [
+    [
+     "Do I need to change my CRM or services?",
+     "Чи потрібно міняти CRM чи сервіси?"
+    ],
+    [
+     "Usually not — automation connects the tools you already use.",
+     "Зазвичай ні — автоматизація зʼєднує інструменти, якими ви вже користуєтесь."
+    ]
+   ]
+  ]
+ },
+ "blog-chatbot-vs-ai-agent.html": {
+  "type": "article",
+  "og": "blog-chatbot-vs-ai-agent",
+  "en": [
+   "Chatbot vs AI Agent: What Your Business Needs | Bilan Design",
+   "The difference between a chatbot and an AI agent in plain words: what each can do, when it is enough, how much it costs and how to choose for your business."
+  ],
+  "uk": [
+   "Чат-бот чи AI-агент: у чому різниця і що обрати бізнесу | Bilan Design",
+   "Різниця між чат-ботом і AI-агентом простими словами: що вміє кожен, коли його достатньо, скільки коштує і як обрати для свого бізнесу."
+  ],
+  "name": [
+   "Chatbot or AI agent: what your business really needs",
+   "Чат-бот чи AI-агент: що насправді потрібно вашому бізнесу"
+  ],
+  "date": "2026-12-16",
+  "faq": [
+   [
+    [
+     "What is the difference between a chatbot and an AI agent?",
+     "У чому різниця між чат-ботом і AI-агентом?"
+    ],
+    [
+     "A chatbot answers questions; an AI agent also performs actions in your systems — orders, bookings, CRM updates.",
+     "Чат-бот відповідає на питання; AI-агент ще й виконує дії у ваших системах — замовлення, записи, оновлення CRM."
+    ]
+   ],
+   [
+    [
+     "How much does a chatbot cost?",
+     "Скільки коштує чат-бот?"
+    ],
+    [
+     "From $350 for a FAQ bot and from $700 for an AI sales bot in several channels. AI model fees are usually $10–40 a month for a small business.",
+     "Від $350 за FAQ-бота і від $700 за AI-бота продажів у кількох каналах. Оплата AI-моделі для малого бізнесу зазвичай $10–40 на місяць."
+    ]
+   ],
+   [
+    [
+     "Can I start with a chatbot and upgrade later?",
+     "Чи можна почати з чат-бота, а потім розширити?"
+    ],
+    [
+     "Yes — the knowledge base and channels stay, and actions are added step by step.",
+     "Так — база знань і канали залишаються, а дії додаються поступово."
+    ]
+   ]
+  ]
+ },
+ "blog-landing-vs-website.html": {
+  "type": "article",
+  "og": "blog-landing-vs-website",
+  "en": [
+   "Landing Page vs Website: What to Choose for Business | Bilan Design",
+   "Landing page or full website? Compare goals, SEO, ads, price and timeline — and find out which one fits your business right now."
+  ],
+  "uk": [
+   "Лендінг чи сайт: що обрати для бізнесу — порівняння | Bilan Design",
+   "Лендінг чи повноцінний сайт? Порівнюємо цілі, SEO, рекламу, ціну й терміни — і визначаємо, що підходить вашому бізнесу саме зараз."
+  ],
+  "name": [
+   "Landing page or multi-page website: what to choose",
+   "Лендінг чи багатосторінковий сайт: що обрати"
+  ],
+  "date": "2026-12-16",
+  "faq": [
+   [
+    [
+     "Is a landing page good for SEO?",
+     "Чи підходить лендінг для SEO?"
+    ],
+    [
+     "Only for one narrow query. For steady search traffic you need separate pages for each service and articles.",
+     "Лише під один вузький запит. Для стабільного пошукового трафіку потрібні окремі сторінки під кожну послугу й статті."
+    ]
+   ],
+   [
+    [
+     "What is cheaper, a landing page or a website?",
+     "Що дешевше — лендінг чи сайт?"
+    ],
+    [
+     "A landing page: from $450 versus from $1,200 for a business website.",
+     "Лендінг: від $450 проти від $1 200 за сайт для бізнесу."
+    ]
+   ],
+   [
+    [
+     "Can a landing page be turned into a website later?",
+     "Чи можна згодом перетворити лендінг на сайт?"
+    ],
+    [
+     "Yes — the design system and texts are reused, so you do not pay for the same work twice.",
+     "Так — дизайн-система й тексти використовуються повторно, тож ви не платите двічі за ту саму роботу."
+    ]
+   ]
+  ]
+ }
+}

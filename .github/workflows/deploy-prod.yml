@@ -1,0 +1,43 @@
+# Deploys /v2 to the MAIN domain bilandesign.site — manual only: Actions → "Deploy v2 → bilandesign.site (production)" → Run workflow
+name: Deploy v2 → bilandesign.site (production)
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # file dates = last commit dates, so only changed files get uploaded
+      - uses: chetan/git-restore-mtime-action@v2
+
+      - name: Build SEO tags + Ukrainian pages (/uk/), sitemap, robots
+        run: python3 tools/seo_i18n.py   # no SEO_NOINDEX → indexable
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Upload v2 via FTPS
+        env:
+          FTP_SERVER: ${{ secrets.FTP_PROD_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_PROD_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PROD_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate yes;
+            set net:max-retries 3;
+            set net:timeout 30;
+            mirror --reverse --parallel=4 --verbose=1 \
+              --exclude-glob .git* --exclude-glob .DS_Store \
+              v2/ ./;
+            bye"

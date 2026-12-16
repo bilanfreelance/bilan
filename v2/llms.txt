@@ -1,0 +1,30 @@
+# Bilan Design — Valentyn Bilan
+
+> Ukrainian web designer & developer (Volyn, Ukraine; works with clients in Ukraine, Poland and worldwide). Turnkey websites, online stores (WooCommerce, Shopify), landing pages with motion design, AI chatbots, AI agents and business process automation (n8n, Make.com). Site in English and Ukrainian (/uk/). Contact: Telegram @bilan_valentyn, Instagram @bilan.valentyn.
+
+## Services and starting prices (USD)
+- [Website development](https://bilandesign.site/websites.html): business website from $1,200, creative multi-page site from $2,200
+- [Online store development](https://bilandesign.site/online-store.html): store from $1,400, brand store from $2,400, store care $60/month
+- [Landing page development](https://bilandesign.site/landing-page.html): from $450, premium with advanced animation from $900
+- [AI chatbots for business](https://bilandesign.site/chatbots.html): FAQ bot from $350, AI sales bot from $700, AI agent from $900
+- [AI business automation](https://bilandesign.site/automation.html): single flow from $250, Autopilot package from $500
+
+## Portfolio
+- [All work](https://bilandesign.site/work.html)
+- [IMMORTALITY](https://bilandesign.site/case-immortality.html): Concept website for a creative agency: marble sculpture vs. acid-lime paint, giant type and cinematic scroll motion. Design, front-end and GSAP animation.
+- [RONIN](https://bilandesign.site/case-ronin.html): Concept website for a Tokyo creative studio: ink-black, blood-red and bushido. Art direction, UI/UX, front-end and motion.
+- [GRAFFITON](https://bilandesign.site/case-graffiton.html): Concept landing for a Tokyo digital studio: ink black, paper-white type and one acid-yellow accent. Design and animated front-end.
+- [NOX](https://bilandesign.site/case-nox.html): Concept landing page for an AI night-vision camera: WebGL hero, thermal slider and amber eyes. UI/UX, front-end and motion design.
+- [VECTRA](https://bilandesign.site/case-vectra.html): Concept landing page for an FPV drone platform: precise type, macro shots and spinning props. Product web design and animation.
+- [AKUMORI](https://bilandesign.site/case-akumori.html): Concept e-commerce site for a limited streetwear drop: one hoodie, 666 pieces, a neo-brutalist store that runs like a ritual.
+- [NERVE](https://bilandesign.site/case-nerve.html): Concept website for a loud creative studio: floating creatures, giant type and a hot-pink flood. Design, 3D visuals and motion.
+- [MONOLIT](https://bilandesign.site/case-monolit.html): Concept website for a design & build studio: one continuous WebGL take — you walk through the site instead of scrolling past it.
+
+## Blog
+- [How much does a website cost in 2027: landing page, online store, business site](https://bilandesign.site/blog-website-cost.html): Real prices for a landing page, business website and online store in 2027, what affects the cost and what you pay after launch. A freelancer's honest breakdown.
+- [Business automation: 7 processes to automate first](https://bilandesign.site/blog-business-automation.html): Which business processes to automate first: lead handling, order notifications, replies to clients, reports and more. Practical examples for small business.
+- [Chatbot or AI agent: what your business really needs](https://bilandesign.site/blog-chatbot-vs-ai-agent.html): The difference between a chatbot and an AI agent in plain words: what each can do, when it is enough, how much it costs and how to choose for your business.
+- [Landing page or multi-page website: what to choose](https://bilandesign.site/blog-landing-vs-website.html): Landing page or full website? Compare goals, SEO, ads, price and timeline — and find out which one fits your business right now.
+
+## Ukrainian versions
+- Every page has a Ukrainian version at https://bilandesign.site/uk/<page>

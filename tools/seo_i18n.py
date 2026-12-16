@@ -79,6 +79,12 @@ for f, c in CASES.items():
                 'og': 'case-' + c[1], 'type': 'case'}
 
 
+_MP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages_meta.json')
+GEN = json.load(open(_MP, encoding='utf-8')) if os.path.exists(_MP) else {}
+for _f, _m in GEN.items():
+    PAGES[_f] = {'en': tuple(_m['en']), 'uk': tuple(_m['uk']), 'og': _m['og'], 'type': _m['type']}
+
+
 def url(f, lang):
     p = '' if f == 'index.html' else f
     return BASE + ('uk/' if lang == 'uk' else '') + p
@@ -180,6 +186,24 @@ def jsonld(f, lang, s, d):
         fq = faq_pairs(s, 'f%d.q', 'f%d.a', 9, d)
         if fq: g.append({'@type': 'FAQPage', 'mainEntity': fq, 'inLanguage': il})
         g.append(crumbs([(home, url('index.html', lang)), ('Автоматизація бізнесу' if lang == 'uk' else 'Business automation', u)]))
+    elif meta['type'] in ('service', 'blog', 'article'):
+        m = GEN[f]; nm = m['name'][1 if lang == 'uk' else 0]
+        fq = faq_pairs(s, 'fq%d.q', 'fq%d.a', 9, d)
+        if meta['type'] == 'service':
+            g.append({'@type': 'Service', 'name': nm, 'serviceType': nm, 'url': u, 'description': desc, 'provider': {'@id': BASE + '#org'},
+                      'areaServed': ORG['areaServed'], 'inLanguage': il,
+                      'offers': {'@type': 'Offer', 'priceCurrency': 'USD', 'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': m['price'], 'priceCurrency': 'USD'}}})
+            g.append(crumbs([(home, url('index.html', lang)), (nm, u)]))
+        elif meta['type'] == 'blog':
+            g.append({'@type': 'Blog', '@id': u + '#blog', 'name': t, 'url': u, 'description': desc, 'inLanguage': il, 'publisher': {'@id': BASE + '#org'},
+                      'blogPost': [{'@type': 'BlogPosting', 'headline': GEN[a]['name'][1 if lang == 'uk' else 0], 'url': url(a, lang), 'datePublished': GEN[a]['date']} for a in m['posts']]})
+            g.append(crumbs([(home, url('index.html', lang)), (nm, u)]))
+        else:
+            g.append({'@type': 'BlogPosting', 'headline': nm, 'description': desc, 'url': u, 'mainEntityOfPage': u, 'inLanguage': il,
+                      'datePublished': m['date'], 'dateModified': m['date'], 'author': {'@id': BASE + '#valentyn'}, 'publisher': {'@id': BASE + '#org'},
+                      'image': BASE + 'assets/og/%s-%s.jpg' % (meta['og'], lang)})
+            g.append(crumbs([(home, url('index.html', lang)), ('Блог' if lang == 'uk' else 'Blog', url('blog.html', lang)), (nm, u)]))
+        if fq: g.append({'@type': 'FAQPage', 'mainEntity': fq, 'inLanguage': il})
     else:
         c = CASES[f]
         g.append({'@type': 'CreativeWork', 'name': c[0] + ' — ' + (c[3] if lang == 'uk' else c[2]), 'url': u, 'description': desc, 'inLanguage': il,
@@ -202,7 +226,7 @@ def seo_block(f, lang, s, d=None):
         f'<link rel="alternate" hreflang="en" href="{url(f, "en")}">',
         f'<link rel="alternate" hreflang="uk" href="{url(f, "uk")}">',
         f'<link rel="alternate" hreflang="x-default" href="{url(f, "en")}">',
-        '<meta property="og:type" content="website">',
+        '<meta property="og:type" content="%s">' % ('article' if PAGES[f]['type'] == 'article' else 'website'),
         '<meta property="og:site_name" content="Bilan Design">',
         f'<meta property="og:locale" content="{"uk_UA" if lang == "uk" else "en_US"}">',
         f'<meta property="og:locale:alternate" content="{"en_US" if lang == "uk" else "uk_UA"}">',
@@ -232,7 +256,7 @@ def to_uk(s, f, d):
     s = translate(s, d)
     s = s.replace('<html lang="en">', '<html lang="uk" data-base="../">', 1)
     s = re.sub(r'(?<=[\s"\'(,])(assets|fonts|vendor)/', r'../\1/', s)
-    s = re.sub(r'(?<=["\'])(theme\.css|theme\.js|app\.js)', r'../\1', s)
+    s = re.sub(r'(?<=["\'])(theme\.css|theme\.js|app\.js|pages\.css|pages\.js)', r'../\1', s)
     return s
 
 
@@ -252,7 +276,7 @@ def main():
         open(os.path.join(ROOT, 'uk', f), 'w', encoding='utf-8').write(uk)
         urls.append(f)
     # sitemap with hreflang alternates
-    pr = lambda f: '1.0' if f == 'index.html' else '0.9' if f in ('automation.html', 'work.html') else '0.7'
+    pr = lambda f: '1.0' if f == 'index.html' else '0.9' if f in ('automation.html', 'work.html') or PAGES[f]['type'] == 'service' else '0.8' if PAGES[f]['type'] in ('blog', 'article') else '0.7'
     items = []
     for f in urls:
         for lang in ('en', 'uk'):
@@ -260,8 +284,31 @@ def main():
                          '    <xhtml:link rel="alternate" hreflang="en" href="%s"/>\n    <xhtml:link rel="alternate" hreflang="uk" href="%s"/>\n'
                          '    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>\n  </url>' % (url(f, lang), TODAY, pr(f), url(f, 'en'), url(f, 'uk'), url(f, 'en')))
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(items) + '\n</urlset>\n')
-    open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % BASE)
+    bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'Googlebot']
+    rb = 'User-agent: *\nAllow: /\n\n# AI search & assistants are welcome\n' + ''.join('User-agent: %s\nAllow: /\n\n' % b for b in bots)
+    open(os.path.join(ROOT, 'robots.txt'), 'w').write(rb + 'Sitemap: %ssitemap.xml\n' % BASE)
+    open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(llms())
     print('built', len(urls), 'pages ×2 languages')
+
+
+def llms():
+    L = ['# Bilan Design — Valentyn Bilan', '',
+         '> Ukrainian web designer & developer (Volyn, Ukraine; works with clients in Ukraine, Poland and worldwide). '
+         'Turnkey websites, online stores (WooCommerce, Shopify), landing pages with motion design, AI chatbots, AI agents and business process automation (n8n, Make.com). '
+         'Site in English and Ukrainian (/uk/). Contact: Telegram @bilan_valentyn, Instagram @bilan.valentyn.', '',
+         '## Services and starting prices (USD)',
+         '- [Website development](%swebsites.html): business website from $1,200, creative multi-page site from $2,200' % BASE,
+         '- [Online store development](%sonline-store.html): store from $1,400, brand store from $2,400, store care $60/month' % BASE,
+         '- [Landing page development](%slanding-page.html): from $450, premium with advanced animation from $900' % BASE,
+         '- [AI chatbots for business](%schatbots.html): FAQ bot from $350, AI sales bot from $700, AI agent from $900' % BASE,
+         '- [AI business automation](%sautomation.html): single flow from $250, Autopilot package from $500' % BASE, '',
+         '## Portfolio', '- [All work](%swork.html)' % BASE]
+    L += ['- [%s](%s): %s' % (c[0], url(cf, 'en'), c[4]) for cf, c in CASES.items()]
+    L += ['', '## Blog']
+    for f, m in GEN.items():
+        if m['type'] == 'article': L.append('- [%s](%s): %s' % (m['name'][0], url(f, 'en'), m['en'][1]))
+    L += ['', '## Ukrainian versions', '- Every page has a Ukrainian version at %suk/<page>' % BASE, '']
+    return '\n'.join(L)
 
 
 if __name__ == '__main__':

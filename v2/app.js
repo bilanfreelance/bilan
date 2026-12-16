@@ -30,6 +30,7 @@ const TECH = [
 ];
 
 const UK = {
+  'nav.blog': 'Блог', 'ft.svc': 'Послуги', 'sv.web': 'Створення сайтів', 'sv.shop': 'Інтернет-магазини', 'sv.land': 'Лендінги', 'sv.bot': 'Чат-боти', 'sv.auto': 'AI-автоматизація', 'sv.blog': 'Блог',
   'au.more': 'Усе про AI-автоматизацію',
   'work.all': 'Усі роботи',
   'bx.l': 'Знайомо?', 'bx.h': 'Що змінюється <span class="ser">на автопілоті.</span>',
@@ -230,8 +231,9 @@ const PKG = [
     uk: { k: 'супровід сайту й автоматизацій', pr: 'від $60/міс', tm: 'постійно', ds: 'Сайт і автоматизації працюють без збоїв, залишаються швидкими й стають кращими — а щотижня ви отримуєте короткий звіт.',
       inc: ['Хостинг, оновлення й бекапи', 'Моніторинг і налаштування автоматизацій', 'Дрібні правки й нові сценарії', 'Моніторинг доступності', 'Щотижневий звіт у Telegram'], fr: 'Будь-який сайт чи автоматизація після запуску.' } }
 ];
-const T = { en: { inc: "What's included", fr: 'Best for', tm: 'Timeline', ch: 'Choose', start: 'Starting price', prev: 'Previous package', next: 'Next package' },
-            uk: { inc: 'Що входить', fr: 'Для кого', tm: 'Термін', ch: 'Обрати', start: 'Стартова ціна', prev: 'Попередній пакет', next: 'Наступний пакет' } };
+const PKL = { launch: 'landing-page.html', store: 'online-store.html', signature: 'websites.html', autopilot: 'automation.html' };
+const T = { en: { inc: "What's included", fr: 'Best for', tm: 'Timeline', ch: 'Choose', start: 'Starting price', more: 'Learn more', prev: 'Previous package', next: 'Next package' },
+            uk: { inc: 'Що входить', fr: 'Для кого', tm: 'Термін', ch: 'Обрати', start: 'Стартова ціна', more: 'Детальніше', prev: 'Попередній пакет', next: 'Наступний пакет' } };
 const pl = $('#pl'), pp = $('#pp');
 let pi = 3;
 function renderPkgList() {
@@ -244,7 +246,7 @@ function panelHTML() {
   <p class="ds anim">${d.ds}</p>
   <div class="pp-cols anim"><div><h4>${t.inc}</h4><ul>${d.inc.map(x => `<li>${CHECK}<span>${x}</span></li>`).join('')}</ul></div>
   <div><h4>${t.fr}</h4><p class="for">${d.fr}</p><div class="tm"><h4 style="margin:0">${t.tm}</h4><b>${d.tm}</b>${d.xp ? `<span class="xp">${d.xp}</span>` : ''}</div></div></div>
-  <div class="pp-bot anim"><div class="price"><span>${t.start}</span><b>${d.pr}</b></div>
+  <div class="pp-bot anim"><div class="price"><span>${t.start}</span><b>${d.pr}</b>${PKL[p.id] ? `<a class="link pk-more" href="${PKL[p.id]}">${t.more} →</a>` : ''}</div>
   <div class="nav2"><button type="button" class="arw" data-step="-1" aria-label="${t.prev}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg></button><button type="button" class="arw" data-step="1" aria-label="${t.next}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
   <a class="btn" href="#contact" data-choose="${pi}"><span class="t"><span>${t.ch} ${p.name}</span><span>${t.ch} ${p.name}</span></span><span class="ic">${ar}${ar}</span></a></div></div>`;
 }
