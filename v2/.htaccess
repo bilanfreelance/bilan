@@ -38,6 +38,13 @@ AddType image/webp .webp
   </If>
 </IfModule>
 
+# Main domain: www → bare domain (https redirect is the host's SSL switch)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.bilandesign\.site$ [NC]
+  RewriteRule ^ https://bilandesign.site%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 # /uk/ → /uk/index.html
 DirectoryIndex index.html
 

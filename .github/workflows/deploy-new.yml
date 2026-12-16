@@ -1,10 +1,7 @@
-# Deploys /v2 to new.bilandesign.site (ukraine.com.ua) on every push that changes v2/
+# Staging copy new.bilandesign.site — manual only now that the main domain deploys on push
 name: Deploy v2 → new.bilandesign.site
 
 on:
-  push:
-    branches: [main]
-    paths: ['v2/**', 'tools/**', '.github/workflows/deploy-new.yml']
   workflow_dispatch:
 
 concurrency:

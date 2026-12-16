@@ -1,7 +1,10 @@
-# Deploys /v2 to the MAIN domain bilandesign.site — manual only: Actions → "Deploy v2 → bilandesign.site (production)" → Run workflow
+# Deploys /v2 to the MAIN domain bilandesign.site on every push that changes the site
 name: Deploy v2 → bilandesign.site (production)
 
 on:
+  push:
+    branches: [main]
+    paths: ['v2/**', 'tools/**', '.github/workflows/deploy-prod.yml']
   workflow_dispatch:
 
 concurrency:
