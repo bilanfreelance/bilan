@@ -37,7 +37,7 @@ jobs:
             set ssl:verify-certificate yes;
             set net:max-retries 3;
             set net:timeout 30;
-            mirror --reverse --only-newer --parallel=4 --verbose=1 \
+            mirror --reverse --parallel=4 --verbose=1 \
               --exclude-glob .git* --exclude-glob .DS_Store \
               v2/ ./;
             bye"
