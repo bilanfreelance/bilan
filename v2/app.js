@@ -917,10 +917,10 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
       const ph = $('.ph', v), ds = $$('.d', v), c1 = $('.c1', v), c2 = $('.c2', v);
       while (alive(g, card)) {
         ds.forEach(x => x.classList.remove('ok')); c1.textContent = c2.textContent = 0;
-        let n1 = 0, n2 = 0; const t0 = performance.now(), dur = 6000;
+        let n1 = 0, n2 = 0; const t0 = performance.now(), dur = 6000, W = ph.parentNode.clientWidth;
         await new Promise(res => { (function f(now) {
           if (!alive(g, card)) return res();
-          const p = Math.min(1, (now - t0) / dur) * 100; ph.style.left = p + '%';
+          const p = Math.min(1, (now - t0) / dur) * 100; ph.style.transform = `translateX(${p / 100 * W}px)`;
           ds.forEach((x, i) => { if (!x.classList.contains('ok') && dots[i] <= p) { x.classList.add('ok'); n1++; if (dots[i] < 33.3 || dots[i] > 83.3) n2++; c1.textContent = n1; c2.textContent = n2; } });
           p < 100 ? requestAnimationFrame(f) : res();
         })(t0); });
@@ -932,10 +932,10 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
       v.innerHTML = `<div class="v-rep"><div class="nt"><span class="ic">%</span><b>${d.rep[0]}<small>${d.rep[1]}</small></b><span class="tx"></span></div><div class="ch">${'<i></i>'.repeat(9)}</div></div>`;
       const bars = $$('.ch i', v), nt = $('.nt', v), tx = $('.tx', v);
       while (alive(g, card)) {
-        nt.classList.remove('in'); bars.forEach(b => { b.style.setProperty('--h', '4%'); b.classList.remove('hi'); });
+        nt.classList.remove('in'); bars.forEach(b => { b.style.setProperty('--h', '.04'); b.classList.remove('hi'); });
         await sleep(600);
         let h = 25 + Math.random() * 15;
-        bars.forEach((b, i) => setTimeout(() => { h = Math.min(96, h + Math.random() * 14 - 3); b.style.setProperty('--h', h + '%'); if (i === bars.length - 1) b.classList.add('hi'); }, i * 110));
+        bars.forEach((b, i) => setTimeout(() => { h = Math.min(96, h + Math.random() * 14 - 3); b.style.setProperty('--h', (h / 100).toFixed(3)); if (i === bars.length - 1) b.classList.add('hi'); }, i * 110));
         await sleep(1500);
         const rv = 12 + Math.round(Math.random() * 14), ld = 110 + Math.round(Math.random() * 60);
         tx.innerHTML = `${d.rep[2]} <em>+${rv}%</em> · ${d.rep[3]} <em>${ld}</em> · ${d.rep[4]}`;
@@ -1065,6 +1065,12 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
     inView = e.isIntersecting;
     if (inView && !running) play(); else if (!inView) { gen++; running = false; }
   }), { threshold: .35 }).observe(box);
+})();
+
+/* ---------- pause off-screen blocks (CSS loops stop costing frames) ---------- */
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '200px 0px' });
+  $$('body > section, body > footer, main > section').forEach(el => io.observe(el));
 })();
 
 /* ---------- init ---------- */
