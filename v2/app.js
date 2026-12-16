@@ -295,14 +295,14 @@ let hi = 0, hsTimer = null, hsPaused = false;
 const GO = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
 function renderHS() {
   const lbl = lang === 'uk' ? 'Кейс' : 'Case';
-  hst.innerHTML = CASES.map(([n, art, sub, url, col], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" data-c="${col}" href="${url || '#case-' + (i + 1)}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${CASES.length}"><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${art.slice(4)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} 0${i + 1}</span></div></div><div class="row3"><div class="r2"><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></div></a>`).join('');
+  hst.innerHTML = CASES.map(([n, art, sub, url, col], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" data-c="${col}" href="${url || '#case-' + (i + 1)}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${CASES.length}"><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${art.slice(4).replace('-sm.webp', '-th.webp')}" srcset="${art.slice(4).replace('-sm.webp', '-th.webp')} 800w, ${art.slice(4)} 1200w" sizes="(max-width:900px) 66vw, 23vw" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} 0${i + 1}</span></div></div><div class="row3"><div class="r2"><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></div></a>`).join('');
   hsb.innerHTML = CASES.map((c, i) => `<button type="button" aria-label="${lbl} ${i + 1}"></button>`).join('');
   markHS(false);
 }
 function renderFT() {
   const tr = $('#fttr'); if (!tr) return;
   const lbl = lang === 'uk' ? 'Кейс' : 'Case';
-  const card = ([n, art, sub, url, col], i, dup) => `<a class="ft-k" data-c="${col}" href="${url || '#case-' + (i + 1)}"${dup ? ' tabindex="-1" aria-hidden="true"' : ''}><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${art.slice(4)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} 0${i + 1}</span></div></div><div class="rw"><span><b>${n}</b><br>${sub[lang]}</span><span class="go2" aria-hidden="true">${GO}</span></div></a>`;
+  const card = ([n, art, sub, url, col], i, dup) => `<a class="ft-k" data-c="${col}" href="${url || '#case-' + (i + 1)}"${dup ? ' tabindex="-1" aria-hidden="true"' : ''}><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${art.slice(4).replace('-sm.webp', '-th.webp')}" srcset="${art.slice(4).replace('-sm.webp', '-th.webp')} 800w, ${art.slice(4)} 1200w" sizes="(max-width:900px) 66vw, 23vw" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} 0${i + 1}</span></div></div><div class="rw"><span><b>${n}</b><br>${sub[lang]}</span><span class="go2" aria-hidden="true">${GO}</span></div></a>`;
   tr.innerHTML = CASES.map((c, i) => card(c, i, false)).join('') + CASES.map((c, i) => card(c, i, true)).join('');
 }
 function markHS(scroll) {
@@ -478,7 +478,7 @@ const secIO = new IntersectionObserver(es => {
     moveInd(active);
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
-['work', 'services', 'ai', 'stack', 'process', 'about', 'faq', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) secIO.observe(s); });
+['work', 'services', 'automation', 'ai', 'stack', 'process', 'about', 'faq', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) secIO.observe(s); });
 
 /* ---------- reveal ---------- */
 const revIO = new IntersectionObserver(es => {
@@ -1087,7 +1087,12 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
     const max = root.scrollHeight - innerHeight;
     const t = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
     let i = 0; while (i < ZONES.length - 1 && t >= ZONES[i + 1][0]) i++;
-    if (i !== cur) { cur = i; root.style.setProperty('--sacc', ZONES[i][1]); }
+    if (i !== cur) {
+      cur = i;
+      // instant swap: animating an inherited colour on :root recalcs every node each frame → scroll jank
+      root.classList.add('notr'); root.style.setProperty('--sacc', ZONES[i][1]);
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('notr')));
+    }
   }
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
   addEventListener('resize', paint);

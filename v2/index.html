@@ -31,6 +31,7 @@
 @property --tint{syntax:"<percentage>";inherits:true;initial-value:0%}
 :root{transition:--acc .55s cubic-bezier(.2,.7,.1,1),--tint .9s cubic-bezier(.2,.7,.1,1)}
 :root.hov{--acc:var(--hov);--tint:9%}
+:root.notr{transition:none!important}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html:not(.lenis){scroll-behavior:smooth}
 html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}
@@ -298,7 +299,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
       <span class="pill on"><span class="dot" aria-hidden="true"></span><span data-i="hero.avail">Available for projects</span></span>
       <span class="pill" data-i="hero.world">Worldwide</span>
     </div>
-    <div class="status"><span class="who"><img src="assets/valentyn-sm.webp" alt="" width="34" height="34"><span>Valentyn Bilan<small data-i="hero.loc">Volyn, Ukraine</small></span></span><span id="time">--:--</span></div>
+    <div class="status"><span class="who"><img decoding="async" src="assets/valentyn-sm.webp" alt="" width="34" height="34"><span>Valentyn Bilan<small data-i="hero.loc">Volyn, Ukraine</small></span></span><span id="time">--:--</span></div>
     <h1 class="hl" id="hl" aria-label="Your business, sales, leads and website on autopilot.">
       <span class="l" aria-hidden="true"><span class="sel" id="sel">Websites</span><span class="caret"></span></span>
       <span class="l" aria-hidden="true" data-i="hero.l2"><span class="ser">on</span> autopilot<span class="acc">.</span></span>
@@ -352,7 +353,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 .cv .nm{position:absolute;left:6%;bottom:8%;font-size:clamp(34px,4.2vw,84px);line-height:.9;letter-spacing:-.05em;font-weight:850;color:#fff;mix-blend-mode:normal}
 .cv .nm .ser{font-weight:400;letter-spacing:-.02em}
 .cv .tg{position:absolute;left:6%;top:7%;display:flex;gap:6px;flex-wrap:wrap}
-.cv .tg span{padding:6px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.cv .tg span{padding:6px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;background:rgba(8,8,8,.72);color:#fff}
 .cv .go{position:absolute;right:5%;top:6%;width:52px;height:52px;border-radius:50%;background:var(--acc);color:#050505;display:grid;place-items:center;transform:scale(.4) rotate(-45deg);opacity:0;transition:transform .6s var(--ease),opacity .4s}
 .case:hover .go{transform:none;opacity:1}
 .cinfo{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:0 10px}
@@ -384,35 +385,35 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
   </div>
   <div class="grid cards">
     <a class="case w7" data-r href="case-immortality.html" data-c="#eafd06">
-      <div class="cv"><img class="art" src="assets/cases/immortality/cover-sm.webp?v=2" srcset="assets/cases/immortality/cover-sm.webp?v=2 1200w, assets/cases/immortality/cover.webp?v=2 2400w" sizes="(max-width:900px) 100vw, 60vw" width="1920" height="1500" loading="lazy" alt="IMMORTALITY case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Agency website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/immortality/cover-sm.webp?v=2" srcset="assets/cases/immortality/cover-sm.webp?v=2 1200w, assets/cases/immortality/cover-md.webp?v=2 1800w, assets/cases/immortality/cover.webp?v=2 2400w" sizes="(max-width:900px) 100vw, 52vw" width="1920" height="1500" loading="lazy" alt="IMMORTALITY case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Agency website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c1.t">Creative agency website</h3><span class="n">01</span><p data-i="c1.p">IMMORTALITY® — marble sculpture vs. acid-lime paint, giant type and cinematic scroll motion.</p></div>
     </a>
     <a class="case w5" data-r href="case-ronin.html" data-c="#e30100">
-      <div class="cv"><img class="art" src="assets/cases/ronin/cover-sm.webp" srcset="assets/cases/ronin/cover-sm.webp 1200w, assets/cases/ronin/cover.webp 2400w" sizes="(max-width:900px) 100vw, 42vw" width="1920" height="1200" loading="lazy" alt="RONIN case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Studio website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/ronin/cover-sm.webp" srcset="assets/cases/ronin/cover-sm.webp 1200w, assets/cases/ronin/cover-md.webp 1800w, assets/cases/ronin/cover.webp 2400w" sizes="(max-width:900px) 100vw, 36vw" width="1920" height="1200" loading="lazy" alt="RONIN case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Studio website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c6.t">Creative studio website</h3><span class="n">02</span><p data-i="c6.p">RONIN® — ink-black, blood-red and bushido: a masterless studio from Tokyo.</p></div>
     </a>
     <a class="case w5" data-r href="case-graffiton.html" data-c="#f7ff37">
-      <div class="cv"><img class="art" src="assets/cases/graffiton/cover-sm.webp" srcset="assets/cases/graffiton/cover-sm.webp 1200w, assets/cases/graffiton/cover.webp 2400w" sizes="(max-width:900px) 100vw, 42vw" width="2400" height="1886" loading="lazy" alt="GRAFFITON case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Studio website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/graffiton/cover-sm.webp" srcset="assets/cases/graffiton/cover-sm.webp 1200w, assets/cases/graffiton/cover-md.webp 1800w, assets/cases/graffiton/cover.webp 2400w" sizes="(max-width:900px) 100vw, 36vw" width="2400" height="1886" loading="lazy" alt="GRAFFITON case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Studio website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c7.t">Creative digital studio</h3><span class="n">03</span><p data-i="c7.p">GRAFFITON® — ink black, paper-white type and one acid-yellow accent for a Tokyo studio.</p></div>
     </a>
     <a class="case w7" data-r href="case-nox.html" data-c="#f59e33">
-      <div class="cv"><img class="art" src="assets/cases/nox/cover-sm.webp" srcset="assets/cases/nox/cover-sm.webp 1200w, assets/cases/nox/cover.webp 2400w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="1900" loading="lazy" alt="NOX case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Product landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/nox/cover-sm.webp" srcset="assets/cases/nox/cover-sm.webp 1200w, assets/cases/nox/cover-md.webp 1800w, assets/cases/nox/cover.webp 2400w" sizes="(max-width:900px) 100vw, 52vw" width="2400" height="1900" loading="lazy" alt="NOX case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Product landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c8.t">AI night-vision camera</h3><span class="n">04</span><p data-i="c8.p">NOX® — a landing that sees in the dark like a cat: WebGL hero, thermal slider and amber eyes.</p></div>
     </a>
     <a class="case w7" data-r href="case-vectra.html" data-c="#e5322d">
-      <div class="cv"><img class="art" src="assets/cases/vectra/title-sm.webp" srcset="assets/cases/vectra/title-sm.webp 1200w, assets/cases/vectra/title.webp 2400w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="1350" loading="lazy" alt="VECTRA case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Product landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/vectra/title-sm.webp" srcset="assets/cases/vectra/title-sm.webp 1200w, assets/cases/vectra/title-md.webp 1800w, assets/cases/vectra/title.webp 2400w" sizes="(max-width:900px) 100vw, 52vw" width="2400" height="1350" loading="lazy" alt="VECTRA case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Product landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c9.t">FPV drone platform</h3><span class="n">05</span><p data-i="c9.p">VECTRA® — engineering that feels cinematic: precise type, macro shots and spinning props.</p></div>
     </a>
     <a class="case w5" data-r href="case-akumori.html" data-c="#d62329">
-      <div class="cv"><img class="art" src="assets/cases/akumori/cover-sm.webp" srcset="assets/cases/akumori/cover-sm.webp 1200w, assets/cases/akumori/cover.webp 2400w" sizes="(max-width:900px) 100vw, 42vw" width="2400" height="1550" loading="lazy" alt="AKUMORI case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>E-commerce</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/akumori/cover-sm.webp" srcset="assets/cases/akumori/cover-sm.webp 1200w, assets/cases/akumori/cover-md.webp 1800w, assets/cases/akumori/cover.webp 2400w" sizes="(max-width:900px) 100vw, 36vw" width="2400" height="1550" loading="lazy" alt="AKUMORI case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>E-commerce</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c3.t">Limited clothing drop</h3><span class="n">06</span><p data-i="c3.p">AKUMORI® — one hoodie, 666 pieces: a neo-brutalist store that runs like a ritual.</p></div>
     </a>
     <a class="case w7" data-r href="case-nerve.html" data-c="#ff2e63">
-      <div class="cv"><img class="art" src="assets/cases/nerve/hero-sm.webp" srcset="assets/cases/nerve/hero-sm.webp 1200w, assets/cases/nerve/hero.webp 2400w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="1950" loading="lazy" alt="NERVE case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Studio website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/nerve/hero-sm.webp" srcset="assets/cases/nerve/hero-sm.webp 1200w, assets/cases/nerve/hero-md.webp 1800w, assets/cases/nerve/hero.webp 2400w" sizes="(max-width:900px) 100vw, 52vw" width="2400" height="1950" loading="lazy" alt="NERVE case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Studio website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c10.t">Loud creative studio</h3><span class="n">07</span><p data-i="c10.p">NERVE® — floating creatures, giant type and one hot-pink flood: a studio site you can't scroll past.</p></div>
     </a>
     <a class="case w5" data-r href="case-monolit.html" data-c="#ecebe6">
-      <div class="cv"><img class="art" src="assets/cases/monolit/cover-sm.webp" srcset="assets/cases/monolit/cover-sm.webp 1200w, assets/cases/monolit/cover.webp 2380w" sizes="(max-width:900px) 100vw, 42vw" width="2380" height="1864" loading="lazy" alt="MONOLIT case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Studio website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/monolit/cover-sm.webp" srcset="assets/cases/monolit/cover-sm.webp 1200w, assets/cases/monolit/cover-md.webp 1800w, assets/cases/monolit/cover.webp 2380w" sizes="(max-width:900px) 100vw, 36vw" width="2380" height="1864" loading="lazy" alt="MONOLIT case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Studio website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c11.t">Design &amp; build studio</h3><span class="n">08</span><p data-i="c11.p">MONOLIT — one continuous WebGL take: you walk through the site instead of scrolling past it.</p></div>
     </a>
     <article class="case w4" data-r data-c="#7cb4ff">
@@ -1114,7 +1115,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);transition:transform 1.4s var(--ease)}
 .ph:hover img{transform:scale(1.04)}
 .ph .tagl{position:absolute;left:16px;top:16px;display:flex;gap:6px;flex-wrap:wrap}
-.ph .tagl span{padding:7px 12px;border-radius:999px;background:rgba(6,6,6,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.ph .tagl span{padding:7px 12px;border-radius:999px;background:rgba(6,6,6,.78);font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
 .ph .cap{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:rgba(6,6,6,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:15px}
 .ph .cap b{font-weight:600}
 .ab-r{grid-column:6/13;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--g);align-content:start}
@@ -1142,7 +1143,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
     <div class="lbl mute idx">(09)</div>
   </div>
   <div class="grid">
-    <h2 class="ab-hl" id="ab-h" data-r data-i="ab.h">Hi, I'm <span class="face"><img src="assets/valentyn-sm.webp" alt="" width="456" height="540" loading="lazy"></span> Valentyn. <span class="ser">I build stylish websites</span> and business automation.</h2>
+    <h2 class="ab-hl" id="ab-h" data-r data-i="ab.h">Hi, I'm <span class="face"><img decoding="async" src="assets/valentyn-sm.webp" alt="" width="456" height="540" loading="lazy"></span> Valentyn. <span class="ser">I build stylish websites</span> and business automation.</h2>
   </div>
   <div class="grid about">
     <figure class="ph" data-r>
@@ -1407,6 +1408,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 <script src="vendor/lenis.min.js" defer></script>
 <script src="vendor/smooth.js" defer></script>
 <script>document.documentElement.classList.add('js')</script>
-<script src="app.js?v=28" defer></script>
+<script src="app.js?v=29" defer></script>
 </body>
 </html>
