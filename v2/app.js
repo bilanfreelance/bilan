@@ -545,18 +545,6 @@ lead.addEventListener('submit', e => {
     : 'This form is not connected yet — please message me on Telegram @bilan_valentyn.';
 });
 
-/* ---------- 12-column grid overlay ---------- */
-const gov = $('#gov'), gbtn = $('#gbtn');
-function toggleGrid() {
-  const on = !gov.classList.contains('on');
-  gov.classList.toggle('on', on);
-  gbtn.setAttribute('aria-pressed', String(on));
-}
-gbtn.addEventListener('click', toggleGrid);
-addEventListener('keydown', e => {
-  if ((e.key === 'g' || e.key === 'G') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !e.metaKey && !e.ctrlKey) toggleGrid();
-});
-
 /* ---------- mobile menu ---------- */
 (function () {
   const b = $('#bgr'), m = $('#mnav'), de = document.documentElement; if (!b || !m) return;
@@ -1097,12 +1085,13 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
     if (i !== cur) {
       cur = i;
       // instant swap: animating an inherited colour on :root recalcs every node each frame → scroll jank
-      root.classList.add('notr'); root.style.setProperty('--sacc', ZONES[i][1]);
+      root.classList.add('notr'); root.style.setProperty('--sacc', (window.bdInk || (c => c))(ZONES[i][1]));
       requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('notr')));
     }
   }
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
   addEventListener('resize', paint);
+  addEventListener('themechange', () => { cur = -1; paint(); });
   paint();
 })();
 
@@ -1115,7 +1104,7 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
     const el = t && t.closest ? t.closest('[data-c]') : null;
     if (el === cur) return;
     cur = el;
-    if (el) { root.style.setProperty('--hov', el.dataset.c); root.classList.add('hov'); }
+    if (el) { root.style.setProperty('--hov', (window.bdInk || (c => c))(el.dataset.c)); root.classList.add('hov'); }
     else root.classList.remove('hov');
   };
   // While scrolling, cards slide under a still cursor; recolouring the whole site then causes jank.

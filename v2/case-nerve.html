@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NERVE® — Case study · Bilan Design</title>
 <meta name="claude:search" content="Case study page for NERVE, a concept website for a loud creative studio from Kyiv, presented on the Bilan Design portfolio. It shows the overview, challenge and solution, website screens in browser frames, mockups, a design system, AI art direction and placeholders for two videos. Dark layout with giant type, hot-pink case accent and a scrollable full-page preview.">
@@ -83,6 +84,7 @@ section{position:relative}
 html{transition:--acc 1.4s cubic-bezier(.2,.7,.1,1)}
 html.case-theme{--acc:#ff2e63}
 </style>
+<link rel="stylesheet" href="theme.css?v=1">
 </head>
 <body>
 
@@ -128,7 +130,7 @@ html.mopen,html.mopen body{overflow:hidden}
     <a href="index.html#about" style="--i:5"><span class="k">06</span><span data-i="nav.about">About</span></a>
     <a href="index.html#contact" style="--i:6"><span class="k">07</span><span data-i="ft.ct">Contact</span></a>
   </nav>
-  <div class="wrap mnav-f"><a href="https://t.me/bilan_valentyn" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/bilan.valentyn" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/380961109073" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div class="wrap mnav-f"><button class="thm thm-menu" type="button" aria-label="Switch to light theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><mask id="thm-m2"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="moon" cx="24" cy="0" r="7" fill="#000"/></mask><circle class="sun-c" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#thm-m2)"/><g class="rays"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g></svg></button><a href="https://t.me/bilan_valentyn" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/bilan.valentyn" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/380961109073" target="_blank" rel="noopener">WhatsApp</a></div>
 </div>
 <header class="hdr">
   <div class="wrap grid">
@@ -144,6 +146,7 @@ html.mopen,html.mopen body{overflow:hidden}
     </nav>
     <div class="hdr-r">
       <button class="burger" type="button" id="bgr" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+      <button class="thm" type="button" aria-label="Switch to light theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><mask id="thm-m"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="moon" cx="24" cy="0" r="7" fill="#000"/></mask><circle class="sun-c" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#thm-m)"/><g class="rays"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="uk" aria-pressed="false">UA</button>
@@ -470,5 +473,6 @@ requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.
 
 (function(){var vs=document.querySelectorAll('video.cv');var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();p&&p.catch(function(){})}else v.pause()})},{threshold:.25});vs.forEach(function(v){io.observe(v)})})();
 </script>
+<script src="theme.js?v=1" defer></script>
 </body>
 </html>
