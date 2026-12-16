@@ -256,19 +256,24 @@ def to_uk(s, f, d):
     s = translate(s, d)
     s = s.replace('<html lang="en">', '<html lang="uk" data-base="../">', 1)
     s = re.sub(r'(?<=[\s"\'(,])(assets|fonts|vendor)/', r'../\1/', s)
-    s = re.sub(r'(?<=["\'])(theme\.css|theme\.js|app\.js|pages\.css|pages\.js)', r'../\1', s)
+    s = re.sub(r'(?<=["\'])(theme\.css|theme\.js|app\.js|pages\.css|pages\.js|site\.css|site\.js)', r'../\1', s)
     return s
 
 
 def main():
     os.makedirs(os.path.join(ROOT, 'uk'), exist_ok=True)
     appjs = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
+    global BASE_UK
+    BASE_UK = dict(extract_obj(appjs, 'const UK = {'))
+    sj = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shared_uk.json')
+    if os.path.exists(sj): BASE_UK.update(json.load(open(sj, encoding='utf-8')))
     urls = []
     for f in PAGES:
         p = os.path.join(ROOT, f)
         if not os.path.exists(p): continue
         s = open(p, encoding='utf-8').read()
         d = extract_obj(appjs if f == 'index.html' else s, 'const UK = {')
+        if f != 'index.html': d = {**BASE_UK, **d}   # shared footer / contact form texts
         en = put_seo(s, seo_block(f, 'en', s))
         if en != s: open(p, 'w', encoding='utf-8').write(en)
         uk = to_uk(en, f, d)

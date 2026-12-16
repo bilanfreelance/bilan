@@ -104,6 +104,7 @@ html{transition:--acc 1.4s cubic-bezier(.2,.7,.1,1)}
 html.case-theme{--acc:#ff2e63}
 </style>
 <link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="site.css?v=1">
 </head>
 <body>
 
@@ -147,7 +148,7 @@ html.mopen,html.mopen body{overflow:hidden}
     <a href="blog.html" style="--i:3"><span class="k">04</span><span data-i="nav.blog">Blog</span></a>
     <a href="index.html#process" style="--i:4"><span class="k">05</span><span data-i="nav.process">Process</span></a>
     <a href="index.html#about" style="--i:5"><span class="k">06</span><span data-i="nav.about">About</span></a>
-    <a href="index.html#contact" style="--i:6"><span class="k">07</span><span data-i="ft.ct">Contact</span></a>
+    <a href="#contact" style="--i:6"><span class="k">07</span><span data-i="ft.ct">Contact</span></a>
   </nav>
   <div class="wrap mnav-f"><button class="thm thm-menu" type="button" aria-label="Switch to light theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><mask id="thm-m2"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="moon" cx="24" cy="0" r="7" fill="#000"/></mask><circle class="sun-c" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#thm-m2)"/><g class="rays"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g></svg></button><a href="https://t.me/bilan_valentyn" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/bilan.valentyn" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/380961109073" target="_blank" rel="noopener">WhatsApp</a></div>
 </div>
@@ -170,7 +171,7 @@ html.mopen,html.mopen body{overflow:hidden}
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="uk" aria-pressed="false">UA</button>
       </div>
-      <a class="btn sm" href="index.html#contact"><span class="t"><span data-i="cta.talk">Let's talk</span><span data-i="cta.talk">Let's talk</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+      <a class="btn sm" href="#contact"><span class="t"><span data-i="cta.talk">Let's talk</span><span data-i="cta.talk">Let's talk</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
     </div>
   </div>
 </header>
@@ -428,13 +429,103 @@ html.mopen,html.mopen body{overflow:hidden}
   <span class="lbl sq" data-i="nx.l">Next case</span>
   <span class="nt"><b>MONOLIT</b><span class="na"><svg width="34" height="34" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
 </a>
-<section class="endcta wrap" aria-labelledby="ec-h">
-  <h2 class="h2" id="ec-h" data-i="ec.h">Want a site <span class="ser">like this?</span></h2>
-  <p data-i="ec.p">Tell me about your project — I'll reply within 24 hours with ideas, timeline and price.</p>
-  <a class="btn" href="index.html#contact"><span class="t"><span data-i="cta.start">Start a project</span><span data-i="cta.start">Start a project</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+<!-- shared:contact -->
+<section class="sec wrap ct-sub" id="contact" aria-labelledby="ct-h">
+  <div class="grid ct">
+    <div class="ct-top">
+      <h2 class="h2" id="ct-h" data-r data-i="ct.h">Let's build <span class="ser">something bold.</span></h2>
+      <div class="lbl sq" data-i="ft.ct">Contact</div>
+    </div>
+    <form class="mad" id="lead" novalidate data-r><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="lbl mute" data-i="fm.l">Fill in the blanks — takes 30 seconds</div>
+      <p class="sent">
+        <span data-i="fm.s1">Hi Valentyn, my name is</span>
+        <span class="fx"><input id="fn" name="name" autocomplete="name" aria-label="Your name" data-ph="fm.pn" placeholder="your name" style="--w:6.4em"><span class="pd">.</span></span> <span data-i="fm.s2">I need</span>
+        <span class="grp" role="group" aria-label="Project type">
+          <input type="radio" name="type" id="t1" value="Landing" checked><label for="t1" data-i="fm.o1">a landing page</label>
+          <input type="radio" name="type" id="t2" value="Store"><label for="t2" data-i="fm.o2">an online store</label>
+          <input type="radio" name="type" id="t3" value="Signature"><label for="t3" data-i="fm.o3">a signature website</label>
+          <input type="radio" name="type" id="t4" value="AI"><label for="t4" data-i="fm.o4">an AI assistant</label>
+          <input type="radio" name="type" id="t5" value="Automation"><label for="t5" data-i="fm.o5">business automation</label>
+        </span>
+        <span data-i="fm.s3">with a budget of</span>
+        <span class="grp" role="group" aria-label="Budget">
+          <input type="radio" name="budget" id="b1" value="<1k" checked><label for="b1">&lt; $1k</label>
+          <input type="radio" name="budget" id="b2" value="1-3k"><label for="b2">$1–3k</label>
+          <input type="radio" name="budget" id="b3" value="3k+"><label for="b3">$3k+</label>
+          <input type="checkbox" name="urgent" id="u1" value="yes"><label for="u1" class="urg" data-i="fm.urg">it's urgent</label>
+        </span><span class="pd2">.</span> <span data-i="fm.s4">You can reach me at</span>
+        <span class="fx"><input id="fc" name="contact" autocomplete="email" aria-label="Telegram or email" data-ph="fm.pc" placeholder="@telegram or email" style="--w:9.8em"><span class="pd">.</span></span>
+        <textarea id="fm" name="msg" rows="2" aria-label="About the project" data-ph="fm.pm" placeholder="A few words about the project (optional)"></textarea>
+      </p>
+      <div class="mad-f">
+        <p class="note" id="note" role="status"></p>
+        <button class="btn" type="submit"><span class="t"><span data-i="fm.s">Send request</span><span data-i="fm.s">Send request</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></button>
+      </div>
+    </form>
+    <aside class="side" data-r>
+      <div class="cbox hi"><b data-i="ct.24">&lt; 24h</b><span data-i="ct.24s">Average reply time. A short call is the first step.</span></div>
+      <div class="cbox clinks">
+        <a href="https://t.me/bilan_valentyn" target="_blank" rel="noopener"><span class="lbl">Telegram</span><b>@bilan_valentyn</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a href="https://wa.me/380961109073" target="_blank" rel="noopener"><span class="lbl">WhatsApp</span><b>+38 096 110 90 73</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a href="mailto:bilan.webdesign@gmail.com"><span class="lbl">Email</span><b>bilan.webdesign@gmail.com</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a href="https://instagram.com/bilan.valentyn" target="_blank" rel="noopener"><span class="lbl">Instagram</span><b>@bilan.valentyn</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a href="https://www.behance.net/1d002c84" target="_blank" rel="noopener"><span class="lbl">Behance</span><b>Valentyn Bilan</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a href="https://github.com/bilanfreelance" target="_blank" rel="noopener"><span class="lbl">GitHub</span><b>bilanfreelance</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </aside>
+  </div>
 </section>
+<!-- /shared:contact -->
 </main>
-<footer class="cft wrap"><span>© 2026 Bilan Design · Valentyn Bilan</span><a class="link" href="index.html">bilandesign.site</a><a class="link" href="#top" data-i="ft.top">Back to top ↑</a></footer>
+<footer class="ft">
+  <div class="wrap">
+    <div class="grid ft-cta">
+      <h2 class="ft-h" data-i="ft.h">Got an idea? <span class="ser">Let's make it loud.</span></h2>
+      <div class="ft-act">
+        <a class="ft-mail" href="mailto:bilan.webdesign@gmail.com"><span>bilan.webdesign@gmail.com</span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+        <a class="link" href="#contact" data-i="ft.brief">or fill in the 30-second brief</a>
+      </div>
+    </div>
+  </div>
+  <div class="ft-mq" aria-label="Selected cases"><div class="ft-tr"><a class="ft-k" href="case-immortality.html"><div class="cv"><img src="assets/cases/immortality/cover-th.webp?v=2" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>01</span></div></div><div class="rw"><span><b>IMMORTALITY</b><br><span data-i="ftc.immortality">Creative agency website</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-ronin.html"><div class="cv"><img src="assets/cases/ronin/cover-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>02</span></div></div><div class="rw"><span><b>RONIN</b><br><span data-i="ftc.ronin">Creative studio website</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-graffiton.html"><div class="cv"><img src="assets/cases/graffiton/cover-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>03</span></div></div><div class="rw"><span><b>GRAFFITON</b><br><span data-i="ftc.graffiton">Creative digital studio</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-nox.html"><div class="cv"><img src="assets/cases/nox/cover-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>04</span></div></div><div class="rw"><span><b>NOX</b><br><span data-i="ftc.nox">AI camera landing page</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-vectra.html"><div class="cv"><img src="assets/cases/vectra/title-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>05</span></div></div><div class="rw"><span><b>VECTRA</b><br><span data-i="ftc.vectra">FPV drone landing page</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-akumori.html"><div class="cv"><img src="assets/cases/akumori/cover-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>06</span></div></div><div class="rw"><span><b>AKUMORI</b><br><span data-i="ftc.akumori">Streetwear drop store</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-nerve.html"><div class="cv"><img src="assets/cases/nerve/hero-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>07</span></div></div><div class="rw"><span><b>NERVE</b><br><span data-i="ftc.nerve">Loud creative studio</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-monolit.html"><div class="cv"><img src="assets/cases/monolit/cover-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>08</span></div></div><div class="rw"><span><b>MONOLIT</b><br><span data-i="ftc.monolit">Design & build studio</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-immortality.html" tabindex="-1" aria-hidden="true"><div class="cv"><img src="assets/cases/immortality/cover-th.webp?v=2" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>01</span></div></div><div class="rw"><span><b>IMMORTALITY</b><br><span data-i="ftc.immortality">Creative agency website</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-ronin.html" tabindex="-1" aria-hidden="true"><div class="cv"><img src="assets/cases/ronin/cover-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>02</span></div></div><div class="rw"><span><b>RONIN</b><br><span data-i="ftc.ronin">Creative studio website</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-graffiton.html" tabindex="-1" aria-hidden="true"><div class="cv"><img src="assets/cases/graffiton/cover-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>03</span></div></div><div class="rw"><span><b>GRAFFITON</b><br><span data-i="ftc.graffiton">Creative digital studio</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-nox.html" tabindex="-1" aria-hidden="true"><div class="cv"><img src="assets/cases/nox/cover-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>04</span></div></div><div class="rw"><span><b>NOX</b><br><span data-i="ftc.nox">AI camera landing page</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-vectra.html" tabindex="-1" aria-hidden="true"><div class="cv"><img src="assets/cases/vectra/title-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>05</span></div></div><div class="rw"><span><b>VECTRA</b><br><span data-i="ftc.vectra">FPV drone landing page</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-akumori.html" tabindex="-1" aria-hidden="true"><div class="cv"><img src="assets/cases/akumori/cover-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>06</span></div></div><div class="rw"><span><b>AKUMORI</b><br><span data-i="ftc.akumori">Streetwear drop store</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-nerve.html" tabindex="-1" aria-hidden="true"><div class="cv"><img src="assets/cases/nerve/hero-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>07</span></div></div><div class="rw"><span><b>NERVE</b><br><span data-i="ftc.nerve">Loud creative studio</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a><a class="ft-k" href="case-monolit.html" tabindex="-1" aria-hidden="true"><div class="cv"><img src="assets/cases/monolit/cover-th.webp" alt="" loading="lazy" decoding="async" width="800" height="550"><div class="tg"><span>08</span></div></div><div class="rw"><span><b>MONOLIT</b><br><span data-i="ftc.monolit">Design & build studio</span></span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div></a></div></div>
+  <div class="wrap">
+    <div class="grid ft-cols">
+      <div class="ft-c ft-st">
+        <span class="ft-av"><span class="dot"></span><span data-i="hero.avail">Available for projects</span></span>
+        <p data-i="ft.loc">Based in Volyn, Ukraine. Working with clients in Ukraine, Poland, the US — and anywhere else.</p>
+        <span class="mute" id="ft-time">Kyiv · --:--</span>
+      </div>
+      <nav class="ft-c" aria-label="Footer">
+        <span class="lbl mute" data-i="ft.nav">Menu</span>
+        <a href="index.html#work" data-i="nav.work">Work</a><a href="index.html#services" data-i="nav.services">Services</a><a href="index.html#automation" data-i="nav.auto">Automation</a><a href="index.html#ai" data-i="nav.ai">AI</a><a href="index.html#process" data-i="nav.process">Process</a><a href="index.html#about" data-i="nav.about">About</a><a href="index.html#faq">FAQ</a>
+      </nav>
+      <nav class="ft-c" aria-label="Services">
+        <span class="lbl mute" data-i="ft.svc">Services</span>
+        <a href="websites.html" data-i="sv.web">Websites</a><a href="online-store.html" data-i="sv.shop">Online stores</a><a href="landing-page.html" data-i="sv.land">Landing pages</a><a href="chatbots.html" data-i="sv.bot">Chatbots</a><a href="automation.html" data-i="sv.auto">AI automation</a><a href="blog.html" data-i="sv.blog">Blog</a>
+      </nav>
+      <div class="ft-c">
+        <span class="lbl mute" data-i="ft.ct">Contact</span>
+        <a href="mailto:bilan.webdesign@gmail.com">bilan.webdesign@gmail.com</a>
+        <a href="tel:+380961109073">+38 096 110 90 73</a>
+        <a href="https://t.me/bilan_valentyn" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://wa.me/380961109073" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="ft-c">
+        <span class="lbl mute" data-i="ft.so">Follow</span>
+        <a href="https://instagram.com/bilan.valentyn" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.behance.net/1d002c84" target="_blank" rel="noopener">Behance</a>
+        <a href="https://github.com/bilanfreelance" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="word" aria-hidden="true"><span class="ser">Bilan</span><b>Design</b></div>
+    <div class="ft-bot">
+      <span class="mute">© 2026 Bilan Design · Valentyn Bilan</span>
+      <span class="mute" data-i="ft.m">Web design · Development · Business automation</span>
+      <a class="link" href="#top" data-i="ft.top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
 
 <script src="vendor/lenis.min.js" defer></script>
 <script src="vendor/smooth.js" defer></script>
@@ -494,5 +585,6 @@ requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.
 (function(){var vs=document.querySelectorAll('video.cv');var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();p&&p.catch(function(){})}else v.pause()})},{threshold:.25});vs.forEach(function(v){io.observe(v)})})();
 </script>
 <script src="theme.js?v=2" defer></script>
+<script src="site.js?v=1" defer></script>
 </body>
 </html>

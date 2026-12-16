@@ -113,3 +113,15 @@ SC.bot = async (s, g) => {
 SC.build = async () => {};
 $$('.scn').forEach(s => seen.observe(s));
 })();
+
+/* hero stage: step list highlights in a loop while the scene is visible */
+document.querySelectorAll('.stage').forEach(st => {
+  const li = [...st.querySelectorAll('.stage-l li')]; if (!li.length) return;
+  let i = 0, t = null;
+  const step = () => { li.forEach((x, k) => x.classList.toggle('on', k === i)); i = (i + 1) % li.length; };
+  new IntersectionObserver(es => es.forEach(e => {
+    clearInterval(t); t = null;
+    if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) { step(); t = setInterval(step, 2600); }
+    else if (e.isIntersecting) li.forEach(x => x.classList.add('on'));
+  })).observe(st);
+});

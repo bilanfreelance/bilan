@@ -27,6 +27,22 @@ jobs:
           SEO_NOINDEX: '1'   # staging copy must not be indexed; production deploy runs without it
         run: python3 tools/seo_i18n.py
 
+      - name: Write contact-form config (Telegram bot) from secrets
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          t, c = os.environ.get('TG_BOT_TOKEN', '').strip(), os.environ.get('TG_CHAT_ID', '').strip()
+          if t and c:
+              assert re.fullmatch(r'\d+:[\w-]+', t) and re.fullmatch(r'-?\d+', c), 'bad TG secrets format'
+              open('v2/send-config.php', 'w').write("<?php return ['token' => '%s', 'chat' => '%s'];\n" % (t, c))
+              print('form config written')
+          else:
+              print('TG secrets not set — form will ask visitors to use Telegram')
+          PY
+
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 

@@ -534,22 +534,6 @@ function resetChat() {
 }
 cf.addEventListener('submit', e => { e.preventDefault(); ask(ci.value); ci.value = ''; });
 
-/* ---------- lead form ---------- */
-const lead = $('#lead'), note = $('#note');
-lead.addEventListener('submit', e => {
-  e.preventDefault();
-  const n = $('#fn').value.trim(), c = $('#fc').value.trim();
-  if (!n || !c) {
-    note.textContent = lang === 'uk' ? 'Заповніть ім\'я та контакт.' : 'Please fill in your name and a contact.';
-    (!n ? $('#fn') : $('#fc')).focus();
-    return;
-  }
-  // Hook this up to your Telegram bot or backend. Until then the visitor is pointed to Telegram.
-  note.textContent = lang === 'uk'
-    ? 'Форма ще не підключена до сервера — напишіть мені в Telegram @bilan_valentyn.'
-    : 'This form is not connected yet — please message me on Telegram @bilan_valentyn.';
-});
-
 /* ---------- mobile menu ---------- */
 (function () {
   const b = $('#bgr'), m = $('#mnav'), de = document.documentElement; if (!b || !m) return;

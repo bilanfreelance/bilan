@@ -3,6 +3,24 @@ CUR = '<svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 
 PTR = '<svg class="ptr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 2-3 7z" fill="currentColor" stroke="#060606" stroke-width="1.2"/></svg>'
 BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>'
 
+LIVE = ('Live example', 'Живий приклад')
+STAGE_BUILD = (LIVE, ('From sketch to a live site', 'Від ескізу до готового сайту'), [
+    ('Wireframe: structure and the path to the button', 'Прототип: структура й шлях до кнопки'),
+    ('Design: type, colour and motion for your brand', 'Дизайн: шрифти, колір і моушен під ваш бренд'),
+    ('Live site: fast, responsive, ready for Google', 'Готовий сайт: швидкий, адаптивний, готовий для Google')])
+STAGE_SHOP = (LIVE, ('An order that handles itself', 'Замовлення, що обробляється саме'), [
+    ('Client adds a product to the cart', 'Клієнт додає товар у кошик'),
+    ('Payment and delivery — in one short checkout', 'Оплата й доставка — в одному короткому оформленні'),
+    ('Order lands in your Telegram, stock updates itself', 'Замовлення приходить у Telegram, залишок оновлюється сам')])
+STAGE_LAND = (LIVE, ('Ad traffic → leads in Telegram', 'Трафік з реклами → заявки в Telegram'), [
+    ('Visitors come from Google or Instagram ads', 'Відвідувачі приходять з реклами в Google чи Instagram'),
+    ('A story that leads every visitor to the offer', 'Історія, що веде кожного до пропозиції'),
+    ('Form → lead in Telegram in a second', 'Форма → заявка в Telegram за секунду')])
+STAGE_BOT = (LIVE, ('One bot, every channel', 'Один бот у всіх каналах'), [
+    ('A client writes in Telegram, Instagram or on the site', 'Клієнт пише в Telegram, Instagram чи на сайті'),
+    ('The bot answers from your prices and catalogue', 'Бот відповідає з ваших цін і каталогу'),
+    ('Hot leads go to your manager with the full chat', 'Гарячі заявки йдуть менеджеру разом із розмовою')])
+
 
 def scene_build(p):
     L = '<div class="nv"><b></b><span><i></i><i></i><i></i></span></div><div class="hh"><b>Bold <em>brand</em><br>website.</b><span class="cta"></span></div><div class="tl"><i></i><i></i><i></i></div>'
@@ -48,7 +66,7 @@ def websites(P, assemble):
                    "Проєктую й розробляю <b>сайти для бізнесу під ключ</b> — від першого ескізу до запуску: унікальний дизайн, плавна анімація, швидке завантаження й проста адмінка. Сайт, що виглядає преміально і приводить клієнтів."),
                   scene_build(p), [("90+", "PageSpeed score I build for", "бал PageSpeed, на який орієнтуюсь"), ("2–6", "weeks from brief to launch", "тижнів від брифу до запуску"),
                                    ("0", "templates — every design is unique", "шаблонів — кожен дизайн унікальний"), ("24 h", "to get an estimate", "до вашої оцінки проєкту")],
-                  cta2=('#included', 'What you get', 'Що ви отримаєте'))
+                  cta2=('#included', 'What you get', 'Що ви отримаєте'), stage=STAGE_BUILD)
     main += p.cards(("Who it's for", "Для кого"), ('Sites for those who <span class="ser">want to be noticed.</span>', 'Сайти для тих, <span class="ser">кого мають помітити.</span>'), [
         (("Companies & studios", "Компанії та студії"), ("A website that matches the level of your work and shows it from the first screen.", "Сайт, що відповідає рівню вашої роботи й показує його з першого екрана.")),
         (("Brands & products", "Бренди й продукти"), ("Brand sites with a story, motion and a clear path from interest to purchase.", "Сайти брендів з історією, моушеном і зрозумілим шляхом від інтересу до покупки.")),
@@ -93,7 +111,7 @@ def store(P, assemble):
                    "Швидкий і красивий магазин на <b>WooCommerce або Shopify</b> — з онлайн-оплатою, доставкою, сповіщеннями про замовлення й залишками, що оновлюються самі. Ви продаєте, магазин робить рутину."),
                   scene_shop(p), [("3–6", "weeks to launch", "тижнів до запуску"), ("24/7", "accepts orders without you", "приймає замовлення без вас"),
                                   ("0", "manual order copying", "ручного переписування замовлень"), ("90+", "PageSpeed on product pages", "PageSpeed на сторінках товарів")],
-                  cta2=('#included', 'What you get', 'Що ви отримаєте'))
+                  cta2=('#included', 'What you get', 'Що ви отримаєте'), stage=STAGE_SHOP)
     main += p.cards(("Who it's for", "Для кого"), ('A store for those <span class="ser">ready to grow.</span>', 'Магазин для тих, <span class="ser">хто готовий рости.</span>'), [
         (("New brands", "Нові бренди"), ("Launch your first store with a look that makes people remember the brand.", "Запустіть перший магазин з виглядом, який запамʼятовують.")),
         (("Offline shops going online", "Офлайн-магазини, що виходять онлайн"), ("Your catalogue, prices and stock online — with delivery across Ukraine.", "Ваш каталог, ціни й залишки онлайн — з доставкою по всій Україні.")),
@@ -138,7 +156,7 @@ def landing(P, assemble):
                    "Односторінковий сайт з <b>однією чіткою ціллю</b>: сильна пропозиція, історія, що веде до кнопки, і форма, яка надсилає заявки у ваш Telegram — готовий під рекламу в Google і Meta."),
                   scene_land(p), [("$450", "starting price", "стартова ціна"), ("1–2", "weeks to launch", "тижні до запуску"),
                                   ("1", "goal — every block leads to it", "ціль — кожен блок веде до неї"), ("90+", "PageSpeed for cheaper ads", "PageSpeed — дешевша реклама")],
-                  cta2=('#included', 'What you get', 'Що ви отримаєте'))
+                  cta2=('#included', 'What you get', 'Що ви отримаєте'), stage=STAGE_LAND)
     main += p.cards(("Who it's for", "Для кого"), ('When you need results <span class="ser">fast.</span>', 'Коли результат потрібен <span class="ser">швидко.</span>'), [
         (("Ad campaigns", "Рекламні кампанії"), ("A page built for one offer converts better than a home page.", "Сторінка під одну пропозицію конвертує краще, ніж головна сайту.")),
         (("Product launches", "Запуски продуктів"), ("Show the product, its benefits and collect pre-orders before launch.", "Покажіть продукт, переваги й зберіть передзамовлення ще до старту.")),
@@ -186,7 +204,7 @@ def chatbots(P, assemble):
                    "Чат-бот, навчений на <b>ваших цінах, каталозі й FAQ</b>, відповідає клієнтам у Telegram, Instagram, WhatsApp, Viber і на сайті — вдень і вночі, а гарячі заявки передає менеджеру."),
                   scene_bot(p), [("24/7", "replies with no days off", "відповіді без вихідних"), ("~2 s", "to answer a typical question", "на відповідь на типове питання"),
                                  ("4+", "channels in one bot", "канали в одному боті"), ("1–2", "weeks to launch", "тижні до запуску")],
-                  cta2=('#included', 'What you get', 'Що ви отримаєте'))
+                  cta2=('#included', 'What you get', 'Що ви отримаєте'), stage=STAGE_BOT)
     main += p.cards(("What bots do", "Що роблять боти"), ('One bot — <span class="ser">many jobs.</span>', 'Один бот — <span class="ser">багато задач.</span>'), [
         (("Sales bot", "Бот продажів"), ("Picks products, answers about price and stock, sends a payment link.", "Підбирає товари, відповідає про ціну й наявність, надсилає посилання на оплату.")),
         (("Support bot", "Бот підтримки"), ("Order status, delivery, returns and warranty — without waiting for a manager.", "Статус замовлення, доставка, повернення й гарантія — без очікування менеджера.")),

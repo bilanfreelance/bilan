@@ -54,15 +54,21 @@ class Page:
     def head(self, label, h_en, h_uk, idx, key=None):
         return ('<div class="grid sec-head">' + self.tx('div', label[0], label[1], attrs='class="lbl sq"', key=key) +
                 self.tx('h2', h_en, h_uk, attrs='class="h2" data-r') + f'<div class="lbl mute idx">({idx:02d})</div></div>')
-    def hero(self, crumb, pills, h, lead, scene, kpi, cta2=None):
+    def hero(self, crumb, pills, h, lead, scene, kpi, cta2=None, stage=None):
         p = ''.join(('<span class="pill"><span class="dot"></span>' if i == 0 else '<span class="pill">') + self.tx('span', a, b) + '</span>' for i, (a, b) in enumerate(pills))
-        acts = self.btn('index.html#contact', 'Free consultation', 'Безкоштовна консультація', key='x.audit')
+        acts = self.btn('#contact', 'Free consultation', 'Безкоштовна консультація', key='x.audit')
         if cta2: acts += self.btn(cta2[0], cta2[1], cta2[2], ghost=True, icon=DOWN)
         k = ''.join(f'<div><b>{a}</b>' + self.tx('span', b, c) + '</div>' for a, b, c in kpi)
+        st = ''
+        if stage:
+            lab, title, pts = stage
+            li = ''.join(f'<li><i>{i + 1:02d}</i>' + self.tx('span', *t) + '</li>' for i, t in enumerate(pts))
+            st = ('<div class="stage" data-r><div class="stage-l"><span class="lbl"><span class="dot"></span>' + self.tx('span', *lab) + '</span>' +
+                  self.tx('h2', *title) + f'<ol>{li}</ol></div><div class="stage-r">{scene}</div></div>')
         return (f'<section class="wrap grid pg-h" aria-labelledby="pg-t"><div class="crumbs"><a href="index.html">{BACK}' + self.tx('span', 'Home', 'Головна', key='w.home') +
                 '</a><span>/</span>' + self.tx('span', crumb[0], crumb[1]) + '</div>' +
-                '<div class="pg-l"><div class="pills">' + p + '</div>' + self.tx('h1', h[0], h[1], attrs='id="pg-t"') + self.tx('p', lead[0], lead[1]) +
-                f'<div class="acts">{acts}</div></div><div class="pg-v">{scene}</div><div class="kpi">{k}</div></section>')
+                '<div class="pg-pills pills">' + p + '</div>' + self.tx('h1', h[0], h[1], attrs='id="pg-t"') +
+                '<div class="pg-r">' + self.tx('p', lead[0], lead[1]) + f'<div class="acts">{acts}</div></div><div class="kpi">{k}</div>{st}</section>')
     def cards(self, label, h, items, idx, c4=False, hl=None):
         out = []
         for i, it in enumerate(items):
@@ -110,7 +116,7 @@ def template():
     w = open(os.path.join(ROOT, 'work.html'), encoding='utf-8').read()
     head = w[:w.index('<style>\n/* ---------- all work ---------- */')]
     head = head.replace(' class="on" aria-current="page"', '')
-    head = head.replace('<link rel="stylesheet" href="theme.css', '<link rel="stylesheet" href="pages.css?v=1">\n<link rel="stylesheet" href="theme.css')
+    head = head.replace('<link rel="stylesheet" href="theme.css', '<link rel="stylesheet" href="pages.css?v=2">\n<link rel="stylesheet" href="theme.css')
     return head
 
 
@@ -125,7 +131,7 @@ def assemble(page, main, extra_head=''):
             '<a class="link" href="#top" data-i="ft.top">Back to top ↑</a></footer>\n'
             f'<script>\nconst UK = {uk};\n</script>\n'
             '<script src="vendor/lenis.min.js" defer></script>\n<script src="vendor/smooth.js" defer></script>\n'
-            '<script src="pages.js?v=1" defer></script>\n<script src="theme.js?v=2" defer></script>\n</body>\n</html>\n')
+            '<script src="pages.js?v=2" defer></script>\n<script src="theme.js?v=2" defer></script>\n</body>\n</html>\n')
     return head + extra_head + '<main id="top">\n' + main + '\n</main>\n' + tail
 
 
@@ -140,6 +146,7 @@ def main():
             meta[f] = info
     json.dump(meta, open(os.path.join(HERE, 'pages_meta.json'), 'w'), ensure_ascii=False, indent=1)
     print('pages:', ', '.join(meta))
+    spec = importlib.util.spec_from_file_location('shared', os.path.join(HERE, 'shared.py')); sh = importlib.util.module_from_spec(spec); spec.loader.exec_module(sh); sh.main()
 
 
 if __name__ == '__main__':

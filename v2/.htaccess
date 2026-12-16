@@ -40,3 +40,8 @@ AddType image/webp .webp
 
 # /uk/ → /uk/index.html
 DirectoryIndex index.html
+
+# form config with the bot token is never served
+<Files "send-config.php">
+  Require all denied
+</Files>
