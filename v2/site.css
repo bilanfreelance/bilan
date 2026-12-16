@@ -92,3 +92,23 @@
 .ft-av .dot::after,.stage-l .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;opacity:.6;animation:sping 2.2s infinite}
 @keyframes sping{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3.6);opacity:0}}
 .off .dot::after{animation-play-state:paused}
+/* ---------- mobile rhythm (one spacing scale for all pages) ---------- */
+@media (max-width:900px){
+  .grid>[style*="grid-column"]{grid-column:1/-1!important}
+}
+@media (max-width:700px){
+  .sec{padding-block:64px}
+  .sec.tight{padding-top:0}
+  .sec-head{margin-bottom:32px}
+  .pg-h{padding-top:100px;padding-bottom:40px}
+  .ct-sub{margin-top:0;padding-top:0}
+  .ct{padding-top:48px}
+  .next{padding-block:44px}
+  .next+.ct-sub .ct{border-top:0;padding-top:28px}
+  .ft{margin-top:0}
+  .ft-cta{padding:48px 0 32px}
+  #lcs{white-space:nowrap}
+  .dm-ph{height:420px}
+  .dm-out{min-height:0}
+  .dm-out:empty{display:none}
+}
