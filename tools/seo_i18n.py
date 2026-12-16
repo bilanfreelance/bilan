@@ -19,7 +19,7 @@ BASE = 'https://bilandesign.site/'          # production domain (canonical / hre
 TODAY = date.today().isoformat()
 # analytics IDs are public (they are visible in any page source); env overrides let the deploy use repo variables
 CLARITY_ID = os.environ.get('CLARITY_ID', '').strip() or 'zu4k9x451x'
-GA4_ID = os.environ.get('GA4_ID', '').strip() or ''
+GA4_ID = os.environ.get('GA4_ID', '').strip() or 'G-SPZRJMPD39'
 
 
 def analytics():
