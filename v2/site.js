@@ -58,3 +58,75 @@
     } finally { btn.disabled = false; }
   });
 })();
+
+/* ---------- draggable auto-marquees: footer cases (x) + reviews columns (y desktop / x mobile) ---------- */
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mob = matchMedia('(max-width:700px)');
+  function marquee(track, o) {
+    const box = track.parentElement;
+    let p = 0, v = 0, period = 0, drag = null, hover = false, vis = true, last = 0, moved = 0;
+    const axis = () => (typeof o.axis === 'function' ? o.axis() : o.axis);
+    const measure = () => {
+      const k = [...track.children], n = k.filter(e => !e.hasAttribute('aria-hidden')).length;
+      if (!k[n]) { period = 0; return; }
+      period = axis() === 'x' ? k[n].offsetLeft - k[0].offsetLeft : k[n].offsetTop - k[0].offsetTop;
+    };
+    const set = () => { track.style.transform = axis() === 'x' ? `translate3d(${-p}px,0,0)` : `translate3d(0,${-p}px,0)`; };
+    const wrap = () => { if (period > 0) { p %= period; if (p < 0) p += period; } };
+    new MutationObserver(measure).observe(track, { childList: true });
+    addEventListener('resize', () => { measure(); wrap(); set(); });
+    if (mob.addEventListener) mob.addEventListener('change', () => { p = 0; measure(); set(); });
+    new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(box);
+    box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    box.addEventListener('pointerleave', () => { hover = false; });
+    box.addEventListener('dragstart', e => e.preventDefault());
+    box.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      if (e.pointerType !== 'mouse' && axis() === 'y') return;      // touch on vertical columns = page scroll
+      drag = { id: e.pointerId, s: axis() === 'x' ? e.clientX : e.clientY, p, t: performance.now(), lastPos: axis() === 'x' ? e.clientX : e.clientY };
+      moved = 0; v = 0;
+    });
+    addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const c = axis() === 'x' ? e.clientX : e.clientY, now = performance.now();
+      moved = Math.max(moved, Math.abs(c - drag.s));
+      if (moved > 4) { box.classList.add('dragging'); if (!box.hasPointerCapture(e.pointerId)) try { box.setPointerCapture(e.pointerId); } catch (_) {} }
+      const dt = Math.max(1, now - drag.t);
+      v = -(c - drag.lastPos) / dt * 16.7;                         // px per frame, for inertia
+      drag.lastPos = c; drag.t = now;
+      p = drag.p - (c - drag.s); wrap(); set();
+    });
+    const up = e => {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      drag = null; setTimeout(() => box.classList.remove('dragging'), 0);
+    };
+    addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    box.addEventListener('click', e => { if (moved > 4) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+    let cur = 0;                                                    // current auto speed (eases on hover)
+    const tick = now => {
+      const dt = Math.min(64, now - (last || now)); last = now;
+      if (vis && !drag && period) {
+        const target = reduce || hover ? 0 : o.speed * o.dir;
+        cur += (target - cur) * Math.min(1, dt / 250);
+        v *= Math.pow(0.94, dt / 16.7);                             // inertia decay
+        p += cur * dt / 1000 + v * dt / 16.7; wrap(); set();
+      }
+      requestAnimationFrame(tick);
+    };
+    measure(); set(); requestAnimationFrame(tick);
+  }
+  window.bdMarquee = marquee;
+  const ft = document.querySelector('.ft-tr');
+  if (ft) marquee(ft, { axis: 'x', speed: 40, dir: 1 });
+  const rv = document.getElementById('rvg');
+  const reclone = tr => {
+    [...tr.querySelectorAll(':scope>[aria-hidden]')].forEach(c => c.remove());
+    [...tr.children].forEach(c => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); tr.appendChild(d); });
+  };
+  if (rv) addEventListener('langchange', () => setTimeout(() => rv.querySelectorAll('.rv-tr').forEach(reclone), 0));
+  if (rv) [...rv.querySelectorAll('.rv-tr')].forEach((tr, i) => {
+    reclone(tr);
+    marquee(tr, { axis: () => (mob.matches ? 'x' : 'y'), speed: [26, 20, 30][i] || 24, dir: i % 2 ? -1 : 1 });
+  });
+})();
