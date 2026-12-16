@@ -47,7 +47,17 @@ if ($msg !== '') $lines[] = "\n💬 " . h($msg);
 $lines[] = '';
 $lines[] = '🌐 ' . h($path) . ' · ' . strtoupper(h($lang)) . ' · ' . date('d.m.Y H:i');
 
-if (!bd_send(implode("\n", $lines))) out(502, ['ok' => false, 'e' => 'telegram']);
+$tgOk = bd_send(implode("\n", $lines));
+
+// copy to email (works even if Telegram is down)
+$mailTo = 'bilan.webdesign@gmail.com';
+$subj = ($test ? '[TEST] ' : '') . 'Нова заявка — ' . $name . ' · ' . $typeName;
+$body = strip_tags(html_entity_decode(implode("\n", $lines), ENT_QUOTES, 'UTF-8'));
+$hdr = "From: Bilan Design <no-reply@bilandesign.site>\r\nContent-Type: text/plain; charset=UTF-8\r\nMIME-Version: 1.0";
+if (filter_var($contact, FILTER_VALIDATE_EMAIL)) $hdr .= "\r\nReply-To: " . $contact;
+$mailOk = @mail($mailTo, '=?UTF-8?B?' . base64_encode($subj) . '?=', $body, $hdr, '-fno-reply@bilandesign.site');
+
+if (!$tgOk && !$mailOk) out(502, ['ok' => false, 'e' => 'send']);
 
 if (!$test) {
   bd_append('leads', ['t' => time(), 'name' => $name, 'contact' => $contact, 'type' => $type, 'budget' => $budget, 'urgent' => $urgent, 'page' => $path, 'lang' => $lang]);

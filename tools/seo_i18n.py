@@ -22,16 +22,46 @@ CLARITY_ID = os.environ.get('CLARITY_ID', '').strip() or 'zu4k9x451x'
 GA4_ID = os.environ.get('GA4_ID', '').strip() or 'G-SPZRJMPD39'
 
 
+CONSENT_CSS = ('#ckb{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:16px;z-index:9990;width:min(380px,calc(100vw - 32px));'
+               'background:var(--s2,#131313);color:var(--ink,#ededed);border:1px solid var(--line2,#2b2b2b);border-radius:18px;padding:18px 18px 16px;'
+               'font-family:inherit;font-size:14px;line-height:1.45;box-shadow:0 18px 50px rgba(0,0,0,.35);transform:translateY(16px);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.1,1),opacity .5s}'
+               '#ckb.on{transform:none;opacity:1}#ckb p{margin:0 0 14px;color:var(--mute,#8b8b8b);font-size:13.5px}#ckb p b{color:var(--ink,#ededed);font-weight:600}'
+               '#ckb a{color:var(--ink,#ededed);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--acc,#6aa6ff)}'
+               '#ckb .r{display:flex;gap:8px}#ckb button{flex:1;font-family:inherit;font-weight:600;font-size:13.5px;line-height:1;padding:12px 14px;border-radius:999px;cursor:pointer;border:1px solid var(--line2,#2b2b2b);'
+               'background:transparent;color:var(--ink,#ededed);transition:background .2s,color .2s}#ckb button:hover{border-color:var(--ink,#ededed)}'
+               '#ckb button.y{background:var(--acc,#6aa6ff);border-color:var(--acc,#6aa6ff);color:#0a0a0a}'
+               'html[data-theme=light] #ckb{background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.12)}'
+               '@media (max-width:600px){#ckb{left:12px;right:12px;bottom:12px;width:auto;padding:14px 14px 12px}#ckb p{font-size:12.5px;margin-bottom:10px}#ckb button{padding:10px 12px}}@media (prefers-reduced-motion:reduce){#ckb{transition:none}}')
+
+# EU (GDPR / ePrivacy): Google Analytics and Microsoft Clarity load ONLY after "Accept".
+# Choice is kept in localStorage 'ck' for 6 months; any [data-cookie-settings] link reopens the banner.
+CONSENT_JS = r"""(function(){var GA='%GA%',CL='%CL%',K='ck',W=window,D=document,on=false;
+function get(){try{var v=JSON.parse(localStorage.getItem(K)||'null');if(v&&Date.now()-v.t<15552e6)return v.a}catch(e){}return null}
+function put(a){try{localStorage.setItem(K,JSON.stringify({a:a,t:Date.now()}))}catch(e){}}
+function add(src){var s=D.createElement('script');s.async=1;s.src=src;D.head.appendChild(s)}
+function load(){if(on)return;on=true;
+ if(GA){W.dataLayer=W.dataLayer||[];W.gtag=function(){dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config',GA);add('https://www.googletagmanager.com/gtag/js?id='+GA)}
+ if(CL){W.clarity=W.clarity||function(){(W.clarity.q=W.clarity.q||[]).push(arguments)};add('https://www.clarity.ms/tag/'+CL);W.clarity('consent')}}
+function wipe(){D.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^(_ga|_gid|_gat|_clck|_clsk|CLID|MUID)/.test(n)){['',';domain=.'+location.hostname,';domain='+location.hostname].forEach(function(d){D.cookie=n+'=;path=/;max-age=0'+d})}})}
+var uk=(D.documentElement.lang||'').indexOf('uk')===0,T=uk?{t:'Я використовую файли cookie <b>Google Analytics</b> і <b>Microsoft Clarity</b>, щоб бачити, як працює сайт, і робити його кращим. Вони вмикаються лише з вашої згоди.',p:'Політика конфіденційності',y:'Прийняти',n:'Відхилити'}:{t:'I use <b>Google Analytics</b> and <b>Microsoft Clarity</b> cookies to see how the site is used and make it better. They only run if you agree.',p:'Privacy policy',y:'Accept',n:'Decline'};
+function show(){var b=D.getElementById('ckb');if(b)return;b=D.createElement('div');b.id='ckb';b.setAttribute('role','dialog');b.setAttribute('aria-label',uk?'Налаштування cookie':'Cookie settings');
+ b.innerHTML='<p>'+T.t+' <a href="privacy.html">'+T.p+'</a></p><div class="r"><button type="button" class="n">'+T.n+'</button><button type="button" class="y">'+T.y+'</button></div>';
+ D.body.appendChild(b);requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('on')})});
+ b.querySelector('.y').onclick=function(){put(true);hide(b);load()};
+ b.querySelector('.n').onclick=function(){put(false);hide(b);if(on){wipe();location.reload()}}}
+function hide(b){b.classList.remove('on');setTimeout(function(){b.remove()},500)}
+var c=get();if(c===true)load();
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cookie-settings]');if(a){e.preventDefault();show()}});
+if(c===null){var go=function(){setTimeout(show,3200)};D.readyState==='loading'?D.addEventListener('DOMContentLoaded',go):go()}})();"""
+
+
 def analytics():
     if os.environ.get('SEO_NOINDEX'): return []          # staging: no tracking
-    out = []
-    if re.fullmatch(r'[a-z0-9]{6,14}', CLARITY_ID):
-        out.append('<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;'
-                   't.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","%s");</script>' % CLARITY_ID)
-    if re.fullmatch(r'G-[A-Z0-9]{6,14}', GA4_ID):
-        out.append('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
-                   '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","%s");</script>' % (GA4_ID, GA4_ID))
-    return out
+    ga = GA4_ID if re.fullmatch(r'G-[A-Z0-9]{6,14}', GA4_ID) else ''
+    cl = CLARITY_ID if re.fullmatch(r'[a-z0-9]{6,14}', CLARITY_ID) else ''
+    if not (ga or cl): return []
+    js = re.sub(r'\n\s*', '', CONSENT_JS).replace('%GA%', ga).replace('%CL%', cl)
+    return ['<style>%s</style>' % CONSENT_CSS, '<script>%s</script>' % js]
 
 PERSON = {'@type': 'Person', '@id': BASE + '#valentyn', 'name': 'Valentyn Bilan', 'jobTitle': 'Web designer & developer',
           'url': BASE, 'sameAs': ['https://instagram.com/bilan.valentyn', 'https://www.behance.net/1d002c84', 'https://github.com/bilanfreelance', 'https://t.me/bilan_valentyn']}
@@ -108,6 +138,12 @@ PAGES = {
    'uk': ('Демо AI-асистента для бізнесу — спробуйте наживо | Bilan Design',
           'Спробуйте AI-асистента для сайту чи Telegram просто зараз і подивіться, як нічна заявка проходить через бізнес без ручної роботи: миттєва відповідь, заявка в базі, менеджер отримав задачу.'),
    'og': 'automation', 'type': 'page', 'name': ('AI demo', 'AI-демо')},
+ 'privacy.html': {
+   'en': ('Privacy & Cookie Policy | Bilan Design',
+          'What data bilandesign.site collects, why, who receives it, which cookies are used (only with consent) and how to exercise your GDPR rights.'),
+   'uk': ('Політика конфіденційності та cookie | Bilan Design',
+          'Які дані збирає bilandesign.site, навіщо, хто їх отримує, які cookie використовуються (лише за згодою) і як скористатися правами за GDPR.'),
+   'og': 'site', 'type': 'page', 'name': ('Privacy policy', 'Політика конфіденційності')},
  'automation.html': {
    'en': ('AI Automation for Business — AI Agents & Chatbots | Bilan Design',
           'Business automation with AI: AI agents, chatbots for Telegram, Instagram and websites, lead processing, CRM integrations and reports on n8n and Make. Free process audit.'),

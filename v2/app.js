@@ -153,7 +153,7 @@ const UK = {
   'q5': 'Чи працюєте з клієнтами з-за кордону?', 'a5': 'Так — клієнти з України, Польщі та США. Спілкуємося українською чи англійською, міжнародна оплата не проблема.',
   'ct.h': 'Створімо <span class="ser">щось сміливе.</span>',
   'fm.n': 'Ім\'я', 'fm.c': 'Telegram або email', 'fm.t': 'Проєкт', 'fm.t2': 'Інтернет-магазин', 'fm.t4': 'AI-асистент', 'fm.m': 'Про проєкт', 'fm.s': 'Надіслати запит',
-  'ft.m': 'Вебдизайн · Розробка · Автоматизація бізнесу', 'ft.top': 'Нагору ↑',
+  'ft.m': 'Вебдизайн · Розробка · Автоматизація бізнесу', 'ft.top': 'Нагору ↑', 'ft.priv': 'Конфіденційність', 'ft.ck': 'Налаштування cookie',
   'ft.h': 'Є ідея? <span class="ser">Зробімо її гучною.</span>', 'ft.brief': 'або заповніть бриф за 30 секунд', 'ft.loc': 'Базуюсь на Волині, Україна. Працюю з клієнтами з України, Польщі, США — і звідусіль.', 'ft.nav': 'Меню', 'ft.ct': 'Контакти', 'ft.so': 'Соцмережі'
 };
 
@@ -1089,7 +1089,7 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
   // [zone starts at this page position 0..1, colour]
   const ZONES = [[0, '#6aa6ff'], [0.24, '#9d8cff'], [0.74, '#eafd06']];
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let raf = 0, cur = -1;
+  let raf = 0, cur = -1, first0 = true;
   function paint() {
     raf = 0;
     const max = root.scrollHeight - innerHeight;
@@ -1097,9 +1097,11 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
     let i = 0; while (i < ZONES.length - 1 && t >= ZONES[i + 1][0]) i++;
     if (i !== cur) {
       cur = i;
-      // instant swap: animating an inherited colour on :root recalcs every node each frame → scroll jank
-      root.classList.add('notr'); root.style.setProperty('--sacc', ZONES[i][1]); if (window.bdText) bdText('--sacc-t', ZONES[i][1]);
-      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('notr')));
+      // first paint: instant; zone changes while scrolling: smooth .9s ease via @property --sacc
+      const first = first0; first0 = false;
+      if (first) root.classList.add('notr');
+      root.style.setProperty('--sacc', ZONES[i][1]); if (window.bdText) bdText('--sacc-t', ZONES[i][1]);
+      if (first) requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('notr')));
     }
   }
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
