@@ -32,6 +32,7 @@
 :root{transition:--acc .55s cubic-bezier(.2,.7,.1,1),--tint .9s cubic-bezier(.2,.7,.1,1)}
 :root.hov{--acc:var(--hov);--tint:9%}
 :root.notr{transition:none!important}
+.work-all{display:flex;justify-content:center;margin-top:clamp(40px,4vw,72px)}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html:not(.lenis){scroll-behavior:smooth}
 html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}
@@ -433,6 +434,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
       <div class="cinfo"><h3 data-i="c5.t">Christmas tree delivery</h3><span class="n">11</span><p data-i="c5.p">WooCommerce store with delivery across Warsaw and Wrocław.</p></div>
     </article>
   </div>
+  <div class="work-all" data-r><a class="btn ghost" href="work.html"><span class="t"><span data-i="work.all">View all work</span><span data-i="work.all">View all work</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a></div>
 </section>
 
 <style>
@@ -1412,6 +1414,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 <script src="vendor/lenis.min.js" defer></script>
 <script src="vendor/smooth.js" defer></script>
 <script>document.documentElement.classList.add('js')</script>
-<script src="app.js?v=31" defer></script>
+<script src="app.js?v=32" defer></script>
 </body>
 </html>
