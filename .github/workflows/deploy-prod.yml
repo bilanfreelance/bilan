@@ -60,3 +60,25 @@ jobs:
               --exclude-glob .git* --exclude-glob .DS_Store \
               v2/ ./;
             bye"
+
+      # Tell Bing / Yandex / Seznam etc. (IndexNow) about every page in the sitemap
+      - name: Ping IndexNow with all sitemap URLs
+        env:
+          INDEXNOW_KEY: 235e13b1c4fec5643d8877fd11150012
+        run: |
+          sleep 20
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          key = os.environ['INDEXNOW_KEY']
+          urls = re.findall(r'<loc>([^<]+)</loc>', open('v2/sitemap.xml').read())
+          body = json.dumps({'host': 'bilandesign.site', 'key': key,
+                             'keyLocation': 'https://bilandesign.site/%s.txt' % key,
+                             'urlList': urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body,
+                                       headers={'Content-Type': 'application/json; charset=utf-8'})
+          try:
+              r = urllib.request.urlopen(req, timeout=30)
+              print('IndexNow:', r.status, len(urls), 'URLs')
+          except urllib.error.HTTPError as e:
+              print('IndexNow failed:', e.code, e.read()[:300])
+          PY
