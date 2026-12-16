@@ -61,7 +61,7 @@ ARTICLES.append(dict(
                    ('Prepare texts, photos and prices before the project starts.', 'Підготуйте тексти, фото й ціни ще до старту проєкту.'),
                    ('Reuse page templates: one strong template for all services instead of a unique page for each.', 'Використовуйте шаблони сторінок: один сильний шаблон для всіх послуг замість унікальної сторінки під кожну.'),
                    ('Automate routine from day one — order notifications and lead forms pay back fast.', 'Автоматизуйте рутину з першого дня — сповіщення про замовлення й форми заявок окупаються швидко.'))),
-        ('cta', ('Want an exact price for your project? I reply within 24 hours.', 'Хочете точну ціну саме для вашого проєкту? Відповім протягом 24 годин.'), 'index.html#contact'),
+        ('cta', ('Want an exact price for your project? I reply within 24 hours.', 'Хочете точну ціну саме для вашого проєкту? Відповім протягом 24 годин.'), './#contact'),
     ],
     faq=[(("How much does a simple website cost?", "Скільки коштує простий сайт?"), ("A landing page starts at $450, a business website with up to 7 pages at $1,200.", "Лендінг — від $450, сайт для бізнесу до 7 сторінок — від $1 200.")),
          (("How much does an online store cost?", "Скільки коштує інтернет-магазин?"), ("A complete store on WooCommerce or Shopify starts at $1,400; a brand store with custom design starts at $2,400.", "Повноцінний магазин на WooCommerce чи Shopify — від $1 400; брендовий магазин з унікальним дизайном — від $2 400.")),
@@ -241,7 +241,7 @@ def card(p, a, n=None):
 
 def blog(P, assemble):
     p = P('blog.html')
-    head = ('<section class="wrap grid art-h bl-h"><div class="crumbs"><a href="index.html">' + BACK + p.tx('span', 'Home', 'Головна', key='w.home') + '</a></div>' +
+    head = ('<section class="wrap grid art-h bl-h"><div class="crumbs"><a href="./">' + BACK + p.tx('span', 'Home', 'Головна', key='w.home') + '</a></div>' +
             p.tx('h1', 'Blog about websites, <span class="ser">AI and automation.</span>', 'Блог про сайти, <span class="ser">AI й автоматизацію.</span>') +
             p.tx('p', 'Practical articles for business owners: website prices, online stores, chatbots, AI agents and process automation — without jargon.',
                  'Практичні статті для власників бізнесу: ціни на сайти, інтернет-магазини, чат-боти, AI-агенти й автоматизація процесів — без жаргону.', attrs='class="art-lead"') +

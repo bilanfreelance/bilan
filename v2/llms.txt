@@ -8,6 +8,9 @@
 - [Landing page development](https://bilandesign.site/landing-page.html): from $450, premium with advanced animation from $900
 - [AI chatbots for business](https://bilandesign.site/chatbots.html): FAQ bot from $350, AI sales bot from $700, AI agent from $900
 - [AI business automation](https://bilandesign.site/automation.html): single flow from $250, Autopilot package from $500
+- [All prices and a project cost calculator](https://bilandesign.site/pricing.html)
+- [Free website speed test](https://bilandesign.site/site-speed-test.html) (Google PageSpeed)
+- [Live AI assistant demo](https://bilandesign.site/ai-demo.html)
 
 ## Portfolio
 - [All work](https://bilandesign.site/work.html)

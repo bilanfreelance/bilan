@@ -1,0 +1,108 @@
+<?php
+// Bilan Design — shared helpers for send.php / t.php / report.php.
+// Secrets: send-config.php is written by the deploy workflow from GitHub secrets (never committed).
+// Data: _data/*.php files start with a PHP exit guard, so they can never be read over the web.
+if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_lib.php') { http_response_code(404); exit; }
+
+date_default_timezone_set('Europe/Kyiv');
+const BD_GUARD = "<?php exit; ?>\n";
+
+function bd_cfg() {
+  static $c = null;
+  if ($c === null) { $c = @include __DIR__ . '/send-config.php'; if (!is_array($c)) $c = []; }
+  return $c;
+}
+function bd_token() { return trim((string) (bd_cfg()['token'] ?? '')); }
+function bd_key() { $t = bd_token(); return $t ? substr(hash_hmac('sha256', 'bilan-report', $t), 0, 32) : ''; }
+
+function bd_dir() {
+  $d = __DIR__ . '/_data';
+  if (!is_dir($d)) {
+    @mkdir($d, 0750, true);
+    @file_put_contents($d . '/.htaccess', "Require all denied\nDeny from all\n");
+    @file_put_contents($d . '/index.php', BD_GUARD);
+  }
+  return $d;
+}
+function bd_path($name) { return bd_dir() . '/' . $name . '.php'; }
+
+// append-only JSON lines behind the guard
+function bd_append($name, array $row) {
+  $p = bd_path($name);
+  if (is_file($p) && filesize($p) > 60 * 1024 * 1024) return;   // safety cap per file
+  $fh = @fopen($p, 'c+'); if (!$fh) return;
+  flock($fh, LOCK_EX);
+  fseek($fh, 0, SEEK_END);
+  if (ftell($fh) === 0) fwrite($fh, BD_GUARD);
+  fwrite($fh, json_encode($row, JSON_UNESCAPED_UNICODE) . "\n");
+  fflush($fh); flock($fh, LOCK_UN); fclose($fh);
+}
+function bd_read($name) {
+  $p = bd_path($name); if (!is_file($p)) return [];
+  $out = [];
+  foreach (file($p, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $i => $l) {
+    if ($i === 0 && str_starts_with($l, '<?php')) continue;
+    $r = json_decode($l, true); if (is_array($r)) $out[] = $r;
+  }
+  return $out;
+}
+// small key/value state (chat id, sent reports, first-seen date)
+function bd_state($k = null, $v = null) {
+  $p = bd_path('state');
+  $s = is_file($p) ? (json_decode(substr((string) file_get_contents($p), strlen(BD_GUARD)), true) ?: []) : [];
+  if ($k === null) return $s;
+  if (func_num_args() === 1) return $s[$k] ?? null;
+  $s[$k] = $v; @file_put_contents($p, BD_GUARD . json_encode($s, JSON_UNESCAPED_UNICODE), LOCK_EX);
+  return $v;
+}
+
+function bd_tg($method, array $params) {
+  $t = bd_token(); if (!$t) return null;
+  $ch = curl_init('https://api.telegram.org/bot' . $t . '/' . $method);
+  curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 12, CURLOPT_POSTFIELDS => $params]);
+  $res = curl_exec($ch); curl_close($ch);
+  return $res ? json_decode($res, true) : null;
+}
+
+// chat id: from config, else cached, else found in the bot's recent updates (the group it was added to)
+function bd_chat($refresh = false) {
+  $c = trim((string) (bd_cfg()['chat'] ?? ''));
+  if ($c !== '' && !$refresh) return $c;
+  if (!$refresh && ($s = bd_state('chat'))) return $s;
+  $u = bd_tg('getUpdates', ['allowed_updates' => json_encode(['message', 'channel_post', 'my_chat_member', 'chat_member'])]);
+  $found = null; $title = '';
+  foreach (($u['result'] ?? []) as $up) {
+    foreach (['my_chat_member', 'message', 'channel_post', 'chat_member', 'edited_message'] as $k) {
+      $ch = $up[$k]['chat'] ?? null;
+      if ($ch && in_array($ch['type'] ?? '', ['group', 'supergroup', 'channel'], true)) {
+        if ($k === 'my_chat_member' && in_array($up[$k]['new_chat_member']['status'] ?? '', ['left', 'kicked'], true)) continue;
+        $found = (string) $ch['id']; $title = $ch['title'] ?? '';
+      }
+    }
+  }
+  if ($found) { bd_state('chat', $found); bd_state('chat_title', $title); }
+  return $found ?: ($c !== '' ? $c : null);
+}
+
+function bd_send($text) {
+  $chat = bd_chat(); if (!$chat) return false;
+  $p = ['chat_id' => $chat, 'text' => $text, 'parse_mode' => 'HTML', 'disable_web_page_preview' => 'true'];
+  $r = bd_tg('sendMessage', $p);
+  $mig = $r['parameters']['migrate_to_chat_id'] ?? null;            // group became a supergroup
+  if (!($r['ok'] ?? false) && $mig) { bd_state('chat', (string) $mig); $p['chat_id'] = $mig; $r = bd_tg('sendMessage', $p); }
+  if (!($r['ok'] ?? false) && !$mig && ($fresh = bd_chat(true)) && $fresh !== $chat) { $p['chat_id'] = $fresh; $r = bd_tg('sendMessage', $p); }
+  return (bool) ($r['ok'] ?? false);
+}
+
+function bd_is_bot($ua) {
+  return $ua === '' || (bool) preg_match('~bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|facebookexternalhit|curl|wget|python|java/|go-http|axios|node-fetch|monitor|uptime~i', $ua);
+}
+function bd_visitor() {
+  $ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? ($_SERVER['REMOTE_ADDR'] ?? '');
+  return substr(hash('sha256', date('Y-m-d') . '|' . $ip . '|' . ($_SERVER['HTTP_USER_AGENT'] ?? '') . '|' . bd_key()), 0, 12);
+}
+function bd_log($event, array $extra = []) {
+  if (!bd_state('since')) bd_state('since', date('Y-m-d'));
+  bd_append('hits-' . date('Y-m'), ['t' => time(), 'e' => $event, 'v' => bd_visitor()] + $extra);
+}
+function h($s) { return htmlspecialchars((string) $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }

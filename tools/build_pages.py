@@ -68,7 +68,7 @@ class Page:
             li = ''.join(f'<li><i>{i + 1:02d}</i>' + self.tx('span', *t) + '</li>' for i, t in enumerate(pts))
             st = ('<div class="stage" data-r><div class="stage-l"><span class="lbl"><span class="dot"></span>' + self.tx('span', *lab) + '</span>' +
                   self.tx('h2', *title) + f'<ol>{li}</ol></div><div class="stage-r">{scene}</div></div>')
-        return (f'<section class="wrap grid pg-h" aria-labelledby="pg-t"><div class="crumbs"><a href="index.html">{BACK}' + self.tx('span', 'Home', 'Головна', key='w.home') +
+        return (f'<section class="wrap grid pg-h" aria-labelledby="pg-t"><div class="crumbs"><a href="./">{BACK}' + self.tx('span', 'Home', 'Головна', key='w.home') +
                 '</a><span>/</span>' + self.tx('span', crumb[0], crumb[1]) + '</div>' +
                 '<div class="pg-pills pills">' + p + '</div>' + self.tx('h1', h[0], h[1], attrs='id="pg-t"') +
                 '<div class="pg-r">' + self.tx('p', lead[0], lead[1]) + f'<div class="acts">{acts}</div></div><div class="kpi">{k}</div>{st}</section>')
@@ -93,7 +93,7 @@ class Page:
             pr = (self.tx('span', 'from', 'від', key='x.from') + ' ' + price[0]) if price[1] else price[0]
             out.append(f'<div class="{"hl" if hl else ""}" data-r>' + (self.tx('span', 'Popular', 'Популярне', key='x.pop', attrs='class="bd"') if hl else '') +
                        self.tx('h3', *name) + f'<div class="pr">{pr}</div>' + self.tx('p', *desc) + '<ul>' + ''.join(self.tx('li', a, b) for a, b in feats) + '</ul>' +
-                       self.btn('index.html#contact', 'Discuss', 'Обговорити', ghost=not hl, sm=True, key='x.disc') + '</div>')
+                       self.btn('./#contact', 'Discuss', 'Обговорити', ghost=not hl, sm=True, key='x.disc') + '</div>')
         return '<section class="sec wrap tight">' + self.head(('Pricing', 'Ціни'), h[0], h[1], idx, key='x.price') + '<div class="grid"><div class="price">' + ''.join(out) + '</div>' + self.tx('p', *note, attrs='class="note"') + '</div></section>'
     def related(self, keys, idx):
         out = []
@@ -112,7 +112,7 @@ class Page:
     def endcta(self):
         return ('<section class="endcta wrap" aria-labelledby="ec-h">' + self.tx('h2', "Let's talk about <span class=\"ser\">your project?</span>", COMMON_UK['x.ech'], key='x.ech', attrs='class="h2" id="ec-h"') +
                 self.tx('p', "Tell me about your task — I'll reply within 24 hours with ideas, timeline and price.", COMMON_UK['x.ecp'], key='x.ecp') +
-                self.btn('index.html#contact', 'Free consultation', 'Безкоштовна консультація', key='x.audit') + '</section>')
+                self.btn('./#contact', 'Free consultation', 'Безкоштовна консультація', key='x.audit') + '</section>')
 
 
 def template():
@@ -130,7 +130,7 @@ def assemble(page, main, extra_head=''):
         if page.f == f or page.f.startswith('blog-'):
             head = head.replace('<a href="blog.html" data-i="nav.blog">', '<a href="blog.html" class="on" aria-current="page" data-i="nav.blog">')
     uk = json.dumps(page.uk, ensure_ascii=False, indent=0)
-    tail = ('<footer class="cft wrap"><span>© 2026 Bilan Design · Valentyn Bilan</span><a class="link" href="index.html">bilandesign.site</a>'
+    tail = ('<footer class="cft wrap"><span>© 2026 Bilan Design · Valentyn Bilan</span><a class="link" href="./">bilandesign.site</a>'
             '<a class="link" href="#top" data-i="ft.top">Back to top ↑</a></footer>\n'
             f'<script>\nconst UK = {uk};\n</script>\n'
             '<script src="vendor/lenis.min.js" defer></script>\n<script src="vendor/smooth.js" defer></script>\n'

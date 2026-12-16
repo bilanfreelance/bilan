@@ -130,3 +130,23 @@
     marquee(tr, { axis: () => (mob.matches ? 'x' : 'y'), speed: [26, 20, 30][i] || 24, dir: i % 2 ? -1 : 1 });
   });
 })();
+
+/* ---------- own cookie-less stats (page views + "write me" clicks) → t.php → weekly/monthly Telegram reports ---------- */
+(function () {
+  if (location.hostname !== 'bilandesign.site') return;         // only on the live site
+  const base = document.documentElement.dataset.base || '';
+  const lang = (document.documentElement.lang || 'en').slice(0, 2);
+  const send = d => {
+    const body = JSON.stringify(Object.assign({ p: location.pathname, l: lang }, d));
+    try { if (navigator.sendBeacon && navigator.sendBeacon(base + 't.php', new Blob([body], { type: 'application/json' }))) return; } catch (e) {}
+    try { fetch(base + 't.php', { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'application/json' } }); } catch (e) {}
+  };
+  let src = ''; try { src = new URLSearchParams(location.search).get('utm_source') || ''; } catch (e) {}
+  send({ e: 'pv', r: document.referrer || '', s: src, w: innerWidth });
+  const KIND = [[/^https?:\/\/(t\.me|telegram\.me)\//, 'tg'], [/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//, 'wa'], [/^mailto:/, 'mail'], [/^tel:/, 'tel'],
+                [/instagram\.com/, 'ig'], [/behance\.net/, 'be'], [/freelancehunt\.com/, 'fh']];
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    const k = KIND.find(([re]) => re.test(a.href)); if (k) send({ e: k[1] });
+  }, { capture: true, passive: true });
+})();

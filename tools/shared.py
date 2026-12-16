@@ -30,14 +30,14 @@ def parts():
     ct = re.sub(r'<div class="lbl sq" data-i="ct.l">[^<]*</div>', '<div class="lbl sq" data-i="ft.ct">Contact</div>', ct)
     ct = ct.replace('<form class="mad" id="lead" novalidate data-r>', '<form class="mad" id="lead" novalidate data-r><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">', 1)
     ft = s[s.index('<footer class="ft">'):s.index('</footer>') + len('</footer>')]
-    ft = re.sub(r'href="#(work|services|automation|ai|process|about|faq)"', r'href="index.html#\1"', ft)
+    ft = re.sub(r'href="#(work|services|automation|reviews|about|faq|audit)"', r'href="./#\1"', ft)
     uk, cards = {}, []
     for i, (k, (n, url, img, q, en, ukt)) in enumerate(bp.CASES.items()):
         uk['ftc.' + k] = ukt
         cards.append((n, url, img, q, en, k, i))
     def card(c, dup):
         n, url, img, q, en, k, i = c
-        return (f'<a class="ft-k" href="{url}"{" tabindex=\"-1\" aria-hidden=\"true\"" if dup else ""}><div class="cv"><img src="{img}-th.webp{q}" alt="" loading="lazy" decoding="async" width="800" height="550">'
+        return (f'<a class="ft-k" href="{url}"{" tabindex=\"-1\" aria-hidden=\"true\"" if dup else ""}><div class="cv"><img src="{img}-th.webp{q}" alt="{'' if dup else n + ' — website design case'}" loading="lazy" decoding="async" width="800" height="550">'
                 f'<div class="tg"><span>{i + 1:02d}</span></div></div><div class="rw"><span><b>{n}</b><br><span data-i="ftc.{k}">{en}</span></span><span class="go2" aria-hidden="true">{GO}</span></div></a>')
     ft = ft.replace('<div class="ft-tr" id="fttr"></div>', '<div class="ft-tr">' + ''.join(card(c, 0) for c in cards) + ''.join(card(c, 1) for c in cards) + '</div>')
     json.dump(uk, open(os.path.join(HERE, 'shared_uk.json'), 'w'), ensure_ascii=False, indent=0)
@@ -50,7 +50,7 @@ def inject(path, ct, ft):
     s = re.sub(r'<footer class="(cft wrap|ft)">.*?</footer>\n?', '', s, flags=re.S)
     s = s.replace('</main>', '<!-- shared:contact -->\n' + ct + '\n<!-- /shared:contact -->\n</main>', 1)
     s = s.replace('</main>\n', '</main>\n' + ft + '\n', 1)
-    s = s.replace('href="index.html#contact"', 'href="#contact"')
+    s = s.replace('href="index.html#contact"', 'href="#contact"').replace('href="./#contact"', 'href="#contact"')
     s = re.sub(r'<section class="endcta wrap"[^>]*>.*?</section>\n?', '', s, flags=re.S)   # the contact form replaces the old end CTA
     if 'site.css' not in s:
         s = re.sub(r'(<link rel="stylesheet" href="theme\.css[^"]*">)', r'\1\n<link rel="stylesheet" href="site.css?v=1">', s, 1)
@@ -60,7 +60,57 @@ def inject(path, ct, ft):
     return s != o
 
 
+SVC = [('websites.html', 'nav.web', 'Websites'), ('online-store.html', 'nav.shop', 'Online stores'), ('landing-page.html', 'nav.land', 'Landing pages'),
+       ('chatbots.html', 'nav.bots', 'AI chatbots'), ('site-speed-test.html', 'nav.speed', 'Website speed test'), ('ai-demo.html', 'nav.demo', 'AI demo')]
+CARET = '<svg class="dd-c" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg>'
+
+
+def header_html(f, old):
+    home = f == 'index.html'
+    H = lambda anchor: ('#' if home else './#') + anchor
+    cur = lambda href: ' aria-current="page" class="on"' if href == f else ''
+    blogish = f.startswith('blog')
+    svc_on = f in [x[0] for x in SVC] or f == 'automation.html'
+    top = [('work.html', 'nav.work', 'Work'), None, ('automation.html', 'nav.auto', 'Automation'), ('pricing.html', 'nav.price', 'Prices'),
+           ('blog.html', 'nav.blog', 'Blog'), (H('about'), 'nav.about', 'About')]
+    links = []
+    for t in top:
+        if t is None:
+            sub = ''.join(f'<a href="{h}" data-i="{k}"{cur(h)}>{n}</a>' for h, k, n in SVC)
+            links.append(f'<div class="dd{" on" if f in [x[0] for x in SVC] else ""}"><a class="dd-t" href="{H("services")}" aria-haspopup="true"><span data-i="nav.services">Services</span>{CARET}</a><div class="dd-m">{sub}</div></div>')
+        else:
+            h, k, n = t
+            on = cur(h) or (' class="on"' if (blogish and h == 'blog.html') or (f.startswith('case-') and h == 'work.html') else '')
+            links.append(f'<a href="{h}" data-i="{k}"{on}>{n}</a>')
+    nav = '<nav class="nav" aria-label="Main">\n      <i aria-hidden="true"></i>\n      ' + '\n      '.join(links) + '\n    </nav>'
+    mob_top = [('work.html', 'nav.work', 'Work'), (H('services'), 'nav.services', 'Services'), ('automation.html', 'nav.auto', 'Automation'),
+               ('pricing.html', 'nav.price', 'Prices'), ('blog.html', 'nav.blog', 'Blog'), (H('about'), 'nav.about', 'About'), ('#contact', 'ft.ct', 'Contact')]
+    mob = []
+    for i, (h, k, n) in enumerate(mob_top):
+        mob.append(f'<a href="{h}" style="--i:{i}"><span class="k">{i + 1:02d}</span><span data-i="{k}">{n}</span></a>')
+        if k == 'nav.services':
+            mob.append('<div class="mnav-sub" style="--i:%d">' % i + ''.join(f'<a href="{h2}" data-i="{k2}">{n2}</a>' for h2, k2, n2 in SVC) + '</div>')
+    m = re.search(r'<nav class="wrap mnav-in" aria-label="Mobile">.*?</nav>', old, re.S)
+    new = old[:m.start()] + '<nav class="wrap mnav-in" aria-label="Mobile">\n    ' + '\n    '.join(mob) + '\n  </nav>' + old[m.end():]
+    new = re.sub(r'<nav class="nav" aria-label="Main">.*?</nav>', lambda _: nav, new, count=1, flags=re.S)
+    new = re.sub(r'<a class="logo" href="[^"]*"', '<a class="logo" href="%s"' % ('#top' if home else './'), new, count=1)
+    return new
+
+
+def put_header(path):
+    f = os.path.basename(path)
+    s = open(path, encoding='utf-8').read()
+    a = s.find('<div class="mnav" id="mnav"'); b = s.find('</header>', a)
+    if a < 0 or b < 0: return False
+    b += len('</header>')
+    n = s[:a] + header_html(f, s[a:b]) + s[b:]
+    if n != s: open(path, 'w', encoding='utf-8').write(n)
+    return n != s
+
+
 def main():
+    hd = [os.path.basename(p) for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))) if put_header(p)]
+    print('header/menu →', len(hd), 'pages')
     ct, ft = parts()
     n = [os.path.basename(p) for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))) if not p.endswith('index.html') and inject(p, ct, ft)]
     print('shared footer/contact →', len(n), 'pages')

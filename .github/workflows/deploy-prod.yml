@@ -11,6 +11,9 @@ concurrency:
   group: deploy-prod
   cancel-in-progress: false
 
+permissions:
+  contents: write          # the job commits new DeepL translations back (tools/uk_deepl.json)
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -22,10 +25,24 @@ jobs:
       # file dates = last commit dates, so only changed files get uploaded
       - uses: chetan/git-restore-mtime-action@v2
 
+      - name: Ukrainian texts via DeepL (only texts that are new since the last run)
+        env:
+          DEEPL_AUTH_KEY: ${{ secrets.DEEPL_AUTH_KEY }}
+        run: |
+          [ -z "$DEEPL_AUTH_KEY" ] && { echo "DEEPL_AUTH_KEY not set — hand-written Ukrainian texts are used"; exit 0; }
+          python3 tools/deepl_translate.py
+          if [ -n "$(git status --porcelain tools/uk_deepl.json)" ]; then
+            git config user.name "github-actions[bot]"; git config user.email "41898900+github-actions[bot]@users.noreply.github.com"
+            git add tools/uk_deepl.json && git commit -m "DeepL: Ukrainian texts" && git push || echo "push failed — translations still used in this deploy"
+          fi
+
       - name: Build SEO tags + Ukrainian pages (/uk/), sitemap, robots
+        env:
+          CLARITY_ID: ${{ vars.CLARITY_ID }}
+          GA4_ID: ${{ vars.GA4_ID }}
         run: python3 tools/seo_i18n.py   # no SEO_NOINDEX → indexable
 
-      - name: Write contact-form config (Telegram bot) from secrets
+      - name: Write Telegram config (bot token from secrets; the group is found automatically)
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
@@ -33,12 +50,13 @@ jobs:
           python3 - <<'PY'
           import os, re
           t, c = os.environ.get('TG_BOT_TOKEN', '').strip(), os.environ.get('TG_CHAT_ID', '').strip()
-          if t and c:
-              assert re.fullmatch(r'\d+:[\w-]+', t) and re.fullmatch(r'-?\d+', c), 'bad TG secrets format'
+          if t:
+              assert re.fullmatch(r'\d+:[\w-]+', t), 'bad TG_BOT_TOKEN format'
+              assert not c or re.fullmatch(r'-?\d+', c), 'bad TG_CHAT_ID format'
               open('v2/send-config.php', 'w').write("<?php return ['token' => '%s', 'chat' => '%s'];\n" % (t, c))
-              print('form config written')
+              print('telegram config written')
           else:
-              print('TG secrets not set — form will ask visitors to use Telegram')
+              print('TG_BOT_TOKEN not set — form will ask visitors to use Telegram')
           PY
 
       - name: Install lftp
@@ -81,4 +99,12 @@ jobs:
               print('IndexNow:', r.status, len(urls), 'URLs')
           except urllib.error.HTTPError as e:
               print('IndexNow failed:', e.code, e.read()[:300])
-          PY
+      - name: Say hello in the Telegram group (only once, the server remembers)
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+        run: |
+          [ -z "$TG_BOT_TOKEN" ] && exit 0
+          KEY=$(python3 -c "import hmac,hashlib,os;print(hmac.new(os.environ['TG_BOT_TOKEN'].encode(),b'bilan-report',hashlib.sha256).hexdigest()[:32])")
+          echo "::add-mask::$KEY"
+          curl -fsS -m 40 -H "X-Key: $KEY" "https://bilandesign.site/report.php?do=hello" || true
+

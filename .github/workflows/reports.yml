@@ -1,0 +1,24 @@
+# Weekly report every Monday 09:00 Kyiv + monthly report on the first Monday of the month.
+# report.php decides what is due and sends each report only once, so the extra runs are harmless
+# (they cover winter/summer time and GitHub's cron delays). t.php also triggers it on the first Monday visit.
+name: Telegram reports
+
+on:
+  schedule:
+    - cron: '5 6 * * 1'
+    - cron: '5 7 * * 1'
+    - cron: '35 8 * * 1'
+  workflow_dispatch:
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger report.php
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+        run: |
+          [ -z "$TG_BOT_TOKEN" ] && { echo "TG_BOT_TOKEN not set"; exit 0; }
+          KEY=$(python3 -c "import hmac,hashlib,os;print(hmac.new(os.environ['TG_BOT_TOKEN'].encode(),b'bilan-report',hashlib.sha256).hexdigest()[:32])")
+          echo "::add-mask::$KEY"
+          curl -fsS -m 60 -H "X-Key: $KEY" "https://bilandesign.site/report.php"

@@ -17,6 +17,21 @@ from datetime import date
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v2')
 BASE = 'https://bilandesign.site/'          # production domain (canonical / hreflang / sitemap)
 TODAY = date.today().isoformat()
+# analytics IDs are public (they are visible in any page source); env overrides let the deploy use repo variables
+CLARITY_ID = os.environ.get('CLARITY_ID', '').strip() or ''
+GA4_ID = os.environ.get('GA4_ID', '').strip() or ''
+
+
+def analytics():
+    if os.environ.get('SEO_NOINDEX'): return []          # staging: no tracking
+    out = []
+    if re.fullmatch(r'[a-z0-9]{6,14}', CLARITY_ID):
+        out.append('<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;'
+                   't.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","%s");</script>' % CLARITY_ID)
+    if re.fullmatch(r'G-[A-Z0-9]{6,14}', GA4_ID):
+        out.append('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
+                   '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","%s");</script>' % (GA4_ID, GA4_ID))
+    return out
 
 PERSON = {'@type': 'Person', '@id': BASE + '#valentyn', 'name': 'Valentyn Bilan', 'jobTitle': 'Web designer & developer',
           'url': BASE, 'sameAs': ['https://instagram.com/bilan.valentyn', 'https://www.behance.net/1d002c84', 'https://github.com/bilanfreelance', 'https://t.me/bilan_valentyn']}
@@ -75,6 +90,24 @@ PAGES = {
    'uk': ('Портфоліо: кейси створення сайтів | Bilan Design',
           'Кейси вебдизайну й розробки: сайти студій і агенцій, лендінги та інтернет-магазини зі сміливим дизайном, кінематографічною анімацією і фронтендом, написаним вручну.'),
    'og': 'work', 'type': 'work'},
+ 'pricing.html': {
+   'en': ('Website Prices & Cost Calculator — Landing, Store, Automation | Bilan Design',
+          'How much does a website cost? Starting prices for landing pages, online stores, creative websites and business automation, a 20-second project calculator and clear steps from brief to launch.'),
+   'uk': ('Ціни на створення сайту й калькулятор вартості | Bilan Design',
+          'Скільки коштує сайт: ціни на лендінг, інтернет-магазин, креативний сайт і автоматизацію бізнесу, калькулятор вартості проєкту за 20 секунд і зрозумілі етапи роботи.'),
+   'og': 'site', 'type': 'page', 'name': ('Prices', 'Ціни')},
+ 'site-speed-test.html': {
+   'en': ('Free Website Speed Test — Google PageSpeed Score | Bilan Design',
+          'Check how fast your website loads on mobile and desktop: Google PageSpeed score, first paint, largest contentful paint, blocking time and layout shift. Free, no sign-up.'),
+   'uk': ('Перевірка швидкості сайту онлайн безкоштовно — PageSpeed | Bilan Design',
+          'Перевірте швидкість завантаження сайту на мобільних і ПК: оцінка Google PageSpeed, FCP, LCP, блокування й зсуви верстки. Безкоштовно й без реєстрації.'),
+   'og': 'site', 'type': 'tool', 'name': ('Website speed test', 'Тест швидкості сайту')},
+ 'ai-demo.html': {
+   'en': ('AI Assistant Demo for Business — Try It Live | Bilan Design',
+          'Try an AI assistant for a website or Telegram right now and watch one night-time lead go through a business with zero manual work: instant reply, lead saved, manager notified.'),
+   'uk': ('Демо AI-асистента для бізнесу — спробуйте наживо | Bilan Design',
+          'Спробуйте AI-асистента для сайту чи Telegram просто зараз і подивіться, як нічна заявка проходить через бізнес без ручної роботи: миттєва відповідь, заявка в базі, менеджер отримав задачу.'),
+   'og': 'automation', 'type': 'page', 'name': ('AI demo', 'AI-демо')},
  'automation.html': {
    'en': ('AI Automation for Business — AI Agents & Chatbots | Bilan Design',
           'Business automation with AI: AI agents, chatbots for Telegram, Instagram and websites, lead processing, CRM integrations and reports on n8n and Make. Free process audit.'),
@@ -92,6 +125,11 @@ _MP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages_meta.json'
 GEN = json.load(open(_MP, encoding='utf-8')) if os.path.exists(_MP) else {}
 for _f, _m in GEN.items():
     PAGES[_f] = {'en': tuple(_m['en']), 'uk': tuple(_m['uk']), 'og': _m['og'], 'type': _m['type']}
+
+
+_DP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uk_deepl.json')
+DEEPL = json.load(open(_DP, encoding='utf-8')) if os.path.exists(_DP) else {}   # {english html: ukrainian html} from tools/deepl_translate.py
+APPJS_PAGES = {'index.html', 'pricing.html', 'site-speed-test.html', 'ai-demo.html'}   # pages driven by app.js (its UK dictionary)
 
 
 def url(f, lang):
@@ -145,14 +183,17 @@ def translate(s, d):
     rr = code_ranges(s)
     starts = [(m.start(), m.group(1), m.group(2)) for m in re.finditer(r'<([a-zA-Z0-9]+)\b[^>]*?\sdata-i="([^"]+)"[^>]*>', s) if not in_ranges(m.start(), rr)]
     for st, tag, key in sorted(starts, reverse=True):
-        if key not in d: continue
         a, b = element_end(s, st, tag)
         if a is None: continue
-        s = s[:a] + d[key] + s[b:]
+        v = DEEPL.get(s[a:b].strip()) or d.get(key)          # DeepL translation of this exact English text wins
+        if v is None: continue
+        s = s[:a] + v + s[b:]
     def ph(m):
         tag = m.group(0); k = re.search(r'data-ph="([^"]+)"', tag).group(1)
-        if k not in d: return tag
-        return re.sub(r'placeholder="[^"]*"', 'placeholder="' + H.escape(d[k], quote=True) + '"', tag)
+        en = re.search(r'placeholder="([^"]*)"', tag); v = DEEPL.get('ph::' + en.group(1)) if en else None
+        v = v or d.get(k)
+        if v is None: return tag
+        return re.sub(r'placeholder="[^"]*"', 'placeholder="' + H.escape(H.unescape(v), quote=True) + '"', tag)
     s = re.sub(r'<(input|textarea)\b[^>]*data-ph="[^"]+"[^>]*>', ph, s)
     return s
 
@@ -195,6 +236,16 @@ def jsonld(f, lang, s, d):
         fq = faq_pairs(s, 'f%d.q', 'f%d.a', 9, d)
         if fq: g.append({'@type': 'FAQPage', 'mainEntity': fq, 'inLanguage': il})
         g.append(crumbs([(home, url('index.html', lang)), ('Автоматизація бізнесу' if lang == 'uk' else 'Business automation', u)]))
+    elif meta['type'] in ('page', 'tool'):
+        nm = meta['name'][1 if lang == 'uk' else 0]
+        if meta['type'] == 'tool':
+            g.append({'@type': 'WebApplication', 'name': nm, 'url': u, 'description': desc, 'applicationCategory': 'DeveloperApplication',
+                      'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': 0, 'priceCurrency': 'USD'}, 'inLanguage': il, 'provider': {'@id': BASE + '#org'}})
+        else:
+            g.append({'@type': 'WebPage', 'name': t, 'url': u, 'description': desc, 'inLanguage': il, 'isPartOf': {'@id': BASE + '#site'}})
+        fq = faq_pairs(s, 'q%d', 'a%d', 9, d) if f == 'pricing.html' else []
+        if fq: g.append({'@type': 'FAQPage', 'mainEntity': fq, 'inLanguage': il})
+        g.append(crumbs([(home, url('index.html', lang)), (nm, u)]))
     elif meta['type'] in ('service', 'blog', 'article'):
         m = GEN[f]; nm = m['name'][1 if lang == 'uk' else 0]
         fq = faq_pairs(s, 'fq%d.q', 'fq%d.a', 9, d)
@@ -249,6 +300,7 @@ def seo_block(f, lang, s, d=None):
         f'<meta name="twitter:description" content="{e(desc)}">',
         f'<meta name="twitter:image" content="{img}">',
         f'<script type="application/ld+json">{jsonld(f, lang, s, d)}</script>',
+        *analytics(),
         '<!-- seo:end -->'])
 
 
@@ -261,11 +313,54 @@ def put_seo(s, block):
     return s[:m.end()] + block + '\n' + s[m.end():]
 
 
+ALT_UK = [(' — website design case"', ' — кейс вебдизайну"'), (' case cover"', ' — обкладинка кейсу"'), ('alt="Valentyn Bilan"', 'alt="Валентин Білан"'),
+          ('alt="Valentyn Bilan, web designer and developer"', 'alt="Валентин Білан, вебдизайнер і розробник"')]
+
+
 def to_uk(s, f, d):
     s = translate(s, d)
+    for a, b in ALT_UK: s = s.replace(a, b)
     s = s.replace('<html lang="en">', '<html lang="uk" data-base="../">', 1)
     s = re.sub(r'(?<=[\s"\'(,])(assets|fonts|vendor)/', r'../\1/', s)
     s = re.sub(r'(?<=["\'])(theme\.css|theme\.js|app\.js|pages\.css|pages\.js|site\.css|site\.js)', r'../\1', s)
+    return s
+
+
+import hashlib
+_HASH = {}
+
+
+def bust(s):
+    """?v=<content hash> on our own css/js, so browsers never keep an old copy after a deploy."""
+    def h(m):
+        f = m.group(1)
+        if f not in _HASH:
+            p = os.path.join(ROOT, f)
+            _HASH[f] = hashlib.md5(open(p, 'rb').read()).hexdigest()[:8] if os.path.exists(p) else ''
+        return f'{f}?v={_HASH[f]}"' if _HASH[f] else m.group(0)
+    return re.sub(r'(?<=["/])((?:app|site|theme|pages)\.(?:js|css))(?:\?v=[^"]*)?"', h, s)
+
+
+def prerender_work(s, lang):
+    """work.html draws its grid with JS; put the same cards into the HTML so crawlers see every case (JS re-renders on load)."""
+    if 'id="wkg"' not in s: return s
+    js = s[s.index('const CASES = ['):]
+    js = js[:js.index('const UK = {')]
+    out = subprocess.run(['node', '-e', js.replace('const ', 'var ') + ';process.stdout.write(JSON.stringify({CASES, SOON, T}))'], capture_output=True, text=True)
+    if out.returncode: sys.exit('work prerender failed: ' + out.stderr)
+    D = json.loads(out.stdout); L = 1 if lang == 'uk' else 0
+    GO = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>'
+    e = lambda x: H.escape(x, quote=True)
+    cards = []
+    for i, c in enumerate(D['CASES']):
+        ty, p = c[lang]; src = lambda x: f"{c['img']}{x}.webp{c.get('q', '')}"
+        cards.append(f'<article class="wk-c" data-cat="{c["cat"]}" style="--c:{c["c"]}"><a class="wk-cv" href="{c["url"]}" aria-label="{e(c["n"])} — {e(ty)}">'
+                     f'<img src="{src("-sm")}" srcset="{src("-th")} 800w, {src("-sm")} 1200w, {src("-md")} 1800w" sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 56vw" '
+                     f'alt="{e(c["n"])} — {e(ty)}" loading="{"eager" if i < 2 else "lazy"}" decoding="async" width="1600" height="1100">'
+                     f'<span class="wk-tg"><span>{D["T"][c["k"]][L]}</span><span>2026</span></span><span class="wk-go" aria-hidden="true">{GO}</span></a>'
+                     f'<div class="wk-i"><span class="n">{i + 1:02d}</span><h2><a href="{c["url"]}">{e(c["n"])}</a></h2><span class="ty">{e(ty)}</span><p>{p}</p></div></article>')
+    s = re.sub(r'<div class="wk-g" id="wkg">.*?</div>\n</section>', lambda _: '<div class="wk-g" id="wkg">' + ''.join(cards) + '</div>\n</section>', s, count=1, flags=re.S)
+    s = re.sub(r'<sup id="wkn">[^<]*</sup>', '<sup id="wkn">(%02d)</sup>' % len(D['CASES']), s, count=1)
     return s
 
 
@@ -281,16 +376,20 @@ def main():
         p = os.path.join(ROOT, f)
         if not os.path.exists(p): continue
         s = open(p, encoding='utf-8').read()
-        d = extract_obj(appjs if f == 'index.html' else s, 'const UK = {')
-        if f != 'index.html': d = {**BASE_UK, **d}   # shared footer / contact form texts
-        en = put_seo(s, seo_block(f, 'en', s))
-        if en != s: open(p, 'w', encoding='utf-8').write(en)
+        own = f in APPJS_PAGES
+        d = extract_obj(appjs if own else s, 'const UK = {')
+        if not own: d = {**BASE_UK, **d}   # shared footer / contact form texts
+        s0 = s
+        if f == 'work.html': s = prerender_work(s, 'en')
+        en = bust(put_seo(s, seo_block(f, 'en', s)))
+        if en != s0: open(p, 'w', encoding='utf-8').write(en)
         uk = to_uk(en, f, d)
+        if f == 'work.html': uk = prerender_work(uk, 'uk')
         uk = put_seo(uk, seo_block(f, 'uk', en, d))
         open(os.path.join(ROOT, 'uk', f), 'w', encoding='utf-8').write(uk)
         urls.append(f)
     # sitemap with hreflang alternates
-    pr = lambda f: '1.0' if f == 'index.html' else '0.9' if f in ('automation.html', 'work.html') or PAGES[f]['type'] == 'service' else '0.8' if PAGES[f]['type'] in ('blog', 'article') else '0.7'
+    pr = lambda f: '1.0' if f == 'index.html' else '0.9' if f in ('automation.html', 'work.html', 'pricing.html') or PAGES[f]['type'] == 'service' else '0.8' if PAGES[f]['type'] in ('blog', 'article') else '0.7'
     items = []
     for f in urls:
         for lang in ('en', 'uk'):
@@ -315,7 +414,10 @@ def llms():
          '- [Online store development](%sonline-store.html): store from $1,400, brand store from $2,400, store care $60/month' % BASE,
          '- [Landing page development](%slanding-page.html): from $450, premium with advanced animation from $900' % BASE,
          '- [AI chatbots for business](%schatbots.html): FAQ bot from $350, AI sales bot from $700, AI agent from $900' % BASE,
-         '- [AI business automation](%sautomation.html): single flow from $250, Autopilot package from $500' % BASE, '',
+         '- [AI business automation](%sautomation.html): single flow from $250, Autopilot package from $500' % BASE,
+         '- [All prices and a project cost calculator](%spricing.html)' % BASE,
+         '- [Free website speed test](%ssite-speed-test.html) (Google PageSpeed)' % BASE,
+         '- [Live AI assistant demo](%sai-demo.html)' % BASE, '',
          '## Portfolio', '- [All work](%swork.html)' % BASE]
     L += ['- [%s](%s): %s' % (c[0], url(cf, 'en'), c[4]) for cf, c in CASES.items()]
     L += ['', '## Blog']

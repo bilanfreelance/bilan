@@ -30,10 +30,19 @@ const TECH = [
 ];
 
 const UK = {
+  'nav.price': 'Ціни', 'nav.faq': 'Питання', 'nav.web': 'Створення сайтів', 'nav.shop': 'Інтернет-магазини', 'nav.land': 'Лендінги', 'nav.bots': 'AI чат-боти',
+  'nav.speed': 'Тест швидкості сайту', 'nav.demo': 'AI-демо', 'work.swipe': 'Гортайте', 'fm.o6': 'безкоштовний розбір автоматизації',
+  'hero.audit': 'Безкоштовний розбір: що у вашому бізнесі можна автоматизувати', 'hero.proof': '· 10 відгуків клієнтів, 0 спорів',
+  'w.home': 'Головна', 'pr.crumb': 'Ціни', 'pr.h': 'Ціни й <span class="ser">розрахунок.</span>',
+  'pr.p': 'Стартові ціни на кожен пакет, калькулятор вашого проєкту за 20 секунд і чіткі кроки від брифу до запуску. Без прихованих платежів — точну ціну назву протягом 24 годин.',
+  'sp.crumb': 'Тест швидкості сайту', 'sp.h': 'Тест швидкості <span class="ser">сайту.</span>',
+  'sp.p': 'Безкоштовна перевірка через Google PageSpeed Insights: оцінка, перша відмальовка, основний контент і стабільність верстки будь-якого сайту — на мобільних і ПК. Повільні сторінки втрачають клієнтів ще до першого екрана.',
+  'dm2.crumb': 'AI-демо', 'dm2.h': 'Спробуйте AI-асистента <span class="ser">просто зараз.</span>',
+  'dm2.p': 'Два живі демо: поставте асистенту сайту типове питання клієнта й подивіться, як одна нічна заявка проходить через бізнес без жодної ручної дії.',
   'rv.r1.n': "Роман Панасюк", 'rv.r1.p': "Редизайн pochoinke.pl", 'rv.r1.d': "вер 2026", 'rv.r1.t': "<p>Все відповідно до домовленостей. Рекомендую!</p>", 'rv.r1.pl': "PL → UA", 'rv.r2.n': "Роман Панасюк", 'rv.r2.p': "Виправлення посилань", 'rv.r2.d': "чер 2026", 'rv.r2.t': "<p>Все супер. Відповідає вимогам. Швидко і ефективно. Рекомендую.</p>", 'rv.r2.pl': "PL → UA", 'rv.r3.n': "Бахтіяр Ширін", 'rv.r3.p': "Корпоративний сайт AI-компанії (SIT.AZ)", 'rv.r3.d': "кві 2026", 'rv.r3.t': "<p>Було дуже приємно працювати з Валентином. <b>Він знає свою справу</b>, завжди допоможе, розуміючий і швидкий. Звернемося до нього ще раз, коли буде потрібно.</p>", 'rv.r4.n': "Роман Панасюк", 'rv.r4.p': "Лендінг на WordPress", 'rv.r4.d': "бер 2026", 'rv.r4.t': "<p>Все відповідно до домовленостей. Професійна робота в термін. Рекомендую.</p>", 'rv.r4.pl': "PL → UA", 'rv.r5.n': "Наталія М.", 'rv.r5.p': "Дизайн односторінкового сайту", 'rv.r5.d': "лют 2026", 'rv.r5.t': "<p>Усе добре, рекомендую до співпраці. Усе виконав гарно, <b>дизайн подобається.</b></p>", 'rv.r6.n': "Мілла Бойко", 'rv.r6.p': "Переклад сайту", 'rv.r6.d': "лют 2026", 'rv.r6.t': "<p><b>Чудовий виконавець!</b> Ще попрацюємо!</p>", 'rv.r7.n': "Роман Панасюк", 'rv.r7.p': "Лендінг на WordPress", 'rv.r7.d': "січ 2026", 'rv.r7.t': "<p>Все відповідно до домовленостей. Рекомендую!</p>", 'rv.r7.pl': "PL → UA", 'rv.r8.n': "Євген Шаповалов", 'rv.r8.p': "Лендінг для слюсарних послуг (mobile-first)", 'rv.r8.d': "січ 2026", 'rv.r8.t': "<p>Валентин — чудовий веб-розробник і справжній професіонал. Комунікація була на найвищому рівні: завжди на зв’язку, відповідав швидко та по суті.</p><p>Сподобалося, що роботу почали з дизайну у Figma — всі правки вносилися оперативно, без зайвих затримок. Після затвердження макетів Валентин швидко реалізував верстку: <b>сайт працює дуже швидко, сторінка «літає».</b></p><p>Окремо відзначу проактивність: допоміг з SSL і знайшов альтернативне рішення через Cloudflare, коли хостинг не надавав безкоштовний сертифікат. Видно глибоку експертизу і в розробці, і в організації процесу. З радістю попрацюю з Валентином знову :)</p>", 'rv.r9.n': "Роман Панасюк", 'rv.r9.p': "Лендінг на WordPress", 'rv.r9.d': "гру 2025", 'rv.r9.t': "<p>Все відповідно до домовленостей. Професійне виконання і в термін. Рекомендую.</p>", 'rv.r9.pl': "PL → UA", 'rv.r10.n': "Марина Швець", 'rv.r10.p': "Eywa — налаштування AI-автоматизації", 'rv.r10.d': "тра 2025", 'rv.r10.t': "<p>Дуже задоволена співпрацею, вся потрібна мені допомога була надана. Також <b>чудові та чіткі пояснення про роботу автоматизації.</b></p>", 'rv.l': "Відгуки клієнтів", 'rv.h': "Клієнти <span class=\"ser\">скажуть краще.</span>", 'rv.p': "<b>10 відгуків, 10 із 10 проєктів закрито успішно</b> — на Freelancehunt, де відгук може залишити лише замовник, який оплатив роботу.", 'rv.k1': "успішних проєктів", 'rv.k2': "арбітражів", 'rv.k3': "країни клієнтів", 'rv.cta': "Перевірити на Freelancehunt", 'rv.note': "Відгуки польських клієнтів перекладено з польської.",
   'nav.blog': 'Блог', 'ft.svc': 'Послуги', 'sv.web': 'Створення сайтів', 'sv.shop': 'Інтернет-магазини', 'sv.land': 'Лендінги', 'sv.bot': 'Чат-боти', 'sv.auto': 'AI-автоматизація', 'sv.blog': 'Блог',
   'au.more': 'Усе про AI-автоматизацію',
-  'work.all': 'Усі роботи',
+  'work.all': 'Усі 11 кейсів',
   'bx.l': 'Знайомо?', 'bx.h': 'Що змінюється <span class="ser">на автопілоті.</span>',
   'dm.l': 'Живий приклад', 'dm.h': 'Одна заявка. <span class="ser">Нуль ручної роботи.</span>', 'dm.p': 'Клієнт пише пізно ввечері. Подивіться, що відбувається, поки ваша команда спить.',
   'dm.shop': 'ТехноДім', 'dm.ch': 'Instagram · директ', 'dm.re': 'Ще раз',
@@ -50,10 +59,10 @@ const UK = {
   'au.p4': 'Звіти збирають вручну в Excel', 'au.s4': 'Звіт про продажі й заявки <b>сам приходить</b> вам на телефон щопонеділка',
   'au.p5': 'Старі клієнти забувають про вас і не повертаються', 'au.s5': 'Автоматичні нагадування й пропозиції <b>повертають їх</b> за новою покупкою',
   'au.p6': 'Залишки, замовлення й сайт не збігаються', 'au.s6': 'Склад, замовлення й рахунки <b>синхронізуються самі</b>',
-  'lc.l': 'Калькулятор рутини', 'lc.h': 'Скільки вам коштує <span class="ser">рутина?</span>',
+  'lc.l': 'Безкоштовний розбір · 30 хв', 'lc.h': 'Скільки вам коштує <span class="ser">рутина?</span>',
   'lc.q1': 'Людей на ручній роботі', 'lc.q2': 'Годин рутини на людину за день', 'lc.q3': 'Вартість години роботи',
   'lc.r': 'Стільки ви платите за рутину щороку', 'lc.r1': 'Годин рутини на місяць', 'lc.r2': 'Вартість на місяць', 'lc.r3': 'Повернете, якщо автоматизувати половину',
-  'lc.go': 'Безкоштовний аудит',
+  'lc.go': 'Отримати безкоштовний розбір',
   'lc.n': 'Орієнтовний розрахунок на 22 робочі дні на місяць. На безкоштовному 30-хвилинному дзвінку покажу, які задачі у вашому бізнесі можуть виконуватись самі.',
   'q7': 'Що саме можна автоматизувати в моєму бізнесі?', 'a7': 'Усе, що ваша команда повторює щодня: збір заявок з усіх каналів в одне місце, відповіді на типові питання, сповіщення про замовлення й оплати, рахунки, оновлення залишків, нагадування клієнтам і щотижневі звіти. Починаємо з безкоштовного 30-хвилинного розбору — покажу, що може працювати само і скільки часу це звільнить. Міняти програми, якими ви вже користуєтесь, не потрібно.',
   'es.l': 'Калькулятор проєкту', 'es.h': 'Оцініть проєкт <span class="ser">за 20 секунд.</span>',
@@ -70,7 +79,7 @@ const UK = {
   'hero.l2': '<span class="ser">на</span> автопілоті<span class="acc">.</span>',
   'cta.start': 'Почати проєкт', 'cta.work': 'Дивитись роботи',
   'ab.t1': 'Дизайнер', 'ab.t2': 'Розробник',
-  'ab.h': 'Привіт, я <span class="face"><img src="assets/valentyn-sm.webp" alt="" width="456" height="540" loading="lazy"></span> Валентин. <span class="ser">Створюю стильні сайти</span> й автоматизацію бізнесу.',
+  'ab.h': 'Привіт, я <span class="face"><img src="assets/valentyn-sm.webp" alt="Валентин Білан" width="456" height="540" loading="lazy"></span> Валентин. <span class="ser">Створюю стильні сайти</span> й автоматизацію бізнесу.',
   'ab.p1': 'Я вебдизайнер і розробник. Створюю <b>стильні сайти з виразною анімацією</b> — від першого ескізу у Figma до запуску — і <b>автоматизацію</b>, яка знімає рутину з вашої команди.',
   'ab.p2': 'Платформу обираю під задачу, а не навпаки: <b>кастомний код із простою адмінкою, WordPress чи Shopify</b>. У будь-якому разі ви отримуєте швидкий сайт, який редагуєте без мене. Клієнти з <b>України, Польщі та США.</b>',
   'f4': 'бал PageSpeed, на який орієнтуюсь',
@@ -79,7 +88,7 @@ const UK = {
   'pi3.t': 'Бізнес на автопілоті', 'pi3.p': 'Заявки, відповіді й звіти, що працюють самі.',
   'fq.ab': 'Не знайшли свого питання?', 'fq.ap': 'Напишіть мені в Telegram — відповідаю протягом дня, зазвичай набагато швидше.', 'fq.btn': 'Запитати в Telegram',
   'q6': 'Що підготувати перед стартом?', 'a6': 'Лише вашу мету й кілька сайтів, які подобаються. Тексти, фото й структуру опрацюємо разом під час брифу.',
-  'ct.l': 'Контакти · (10)', 'ct.24': '&lt; 24 год', 'ct.24s': 'Середній час відповіді. Перший крок — короткий дзвінок.',
+  'ct.l': 'Контакти · (07)', 'ct.24': '&lt; 24 год', 'ct.24s': 'Середній час відповіді. Перший крок — короткий дзвінок.',
   'fm.l': 'Заповніть пропуски — 30 секунд',
   'fm.s1': 'Привіт, Валентине, мене звати', 'fm.s2': 'Мені потрібен', 'fm.s3': 'з бюджетом', 'fm.s4': 'Мій контакт:',
   'fm.o1': 'лендінг', 'fm.o2': 'інтернет-магазин', 'fm.o3': 'флагманський сайт', 'fm.o4': 'AI-асистент', 'fm.o5': 'автоматизація бізнесу',
@@ -193,12 +202,12 @@ function applyLang(l, init) {
   dispatchEvent(new Event('langchange'));
   if (!init) ph.forEach((n, i) => { n.placeholder = l === 'uk' ? (UK[n.dataset.ph] || PH_EN[i]) : PH_EN[i]; });
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
-  $('.hl').setAttribute('aria-label', l === 'uk'
+  if ($('.hl')) $('.hl').setAttribute('aria-label', l === 'uk'
     ? 'Ваш бізнес, продажі, заявки й сайт — на автопілоті.'
     : 'Your business, sales, leads and website on autopilot.');
-  renderTech();
-  resetRot();
-  resetChat();
+  if (tcs) renderTech();
+  if (sel) resetRot(); else { renderFT(); if (pl && pp) renderPkgs(); }
+  if (msgs) resetChat();
   if (typeof renderCalc === 'function' && document.getElementById('c-type')) renderCalc();
   if (typeof fitHero === 'function') requestAnimationFrame(fitHero);
   store.set('lang', l);
@@ -265,6 +274,7 @@ function selectPkg(i, focus) {
   setTimeout(() => { pp.innerHTML = panelHTML(); pp.offsetHeight; pp.classList.remove('swap'); }, 220);
 }
 function renderPkgs() { renderPkgList(); pp.innerHTML = panelHTML(); pp.setAttribute('aria-labelledby', 'tab-' + PKG[pi].id); }
+if (pl && pp) {
 pl.addEventListener('click', e => { const b = e.target.closest('.pb'); if (b) selectPkg(+b.dataset.i); });
 pl.addEventListener('keydown', e => {
   const k = e.key;
@@ -277,6 +287,7 @@ pp.addEventListener('click', e => {
   const c = e.target.closest('[data-choose]');
   if (c) { const f = PKG[+c.dataset.choose].form; if (f) { const r = document.getElementById(f); if (r) r.checked = true; } }
 });
+}
 
 /* ---------- hero: typed word + services index ---------- */
 const sel = $('#sel'), hl = $('#hl');
@@ -285,6 +296,7 @@ const HOLD = 2600;
 
 /* ---------- hero cases slider ---------- */
 const CASES = [
+  ['SIT.AZ', 'img:assets/cases/sitaz/cover-sm.webp', { en: 'AI company website · client', uk: 'Сайт AI-компанії · клієнт' }, 'case-sitaz.html', '#4b9fff'],
   ['IMMORTALITY', 'img:assets/cases/immortality/cover-sm.webp?v=2', { en: 'Creative agency website · concept', uk: 'Сайт креативної агенції · концепт' }, 'case-immortality.html', '#eafd06'],
   ['RONIN', 'img:assets/cases/ronin/cover-sm.webp', { en: 'Creative studio website · concept', uk: 'Сайт креативної студії · концепт' }, 'case-ronin.html', '#e30100'],
   ['GRAFFITON', 'img:assets/cases/graffiton/cover-sm.webp', { en: 'Creative studio website · concept', uk: 'Сайт креативної студії · концепт' }, 'case-graffiton.html', '#f7ff37'],
@@ -294,10 +306,7 @@ const CASES = [
   ['NERVE', 'img:assets/cases/nerve/hero-sm.webp', { en: 'Creative studio website · concept', uk: 'Сайт креативної студії · концепт' }, 'case-nerve.html', '#ff2e63'],
   ['MONOLIT', 'img:assets/cases/monolit/cover-sm.webp', { en: 'Design & build studio · concept', uk: 'Студія design & build · концепт' }, 'case-monolit.html', '#ecebe6'],
   ['NEXUM M1', 'img:assets/cases/nexum/cover-sm.webp', { en: 'Digital microscope landing · concept', uk: 'Лендінг цифрового мікроскопа · концепт' }, 'case-nexum.html', '#ff6b35'],
-  ['SIT.AZ', 'img:assets/cases/sitaz/cover-sm.webp', { en: 'AI company website · client', uk: 'Сайт AI-компанії · клієнт' }, 'case-sitaz.html', '#4b9fff'],
-  ['MEDUZA', 'img:assets/cases/meduza/cover-sm.webp', { en: 'Branding agency website · concept', uk: 'Сайт брендингової агенції · концепт' }, 'case-meduza.html', '#a597ff'],
-  ['RAVEN Lab', 'a4', { en: 'Car care store · concept', uk: 'Магазин догляду за авто · концепт' }, '', '#ff8a1f'],
-  ['pochoinke.pl', 'a5', { en: 'WooCommerce store · client', uk: 'Магазин на WooCommerce · клієнт' }, '', '#34e08a']
+  ['MEDUZA', 'img:assets/cases/meduza/cover-sm.webp', { en: 'Branding agency website · concept', uk: 'Сайт брендингової агенції · концепт' }, 'case-meduza.html', '#a597ff']
 ];
 $$('#work .case').forEach((c, i) => { c.id = 'case-' + (i + 1); });
 const hs = $('#hs'), hst = $('#hst'), hsb = $('#hsb'), hsc = $('#hsc');
@@ -306,14 +315,14 @@ let hi = 0, hsTimer = null, hsPaused = false;
 const GO = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
 function renderHS() {
   const lbl = lang === 'uk' ? 'Кейс' : 'Case';
-  hst.innerHTML = CASES.map(([n, art, sub, url, col], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" data-c="${col}" href="${url || '#case-' + (i + 1)}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${CASES.length}"><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${AB}${art.slice(4).replace('-sm.webp', '-th.webp')}" srcset="${AB}${art.slice(4).replace('-sm.webp', '-th.webp')} 800w, ${AB}${art.slice(4)} 1200w" sizes="(max-width:900px) 66vw, 23vw" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} ${String(i + 1).padStart(2, "0")}</span></div></div><div class="row3"><div class="r2"><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></div></a>`).join('');
+  hst.innerHTML = CASES.map(([n, art, sub, url, col], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" data-c="${col}" href="${url || '#case-' + (i + 1)}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${CASES.length}"><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${AB}${art.slice(4).replace('-sm.webp', '-th.webp')}" srcset="${AB}${art.slice(4).replace('-sm.webp', '-th.webp')} 800w, ${AB}${art.slice(4)} 1200w" sizes="(max-width:900px) 66vw, 23vw" alt="${n} — ${sub[lang]}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} ${String(i + 1).padStart(2, "0")}</span></div></div><div class="row3"><div class="r2"><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></div></a>`).join('');
   hsb.innerHTML = CASES.map((c, i) => `<button type="button" aria-label="${lbl} ${i + 1}"></button>`).join('');
   markHS(false);
 }
 function renderFT() {
   const tr = $('#fttr'); if (!tr) return;
   const lbl = lang === 'uk' ? 'Кейс' : 'Case';
-  const card = ([n, art, sub, url, col], i, dup) => `<a class="ft-k" data-c="${col}" href="${url || '#case-' + (i + 1)}"${dup ? ' tabindex="-1" aria-hidden="true"' : ''}><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${AB}${art.slice(4).replace('-sm.webp', '-th.webp')}" srcset="${AB}${art.slice(4).replace('-sm.webp', '-th.webp')} 800w, ${AB}${art.slice(4)} 1200w" sizes="(max-width:900px) 66vw, 23vw" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} ${String(i + 1).padStart(2, "0")}</span></div></div><div class="rw"><span><b>${n}</b><br>${sub[lang]}</span><span class="go2" aria-hidden="true">${GO}</span></div></a>`;
+  const card = ([n, art, sub, url, col], i, dup) => `<a class="ft-k" data-c="${col}" href="${url || '#case-' + (i + 1)}"${dup ? ' tabindex="-1" aria-hidden="true"' : ''}><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${AB}${art.slice(4).replace('-sm.webp', '-th.webp')}" srcset="${AB}${art.slice(4).replace('-sm.webp', '-th.webp')} 800w, ${AB}${art.slice(4)} 1200w" sizes="(max-width:900px) 66vw, 23vw" alt="${n} — ${sub[lang]}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} ${String(i + 1).padStart(2, "0")}</span></div></div><div class="rw"><span><b>${n}</b><br>${sub[lang]}</span><span class="go2" aria-hidden="true">${GO}</span></div></a>`;
   tr.innerHTML = CASES.map((c, i) => card(c, i, false)).join('') + CASES.map((c, i) => card(c, i, true)).join('');
 }
 function markHS(scroll) {
@@ -327,6 +336,7 @@ function markHS(scroll) {
 }
 function goHS(i) { hi = (i + CASES.length) % CASES.length; markHS(true); armHS(); }
 function armHS() { clearTimeout(hsTimer); if (!reduce && !hsPaused) hsTimer = setTimeout(() => goHS(hi + 1), SLIDE); }
+if (hs) {
 $('#hsp').addEventListener('click', () => goHS(hi - 1));
 $('#hsn').addEventListener('click', () => goHS(hi + 1));
 hsb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) goHS($$('button', hsb).indexOf(b)); });
@@ -371,6 +381,9 @@ const endDrag = e => {
 hst.addEventListener('pointerup', endDrag);
 hst.addEventListener('pointercancel', endDrag);
 hst.addEventListener('click', e => { if (drMoved) { e.preventDefault(); e.stopPropagation(); drMoved = false; } }, true);
+const hsIO = new IntersectionObserver(es => { es.forEach(e => pause(!e.isIntersecting)); });
+hsIO.observe(hs);
+}
 // hover: cover zooms in and drifts with the cursor
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const drift = (sel) => {
@@ -388,8 +401,6 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   };
   drift('.hs-c'); drift('.ft-k');
 }
-const hsIO = new IntersectionObserver(es => { es.forEach(e => pause(!e.isIntersecting)); });
-hsIO.observe(hs);
 
 const wait = ms => new Promise(r => { tTimer = setTimeout(r, ms); });
 async function loop(gen, intro) {
@@ -430,7 +441,7 @@ const tEl = $('#time');
 const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' });
 const ftT = $('#ft-time');
 function tick() { try { tEl.textContent = 'Kyiv · ' + fmt.format(new Date()); if (ftT) ftT.textContent = tEl.textContent; } catch (e) { tEl.textContent = ''; } }
-tick(); setInterval(tick, 20000);
+if (tEl) { tick(); setInterval(tick, 20000); }
 
 /* ---------- tech cards ---------- */
 const tcs = $('#tcs');
@@ -470,12 +481,13 @@ document.addEventListener('pointermove', e => {
 })();
 
 /* ---------- nav indicator + active section ---------- */
-const nav = $('.nav'), ind = nav && $('i', nav), links = nav ? $$('a', nav) : [];
+const nav = $('.nav'), ind = nav && $('i', nav), links = nav ? $$(':scope > a, :scope > .dd > .dd-t', nav) : [];
 function moveInd(a) {
   if (!a) { ind.style.opacity = 0; return; }
   ind.style.opacity = 1;
-  ind.style.width = a.offsetWidth + 'px';
-  ind.style.transform = `translateX(${a.offsetLeft}px)`;
+  const r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
+  ind.style.width = r.width + 'px';
+  ind.style.transform = `translateX(${r.left - n.left - nav.clientLeft}px)`;
 }
 let active = null;
 links.forEach(a => a.addEventListener('mouseenter', () => moveInd(a)));
@@ -537,7 +549,7 @@ function resetChat() {
     qs.appendChild(b);
   });
 }
-cf.addEventListener('submit', e => { e.preventDefault(); ask(ci.value); ci.value = ''; });
+if (cf) cf.addEventListener('submit', e => { e.preventDefault(); ask(ci.value); ci.value = ''; });
 
 /* ---------- mobile menu ---------- */
 (function () {
@@ -608,7 +620,7 @@ function calcUpdate() {
   $('#c-inc').innerHTML = tags.map(v => `<span>${v}</span>`).join('');
   calcState = { lo, hi, tl, tags };
 }
-$('#calc').addEventListener('change', e => {
+if ($('#calc')) $('#calc').addEventListener('change', e => {
   const el = e.target, v = +el.value;
   if (el.name === 'c-type') { cs.type = v; cs.size = 0; renderCalc(); return; }
   if (el.name === 'c-size') cs.size = v;
@@ -617,7 +629,7 @@ $('#calc').addEventListener('change', e => {
   if (el.name === 'c-time') cs.time = v;
   calcUpdate();
 });
-$('#c-send').addEventListener('click', () => {
+if ($('#c-send')) $('#c-send').addEventListener('click', () => {
   if (!calcState) return;
   const r = document.getElementById(CT[cs.type].form); if (r) r.checked = true;
   const avg = (calcState.lo + calcState.hi) / 2;
@@ -639,7 +651,7 @@ function setMet(id, a) {
   el.textContent = a && a.displayValue ? a.displayValue.replace(/ /g, ' ') : '—';
   el.className = !a || a.score == null ? '' : a.score >= .9 ? 'ok' : a.score >= .5 ? 'mid' : 'bad';
 }
-ckf.addEventListener('submit', async e => {
+if (ckf) ckf.addEventListener('submit', async e => {
   e.preventDefault();
   let v = $('#ck-url').value.trim();
   if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
@@ -669,13 +681,14 @@ ckf.addEventListener('submit', async e => {
     ckMsg.className = 'chk-msg err'; ckMsg.textContent = CKT[lang].fail;
   } finally { clearTimeout(to); }
 });
-$('#ck-audit').addEventListener('click', () => {
+if ($('#ck-audit')) $('#ck-audit').addEventListener('click', () => {
   const m = document.getElementById('fm');
   if (m) m.value = `${CKT[lang].aud} ${lastUrl || $('#ck-url').value.trim() || '…'}`;
 });
 
 /* ---------- keep hero slider clear of the headline ---------- */
 function fitHS() {
+  if (!hs) return;
   hs.style.marginTop = ''; hs.classList.remove('narrow');
   if (innerWidth <= 1100) return;
   const l2 = $$('.hl .l')[1]; if (!l2) return;
@@ -686,6 +699,7 @@ function fitHS() {
 }
 const heroEl = $('.hero');
 function fitHero() {
+  if (!heroEl) return;
   heroEl.style.setProperty('--k', 1); heroEl.style.setProperty('--ks', 1);
   fitHS();
   if (innerWidth <= 1100) return;
@@ -812,7 +826,12 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
   }
   [a, b, c].forEach(r => r.addEventListener('input', calc));
   addEventListener('langchange', calc); calc();
-  $('#lc-go').addEventListener('click', () => { const t = $('#t5'); if (t) t.checked = true; });
+  $('#lc-go').addEventListener('click', () => {
+    const t = $('#t6') || $('#t5'); if (t) t.checked = true;
+    const m = $('#fm'); if (m && !m.value.trim()) m.value = (lang === 'uk'
+      ? `Хочу безкоштовний розбір. ${a.value} людей × ${b.value} год рутини на день, година ≈ $${c.value} → ${$('#lcy').textContent} на рік.`
+      : `I'd like a free review. ${a.value} people × ${b.value} h of routine a day, hour ≈ $${c.value} → ${$('#lcy').textContent} a year.`);
+  });
 })();
 
 /* ---------- automation bento: live mini-scenes ---------- */
