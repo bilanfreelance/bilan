@@ -51,6 +51,9 @@ CASES = {  # file: (name, og, en type, uk type, en desc, uk desc)
  'case-monolit.html': ('MONOLIT', 'monolit', 'Design & build studio website', 'Сайт студії design & build',
    'Concept website for a design & build studio: one continuous WebGL take — you walk through the site instead of scrolling past it.',
    'Концепт сайту студії design & build: один безперервний WebGL-дубль — крізь сайт проходиш, а не прогортаєш його.'),
+ 'case-nexum.html': ('NEXUM M1', 'nexum', 'Digital microscope landing page', 'Лендінг цифрового мікроскопа',
+   'Concept website for a digital microscope: a scroll journey through ten orders of magnitude, WebGL particles and pinned chapters. UI/UX, front-end and motion.',
+   'Концепт сайту цифрового мікроскопа: подорож на скролі крізь десять порядків величини, WebGL-частинки й закріплені розділи. UI/UX, фронтенд і моушн.'),
 }
 
 PAGES = {
