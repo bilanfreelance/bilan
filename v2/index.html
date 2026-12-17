@@ -217,8 +217,9 @@ html.ldr-wait,html.ldr-wait body{overflow:hidden}
 html.mopen,html.mopen body{overflow:hidden}
 @media (max-width:1100px){.nav{display:none}.burger{display:block}.logo{grid-column:1/4}.hdr-r{grid-column:4/-1}}
 @media (max-width:600px){.hdr-r .btn{display:none}}
-.ldr-wait .hero .hl .l,.ldr-wait .hero .pills,.ldr-wait .hero .hs,.ldr-wait .hero-b>*{opacity:0;transform:translateY(40px)}
-.hero .hl .l,.hero .pills,.hero .hs,.hero-b>*{transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+/* small hero text reveals with a wipe (full opacity, so text never sits at low contrast mid-animation) */
+.ldr-wait .hero .hl .l{opacity:0;transform:translateY(40px)}.ldr-wait .hero .pills,.ldr-wait .hero .hs,.ldr-wait .hero-b>*{clip-path:inset(0 0 100% 0);transform:translateY(40px)}
+.hero .hl .l{transition:opacity 1s var(--ease),transform 1.2s var(--ease)}.hero .pills,.hero .hs,.hero-b>*{clip-path:inset(-20px -20px -20px -20px);transition:clip-path 1.1s var(--ease),transform 1.2s var(--ease)}
 .hero .hl .l:nth-child(2),.hero .hs{transition-delay:.08s}.hero-b>*{transition-delay:.16s}
 html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:#0a0a0a}::-webkit-scrollbar-thumb{background:var(--acc);border-radius:6px}
