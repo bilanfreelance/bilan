@@ -296,7 +296,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 .hs-c .go2{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s,color .3s,box-shadow .3s}
 .hs-c:hover .go2{transform:rotate(45deg);background:var(--acc);color:#050505;box-shadow:none}
 .hs-ctl{display:flex;align-items:center;gap:10px}
-.hs-bars{flex:1;display:flex;gap:5px;min-width:0}
+.hs-bars{flex:1;display:flex;gap:5px;min-width:0}@media (max-width:700px){.hs-bars{visibility:hidden}}/* phones: 12 tap-size bars do not fit next to the arrows; swipe + arrows + the 01/12 counter remain */
 .hs-bars button{flex:1;position:relative;height:24px;min-width:20px;border:0;background:none;padding:0;cursor:pointer}
 .hs-bars button::before,.hs-bars button::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:var(--line2)}
 .hs-bars button::after{background:var(--acc);transform:scaleX(0);transform-origin:left}
