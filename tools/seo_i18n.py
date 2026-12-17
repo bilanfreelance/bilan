@@ -111,6 +111,9 @@ CASES = {  # file: (name, og, en type, uk type, en desc, uk desc)
  'case-bilan.html': ('BILAN DESIGN', 'bilan', 'Designer portfolio website', 'Сайт-портфоліо дизайнера',
    'My 2025 portfolio website: 10 pages for desktop and mobile with oversized Helvetica type, chrome 3D objects and one orchid accent, built to turn visitors into clients. UI/UX, design and development.',
    'Мій сайт-портфоліо 2025 року: 10 сторінок для десктопа й мобільного з великою типографікою Helvetica, хромованими 3D-об’єктами й одним орхідейним акцентом — щоб перетворювати відвідувачів на клієнтів. UI/UX, дизайн і розробка.'),
+ 'case-wooooo.html': ('Wooooo', 'wooooo', 'Branding & motion agency website', 'Сайт агенції брендингу й моушну',
+   'Concept one-page site for a branding & motion agency: a UFO flies through the page and its beam reveals 10 scenes in one seamless take. UI/UX, art direction, GSAP front-end and motion.',
+   'Концепт односторінкового сайту агенції брендингу й моушну: НЛО пролітає сторінкою, а його промінь відкриває 10 сцен одним безперервним дублем. UI/UX, арт-дирекшн, фронтенд на GSAP і моушн.'),
 }
 
 PAGES = {

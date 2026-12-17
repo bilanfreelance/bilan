@@ -36,6 +36,7 @@ CASES = {
  'meduza': ('MEDUZA', 'case-meduza.html', 'assets/cases/meduza/cover', '', 'Branding agency website', 'Сайт брендингової агенції'),
  'synthmind': ('SYNTHMIND', 'case-synthmind.html', 'assets/cases/synthmind/cover', '', 'NFT collection landing page', 'Лендінг NFT-колекції'),
  'bilan': ('BILAN DESIGN', 'case-bilan.html', 'assets/cases/bilan/cover', '', 'Designer portfolio website', 'Сайт-портфоліо дизайнера'),
+ 'wooooo': ('Wooooo', 'case-wooooo.html', 'assets/cases/wooooo/cover', '', 'Branding & motion agency', 'Агенція брендингу й моушну'),
 }
 SERVICES = [('websites.html', 'Websites', 'Створення сайтів'), ('online-store.html', 'Online stores', 'Інтернет-магазини'),
             ('landing-page.html', 'Landing pages', 'Лендінги'), ('chatbots.html', 'Chatbots for business', 'Чат-боти для бізнесу'),
