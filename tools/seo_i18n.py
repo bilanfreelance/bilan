@@ -52,7 +52,7 @@ function show(){var b=D.getElementById('ckb');if(b)return;b=D.createElement('div
 function hide(b){b.classList.remove('on');setTimeout(function(){b.remove()},500)}
 var c=get();if(c===true)load();
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cookie-settings]');if(a){e.preventDefault();show()}});
-if(c===null){var go=function(){setTimeout(show,3200)};D.readyState==='loading'?D.addEventListener('DOMContentLoaded',go):go()}})();"""
+if(c===null){var E=['wheel','pointerdown','keydown','touchstart'],go=function(){E.forEach(function(t){removeEventListener(t,go,true)});setTimeout(show,700)};E.forEach(function(t){addEventListener(t,go,{capture:true,passive:true})})}})();"""
 
 
 def analytics():
