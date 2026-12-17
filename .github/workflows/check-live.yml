@@ -20,4 +20,8 @@ jobs:
           done
           echo; echo "== http -> where"; curl -sI http://bilandesign.site/ | grep -i -E '^(HTTP|location)'
           echo; echo "== form endpoint without Origin (should be 403)"; curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{"name":"x","contact":"y"}' "$S/send.php"
+          echo; echo "== protected bodies (bytes, must be 0)"
+          for u in send-config.php _data/ _lib.php report.php; do echo "$(curl -s "$S/$u" | wc -c) bytes  $u"; done
+          echo; echo "== php response headers"; curl -sSI -X OPTIONS "$S/send.php" | sed -n '1,25p'
+          echo; echo "== css/js cache"; curl -sI "$S/app.js" | grep -i -E '^(cache-control|content-encoding)'; curl -sI -H 'Accept-Encoding: gzip, br' "$S/" | grep -i -E '^(content-encoding|strict|x-frame|content-security)'
           echo; echo "== image cache"; curl -sI "$S/assets/valentyn-xs.webp" | grep -i -E '^(HTTP|cache-control|content-type)'
