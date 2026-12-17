@@ -30,7 +30,7 @@ def patch(s):
     # srcset: "...X-sm.webp[?v] 1200w" -> prepend the 800w variant when it exists and is not listed yet
     def add(m):
         base, ver = m.group(1), m.group(2) or ''
-        if os.path.basename(base).startswith('cover') or not os.path.exists(base + '-xs.webp'): return m.group(0)
+        if os.path.basename(base).startswith('cover') or not os.path.exists(base + '-xs.webp') or (base + '-th.webp') in s: return m.group(0)
         return '%s-xs.webp%s 800w, %s' % (base, ver, m.group(0))
     s = re.sub(r'(?<![-\w/])(assets/cases/[\w-]+/[\w-]+?)-sm\.webp(\?v=\d+)? 1200w', lambda m: m.group(0) if (m.group(1) + '-xs.webp') in s[max(0, m.start() - 200):m.start()] else add(m), s)
     # fullpage screenshots: phones get the 720w file
