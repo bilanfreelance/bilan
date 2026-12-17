@@ -26,6 +26,7 @@
 - [SIT.AZ](https://bilandesign.site/case-sitaz.html): Client website for SIT.AZ, a Baku AI automation company: six AI products told as one scroll story, dark glass UI and porcelain AI imagery. UI/UX, art direction and build.
 - [MEDUZA](https://bilandesign.site/case-meduza.html): Concept landing page for a branding agency: deep-sea mood, glowing jellyfish and a violet glass UI. UX research, wireframes, UI design and motion.
 - [SYNTHMIND](https://bilandesign.site/case-synthmind.html): Concept landing page for SYNTHMIND, an NFT collection of 5,000 cyberpunk entities: marble statues in neon light, synthwave grids and one action — Mint Now. UI/UX, design system and motion.
+- [BILAN DESIGN](https://bilandesign.site/case-bilan.html): My 2025 portfolio website: 10 pages for desktop and mobile with oversized Helvetica type, chrome 3D objects and one orchid accent, built to turn visitors into clients. UI/UX, design and development.
 
 ## Blog
 - [How much does a website cost in 2027: landing page, online store, business site](https://bilandesign.site/blog-website-cost.html): Real prices for a landing page, business website and online store in 2027, what affects the cost and what you pay after launch. A freelancer's honest breakdown.

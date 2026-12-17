@@ -108,6 +108,9 @@ CASES = {  # file: (name, og, en type, uk type, en desc, uk desc)
  'case-synthmind.html': ('SYNTHMIND', 'synthmind', 'NFT collection landing page', 'Лендінг NFT-колекції',
    'Concept landing page for SYNTHMIND, an NFT collection of 5,000 cyberpunk entities: marble statues in neon light, synthwave grids and one action — Mint Now. UI/UX, design system and motion.',
    'Концепт лендінгу NFT-колекції SYNTHMIND з 5 000 кіберпанк-сутностей: мармурові статуї в неоновому світлі, synthwave-сітки й одна дія — Mint Now. UI/UX, дизайн-система й моушн.'),
+ 'case-bilan.html': ('BILAN DESIGN', 'bilan', 'Designer portfolio website', 'Сайт-портфоліо дизайнера',
+   'My 2025 portfolio website: 10 pages for desktop and mobile with oversized Helvetica type, chrome 3D objects and one orchid accent, built to turn visitors into clients. UI/UX, design and development.',
+   'Мій сайт-портфоліо 2025 року: 10 сторінок для десктопа й мобільного з великою типографікою Helvetica, хромованими 3D-об’єктами й одним орхідейним акцентом — щоб перетворювати відвідувачів на клієнтів. UI/UX, дизайн і розробка.'),
 }
 
 PAGES = {
