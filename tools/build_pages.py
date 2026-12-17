@@ -34,6 +34,7 @@ CASES = {
  'nexum': ('NEXUM M1', 'case-nexum.html', 'assets/cases/nexum/cover', '', 'Digital microscope landing', 'Лендінг цифрового мікроскопа'),
  'sitaz': ('SIT.AZ', 'case-sitaz.html', 'assets/cases/sitaz/cover', '', 'AI automation company website', 'Сайт компанії AI-автоматизації'),
  'meduza': ('MEDUZA', 'case-meduza.html', 'assets/cases/meduza/cover', '', 'Branding agency website', 'Сайт брендингової агенції'),
+ 'synthmind': ('SYNTHMIND', 'case-synthmind.html', 'assets/cases/synthmind/cover', '', 'NFT collection landing page', 'Лендінг NFT-колекції'),
 }
 SERVICES = [('websites.html', 'Websites', 'Створення сайтів'), ('online-store.html', 'Online stores', 'Інтернет-магазини'),
             ('landing-page.html', 'Landing pages', 'Лендінги'), ('chatbots.html', 'Chatbots for business', 'Чат-боти для бізнесу'),

@@ -105,6 +105,9 @@ CASES = {  # file: (name, og, en type, uk type, en desc, uk desc)
  'case-meduza.html': ('MEDUZA', 'meduza', 'Branding agency website', 'Сайт брендингової агенції',
    'Concept landing page for a branding agency: deep-sea mood, glowing jellyfish and a violet glass UI. UX research, wireframes, UI design and motion.',
    'Концепт лендінгу брендингової агенції: глибоководний настрій, світні медузи й фіолетовий скляний інтерфейс. UX-дослідження, вайрфрейми, UI-дизайн і моушн.'),
+ 'case-synthmind.html': ('SYNTHMIND', 'synthmind', 'NFT collection landing page', 'Лендінг NFT-колекції',
+   'Concept landing page for SYNTHMIND, an NFT collection of 5,000 cyberpunk entities: marble statues in neon light, synthwave grids and one action — Mint Now. UI/UX, design system and motion.',
+   'Концепт лендінгу NFT-колекції SYNTHMIND з 5 000 кіберпанк-сутностей: мармурові статуї в неоновому світлі, synthwave-сітки й одна дія — Mint Now. UI/UX, дизайн-система й моушн.'),
 }
 
 PAGES = {
@@ -395,7 +398,7 @@ def prerender_work(s, lang):
         cards.append(f'<article class="wk-c" data-cat="{c["cat"]}" style="--c:{c["c"]}"><a class="wk-cv" href="{c["url"]}">'
                      f'<img src="{src("-sm")}" srcset="{src("-th")} 800w, {src("-sm")} 1200w, {src("-md")} 1800w" sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 56vw" '
                      f'alt="{e(c["n"])} — {e(ty)}" loading="{"eager" if i < 2 else "lazy"}" decoding="async" width="1600" height="1100">'
-                     f'<span class="wk-tg"><span>{D["T"][c["k"]][L]}</span><span>2026</span></span><span class="wk-go" aria-hidden="true">{GO}</span></a>'
+                     f'<span class="wk-tg"><span>{D["T"][c["k"]][L]}</span><span>{c.get("y", 2026)}</span></span><span class="wk-go" aria-hidden="true">{GO}</span></a>'
                      f'<div class="wk-i"><span class="n">{i + 1:02d}</span><h2><a href="{c["url"]}">{e(c["n"])}</a></h2><span class="ty">{e(ty)}</span><p>{p}</p></div></article>')
     s = re.sub(r'<div class="wk-g" id="wkg">.*?</div>\n</section>', lambda _: '<div class="wk-g" id="wkg">' + ''.join(cards) + '</div>\n</section>', s, count=1, flags=re.S)
     s = re.sub(r'<sup id="wkn">[^<]*</sup>', '<sup id="wkn">(%02d)</sup>' % len(D['CASES']), s, count=1)
