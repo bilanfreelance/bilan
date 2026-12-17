@@ -5,6 +5,14 @@
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_lib.php') { http_response_code(404); exit; }
 
 date_default_timezone_set('Europe/Kyiv');
+// security headers for every PHP endpoint (the host serves static files itself and ignores .htaccess headers)
+if (!headers_sent()) {
+  header('X-Content-Type-Options: nosniff');
+  header('X-Frame-Options: DENY');
+  header('Referrer-Policy: strict-origin-when-cross-origin');
+  header('Strict-Transport-Security: max-age=31536000');
+  header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
+}
 const BD_GUARD = "<?php exit; ?>\n";
 
 function bd_cfg() {
