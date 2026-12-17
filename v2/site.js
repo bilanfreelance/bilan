@@ -44,7 +44,7 @@
     const n = $('#fn').value.trim(), c = $('#fc').value.trim();
     if (!n || !c) { say(T('Please fill in your name and a contact.', 'Заповніть ім\'я та контакт.')); (!n ? $('#fn') : $('#fc')).focus(); return; }
     const fd = new FormData(f), data = Object.fromEntries(fd.entries());
-    data.page = location.href; data.lang = uk() ? 'uk' : 'en';
+    data.page = location.href; data.lang = uk() ? 'uk' : 'en'; data.t = Math.round(performance.now());
     const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
     say(T('Sending…', 'Надсилаю…'), true);
     try {

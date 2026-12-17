@@ -36,9 +36,9 @@
 .clinks a b{font-weight:500;min-width:0;overflow-wrap:anywhere}
 .clinks a svg{color:var(--dim);transition:transform .45s var(--ease),color .3s}
 .clinks a:hover{padding-left:8px;color:var(--acc)}.clinks a:hover svg{transform:rotate(-45deg);color:var(--acc)}
-.cbox.hi{background:var(--acc);box-shadow:none;color:#050505;display:flex;flex-direction:column;gap:10px}
+.cbox.hi{background:var(--acc);box-shadow:none;color:var(--on-acc,#050505);display:flex;flex-direction:column;gap:10px}
 .cbox.hi b{font-size:clamp(36px,3vw,58px);line-height:1;font-weight:800;letter-spacing:-.05em;padding-top:.04em}
-.cbox.hi span{font-size:15px;color:#16263d}
+.cbox.hi span{font-size:15px;color:inherit}
 @media (max-width:1100px){.mad,.side{grid-column:1/-1}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.sent .pd,.sent .pd2{display:none}.side{grid-template-columns:1fr}.sent{line-height:1.5}.sent input{width:100%}.sent .fx{display:block}.sent .grp{display:flex;margin:.3em 0}}
 

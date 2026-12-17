@@ -1,0 +1,23 @@
+name: Check live site (headers, redirects, protected files)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Headers and status codes
+        run: |
+          S=https://bilandesign.site
+          echo "== home headers"; curl -sSI "$S/" | sed -n '1,40p'
+          echo; echo "== status codes (expected)"
+          for u in "$S/:200" "$S/uk/:200" "$S/privacy.html:200" "$S/sitemap.xml:200" "$S/robots.txt:200" "$S/llms.txt:200" \
+                   "$S/send-config.php:403|404" "$S/_lib.php:403|404" "$S/_data/:403|404" "$S/.git/config:403|404" "$S/.htaccess:403|404" \
+                   "$S/nope-404:404" "https://www.bilandesign.site/:301" "http://bilandesign.site/:301|200" "$S/index.html:301"; do
+            url=${u%:*}; exp=${u##*:}; code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+            echo "$code  (want $exp)  $url"
+          done
+          echo; echo "== http -> where"; curl -sI http://bilandesign.site/ | grep -i -E '^(HTTP|location)'
+          echo; echo "== form endpoint without Origin (should be 403)"; curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{"name":"x","contact":"y"}' "$S/send.php"
+          echo; echo "== image cache"; curl -sI "$S/assets/valentyn-xs.webp" | grep -i -E '^(HTTP|cache-control|content-type)'

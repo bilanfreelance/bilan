@@ -73,4 +73,17 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # security: HTTPS only (1 year), no framing by other sites (clickjacking), no unused browser features
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
 </IfModule>
+
+# hidden files (except /.well-known) and source/backup files are never served
+
+RedirectMatch 404 "/\.(?!well-known)"
+<FilesMatch "\.(bak|old|orig|swp|sql|log|ini|sh|py|md|zip|tar|gz)$">
+  Require all denied
+</FilesMatch>

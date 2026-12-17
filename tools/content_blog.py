@@ -10,9 +10,12 @@ def ul(*items):
 
 
 def table(head, rows):
+    # first column = row headers (th scope=row), so every data cell has a header (a11y: td-has-header)
     def t(i):
-        return ('<table><thead><tr>' + ''.join('<th>%s</th>' % h[i] for h in head) + '</tr></thead><tbody>' +
-                ''.join('<tr>' + ''.join('<td>%s</td>' % (c[i] if isinstance(c, tuple) else c) for c in r) + '</tr>' for r in rows) + '</tbody></table>')
+        hd = ''.join(('<td></td>' if not h[i] else '<th scope="col">%s</th>' % h[i]) for h in head)
+        cell = lambda c: c[i] if isinstance(c, tuple) else c
+        body = ''.join('<tr>' + ''.join(('<th scope="row">%s</th>' if j == 0 else '<td>%s</td>') % cell(c) for j, c in enumerate(r)) + '</tr>' for r in rows)
+        return '<table><thead><tr>' + hd + '</tr></thead><tbody>' + body + '</tbody></table>'
     return (t(0), t(1))
 
 

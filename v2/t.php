@@ -12,6 +12,9 @@ $host = $_SERVER['HTTP_HOST'] ?? '';
 $origin = $_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? '');
 if ($origin && parse_url($origin, PHP_URL_HOST) !== $host) exit;
 
+// per-visitor cap (no IP stored: only a short-lived hashed counter in tmp)
+$rf = sys_get_temp_dir() . '/bd_t_' . md5(($_SERVER['REMOTE_ADDR'] ?? '0') . date('YmdH'));
+$n = (int) @file_get_contents($rf); if ($n >= 150) exit; @file_put_contents($rf, $n + 1);
 $in = json_decode((string) file_get_contents('php://input', false, null, 0, 2000), true);
 if (!is_array($in)) exit;
 $e = preg_replace('/[^a-z_]/', '', (string) ($in['e'] ?? 'pv'));

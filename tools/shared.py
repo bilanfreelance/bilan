@@ -28,7 +28,8 @@ def parts():
     ct = section(s, '<section class="sec wrap" id="contact"')
     ct = ct.replace('class="sec wrap" id="contact"', 'class="sec wrap ct-sub" id="contact"', 1)
     ct = re.sub(r'<div class="lbl sq" data-i="ct.l">[^<]*</div>', '<div class="lbl sq" data-i="ft.ct">Contact</div>', ct)
-    ct = ct.replace('<form class="mad" id="lead" novalidate data-r>', '<form class="mad" id="lead" novalidate data-r><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">', 1)
+    # index.html already carries the honeypot field; subpages hide it with site.css .hp
+    ct = re.sub(r'<input class="hp"[^>]*>', '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">', ct, 1)
     ft = s[s.index('<footer class="ft">'):s.index('</footer>') + len('</footer>')]
     ft = re.sub(r'href="#(work|services|automation|reviews|about|faq|audit)"', r'href="./#\1"', ft)
     uk, cards = {}, []

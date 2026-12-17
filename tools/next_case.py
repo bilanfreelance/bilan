@@ -70,7 +70,7 @@ def block(i, keys):
     n, url, img, q, en, uk = bp.CASES[k]
     no = (i + 1) % len(keys) + 1
     letters = ''.join('<span class="ch" style="--i:%d"><span>%s</span><span>%s</span></span>' % (j, ch, ch) for j, ch in enumerate(n))
-    html = ('<!-- nxc -->\n<a class="nxc wrap" href="%s" aria-label="Next case: %s">\n'
+    html = ('<!-- nxc -->\n<a class="nxc wrap" href="%s" data-nx="%s">\n'
             '  <span class="nxc-bar" aria-hidden="true"></span>\n'
             '  <span class="nxc-txt">\n'
             '    <span class="nxc-top"><span class="lbl sq" data-i="nx.l">Next case</span><span class="nxc-no">%02d / %02d</span></span>\n'

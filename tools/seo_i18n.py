@@ -29,7 +29,7 @@ CONSENT_CSS = ('#ckb{position:fixed;left:max(16px,env(safe-area-inset-left));bot
                '#ckb a{color:var(--ink,#ededed);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--acc,#6aa6ff)}'
                '#ckb .r{display:flex;gap:8px}#ckb button{flex:1;font-family:inherit;font-weight:600;font-size:13.5px;line-height:1;padding:12px 14px;border-radius:999px;cursor:pointer;border:1px solid var(--line2,#2b2b2b);'
                'background:transparent;color:var(--ink,#ededed);transition:background .2s,color .2s}#ckb button:hover{border-color:var(--ink,#ededed)}'
-               '#ckb button.y{background:var(--acc,#6aa6ff);border-color:var(--acc,#6aa6ff);color:#0a0a0a}'
+               '#ckb button.y{background:var(--acc,#6aa6ff);border-color:var(--acc,#6aa6ff);color:var(--on-acc,#0a0a0a)}'
                'html[data-theme=light] #ckb{background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.12)}'
                '@media (max-width:600px){#ckb{left:12px;right:12px;bottom:12px;width:auto;padding:14px 14px 12px}#ckb p{font-size:12.5px;margin-bottom:10px}#ckb button{padding:10px 12px}}@media (prefers-reduced-motion:reduce){#ckb{transition:none}}')
 
@@ -390,7 +390,7 @@ def prerender_work(s, lang):
     cards = []
     for i, c in enumerate(D['CASES']):
         ty, p = c[lang]; src = lambda x: f"{c['img']}{x}.webp{c.get('q', '')}"
-        cards.append(f'<article class="wk-c" data-cat="{c["cat"]}" style="--c:{c["c"]}"><a class="wk-cv" href="{c["url"]}" aria-label="{e(c["n"])} — {e(ty)}">'
+        cards.append(f'<article class="wk-c" data-cat="{c["cat"]}" style="--c:{c["c"]}"><a class="wk-cv" href="{c["url"]}">'
                      f'<img src="{src("-sm")}" srcset="{src("-th")} 800w, {src("-sm")} 1200w, {src("-md")} 1800w" sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 56vw" '
                      f'alt="{e(c["n"])} — {e(ty)}" loading="{"eager" if i < 2 else "lazy"}" decoding="async" width="1600" height="1100">'
                      f'<span class="wk-tg"><span>{D["T"][c["k"]][L]}</span><span>2026</span></span><span class="wk-go" aria-hidden="true">{GO}</span></a>'

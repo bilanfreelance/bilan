@@ -8,13 +8,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(405, ['ok' => false, 'e' => 'meth
 
 $host = $_SERVER['HTTP_HOST'] ?? '';
 $origin = $_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? '');
-if ($origin && parse_url($origin, PHP_URL_HOST) !== $host) out(403, ['ok' => false, 'e' => 'origin']);
+if (!$origin || parse_url($origin, PHP_URL_HOST) !== $host) out(403, ['ok' => false, 'e' => 'origin']);   // browsers always send Origin on fetch POST
 if (!bd_token()) out(503, ['ok' => false, 'e' => 'not_configured']);
 
 $raw = file_get_contents('php://input', false, null, 0, 20000);
 $in = json_decode($raw, true);
 if (!is_array($in)) $in = $_POST;
 if (!empty($in['website'])) out(200, ['ok' => true]);           // honeypot: bots fill the hidden field
+if (isset($in['t']) && (int) $in['t'] < 2500) out(200, ['ok' => true]);   // time trap: filled faster than a human can
 
 // rate limit: 5 requests / 10 min per IP
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0';
@@ -22,6 +23,11 @@ $rf = sys_get_temp_dir() . '/bd_rl_' . md5($ip);
 $hits = array_filter((array) @json_decode(@file_get_contents($rf), true), fn($t) => $t > time() - 600);
 if (count($hits) >= 5) out(429, ['ok' => false, 'e' => 'rate']);
 $hits[] = time(); @file_put_contents($rf, json_encode(array_values($hits)));
+// global flood cap: max 40 requests / hour from everyone (protects Telegram + mailbox)
+$gf = sys_get_temp_dir() . '/bd_rl_all';
+$all = array_filter((array) @json_decode(@file_get_contents($gf), true), fn($t) => $t > time() - 3600);
+if (count($all) >= 40) out(429, ['ok' => false, 'e' => 'rate']);
+$all[] = time(); @file_put_contents($gf, json_encode(array_values($all)));
 
 $f = function ($k, $n = 300) use ($in) { return mb_substr(trim(strip_tags((string) ($in[$k] ?? ''))), 0, $n); };
 $name = $f('name', 120); $contact = $f('contact', 160);
@@ -33,6 +39,8 @@ $type = $f('type', 40); $typeName = $TYPES[$type] ?? ($type ?: '—');
 $budget = $f('budget', 20); $urgent = (bool) $f('urgent', 5);
 $msg = $f('msg', 2000); $page = $f('page', 300); $lang = $f('lang', 2) ?: 'en';
 $test = stripos($name . ' ' . $msg, '[test]') !== false;
+// link spam: real enquiries rarely carry more than 2 links
+if (preg_match_all('~(https?://|www\.)~i', $name . ' ' . $contact . ' ' . $msg) > 2) out(200, ['ok' => true]);
 
 $path = parse_url($page, PHP_URL_PATH) ?: '/';
 $lines = [

@@ -56,6 +56,8 @@
     var main = document.querySelector('main[style*="--case"]'); if (!main) return;
     if (!caseCol) caseCol = getComputedStyle(main).getPropertyValue('--case').trim();
     setText('--sacc-t', caseCol);
+    // text placed ON the case accent fill: black or white, whichever reads better (≥ 4.5:1 where possible)
+    var a = rgb(caseCol); if (a) de.style.setProperty('--on-acc', contrast(a, [5, 5, 5]) >= contrast(a, [255, 255, 255]) ? '#050505' : '#ffffff');
   }
 
   function setMeta() {
