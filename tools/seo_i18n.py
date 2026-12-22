@@ -135,12 +135,6 @@ PAGES = {
    'uk': ('Ціни на створення сайту й калькулятор вартості | Bilan Design',
           'Скільки коштує сайт: ціни на лендінг, інтернет-магазин, креативний сайт і автоматизацію бізнесу, калькулятор вартості проєкту за 20 секунд і зрозумілі етапи роботи.'),
    'og': 'site', 'type': 'page', 'name': ('Prices', 'Ціни')},
- 'site-speed-test.html': {
-   'en': ('Free Website Speed Test — Google PageSpeed Score | Bilan Design',
-          'Check how fast your website loads on mobile and desktop: Google PageSpeed score, first paint, largest contentful paint, blocking time and layout shift. Free, no sign-up.'),
-   'uk': ('Перевірка швидкості сайту онлайн безкоштовно — PageSpeed | Bilan Design',
-          'Перевірте швидкість завантаження сайту на мобільних і ПК: оцінка Google PageSpeed, FCP, LCP, блокування й зсуви верстки. Безкоштовно й без реєстрації.'),
-   'og': 'site', 'type': 'tool', 'name': ('Website speed test', 'Тест швидкості сайту')},
  'ai-demo.html': {
    'en': ('AI Assistant Demo for Business — Try It Live | Bilan Design',
           'Try an AI assistant for a website or Telegram right now and watch one night-time lead go through a business with zero manual work: instant reply, lead saved, manager notified.'),
@@ -174,7 +168,7 @@ for _f, _m in GEN.items():
 
 _DP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uk_deepl.json')
 DEEPL = json.load(open(_DP, encoding='utf-8')) if os.path.exists(_DP) else {}   # {english html: ukrainian html} from tools/deepl_translate.py
-APPJS_PAGES = {'index.html', 'pricing.html', 'site-speed-test.html', 'ai-demo.html'}   # pages driven by app.js (its UK dictionary)
+APPJS_PAGES = {'index.html', 'pricing.html', 'ai-demo.html'}   # pages driven by app.js (its UK dictionary)
 
 
 def url(f, lang):
@@ -429,6 +423,20 @@ UK_FONTS = ''.join('<link rel="preload" href="fonts/%s.woff2" as="font" type="fo
                    for f in ('inter-tight-cyrillic-wght-normal', 'cormorant-garamond-cyrillic-500-italic'))
 
 
+def prerender_slide(s, appjs, lang):
+    """home page: the first card of the hero slider goes into the HTML (app.js adds the other cards)"""
+    i = appjs.index('const CASES = ['); src = appjs[i:appjs.index('\n];', i) + 3]
+    out = subprocess.run(['node', '-e', src + ';process.stdout.write(JSON.stringify(CASES[0]))'], capture_output=True, text=True)
+    if out.returncode: sys.exit('slide prerender failed: ' + out.stderr)
+    n, art, sub, link, col = json.loads(out.stdout)[:5]
+    base = '../' if lang == 'uk' else ''; sm = base + art[4:]; th = sm.replace('-sm.webp', '-th.webp'); e = lambda x: H.escape(x, quote=True)
+    go = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>'
+    card = (f'<a class="hs-c cur" data-pre data-c="{col}" href="{link}"><div class="cv"><img class="art" src="{th}" srcset="{th} 800w, {sm} 1200w" sizes="(max-width:900px) 66vw, 23vw" '
+            f'alt="{e(n)} — {e(sub[lang])}" fetchpriority="high" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span>{"Кейс" if lang == "uk" else "Case"} 01</span></div></div>'
+            f'<div class="row3"><div class="r2"><b>{e(n)}</b><small>{e(sub[lang])}</small></div><span class="go2" aria-hidden="true">{go}</span></div></a>')
+    return re.sub(r'(<div class="hs-track" id="hst" tabindex="0">).*?</div>(?=\n\s*<div class="hs-ctl">)', lambda m: m.group(1) + card + '</div>', s, count=1, flags=re.S)
+
+
 def main():
     # design system guard: any raw font-size that slipped in becomes a --t-* token before the build
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'type_scale.py')], check=True)
@@ -449,10 +457,12 @@ def main():
         if not own: d = {**BASE_UK, **d}   # shared footer / contact form texts
         s0 = s
         if f == 'work.html': s = prerender_work(s, 'en')
+        if f == 'index.html': s = prerender_slide(s, appjs, 'en')
         en = bust(put_seo(s, seo_block(f, 'en', s)))
         if en != s0: open(p, 'w', encoding='utf-8').write(en)
         uk = to_uk(en, f, d)
         if f == 'work.html': uk = prerender_work(uk, 'uk')
+        if f == 'index.html': uk = prerender_slide(uk, appjs, 'uk')
         uk = put_seo(uk, seo_block(f, 'uk', en, d))
         open(os.path.join(ROOT, 'uk', f), 'w', encoding='utf-8').write(uk)
         urls.append(f)
@@ -484,7 +494,6 @@ def llms():
          '- [AI chatbots for business](%schatbots.html): FAQ bot from $350, AI sales bot from $700, AI agent from $900' % BASE,
          '- [AI business automation](%sautomation.html): single flow from $250, Autopilot package from $500' % BASE,
          '- [All prices and a project cost calculator](%spricing.html)' % BASE,
-         '- [Free website speed test](%ssite-speed-test.html) (Google PageSpeed)' % BASE,
          '- [Live AI assistant demo](%sai-demo.html)' % BASE, '',
          '## Portfolio', '- [All work](%swork.html)' % BASE]
     L += ['- [%s](%s): %s' % (c[0], url(cf, 'en'), c[4]) for cf, c in CASES.items()]

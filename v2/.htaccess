@@ -68,6 +68,11 @@ DirectoryIndex index.html
   RewriteRule ^(uk/)?index\.html$ https://bilandesign.site/%1 [R=301,L]
 </IfModule>
 
+# removed page (the old file may still lie on the server) → website development
+<IfModule mod_rewrite.c>
+  RewriteRule ^(uk/)?site-speed-test\.html$ https://bilandesign.site/$1websites.html [R=301,L]
+</IfModule>
+
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>

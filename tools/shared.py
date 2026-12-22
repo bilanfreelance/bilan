@@ -60,7 +60,7 @@ def inject(path, ct, ft):
 
 
 SVC = [('websites.html', 'nav.web', 'Websites'), ('online-store.html', 'nav.shop', 'Online stores'), ('landing-page.html', 'nav.land', 'Landing pages'),
-       ('chatbots.html', 'nav.bots', 'AI chatbots'), ('site-speed-test.html', 'nav.speed', 'Website speed test'), ('ai-demo.html', 'nav.demo', 'AI demo')]
+       ('chatbots.html', 'nav.bots', 'AI chatbots'), ('ai-demo.html', 'nav.demo', 'AI demo')]
 CARET = '<svg class="dd-c" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg>'
 
 

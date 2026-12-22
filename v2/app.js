@@ -31,12 +31,10 @@ const TECH = [
 
 const UK = {
   'nav.price': 'Ціни', 'nav.faq': 'Питання', 'nav.web': 'Створення сайтів', 'nav.shop': 'Інтернет-магазини', 'nav.land': 'Лендінги', 'nav.bots': 'AI чат-боти',
-  'nav.speed': 'Тест швидкості сайту', 'nav.demo': 'AI-демо', 'work.swipe': 'Гортайте', 'fm.o6': 'безкоштовний розбір автоматизації',
+  'nav.demo': 'AI-демо', 'work.swipe': 'Гортайте', 'fm.o6': 'безкоштовний розбір автоматизації',
   'hero.audit': 'Безкоштовний розбір: що у вашому бізнесі можна автоматизувати', 'hero.proof': '· 10 відгуків клієнтів, 0 спорів',
   'w.home': 'Головна', 'pr.crumb': 'Ціни', 'x.audit': 'Безкоштовна консультація', 'pr.calc': 'Калькулятор ціни', 'pr.h1': '<span class="l"><span class="mk">Ціни</span></span> <span class="l"><span class="ser">та</span> кошторис<span class="acc">.</span></span>',
   'pr.p': 'Стартові ціни на кожен пакет, калькулятор вашого проєкту за 20 секунд і чіткі кроки від брифу до запуску. Без прихованих платежів — точну ціну назву протягом 24 годин.',
-  'sp.crumb': 'Тест швидкості сайту', 'sp.h': '<span class="l"><span class="mk">Тест</span> <span class="ser">швидкості</span></span> <span class="l">веб-сайту<span class="acc">.</span></span>',
-  'sp.p': 'Безкоштовна перевірка через Google PageSpeed Insights: оцінка, перша відмальовка, основний контент і стабільність верстки будь-якого сайту — на мобільних і ПК. Повільні сторінки втрачають клієнтів ще до першого екрана.',
   'dm2.crumb': 'AI-демо', 'dm2.h': '<span class="l"><span class="mk">Спробуйте</span> AI-асистента</span> <span class="l"><span class="ser">прямо</span> зараз<span class="acc">.</span></span>',
   'dm2.p': 'Два живі демо: поставте асистенту сайту типове питання клієнта й подивіться, як одна нічна заявка проходить через бізнес без жодної ручної дії.',
   'rv.r1.n': "Роман Панасюк", 'rv.r1.p': "Редизайн pochoinke.pl", 'rv.r1.d': "вер 2026", 'rv.r1.t': "<p>Все відповідно до домовленостей. Рекомендую!</p>", 'rv.r1.pl': "PL → UA", 'rv.r2.n': "Роман Панасюк", 'rv.r2.p': "Виправлення посилань", 'rv.r2.d': "чер 2026", 'rv.r2.t': "<p>Все супер. Відповідає вимогам. Швидко і ефективно. Рекомендую.</p>", 'rv.r2.pl': "PL → UA", 'rv.r3.n': "Бахтіяр Ширін", 'rv.r3.p': "Корпоративний сайт AI-компанії (SIT.AZ)", 'rv.r3.d': "кві 2026", 'rv.r3.t': "<p>Було дуже приємно працювати з Валентином. <b>Він знає свою справу</b>, завжди допоможе, розуміючий і швидкий. Звернемося до нього ще раз, коли буде потрібно.</p>", 'rv.r4.n': "Роман Панасюк", 'rv.r4.p': "Лендінг на WordPress", 'rv.r4.d': "бер 2026", 'rv.r4.t': "<p>Все відповідно до домовленостей. Професійна робота в термін. Рекомендую.</p>", 'rv.r4.pl': "PL → UA", 'rv.r5.n': "Наталія М.", 'rv.r5.p': "Дизайн односторінкового сайту", 'rv.r5.d': "лют 2026", 'rv.r5.t': "<p>Усе добре, рекомендую до співпраці. Усе виконав гарно, <b>дизайн подобається.</b></p>", 'rv.r6.n': "Мілла Бойко", 'rv.r6.p': "Переклад сайту", 'rv.r6.d': "лют 2026", 'rv.r6.t': "<p><b>Чудовий виконавець!</b> Ще попрацюємо!</p>", 'rv.r7.n': "Роман Панасюк", 'rv.r7.p': "Лендінг на WordPress", 'rv.r7.d': "січ 2026", 'rv.r7.t': "<p>Все відповідно до домовленостей. Рекомендую!</p>", 'rv.r7.pl': "PL → UA", 'rv.r8.n': "Євген Шаповалов", 'rv.r8.p': "Лендінг для слюсарних послуг (mobile-first)", 'rv.r8.d': "січ 2026", 'rv.r8.t': "<p>Валентин — чудовий веб-розробник і справжній професіонал. Комунікація була на найвищому рівні: завжди на зв’язку, відповідав швидко та по суті.</p><p>Сподобалося, що роботу почали з дизайну у Figma — всі правки вносилися оперативно, без зайвих затримок. Після затвердження макетів Валентин швидко реалізував верстку: <b>сайт працює дуже швидко, сторінка «літає».</b></p><p>Окремо відзначу проактивність: допоміг з SSL і знайшов альтернативне рішення через Cloudflare, коли хостинг не надавав безкоштовний сертифікат. Видно глибоку експертизу і в розробці, і в організації процесу. З радістю попрацюю з Валентином знову :)</p>", 'rv.r9.n': "Роман Панасюк", 'rv.r9.p': "Лендінг на WordPress", 'rv.r9.d': "гру 2025", 'rv.r9.t': "<p>Все відповідно до домовленостей. Професійне виконання і в термін. Рекомендую.</p>", 'rv.r9.pl': "PL → UA", 'rv.r10.n': "Марина Швець", 'rv.r10.p': "Eywa — налаштування AI-автоматизації", 'rv.r10.d': "тра 2025", 'rv.r10.t': "<p>Дуже задоволена співпрацею, вся потрібна мені допомога була надана. Також <b>чудові та чіткі пояснення про роботу автоматизації.</b></p>", 'rv.l': "Відгуки клієнтів", 'rv.h': "Клієнти <span class=\"ser\">скажуть краще.</span>", 'rv.p': "<b>10 відгуків, 10 із 10 проєктів закрито успішно</b> — на Freelancehunt, де відгук може залишити лише замовник, який оплатив роботу.", 'rv.k1': "успішних проєктів", 'rv.k2': "арбітражів", 'rv.k3': "країни клієнтів", 'rv.cta': "Перевірити на Freelancehunt", 'rv.note': "Відгуки польських клієнтів перекладено з польської.",
@@ -70,11 +68,6 @@ const UK = {
   'es.r': 'Орієнтовна вартість', 'es.tm': 'Термін', 'es.mo': 'Щомісяця', 'es.send': 'Надіслати цю оцінку',
   'es.disc': 'Це орієнтовна оцінка, а не остаточна ціна. Точну вартість і терміни ми погоджуємо після короткого брифу та розмови про ваш проєкт.',
   'pk.calc': 'Порахувати свій проєкт →',
-  'ck.l': 'Безкоштовна перевірка', 'ck.h': 'Наскільки швидкий <span class="ser">ваш сайт?</span>',
-  'ck.p': 'Вставте адресу свого сайту — за кілька секунд побачите його <b>оцінку Google PageSpeed</b> і ключові показники завантаження. Повільні сайти втрачають клієнтів ще до першого екрана.',
-  'ck.ph': 'вашсайт.com', 'ck.go': 'Перевірити', 'ck.mob': 'Мобільний', 'ck.desk': 'Десктоп', 'ck.score': 'бал',
-  'ck.fcp': 'Перше відображення', 'ck.lcp': 'Основний контент', 'ck.tbt': 'Час блокування', 'ck.cls': 'Зсув макета',
-  'ck.cta': '<b>Хочете повну картину?</b> Зроблю безкоштовний аудит вашого сайту — дизайн, швидкість, SEO й конверсія — протягом 24 годин.', 'ck.aud': 'Отримати аудит',
   'hero.loc': 'Волинь, Україна', 'hs.l': 'Вибрані кейси', 'pk.note': 'Стартові ціни. Точну оцінку ви отримаєте протягом 24 годин після короткого брифу. Потрібно швидше? Запитайте про експрес-запуск.', 'fm.urg': 'терміново',
   'hero.l2': '<span class="ser">на</span> автопілоті<span class="acc">.</span>',
   'cta.start': 'Почати проєкт', 'cta.work': 'Дивитись роботи',
@@ -318,7 +311,11 @@ let hi = 0, hsTimer = null, hsPaused = false;
 const GO = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
 function renderHS() {
   const lbl = lang === 'uk' ? 'Кейс' : 'Case';
-  hst.innerHTML = CASES.map(([n, art, sub, url, col], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" data-c="${col}" href="${url || '#case-' + (i + 1)}"><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${AB}${art.slice(4).replace('-sm.webp', '-th.webp')}" srcset="${AB}${art.slice(4).replace('-sm.webp', '-th.webp')} 800w, ${AB}${art.slice(4)} 1200w" sizes="(max-width:900px) 66vw, 23vw" alt="${n} — ${sub[lang]}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} ${String(i + 1).padStart(2, "0")}</span></div></div><div class="row3"><div class="r2"><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></div></a>`).join('');
+  const cards = CASES.map(([n, art, sub, url, col], i) => `<a class="hs-c${i === hi ? ' cur' : ''}" data-c="${col}" href="${url || '#case-' + (i + 1)}"><div class="cv">${art.startsWith('img:') ? `<img class="art" src="${AB}${art.slice(4).replace('-sm.webp', '-th.webp')}" srcset="${AB}${art.slice(4).replace('-sm.webp', '-th.webp')} 800w, ${AB}${art.slice(4)} 1200w" sizes="(max-width:900px) 66vw, 23vw" alt="${n} — ${sub[lang]}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">` : `<div class="art ${art}"></div><div class="nm"${art === 'a3' ? ' style="color:#0b0b0b"' : ''}>${n}</div>`}<div class="tg"><span>${lbl} ${String(i + 1).padStart(2, "0")}</span></div></div><div class="row3"><div class="r2"><b>${n}</b><small>${sub[lang]}</small></div><span class="go2" aria-hidden="true">${GO}</span></div></a>`);
+  // the build puts the first card into the HTML (early LCP, no layout shift): keep that node, add the rest
+  const pre = $('[data-pre]', hst);
+  if (pre && hi === 0) { pre.removeAttribute('data-pre'); hst.insertAdjacentHTML('beforeend', cards.slice(1).join('')); }
+  else hst.innerHTML = cards.join('');
   hsb.innerHTML = CASES.map((c, i) => `<button type="button" aria-label="${lbl} ${i + 1}"></button>`).join('');
   markHS(false);
 }
@@ -640,53 +637,6 @@ if ($('#c-send')) $('#c-send').addEventListener('click', () => {
   const u = document.getElementById('u1'); if (u) u.checked = cs.time === 1;
   const m = document.getElementById('fm');
   if (m) m.value = `${CTX[lang].msg}: ${calcState.tags.join(', ')} — ${money(calcState.lo)}–${money(calcState.hi)}, ${calcState.tl}.`;
-});
-
-/* ---------- site speed check (Google PageSpeed Insights) ---------- */
-const ckf = $('#ckf'), ckMsg = $('#ck-msg'), ring = $('#ck-ring'), fg = $('#ck-fg');
-const CKT = {
-  en: { bad: 'Please enter a valid address, e.g. yourwebsite.com', run: 'Checking… it usually takes 10–30 seconds.', done: 'Done. Score from Google PageSpeed Insights', fail: 'Could not check this site right now. Google may be busy — try again in a minute.', aud: 'Free audit request for' },
-  uk: { bad: 'Введіть коректну адресу, наприклад yourwebsite.com', run: 'Перевіряю… зазвичай це 10–30 секунд.', done: 'Готово. Оцінка Google PageSpeed Insights', fail: 'Зараз не вдалося перевірити сайт. Можливо, Google перевантажений — спробуйте за хвилину.', aud: 'Запит на безкоштовний аудит для' }
-};
-let lastUrl = '';
-function setMet(id, a) {
-  const el = document.getElementById(id);
-  el.textContent = a && a.displayValue ? a.displayValue.replace(/ /g, ' ') : '—';
-  el.className = !a || a.score == null ? '' : a.score >= .9 ? 'ok' : a.score >= .5 ? 'mid' : 'bad';
-}
-if (ckf) ckf.addEventListener('submit', async e => {
-  e.preventDefault();
-  let v = $('#ck-url').value.trim();
-  if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
-  let u; try { u = new URL(v); } catch (er) { u = null; }
-  if (!u || !/\./.test(u.hostname)) { ckMsg.className = 'chk-msg err'; ckMsg.textContent = CKT[lang].bad; return; }
-  lastUrl = u.href;
-  const strategy = ckf.querySelector('input[name=stg]:checked').value;
-  ckMsg.className = 'chk-msg'; ckMsg.textContent = CKT[lang].run;
-  ring.classList.add('loading'); $('#ck-score').textContent = '…';
-  ['m-fcp', 'm-lcp', 'm-tbt', 'm-cls'].forEach(id => setMet(id, null));
-  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 70000);
-  try {
-    const api = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(u.href)}&strategy=${strategy}&category=performance`;
-    const res = await fetch(api, { signal: ctl.signal });
-    if (!res.ok) throw new Error(res.status);
-    const data = await res.json();
-    const lr = data.lighthouseResult, sc = Math.round((lr.categories.performance.score || 0) * 100), A = lr.audits;
-    ring.classList.remove('loading');
-    fg.style.stroke = sc >= 90 ? '#43d39e' : sc >= 50 ? '#f5c451' : '#ff8a8a';
-    fg.style.strokeDashoffset = 289 - 289 * sc / 100;
-    $('#ck-score').textContent = sc;
-    setMet('m-fcp', A['first-contentful-paint']); setMet('m-lcp', A['largest-contentful-paint']);
-    setMet('m-tbt', A['total-blocking-time']); setMet('m-cls', A['cumulative-layout-shift']);
-    ckMsg.textContent = `${CKT[lang].done} · ${u.hostname} · ${strategy}`;
-  } catch (er) {
-    ring.classList.remove('loading'); $('#ck-score').textContent = '—'; fg.style.strokeDashoffset = 289;
-    ckMsg.className = 'chk-msg err'; ckMsg.textContent = CKT[lang].fail;
-  } finally { clearTimeout(to); }
-});
-if ($('#ck-audit')) $('#ck-audit').addEventListener('click', () => {
-  const m = document.getElementById('fm');
-  if (m) m.value = `${CKT[lang].aud} ${lastUrl || $('#ck-url').value.trim() || '…'}`;
 });
 
 /* ---------- keep hero slider clear of the headline ---------- */

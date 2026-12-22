@@ -5,6 +5,7 @@
 @font-face{font-family:"GrotF";src:local("Arial"),local("Liberation Sans"),local("Helvetica");font-weight:100 600;font-style:normal;size-adjust:97.50%;ascent-override:99.36%;descent-override:24.74%;line-gap-override:0%}
 @font-face{font-family:"GrotF";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");font-weight:700 900;font-style:normal;size-adjust:99.50%;ascent-override:97.36%;descent-override:24.24%;line-gap-override:0%}
 @font-face{font-family:"SerF";src:local("Times New Roman Italic"),local("TimesNewRomanPS-ItalicMT"),local("Liberation Serif Italic"),local("Georgia Italic");font-weight:400;font-style:italic;size-adjust:90.00%;ascent-override:110.00%;descent-override:34.44%;line-gap-override:0%}
+@font-face{font-family:"SerF";src:local("Times New Roman Italic"),local("TimesNewRomanPS-ItalicMT"),local("Liberation Serif Italic"),local("Georgia Italic");font-weight:400;font-style:italic;unicode-range:U+0301,U+0400-045F,U+0490-0491;size-adjust:88.20%;ascent-override:104.76%;descent-override:32.54%;line-gap-override:0%}
 :root{
   --t-micro:11px;                         /* mono tags, counters            */
   --t-xs:12px;                            /* uppercase labels, pills        */
@@ -103,3 +104,5 @@ html .sent .grp input:checked+.urg{border-color:var(--acc)}
 @container (max-width:470px){html .hs-bars button:not(.on){display:none}}
 /* the typed word keeps its line height even when it is empty */
 html h1.h1 .sel::before{content:"\200b"}
+/* room for a two-line caption in narrow slider cards, reserved before the script runs */
+@container (max-width:480px){html .hs-track{min-height:calc(45cqw + 90px)}}
