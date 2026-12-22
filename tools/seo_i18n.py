@@ -114,6 +114,9 @@ CASES = {  # file: (name, og, en type, uk type, en desc, uk desc)
  'case-wooooo.html': ('Wooooo', 'wooooo', 'Branding & motion agency website', 'Сайт агенції брендингу й моушну',
    'Concept one-page site for a branding & motion agency: a UFO flies through the page and its beam reveals 10 scenes in one seamless take. UI/UX, art direction, GSAP front-end and motion.',
    'Концепт односторінкового сайту агенції брендингу й моушну: НЛО пролітає сторінкою, а його промінь відкриває 10 сцен одним безперервним дублем. UI/UX, арт-дирекшн, фронтенд на GSAP і моушн.'),
+ 'case-raven.html': ('RAVEN LAB', 'raven', 'Car care e-commerce website', 'Інтернет-магазин автокосметики',
+   'Concept e-commerce homepage for RAVEN LAB, a premium car care brand from California: near-black UI with one acid-lime accent, Archivo Expanded type and GSAP scroll storytelling. UI/UX, front-end and motion.',
+   'Концепт головної сторінки інтернет-магазину RAVEN LAB — преміальної автокосметики з Каліфорнії: майже чорний інтерфейс з одним кислотно-лаймовим акцентом, шрифт Archivo Expanded і сторітелінг на скролі з GSAP. UI/UX, фронтенд і моушн.'),
 }
 
 PAGES = {
