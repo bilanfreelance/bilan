@@ -77,6 +77,7 @@ jobs:
             mirror --reverse --parallel=4 --verbose=1 \
               --exclude-glob .git* --exclude-glob .DS_Store \
               v2/ ./;
+            rm -f site-speed-test.html uk/site-speed-test.html;
             bye"
 
       # Tell Bing / Yandex / Seznam etc. (IndexNow) about every page in the sitemap
