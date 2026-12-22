@@ -53,8 +53,6 @@ def inject(path, ct, ft):
     s = s.replace('</main>\n', '</main>\n' + ft + '\n', 1)
     s = s.replace('href="index.html#contact"', 'href="#contact"').replace('href="./#contact"', 'href="#contact"')
     s = re.sub(r'<section class="endcta wrap"[^>]*>.*?</section>\n?', '', s, flags=re.S)   # the contact form replaces the old end CTA
-    if 'site.css' not in s:
-        s = re.sub(r'(<link rel="stylesheet" href="theme\.css[^"]*">)', r'\1\n<link rel="stylesheet" href="site.css?v=1">', s, 1)
     if 'site.js' not in s:
         s = re.sub(r'(<script src="theme\.js[^"]*" defer></script>)', r'\1\n<script src="site.js?v=1" defer></script>', s, 1)
     if s != o: open(path, 'w', encoding='utf-8').write(s)

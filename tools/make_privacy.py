@@ -94,7 +94,8 @@ SECTIONS = [
   '<p>Якщо політика зміниться, нова версія з’явиться на цій сторінці з новою датою. Якщо зміняться інструменти аналітики, банер cookie знову попросить вашої згоди.</p>'),
 ]
 
-H1 = ('Privacy & cookie policy', 'Політика конфіденційності та cookie')
+H1 = ('<span class="l"><span class="mk">Privacy</span></span> <span class="l"><span class="ser">&amp;</span> cookie policy<span class="acc">.</span></span>',
+      '<span class="l"><span class="mk">Політика</span> конфіден&shy;ційності</span> <span class="l"><span class="ser">та</span> cookie<span class="acc">.</span></span>')
 LEAD = ('What data this site collects, why, who sees it and how to say no. Short and in plain words.',
         'Які дані збирає цей сайт, навіщо, хто їх бачить і як відмовитися. Коротко й простими словами.')
 TLDR = ('The form sends me only what you type in. Analytics (Google Analytics, Microsoft Clarity) runs only if you click “Accept”. No ads, no data selling.',
@@ -114,7 +115,7 @@ def main():
         '<div class="prog" aria-hidden="true"></div>'
         f'<section class="wrap grid art-h"><div class="crumbs"><a href="./">{BACK}<span data-i="pv.home">Home</span></a></div>'
         f'<div class="mt"><span><span data-i="pv.upd">Updated</span></span><span><span data-i="pv.date">{UPDATED[0]}</span></span></div>'
-        f'<h1 data-i="pv.h1">{H1[0]}</h1><p class="art-lead" data-i="pv.lead">{LEAD[0]}</p></section>'
+        f'<h1 class="h1" data-i="pv.h1">{H1[0]}</h1><p class="art-lead" data-i="pv.lead">{LEAD[0]}</p></section>'
         '<article class="wrap grid art"><nav class="toc" aria-label="Contents"><b data-i="x.toc">Contents</b>' + ''.join(toc) + '</nav>'
         f'<div class="prose"><div class="tldr"><b>TL;DR</b><p style="margin:0" data-i="pv.tldr">{TLDR[0]}</p></div>' + ''.join(body) + '</div></article>\n')
     a = s.index('<div class="prog"'); b = s.index('<!-- shared:contact -->')

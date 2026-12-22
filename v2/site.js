@@ -65,7 +65,7 @@
   const mob = matchMedia('(max-width:700px)');
   function marquee(track, o) {
     const box = track.parentElement;
-    let p = 0, v = 0, period = 0, drag = null, hover = false, vis = true, last = 0, moved = 0;
+    let p = 0, v = 0, period = 0, drag = null, hover = false, vis = false, raf = 0, last = 0, moved = 0;
     const axis = () => (typeof o.axis === 'function' ? o.axis() : o.axis);
     const measure = () => {
       const k = [...track.children], n = k.filter(e => !e.hasAttribute('aria-hidden')).length;
@@ -74,10 +74,11 @@
     };
     const set = () => { track.style.transform = axis() === 'x' ? `translate3d(${-p}px,0,0)` : `translate3d(0,${-p}px,0)`; };
     const wrap = () => { if (period > 0) { p %= period; if (p < 0) p += period; } };
-    new MutationObserver(measure).observe(track, { childList: true });
-    addEventListener('resize', () => { measure(); wrap(); set(); });
+    new MutationObserver(() => { period = 0; if (vis) measure(); }).observe(track, { childList: true });
+    addEventListener('resize', () => { period = 0; if (vis) { measure(); wrap(); set(); } });
     if (mob.addEventListener) mob.addEventListener('change', () => { p = 0; measure(); set(); });
-    new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(box);
+    // the loop (and every layout read) exists only while the strip is on screen
+    new IntersectionObserver(e => { vis = e[e.length - 1].isIntersecting; if (vis && !raf) { if (!period) measure(); last = 0; raf = requestAnimationFrame(tick); } }, { rootMargin: '120px' }).observe(box);
     box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
     box.addEventListener('pointerleave', () => { hover = false; });
     box.addEventListener('dragstart', e => e.preventDefault());
@@ -106,15 +107,14 @@
     let cur = 0;                                                    // current auto speed (eases on hover)
     const tick = now => {
       const dt = Math.min(64, now - (last || now)); last = now;
-      if (vis && !drag && period) {
+      if (!drag && period) {
         const target = reduce || hover ? 0 : o.speed * o.dir;
         cur += (target - cur) * Math.min(1, dt / 250);
         v *= Math.pow(0.94, dt / 16.7);                             // inertia decay
         p += cur * dt / 1000 + v * dt / 16.7; wrap(); set();
       }
-      requestAnimationFrame(tick);
+      raf = vis ? requestAnimationFrame(tick) : 0;
     };
-    measure(); set(); requestAnimationFrame(tick);
   }
   window.bdMarquee = marquee;
   const ft = document.querySelector('.ft-tr');
@@ -129,6 +129,27 @@
     reclone(tr);
     marquee(tr, { axis: () => (mob.matches ? 'x' : 'y'), speed: [26, 20, 30][i] || 24, dir: i % 2 ? -1 : 1 });
   });
+})();
+
+/* ---------- case videos: nothing is downloaded until the player is close; plays only while visible; phones get the 720p file ---------- */
+(function () {
+  const vs = document.querySelectorAll('video.cv'); if (!vs.length) return;
+  const play = v => { if (v._on && v.paused) { const p = v.play(); if (p) p.catch(() => {}); } };
+  const prep = v => {                                            // once per video, always before the first play()
+    if (v._ready) return; v._ready = true;
+    if (v.dataset.poster) v.poster = v.dataset.poster;
+    const t = +v.dataset.start || 0;
+    if (t) v.addEventListener('loadedmetadata', () => { try { v.currentTime = t; } catch (_) {} }, { once: true });
+    v.addEventListener('canplay', () => play(v));
+    v.preload = 'metadata'; v.load();                            // the browser then streams only what it plays
+  };
+  const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); prep(e.target); } }), { rootMargin: '700px 0px' });
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target; v._on = e.isIntersecting;
+    if (v._on) { prep(v); play(v); } else v.pause();
+  }), { threshold: .2 });
+  const start = () => vs.forEach(v => { near.observe(v); seen.observe(v); });
+  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });   // text and images first
 })();
 
 /* ---------- own cookie-less stats (page views + "write me" clicks) → t.php → weekly/monthly Telegram reports ---------- */

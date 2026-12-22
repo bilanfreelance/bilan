@@ -61,7 +61,8 @@ def websites(P, assemble):
     p = P('websites.html')
     main = p.hero(("Website development", "Створення сайтів"),
                   [("Turnkey", "Під ключ"), ("Unique design", "Унікальний дизайн"), ("Motion", "Анімація"), ("SEO-ready", "SEO з першого дня")],
-                  ('Website development <span class="ser">that sells and stands out.</span>', 'Створення сайтів під ключ, <span class="ser">що продають і запамʼятовуються.</span>'),
+                  ('<span class="l"><span class="mk">Website</span> development</span> <span class="l"><span class="ser">that sells and</span> stands out<span class="acc">.</span></span>',
+                   '<span class="l"><span class="mk">Розробка</span> сайтів,</span> <span class="l"><span class="ser">які продають і</span> виділяються<span class="acc">.</span></span>'),
                   ("I design and build <b>custom websites for business</b> — from the first sketch to launch: unique design, smooth animation, fast loading and a simple admin. A site that looks premium and brings clients.",
                    "Проєктую й розробляю <b>сайти для бізнесу під ключ</b> — від першого ескізу до запуску: унікальний дизайн, плавна анімація, швидке завантаження й проста адмінка. Сайт, що виглядає преміально і приводить клієнтів."),
                   scene_build(p), [("90+", "PageSpeed score I build for", "бал PageSpeed, на який орієнтуюсь"), ("2–6", "weeks from brief to launch", "тижнів від брифу до запуску"),
@@ -106,7 +107,8 @@ def store(P, assemble):
     p = P('online-store.html')
     main = p.hero(("Online stores", "Інтернет-магазини"),
                   [("WooCommerce", "WooCommerce"), ("Shopify", "Shopify"), ("Payments & delivery", "Оплата й доставка"), ("Order automation", "Автоматизація замовлень")],
-                  ('Online store development <span class="ser">that sells 24/7.</span>', 'Інтернет-магазин під ключ, <span class="ser">який продає 24/7.</span>'),
+                  ('<span class="l"><span class="mk">Online store</span> development</span> <span class="l"><span class="ser">that</span> sells 24/7<span class="acc">.</span></span>',
+                   '<span class="l"><span class="mk">Розробка</span> інтернет-магазину,</span> <span class="l"><span class="ser">що</span> працює 24/7<span class="acc">.</span></span>'),
                   ("A fast, beautiful store on <b>WooCommerce or Shopify</b> — with online payment, delivery, order notifications and stock that syncs itself. You sell, the store does the routine.",
                    "Швидкий і красивий магазин на <b>WooCommerce або Shopify</b> — з онлайн-оплатою, доставкою, сповіщеннями про замовлення й залишками, що оновлюються самі. Ви продаєте, магазин робить рутину."),
                   scene_shop(p), [("3–6", "weeks to launch", "тижнів до запуску"), ("24/7", "accepts orders without you", "приймає замовлення без вас"),
@@ -151,7 +153,8 @@ def landing(P, assemble):
     p = P('landing-page.html')
     main = p.hero(("Landing pages", "Лендінги"),
                   [("One goal", "Одна ціль"), ("For ads", "Під рекламу"), ("1–2 weeks", "1–2 тижні"), ("Leads → Telegram", "Заявки → Telegram")],
-                  ('Landing page design <span class="ser">that turns ads into leads.</span>', 'Лендінг під ключ, <span class="ser">що перетворює рекламу на заявки.</span>'),
+                  ('<span class="l"><span class="mk">Landing page</span> design</span> <span class="l"><span class="ser">that turns ads</span> into leads<span class="acc">.</span></span>',
+                   '<span class="l"><span class="mk">Дизайн</span> лендінгу,</span> <span class="l"><span class="ser">який перетворює рекламу</span> на заявки<span class="acc">.</span></span>'),
                   ("A one-page site with <b>one clear goal</b>: a strong offer, a story that leads to the button and a form that sends leads to your Telegram — ready for Google and Meta ads.",
                    "Односторінковий сайт з <b>однією чіткою ціллю</b>: сильна пропозиція, історія, що веде до кнопки, і форма, яка надсилає заявки у ваш Telegram — готовий під рекламу в Google і Meta."),
                   scene_land(p), [("$450", "starting price", "стартова ціна"), ("1–2", "weeks to launch", "тижні до запуску"),
@@ -199,7 +202,8 @@ def chatbots(P, assemble):
     p = P('chatbots.html')
     main = p.hero(("Chatbots for business", "Чат-боти для бізнесу"),
                   [("AI chatbots", "AI чат-боти"), ("Telegram", "Telegram"), ("Instagram", "Instagram"), ("WhatsApp · Viber · Website", "WhatsApp · Viber · Сайт")],
-                  ('AI chatbots for business <span class="ser">that reply in seconds.</span>', 'Чат-боти для бізнесу <span class="ser">з AI, що відповідають за секунди.</span>'),
+                  ('<span class="l"><span class="mk">AI chatbots</span> <span class="ser">for business</span></span> <span class="l"><span class="ser">that</span> reply in seconds<span class="acc">.</span></span>',
+                   '<span class="l"><span class="mk">AI чат-боти</span> <span class="ser">для бізнесу,</span></span> <span class="l"><span class="ser">які відповідають</span> за лічені секунди<span class="acc">.</span></span>'),
                   ("A chatbot trained on <b>your prices, catalogue and FAQ</b> answers clients in Telegram, Instagram, WhatsApp, Viber and on your site — day and night, and passes hot leads to your manager.",
                    "Чат-бот, навчений на <b>ваших цінах, каталозі й FAQ</b>, відповідає клієнтам у Telegram, Instagram, WhatsApp, Viber і на сайті — вдень і вночі, а гарячі заявки передає менеджеру."),
                   scene_bot(p), [("24/7", "replies with no days off", "відповіді без вихідних"), ("~2 s", "to answer a typical question", "на відповідь на типове питання"),

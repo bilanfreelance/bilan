@@ -73,7 +73,7 @@ class Page:
                   self.tx('h2', *title) + f'<ol>{li}</ol></div><div class="stage-r">{scene}</div></div>')
         return (f'<section class="wrap grid pg-h" aria-labelledby="pg-t"><div class="crumbs"><a href="./">{BACK}' + self.tx('span', 'Home', 'Головна', key='w.home') +
                 '</a><span>/</span>' + self.tx('span', crumb[0], crumb[1]) + '</div>' +
-                '<div class="pg-pills pills">' + p + '</div>' + self.tx('h1', h[0], h[1], attrs='id="pg-t"') +
+                '<div class="pg-pills pills">' + p + '</div>' + self.tx('h1', h[0], h[1], attrs='class="h1" id="pg-t"') +
                 '<div class="pg-r">' + self.tx('p', lead[0], lead[1]) + f'<div class="acts">{acts}</div></div><div class="kpi">{k}</div>{st}</section>')
     def cards(self, label, h, items, idx, c4=False, hl=None):
         out = []
@@ -122,7 +122,7 @@ def template():
     w = open(os.path.join(ROOT, 'work.html'), encoding='utf-8').read()
     head = w[:w.index('<style>\n/* ---------- all work ---------- */')]
     head = head.replace(' class="on" aria-current="page"', '')
-    head = head.replace('<link rel="stylesheet" href="theme.css', '<link rel="stylesheet" href="pages.css?v=2">\n<link rel="stylesheet" href="theme.css')
+    head = head.replace('<link rel="stylesheet" href="all.css', '<link rel="stylesheet" href="pages.css?v=2">\n<link rel="stylesheet" href="all.css')
     return head
 
 

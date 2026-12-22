@@ -35,7 +35,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060606'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='40' fill='%236aa6ff'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE: calm, confident studio; IDEA: a case-study board laid on a strict 12-col grid;
    PICTURE: giant heavy headline with a rotating italic serif word; COLOUR: near-black, greys, one powder-blue accent;
@@ -52,17 +51,17 @@
 html:not(.lenis){scroll-behavior:smooth}
 html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}
 html{overflow-x:clip;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Grot",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t-lead)/1.55 "Grot",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,textarea,select{font:inherit;color:inherit}
 ::selection{background:var(--acc);color:#000}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 .wrap{padding-inline:var(--m);max-width:1920px;margin-inline:auto}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
 .ser{font-family:"Ser",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
-.lbl{font-size:12px;line-height:1.35;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.lbl{font-size:var(--t-xs);line-height:1.35;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
 .lbl.sq{display:flex;gap:9px}.lbl.sq::before{content:"";flex:none;width:6px;height:6px;margin-top:4px;background:currentColor}
 .mute{color:var(--mute)}
-.h2{font-weight:800;font-size:clamp(40px,4.7vw,90px);line-height:.95;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.h2{font-weight:800;font-size:var(--t-h2);line-height:.95;letter-spacing:-.045em;margin:0;text-wrap:balance}
 .h2 .ser{font-weight:400;color:var(--dim);letter-spacing:-.02em}
 section{position:relative}
 .sec{padding-block:clamp(80px,8.5vw,160px)}
@@ -74,7 +73,7 @@ section{position:relative}
 @media (max-width:900px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.sec-head .lbl,.sec-head .h2,.sec-head .idx{grid-column:1/-1;justify-self:start}.sec-head .h2{margin-top:18px}.sec-head .idx{display:none}}
 
 /* ---------- buttons ---------- */
-.btn{--h:52px;position:relative;display:inline-flex;align-items:center;gap:12px;height:var(--h);padding:0 6px 0 24px;border-radius:999px;background:var(--acc);color:#050505;font-weight:600;font-size:15px;border:0;cursor:pointer;overflow:hidden;isolation:isolate;white-space:nowrap;transition:transform .5s var(--ease)}
+.btn{--h:52px;position:relative;display:inline-flex;align-items:center;gap:12px;height:var(--h);padding:0 6px 0 24px;border-radius:999px;background:var(--acc);color:#050505;font-weight:600;font-size:var(--t-base);border:0;cursor:pointer;overflow:hidden;isolation:isolate;white-space:nowrap;transition:transform .5s var(--ease)}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:circle(0% at var(--x,50%) var(--y,50%));transition:clip-path .6s var(--ease)}
 .btn:hover::before{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
 .btn .t{position:relative;display:block;height:1.4em;overflow:hidden;line-height:1.4}
@@ -90,7 +89,7 @@ section{position:relative}
 .btn.ghost::before{background:var(--acc)}
 .btn.ghost:hover{color:#050505}
 .btn.ghost .ic{background:var(--s3);color:var(--ink)}
-.btn.sm{--h:44px;font-size:14px;padding-left:20px}.btn.sm .ic{width:34px;height:34px}
+.btn.sm{--h:44px;font-size:var(--t-sm);padding-left:20px}.btn.sm .ic{width:34px;height:34px}
 .link{position:relative;display:inline-flex;gap:.35em;color:var(--mute);transition:color .3s}
 .link::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 .link:hover{color:var(--ink)}.link:hover::after{transform:scaleX(1);transform-origin:left}
@@ -101,9 +100,8 @@ section{position:relative}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
 .sw.thermal{background:linear-gradient(180deg,#2a0a5e,#c2185b 40%,#ff4533 65%,#f59e33 82%,#ffe28a)}
 </style>
-<link rel="stylesheet" href="pages.css?v=030f6ca6">
-<link rel="stylesheet" href="theme.css?v=bc52d5c3">
-<link rel="stylesheet" href="site.css?v=bd7a9cdd">
+<link rel="stylesheet" href="pages.css?v=db2b9a00">
+<link rel="stylesheet" href="all.css?v=b6deaf92">
 </head>
 <body>
 
@@ -115,12 +113,12 @@ section{position:relative}
 .logo{grid-column:1/3;pointer-events:auto;display:flex;align-items:baseline;gap:8px;font-size:30px;line-height:1}
 .logo .ser{color:var(--ink)}.logo b{font-size:21px;font-weight:800;letter-spacing:-.04em;padding:.06em .22em .1em;background:var(--acc);color:#050505;border-radius:.14em;line-height:1;transition:transform .5s var(--ease),background .4s}.logo:hover b{transform:rotate(-3deg)}
 .nav{grid-column:4/10;justify-self:center;pointer-events:auto;position:relative;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
-.nav a{position:relative;z-index:1;padding:9px 16px;border-radius:999px;font-size:14px;color:var(--mute);transition:color .3s}
+.nav a{position:relative;z-index:1;padding:9px 16px;border-radius:999px;font-size:var(--t-sm);color:var(--mute);transition:color .3s}
 .nav a:hover,.nav a.on{color:var(--ink)}
 .nav i{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--s3);box-shadow:inset 0 0 0 1px var(--line2);opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s}
 .hdr-r{grid-column:10/13;justify-self:end;display:flex;gap:10px;align-items:center;pointer-events:auto}
 .lang{display:flex;padding:4px;border-radius:999px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
-.lang button{border:0;background:none;padding:8px 11px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mute);cursor:pointer;min-height:36px;transition:.3s}
+.lang button{border:0;background:none;padding:8px 11px;border-radius:999px;font-size:var(--t-xs);font-weight:600;color:var(--mute);cursor:pointer;min-height:36px;transition:.3s}
 .lang button[aria-pressed=true]{background:var(--ink);color:#050505}
 .burger{display:none;order:3;position:relative;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,20,20,.72);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .burger i{position:absolute;left:14px;right:14px;height:1.6px;border-radius:2px;background:var(--ink);transition:transform .5s var(--ease),top .5s var(--ease)}
@@ -130,11 +128,11 @@ section{position:relative}
 .mopen .mnav{opacity:1;visibility:visible;transition:opacity .45s}
 .mnav-in,.mnav-f{width:100%}
 .mnav-in{display:flex;flex-direction:column}
-.mnav-in a{display:flex;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:clamp(36px,11vw,64px);font-weight:800;letter-spacing:-.045em;line-height:1.05;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease),color .3s}
-.mnav-in a .k{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.06em;color:var(--acc)}
+.mnav-in a{display:flex;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:var(--t-h2);font-weight:800;letter-spacing:-.045em;line-height:1.05;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--ease),color .3s}
+.mnav-in a .k{font-family:var(--mono);font-size:var(--t-xs);font-weight:400;letter-spacing:.06em;color:var(--acc)}
 .mopen .mnav-in a{opacity:1;transform:none;transition-delay:calc(.08s + var(--i) * .05s)}
 .mnav-in a:active{color:var(--acc)}
-.mnav-f{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.mnav-f{display:flex;gap:18px;flex-wrap:wrap;font-size:var(--t-base);color:var(--mute)}
 html.mopen,html.mopen body{overflow:hidden}
 @media (max-width:1100px){.nav{display:none}.burger{display:block}.logo{grid-column:1/4}.hdr-r{grid-column:4/-1}}
 @media (max-width:600px){.hdr-r .btn{display:none}}
@@ -176,8 +174,7 @@ html.mopen,html.mopen body{overflow:hidden}
   </div>
 </header>
 <main id="top">
-<section class="wrap grid art-h bl-h"><div class="crumbs"><a href="./"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg><span data-i="w.home">Home</span></a></div><h1 data-i="blog.1">Blog about websites, <span class="ser">AI and automation.</span></h1><p class="art-lead" data-i="blog.2">Practical articles for business owners: website prices, online stores, chatbots, AI agents and process automation — without jargon.</p><div class="bl-tk" aria-hidden="true"><div>WEBSITES · ONLINE STORES · LANDING PAGES · AI CHATBOTS · AI AGENTS · AUTOMATION · WEBSITES · ONLINE STORES · LANDING PAGES · AI CHATBOTS · AI AGENTS · AUTOMATION · </div></div></section><section class="sec wrap tight"><div class="grid"><div class="bl-g"><a class="bl-c" href="blog-website-cost.html" data-r><div class="mt"><span><span data-i="blog.3">Prices</span></span><span>7 <span data-i="blog.4">min</span></span></div><h2 data-i="blog.5">How much does a website cost in 2027: landing page, online store, business site</h2><p data-i="blog.6">Real prices for a landing page, business website and online store in 2027, what affects the cost and what you pay after launch. A freelancer's honest breakdown.</p><span class="go"><span data-i="blog.7">Read article</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a><a class="bl-c" href="blog-business-automation.html" data-r><div class="mt"><span><span data-i="blog.8">Automation</span></span><span>6 <span data-i="blog.9">min</span></span></div><h2 data-i="blog.10">Business automation: 7 processes to automate first</h2><p data-i="blog.11">Which business processes to automate first: lead handling, order notifications, replies to clients, reports and more. Practical examples for small business.</p><span class="go"><span data-i="blog.12">Read article</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a><a class="bl-c" href="blog-chatbot-vs-ai-agent.html" data-r><div class="mt"><span><span data-i="blog.13">AI</span></span><span>5 <span data-i="blog.14">min</span></span></div><h2 data-i="blog.15">Chatbot or AI agent: what your business really needs</h2><p data-i="blog.16">The difference between a chatbot and an AI agent in plain words: what each can do, when it is enough, how much it costs and how to choose for your business.</p><span class="go"><span data-i="blog.17">Read article</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a><a class="bl-c" href="blog-landing-vs-website.html" data-r><div class="mt"><span><span data-i="blog.18">Websites</span></span><span>5 <span data-i="blog.19">min</span></span></div><h2 data-i="blog.20">Landing page or multi-page website: what to choose</h2><p data-i="blog.21">Landing page or full website? Compare goals, SEO, ads, price and timeline — and find out which one fits your business right now.</p><span class="go"><span data-i="blog.22">Read article</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a></div></div></section><section class="sec wrap tight"><div class="grid sec-head"><div class="lbl sq" data-i="x.more">More services</div><h2 class="h2" data-r data-i="blog.28">Everything for a business <span class="ser">that grows online.</span></h2><div class="lbl mute idx">(01)</div></div><div class="grid"><div class="more"><a href="websites.html"><span data-i="blog.23">Websites</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a href="online-store.html"><span data-i="blog.24">Online stores</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a href="landing-page.html"><span data-i="blog.25">Landing pages</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a href="chatbots.html"><span data-i="blog.26">Chatbots for business</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a href="automation.html"><span data-i="blog.27">AI automation</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></div></section>
-<!-- shared:contact -->
+<section class="wrap grid art-h bl-h"><div class="crumbs"><a href="./"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg><span data-i="w.home">Home</span></a></div><h1 class="h1" data-i="blog.1"><span class="l"><span class="mk">Blog</span> about websites,</span> <span class="l"><span class="ser">AI and</span> automation<span class="acc">.</span></span></h1><p class="art-lead" data-i="blog.2">Practical articles for business owners: website prices, online stores, chatbots, AI agents and process automation — without jargon.</p><div class="bl-tk" aria-hidden="true"><div>WEBSITES · ONLINE STORES · LANDING PAGES · AI CHATBOTS · AI AGENTS · AUTOMATION · WEBSITES · ONLINE STORES · LANDING PAGES · AI CHATBOTS · AI AGENTS · AUTOMATION · </div></div></section><section class="sec wrap tight"><div class="grid"><div class="bl-g"><a class="bl-c" href="blog-website-cost.html" data-r><div class="mt"><span><span data-i="blog.3">Prices</span></span><span>7 <span data-i="blog.4">min</span></span></div><h2 data-i="blog.5">How much does a website cost in 2027: landing page, online store, business site</h2><p data-i="blog.6">Real prices for a landing page, business website and online store in 2027, what affects the cost and what you pay after launch. A freelancer's honest breakdown.</p><span class="go"><span data-i="blog.7">Read article</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a><a class="bl-c" href="blog-business-automation.html" data-r><div class="mt"><span><span data-i="blog.8">Automation</span></span><span>6 <span data-i="blog.9">min</span></span></div><h2 data-i="blog.10">Business automation: 7 processes to automate first</h2><p data-i="blog.11">Which business processes to automate first: lead handling, order notifications, replies to clients, reports and more. Practical examples for small business.</p><span class="go"><span data-i="blog.12">Read article</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a><a class="bl-c" href="blog-chatbot-vs-ai-agent.html" data-r><div class="mt"><span><span data-i="blog.13">AI</span></span><span>5 <span data-i="blog.14">min</span></span></div><h2 data-i="blog.15">Chatbot or AI agent: what your business really needs</h2><p data-i="blog.16">The difference between a chatbot and an AI agent in plain words: what each can do, when it is enough, how much it costs and how to choose for your business.</p><span class="go"><span data-i="blog.17">Read article</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a><a class="bl-c" href="blog-landing-vs-website.html" data-r><div class="mt"><span><span data-i="blog.18">Websites</span></span><span>5 <span data-i="blog.19">min</span></span></div><h2 data-i="blog.20">Landing page or multi-page website: what to choose</h2><p data-i="blog.21">Landing page or full website? Compare goals, SEO, ads, price and timeline — and find out which one fits your business right now.</p><span class="go"><span data-i="blog.22">Read article</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a></div></div></section><section class="sec wrap tight"><div class="grid sec-head"><div class="lbl sq" data-i="x.more">More services</div><h2 class="h2" data-r data-i="blog.28">Everything for a business <span class="ser">that grows online.</span></h2><div class="lbl mute idx">(01)</div></div><div class="grid"><div class="more"><a href="websites.html"><span data-i="blog.23">Websites</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a href="online-store.html"><span data-i="blog.24">Online stores</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a href="landing-page.html"><span data-i="blog.25">Landing pages</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a href="chatbots.html"><span data-i="blog.26">Chatbots for business</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a><a href="automation.html"><span data-i="blog.27">AI automation</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></div></section><!-- shared:contact -->
 <section class="sec wrap ct-sub" id="contact" aria-labelledby="ct-h">
   <div class="grid ct">
     <div class="ct-top">
@@ -217,7 +214,7 @@ html.mopen,html.mopen body{overflow:hidden}
       <div class="cbox clinks">
         <a href="https://t.me/bilan_valentyn" target="_blank" rel="noopener"><span class="lbl">Telegram</span><b>@bilan_valentyn</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a href="https://wa.me/380961109073" target="_blank" rel="noopener"><span class="lbl">WhatsApp</span><b>+38 096 110 90 73</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a href="mailto:bilan.webdesign@gmail.com"><span class="lbl">Email</span><b>bilan.webdesign@gmail.com</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a href="mailto:bilan.webdesign@gmail.com"><span class="lbl">Email</span><b>bilan.webdesign@<wbr>gmail.com</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a href="https://instagram.com/bilan.valentyn" target="_blank" rel="noopener"><span class="lbl">Instagram</span><b>@bilan.valentyn</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a href="https://www.behance.net/1d002c84" target="_blank" rel="noopener"><span class="lbl">Behance</span><b>Valentyn Bilan</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a href="https://github.com/bilanfreelance" target="_blank" rel="noopener"><span class="lbl">GitHub</span><b>bilanfreelance</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -232,7 +229,7 @@ html.mopen,html.mopen body{overflow:hidden}
     <div class="grid ft-cta">
       <h2 class="ft-h" data-i="ft.h">Got an idea? <span class="ser">Let's make it loud.</span></h2>
       <div class="ft-act">
-        <a class="ft-mail" href="mailto:bilan.webdesign@gmail.com"><span>bilan.webdesign@gmail.com</span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+        <a class="ft-mail" href="mailto:bilan.webdesign@gmail.com"><span>bilan.webdesign@<wbr>gmail.com</span><span class="go2" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
         <a class="link" href="#contact" data-i="ft.brief">or fill in the 30-second brief</a>
       </div>
     </div>
@@ -255,7 +252,7 @@ html.mopen,html.mopen body{overflow:hidden}
       </nav>
       <div class="ft-c">
         <span class="lbl mute" data-i="ft.ct">Contact</span>
-        <a href="mailto:bilan.webdesign@gmail.com">bilan.webdesign@gmail.com</a>
+        <a href="mailto:bilan.webdesign@gmail.com">bilan.webdesign@<wbr>gmail.com</a>
         <a href="tel:+380961109073">+38 096 110 90 73</a>
         <a href="https://t.me/bilan_valentyn" target="_blank" rel="noopener">Telegram</a>
         <a href="https://wa.me/380961109073" target="_blank" rel="noopener">WhatsApp</a>
@@ -303,7 +300,7 @@ const UK = {
 "x.price": "Ціни",
 "x.inc": "Що входить",
 "x.for": "Для кого",
-"blog.1": "Блог про сайти, <span class=\"ser\">AI й автоматизацію.</span>",
+"blog.1": "<span class=\"l\"><span class=\"mk\">Блог</span> про веб-сайти,</span> <span class=\"l\"><span class=\"ser\">AI та</span> автоматизацію<span class=\"acc\">.</span></span>",
 "blog.2": "Практичні статті для власників бізнесу: ціни на сайти, інтернет-магазини, чат-боти, AI-агенти й автоматизація процесів — без жаргону.",
 "blog.3": "Ціни",
 "blog.4": "хв",
@@ -337,6 +334,6 @@ const UK = {
 <script src="vendor/smooth.js" defer></script>
 <script src="pages.js?v=fd948de2" defer></script>
 <script src="theme.js?v=30ba373a" defer></script>
-<script src="site.js?v=4293da49" defer></script>
+<script src="site.js?v=64b96ee9" defer></script>
 </body>
 </html>

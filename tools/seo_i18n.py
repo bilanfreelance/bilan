@@ -367,9 +367,11 @@ ALT_UK = [(' — website design case"', ' — кейс вебдизайну"'), 
 def to_uk(s, f, d):
     s = translate(s, d)
     for a, b in ALT_UK: s = s.replace(a, b)
-    s = s.replace('<html lang="en">', '<html lang="uk" data-base="../">', 1)
+    # Ukrainian pages paint their headline in the Cyrillic subsets: preload those (and not the Latin serif)
+    s = re.sub(r'<link rel="preload" href="fonts/instrument-serif-latin-400-italic\.woff2"[^>]*>\n', lambda _: UK_FONTS, s, count=1)
+    s = s.replace('<html lang="en"', '<html lang="uk" data-base="../"', 1)
     s = re.sub(r'(?<=[\s"\'(,])(assets|fonts|vendor)/', r'../\1/', s)
-    s = re.sub(r'(?<=["\'])(theme\.css|theme\.js|app\.js|pages\.css|pages\.js|site\.css|site\.js)', r'../\1', s)
+    s = re.sub(r'(?<=["\'])(all\.css|theme\.js|app\.js|pages\.css|pages\.js|site\.css|site\.js)', r'../\1', s)
     return s
 
 
@@ -385,7 +387,7 @@ def bust(s):
             p = os.path.join(ROOT, f)
             _HASH[f] = hashlib.md5(open(p, 'rb').read()).hexdigest()[:8] if os.path.exists(p) else ''
         return f'{f}?v={_HASH[f]}"' if _HASH[f] else m.group(0)
-    return re.sub(r'(?<=["/])((?:app|site|theme|pages)\.(?:js|css))(?:\?v=[^"]*)?"', h, s)
+    return re.sub(r'(?<=["/])((?:all|app|site|theme|pages)\.(?:js|css))(?:\?v=[^"]*)?"', h, s)
 
 
 def prerender_work(s, lang):
@@ -403,7 +405,7 @@ def prerender_work(s, lang):
         ty, p = c[lang]; src = lambda x: f"{c['img']}{x}.webp{c.get('q', '')}"
         cards.append(f'<article class="wk-c" data-cat="{c["cat"]}" style="--c:{c["c"]}"><a class="wk-cv" href="{c["url"]}">'
                      f'<img src="{src("-sm")}" srcset="{src("-th")} 800w, {src("-sm")} 1200w, {src("-md")} 1800w" sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 56vw" '
-                     f'alt="{e(c["n"])} — {e(ty)}" loading="{"eager" if i < 2 else "lazy"}" decoding="async" width="1600" height="1100">'
+                     f'alt="{e(c["n"])} — {e(ty)}" loading="{"eager" if i < 2 else "lazy"}"{"" if i else ' fetchpriority="high"'} decoding="async" width="1600" height="1100">'
                      f'<span class="wk-tg"><span>{D["T"][c["k"]][L]}</span><span>{c.get("y", 2026)}</span></span><span class="wk-go" aria-hidden="true">{GO}</span></a>'
                      f'<div class="wk-i"><span class="n">{i + 1:02d}</span><h2><a href="{c["url"]}">{e(c["n"])}</a></h2><span class="ty">{e(ty)}</span><p>{p}</p></div></article>')
     s = re.sub(r'<div class="wk-g" id="wkg">.*?</div>\n</section>', lambda _: '<div class="wk-g" id="wkg">' + ''.join(cards) + '</div>\n</section>', s, count=1, flags=re.S)
@@ -411,7 +413,23 @@ def prerender_work(s, lang):
     return s
 
 
+def bundle_css():
+    """theme.css + site.css + ds.css → all.css: one minified, render-blocking request instead of three."""
+    c = '\n'.join(open(os.path.join(ROOT, f), encoding='utf-8').read() for f in ('theme.css', 'site.css', 'ds.css'))
+    c = re.sub(r'/\*.*?\*/', '', c, flags=re.S)
+    c = re.sub(r'\s*\n\s*', '', c)
+    c = re.sub(r'\s*([{};,])\s*', r'\1', c).replace(';}', '}')
+    open(os.path.join(ROOT, 'all.css'), 'w', encoding='utf-8').write('/* generated from theme.css + site.css + ds.css by tools/seo_i18n.py */' + c)
+
+
+UK_FONTS = ''.join('<link rel="preload" href="fonts/%s.woff2" as="font" type="font/woff2" crossorigin>\n' % f
+                   for f in ('inter-tight-cyrillic-wght-normal', 'cormorant-garamond-cyrillic-500-italic'))
+
+
 def main():
+    # design system guard: any raw font-size that slipped in becomes a --t-* token before the build
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'type_scale.py')], check=True)
+    bundle_css()
     os.makedirs(os.path.join(ROOT, 'uk'), exist_ok=True)
     appjs = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
     global BASE_UK

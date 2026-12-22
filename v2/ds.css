@@ -1,0 +1,96 @@
+/* ============ Bilan Design — DESIGN SYSTEM (single source of truth) ============
+   Type: every font-size on the site is one of these tokens. Check with: python3 tools/type_scale.py --check
+   H1:   one size + one signature on every page → <h1 class="h1"><span class="l"><span class="mk">Key</span> word</span> <span class="l"><span class="ser">quiet part</span> punch<span class="acc">.</span></span></h1> */
+:root{
+  --t-micro:11px;                         /* mono tags, counters            */
+  --t-xs:12px;                            /* uppercase labels, pills        */
+  --t-sm:14px;                            /* nav, captions, meta            */
+  --t-base:16px;                          /* body, buttons                  */
+  --t-lead:clamp(17px,1.3vw,22px);        /* lead paragraphs                */
+  --t-h5:clamp(18px,1.5vw,26px);          /* card titles, FAQ questions     */
+  --t-h4:clamp(22px,1.9vw,34px);          /* small headings, small numbers  */
+  --t-h3:clamp(26px,2.5vw,46px);          /* block headings                 */
+  --t-h2s:clamp(28px,3.1vw,58px);         /* statements, H1 subtitle        */
+  --t-h2:clamp(40px,4.7vw,90px);          /* section headings               */
+  --t-d:clamp(44px,6.4vw,122px);          /* closing display lines, numbers */
+  --t-h1:clamp(36px,min(8.6vw,17svh),166px); /* the one H1                  */
+  --top:clamp(112px,9vw,172px);           /* header → first line of a page  */
+  --sec:clamp(80px,8.5vw,160px)           /* distance between sections      */
+}
+@media (max-width:700px){:root{--t-h1:clamp(35px,11.4vw,64px);--top:100px;--sec:64px}}
+
+/* ---------- H1 ---------- */
+html h1.h1{grid-column:1/-1;margin:0;font-weight:850;font-size:calc(var(--t-h1) * var(--k,1));line-height:1.04;letter-spacing:-.05em;word-spacing:.03em;white-space:normal;padding-block:0;text-wrap:balance;overflow-wrap:break-word}
+html h1.h1 .l{display:block;padding-block:.02em}
+html h1.h1 .ser{display:inline;font-weight:400;color:var(--dim);letter-spacing:-.025em}
+html h1.h1 .acc{color:var(--acc)}
+html h1.h1 .mk,html h1.h1 .sel{display:inline-block;padding:.035em .09em .08em;margin-left:-.09em;border-radius:.06em;line-height:1;white-space:nowrap;color:#050505;background:var(--acc)}
+html h1.h1 .mk{margin-right:.02em;background:linear-gradient(var(--acc),var(--acc)) 0 0/100% 100% no-repeat}
+html h1.h1 .sub{font-size:var(--t-h2);line-height:1.02;padding-top:.16em}
+html h1.h1 .sub .ser{letter-spacing:-.02em}
+html h1.h1 sup{font:400 var(--t-lead)/1 var(--mono);letter-spacing:0;vertical-align:top;position:relative;top:.55em;margin-left:.35em;color:var(--mute)}
+html h1.ct1.h1 sup{font:500 .2em/1 "Grot",sans-serif;top:.5em;margin-left:.3em;color:var(--ink)}
+html h1.hl.h1{margin-top:clamp(20px,2.4vw,44px)}
+/* the marker is drawn once, like the typed word on the home page */
+@media (prefers-reduced-motion:no-preference){
+html h1.h1 .mk{animation:mk .9s cubic-bezier(.65,0,.15,1) .12s backwards}
+}
+@keyframes mk{0%{background-size:0 100%;color:var(--ink)}45%{color:var(--ink)}62%{color:#050505}100%{background-size:100% 100%}}
+/* case pages: the marker takes the colour of the case */
+main[style*="--case"] h1.h1 .mk{--acc:var(--case);color:var(--on-case,#050505)}
+@media (prefers-reduced-motion:no-preference){main[style*="--case"] h1.h1 .mk{animation-name:mkc}}
+@keyframes mkc{0%{background-size:0 100%;color:var(--ink)}45%{color:var(--ink)}62%{color:var(--on-case,#050505)}100%{background-size:100% 100%}}
+
+/* ---------- first screen of every inner page: same top, same order, same gaps ---------- */
+html .pg-h,html .pgh,html .ah,html .wk-h,html .art-h,html .ch{padding-top:var(--top)}
+html .pg-h,html .pgh,html .ah,html .wk-h,html .art-h{row-gap:clamp(18px,2vw,32px);align-items:end}
+html .pg-h .crumbs,html .ah .crumbs{grid-column:1/6;align-self:center}
+html .pg-h .pg-pills,html .ah .ah-pills{grid-column:6/13;justify-content:flex-end;align-self:center}
+html .pg-r,html .ah-r{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end;gap:20px var(--g);padding:0}
+html .pg-r>p,html .ah-r>p{grid-column:1/7;margin:0;max-width:none}
+html .pg-r>.acts,html .ah-r>.ah-act{grid-column:7/13;justify-content:flex-end;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+html .pgh>.ph-p,html .wk-h>.wk-p,html .art-h>.art-lead{grid-column:1/7;margin:0;max-width:none;font-size:var(--t-lead);line-height:1.45;color:var(--mute);text-wrap:pretty}
+html .ph-act{grid-column:7/13;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+html .ch .ct1.h1{margin:clamp(18px,2vw,32px) 0 0}
+html .lead,html .pg-r p,html .ah-r p{font-size:var(--t-lead)}
+@media (max-width:1100px){
+html .pg-h .crumbs,html .ah .crumbs,html .pg-h .pg-pills,html .ah .ah-pills,html .pg-r>p,html .ah-r>p,html .pg-r>.acts,html .ah-r>.ah-act,html .pgh>.ph-p,html .wk-h>.wk-p,html .art-h>.art-lead,html .ph-act{grid-column:1/-1;justify-content:flex-start}
+}
+
+/* ---------- section rhythm ---------- */
+html .sec{padding-block:var(--sec)}
+html .sec.tight{padding-top:0}
+main[style*="--case"]>section.wrap[style*="padding-bottom"]{padding-bottom:var(--sec)!important}
+
+/* greys that were hard-coded per block */
+html .hl .ser,html .ct2,html .big,html .ov .big,html .au-intro,html .ai-l h3,html .ct-top .h2 .ser{color:var(--dim)}
+
+/* ---------- fixes ---------- */
+/* speed test on phones: the field and the button are two full-width rows */
+@media (max-width:600px){html .url{gap:6px;padding:6px;border-radius:24px}html .url input{flex:none;width:100%;height:52px}html .url .btn{width:100%;border-radius:18px}}
+/* tap targets & focus */
+@media (max-width:700px){html .crumbs a{min-height:32px}}
+/* one gap between the last section, the contact form and the footer (was doubled) */
+html .ct-sub{margin-top:0;padding-top:0}
+html .ft{margin-top:0}
+/* contact label sits above its heading like every other section label */
+html .ct-top{flex-direction:column;align-items:flex-start;gap:clamp(14px,1.4vw,24px)}
+html .ct-top .lbl{order:-1}
+/* numbered steps start on the grid line */
+html ol.st4,html ol.steps{padding:0;margin:0}
+/* notes under price tables */
+html .grid>.note{grid-column:1/-1;max-width:none;margin:16px 0 0;font-size:var(--t-sm);color:var(--mute)}
+html .lbl+.lc-big{margin-top:10px}
+/* chosen chips and tags follow the readable text colour of each case accent */
+html .sent .grp input:checked+label{color:var(--on-acc,#050505)}
+@media (max-width:1100px){
+html .fq-l{margin-bottom:clamp(20px,3vw,32px)}
+html .more{row-gap:var(--g)}
+}
+@media (max-width:700px){
+
+html .ft-c a,html .clinks a b{overflow-wrap:break-word}
+}
+html .sent .grp .urg{border:1px dashed var(--mute);box-shadow:none;margin-left:0}
+html .sent .grp input:checked+.urg{border-color:var(--acc)}
+html .hs-bars button{min-width:0}

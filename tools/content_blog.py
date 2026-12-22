@@ -5,6 +5,20 @@ GO = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1
 BACK = '<svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg>'
 
 
+# H1 in the site-wide style (marker + quiet serif part), same words as `title`
+H1 = {
+    'blog.html': ('<span class="l"><span class="mk">Blog</span> about websites,</span> <span class="l"><span class="ser">AI and</span> automation<span class="acc">.</span></span>',
+        '<span class="l"><span class="mk">Блог</span> про веб-сайти,</span> <span class="l"><span class="ser">AI та</span> автоматизацію<span class="acc">.</span></span>'),
+    'blog-business-automation.html': ('<span class="l"><span class="mk">Business</span> automation:</span> <span class="l sub"><span class="ser">7 processes to automate first</span></span>',
+        '<span class="l"><span class="mk">Автоматизація</span> бізнесу:</span> <span class="l sub"><span class="ser">7 процесів, які варто автоматизувати в першу чергу</span></span>'),
+    'blog-chatbot-vs-ai-agent.html': ('<span class="l"><span class="mk">Chatbot</span> or AI agent:</span> <span class="l sub"><span class="ser">what your business really needs</span></span>',
+        '<span class="l"><span class="mk">Чат-бот</span> чи AI-агент:</span> <span class="l sub"><span class="ser">що насправді потрібно вашому бізнесу</span></span>'),
+    'blog-landing-vs-website.html': ('<span class="l"><span class="mk">Landing page</span> or multi-page website:</span> <span class="l sub"><span class="ser">what to choose</span></span>',
+        '<span class="l"><span class="mk">Лендінг</span> чи багато&shy;сторінковий веб-сайт:</span> <span class="l sub"><span class="ser">що вибрати</span></span>'),
+    'blog-website-cost.html': ('<span class="l"><span class="mk">How much</span> does a website cost in 2027:</span> <span class="l sub"><span class="ser">landing page, online store, business site</span></span>',
+        '<span class="l"><span class="mk">Скільки</span> коштує веб-сайт у 2027 році:</span> <span class="l sub"><span class="ser">лендінг, інтернет-магазин, бізнес-сайт</span></span>'),
+}
+
 def ul(*items):
     return ('<ul>' + ''.join('<li>%s</li>' % a for a, _ in items) + '</ul>', '<ul>' + ''.join('<li>%s</li>' % b for _, b in items) + '</ul>')
 
@@ -225,7 +239,7 @@ def article(P, assemble, a, others):
             p.tx('span', 'Web designer & developer, AI automation · Bilan Design', 'Веб-дизайнер і розробник, AI-автоматизація · Bilan Design') + '</div></div>')
     head = ('<div class="prog" aria-hidden="true"></div><section class="wrap grid art-h"><div class="crumbs"><a href="blog.html">' + BACK + p.tx('span', 'Blog', 'Блог', key='nav.blog') + '</a></div>'
             '<div class="mt"><span>' + p.tx('span', *a['tag']) + '</span><span>' + p.tx('span', *DATE_H) + f'</span><span>{a["read"]} ' + p.tx('span', 'min read', 'хв читання') + '</span></div>' +
-            p.tx('h1', *a['title']) + p.tx('p', *a['lead'], attrs='class="art-lead"') + '</section>')
+            p.tx('h1', *H1[a['f']], attrs='class="h1"') + p.tx('p', *a['lead'], attrs='class="art-lead"') + '</section>')
     body = (f'<article class="wrap grid art"><nav class="toc" aria-label="Contents"><b data-i="x.toc">Contents</b>{"".join(toc)}</nav>'
             f'<div class="prose">{"".join(prose)}</div>{auth}</article>')
     p.uk['x.toc'] = 'Зміст'
@@ -245,7 +259,7 @@ def card(p, a, n=None):
 def blog(P, assemble):
     p = P('blog.html')
     head = ('<section class="wrap grid art-h bl-h"><div class="crumbs"><a href="./">' + BACK + p.tx('span', 'Home', 'Головна', key='w.home') + '</a></div>' +
-            p.tx('h1', 'Blog about websites, <span class="ser">AI and automation.</span>', 'Блог про сайти, <span class="ser">AI й автоматизацію.</span>') +
+            p.tx('h1', *H1['blog.html'], attrs='class="h1"') +
             p.tx('p', 'Practical articles for business owners: website prices, online stores, chatbots, AI agents and process automation — without jargon.',
                  'Практичні статті для власників бізнесу: ціни на сайти, інтернет-магазини, чат-боти, AI-агенти й автоматизація процесів — без жаргону.', attrs='class="art-lead"') +
             '<div class="bl-tk" aria-hidden="true"><div>' + ' · '.join(['WEBSITES', 'ONLINE STORES', 'LANDING PAGES', 'AI CHATBOTS', 'AI AGENTS', 'AUTOMATION'] * 2) + ' · </div></div></section>')
