@@ -1109,7 +1109,8 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
       if (first) requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('notr')));
     }
   }
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  // the colour flows right after the scroll settles, never in the middle of the movement (a page-wide restyle there drops frames)
+  addEventListener('scroll', () => { clearTimeout(raf); raf = setTimeout(paint, 120); }, { passive: true });
   addEventListener('resize', paint);
   addEventListener('themechange', () => { cur = -1; paint(); });
   paint();

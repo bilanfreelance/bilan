@@ -405,10 +405,13 @@ def prerender_work(s, lang):
         ty, p = c[lang]; src = lambda x: f"{c['img']}{x}.webp{c.get('q', '')}"
         cards.append(f'<article class="wk-c" data-cat="{c["cat"]}" style="--c:{c["c"]}"><a class="wk-cv" href="{c["url"]}">'
                      f'<img src="{src("-sm")}" srcset="{src("-th")} 800w, {src("-sm")} 1200w, {src("-md")} 1800w" sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 56vw" '
-                     f'alt="{e(c["n"])} — {e(ty)}" loading="{"eager" if i < 2 else "lazy"}"{"" if i else ' fetchpriority="high"'} decoding="async" width="1600" height="1100">'
+                     f'alt="{e(c["n"])} — {e(ty)}" loading="{"eager" if i < 1 else "lazy"}"{"" if i else ' fetchpriority="high"'} decoding="async" width="1600" height="1100">'
                      f'<span class="wk-tg"><span>{D["T"][c["k"]][L]}</span><span>{c.get("y", 2026)}</span></span><span class="wk-go" aria-hidden="true">{GO}</span></a>'
                      f'<div class="wk-i"><span class="n">{i + 1:02d}</span><h2><a href="{c["url"]}">{e(c["n"])}</a></h2><span class="ty">{e(ty)}</span><p>{p}</p></div></article>')
     s = re.sub(r'<div class="wk-g" id="wkg">.*?</div>\n</section>', lambda _: '<div class="wk-g" id="wkg">' + ''.join(cards) + '</div>\n</section>', s, count=1, flags=re.S)
+    c0 = D['CASES'][0]; src = lambda x: f"{c0['img']}{x}.webp{c0.get('q', '')}"   # first cover = LCP: fetch it right away
+    s = re.sub(r'<link rel="preload" as="image"[^>]*>\n', '', s)
+    s = s.replace('<link rel="preload"', f'<link rel="preload" as="image" fetchpriority="high" imagesrcset="{src("-th")} 800w, {src("-sm")} 1200w, {src("-md")} 1800w" imagesizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 56vw">\n<link rel="preload"', 1)
     s = re.sub(r'<sup id="wkn">[^<]*</sup>', '<sup id="wkn">(%02d)</sup>' % len(D['CASES']), s, count=1)
     return s
 

@@ -152,6 +152,34 @@
   if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });   // text and images first
 })();
 
+/* ---------- smooth scroll: sections outside the screen cost nothing ----------
+   Accent changes restyle the whole page on every frame. With content-visibility the browser skips off-screen sections.
+   Real heights are measured first, so the scrollbar and anchors never jump. */
+(function () {
+  if (!window.CSS || !CSS.supports('content-visibility', 'auto') || !CSS.supports('contain-intrinsic-size', 'auto 1px')) return;
+  const secs = [...document.querySelectorAll('main > section, body > section, body > footer')].filter(s => !s.matches('.hero'));
+  let w = 0, t = 0, io = null;
+  const off = () => { if (io) io.disconnect(); io = null; secs.forEach(s => { s.style.contentVisibility = ''; }); };
+  const on = () => {
+    w = innerWidth;
+    const m = secs.map(s => {                                              // one read pass …
+      const c = getComputedStyle(s);
+      return s.getBoundingClientRect().height - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - parseFloat(c.borderTopWidth) - parseFloat(c.borderBottomWidth);
+    });
+    secs.forEach((s, i) => { if (m[i] > 200) s.style.containIntrinsicBlockSize = 'auto ' + m[i].toFixed(2) + 'px'; });   // … then one write pass
+    // switched on only while a section is far from the screen, so nothing visible ever blinks or shifts
+    io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting && m[secs.indexOf(e.target)] > 200) { e.target.style.contentVisibility = 'auto'; io.unobserve(e.target); }
+    }), { rootMargin: '60% 0px' });
+    secs.forEach(s => io.observe(s));
+  };
+  const start = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(on, 400));
+  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+  const redo = () => { off(); clearTimeout(t); t = setTimeout(on, 300); };
+  addEventListener('resize', () => { if (w && innerWidth !== w) redo(); }, { passive: true });
+  addEventListener('langchange', redo);
+})();
+
 /* ---------- own cookie-less stats (page views + "write me" clicks) → t.php → weekly/monthly Telegram reports ---------- */
 (function () {
   if (location.hostname !== 'bilandesign.site') return;         // only on the live site
