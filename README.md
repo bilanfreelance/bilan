@@ -44,3 +44,10 @@ Same sections as v1, with its own identity: saturated blue accent `#6aa6ff`, a h
 ## Build order after content changes
 
 `python3 tools/build_pages.py` (service pages & blog) → `python3 tools/shared.py` (header, menu, contact, footer everywhere) → `python3 tools/seo_i18n.py` (SEO, /uk/, sitemap). The deploy runs DeepL + `seo_i18n.py` automatically.
+
+## Design system (`v2/ds.css`)
+
+- **Type:** every font-size is a `--t-*` token. Raw sizes are converted by `tools/type_scale.py` on every build (`--check` lists them).
+- **H1:** one size and style on every page: `<h1 class="h1"><span class="l"><span class="mk">Key</span> word</span> <span class="l"><span class="ser">quiet</span> punch<span class="acc">.</span></span></h1>`.
+- `v2/all.css` is generated from theme + site + ds: edit the sources, not the bundle.
+- **Case videos:** two sources, `name-m.mp4` (720p, phones) and `name.mp4` (1080p); `site.js` loads them near the viewport.
