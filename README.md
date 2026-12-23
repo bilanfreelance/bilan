@@ -43,7 +43,7 @@ Same sections as v1, with its own identity: saturated blue accent `#6aa6ff`, a h
 
 ## Build order after content changes
 
-`python3 tools/build_pages.py` (service pages & blog) → `python3 tools/shared.py` (header, menu, contact, footer everywhere) → `python3 tools/seo_i18n.py` (SEO, /uk/, sitemap). The deploy runs DeepL + `seo_i18n.py` automatically.
+`python3 tools/auto_cases.py` (automation cases on automation.html + the list on work.html) → `python3 tools/build_pages.py` (service pages & blog) → `python3 tools/shared.py` (header, menu, contact, footer everywhere) → `python3 tools/seo_i18n.py` (SEO, /uk/, sitemap). The deploy runs DeepL + `seo_i18n.py` automatically.
 
 ## Design system (`v2/ds.css`)
 

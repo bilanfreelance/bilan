@@ -60,6 +60,12 @@
     a.addEventListener('click', () => bdPick((CARD[page] || [])[[...card.parentElement.children].indexOf(card)] || DEF[page] || 't1', h.textContent.trim(), p.textContent.replace(/\s+/g, ' ').trim()));
   });
 
+  // "I want the same" under an automation case
+  document.querySelectorAll('[data-want]').forEach(a => a.addEventListener('click', () => {
+    const t = document.getElementById('t5'), m = $('#fm'); if (t) t.checked = true;
+    if (m && (!m.value.trim() || m.value === auto)) m.value = auto = T('I want the same: ' + a.dataset.want, 'Хочу так само: ' + a.dataset.wantUk);
+  }));
+
   // email, phone or @username — something I can really answer to
   const okContact = c => /[^\s@]@/.test(c) ? /[^\s@]+@[^\s@]+\.[^\s@.]{2,}/.test(c)
     : /[a-z][\w.]{4,}/i.test(c) || /@[\w.]{3,}/.test(c) || c.replace(/\D/g, '').length >= 9;

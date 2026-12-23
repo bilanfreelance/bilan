@@ -513,6 +513,12 @@ def llms():
          '- [Live AI assistant demo](%sai-demo.html)' % BASE, '',
          '## Portfolio', '- [All work](%swork.html)' % BASE]
     L += ['- [%s](%s): %s' % (c[0], url(cf, 'en'), c[4]) for cf, c in CASES.items()]
+    L += ['', '## Automation cases (Make.com, ChatGPT, Telegram, Google Sheets and other services)',
+          '- [Content factory](%sautomation.html#case-content): AI writes quotes, makes pictures, translates into three languages and publishes posts to Instagram, Facebook and X' % BASE,
+          '- [School on autopilot](%sautomation.html#case-school): after payment a Telegram bot gives the first lesson and then sends a new one every day' % BASE,
+          '- [Store in your pocket](%sautomation.html#case-store): WooCommerce cart contents arrive in the owner\'s Telegram' % BASE,
+          '- [Telegram channel on autopilot](%sautomation.html#case-channel): news from RSS rewritten by AI, illustrated and published automatically' % BASE,
+          '- [AI assistant in Telegram](%sautomation.html#case-assistant): ChatGPT inside a Telegram bot' % BASE]
     L += ['', '## Blog']
     for f, m in GEN.items():
         if m['type'] == 'article': L.append('- [%s](%s): %s' % (m['name'][0], url(f, 'en'), m['en'][1]))
