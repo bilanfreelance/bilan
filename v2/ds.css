@@ -20,9 +20,9 @@
   --t-d:clamp(44px,6.4vw,122px);          /* closing display lines, numbers */
   --t-h1:clamp(36px,min(8.6vw,17svh),166px); /* the one H1                  */
   --top:clamp(112px,9vw,172px);           /* header → first line of a page  */
-  --sec:clamp(80px,8.5vw,160px)           /* distance between sections      */
+  --sec:clamp(64px,6vw,116px)           /* distance between sections      */
 }
-@media (max-width:700px){:root{--t-h1:clamp(35px,11.4vw,64px);--top:100px;--sec:64px}}
+@media (max-width:700px){:root{--t-h1:clamp(35px,11.4vw,64px);--top:100px;--sec:52px}}
 
 /* ---------- H1 ---------- */
 html h1.h1{grid-column:1/-1;margin:0;font-weight:850;font-size:calc(var(--t-h1) * var(--k,1));line-height:1.04;letter-spacing:-.05em;word-spacing:.03em;white-space:normal;padding-block:0;text-wrap:balance;overflow-wrap:break-word}
@@ -113,23 +113,21 @@ html:root.sx{--acc:var(--sacc)}
 
 /* ---------- included in every website: speed, security, SEO (markup: tools/shared.py std()) ---------- */
 .std{row-gap:var(--g)}
-.std-c{grid-column:span 6;padding:clamp(24px,3vw,56px);border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
-.std-w{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center}
-.std-c h3{margin:clamp(14px,1.4vw,22px) 0 0;font-size:var(--t-h3);font-weight:700;line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
-.std-c p{margin:16px 0 0;max-width:46ch;font-size:var(--t-lead);line-height:1.45;color:var(--mute);text-wrap:pretty}
+.std-c{grid-column:span 4;padding:clamp(22px,2vw,38px);border-radius:var(--r);background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+.std-w{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.std-c h3{margin:clamp(14px,1.4vw,22px) 0 0;font-size:var(--t-h4);font-weight:700;line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+.std-c p{margin:16px 0 0;font-size:var(--t-base);line-height:1.45;color:var(--mute);text-wrap:pretty}
 .std-r,.std-l{list-style:none;margin:0;padding:0}
-.std-r{--ok:#43d39e;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,24px)}
-.std-r li{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-size:var(--t-sm);line-height:1.25;color:var(--mute)}
-.std-o{position:relative;display:grid;place-items:center;width:100%;max-width:120px;aspect-ratio:1}
+.std-r{--ok:#43d39e;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.std-r li{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:var(--t-xs);line-height:1.25;color:var(--mute)}
+.std-o{position:relative;display:grid;place-items:center;width:100%;max-width:84px;aspect-ratio:1}
 .std-o svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .std-o circle{fill:none;stroke:var(--line2);stroke-width:5}
 .std-o .v{stroke:var(--ok);stroke-linecap:round;stroke-dasharray:95 100;transition:stroke-dashoffset 1.4s var(--ease) .25s}
 .js .std-w:not(.in) .v{stroke-dashoffset:95}
-.std-o b{font-size:var(--t-h4);font-weight:750;letter-spacing:-.04em;color:var(--ink)}
+.std-o b{font-size:var(--t-lead);font-weight:750;letter-spacing:-.04em;color:var(--ink)}
 .std-l{margin-top:clamp(20px,2vw,32px)}
-.std-l li{position:relative;padding:14px 0 14px 28px;border-top:1px solid var(--line);font-size:var(--t-base);line-height:1.45}
-.std-l li::before{content:"";position:absolute;left:3px;top:18px;width:6px;height:11px;border:solid var(--acc-t,var(--acc));border-width:0 2px 2px 0;transform:rotate(42deg)}
+.std-l li{position:relative;padding:11px 0 11px 28px;border-top:1px solid var(--line);font-size:var(--t-base);line-height:1.45}
+.std-l li::before{content:"";position:absolute;left:3px;top:15px;width:6px;height:11px;border:solid var(--acc-t,var(--acc));border-width:0 2px 2px 0;transform:rotate(42deg)}
 html[data-theme=light] .std-r{--ok:#12915f}
-@media (max-width:1000px){.std-w{grid-template-columns:1fr}}
-@media (max-width:760px){.std-c{grid-column:1/-1}}
-@media (max-width:480px){.std-r{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+@media (max-width:1000px){.std-c{grid-column:1/-1}}

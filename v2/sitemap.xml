@@ -40,6 +40,16 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://bilandesign.site/uk/ai-demo.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bilandesign.site/ai-demo.html"/>
   </url>
+  <url><loc>https://bilandesign.site/game.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bilandesign.site/game.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bilandesign.site/uk/game.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bilandesign.site/game.html"/>
+  </url>
+  <url><loc>https://bilandesign.site/uk/game.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bilandesign.site/game.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bilandesign.site/uk/game.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bilandesign.site/game.html"/>
+  </url>
   <url><loc>https://bilandesign.site/privacy.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bilandesign.site/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://bilandesign.site/uk/privacy.html"/>

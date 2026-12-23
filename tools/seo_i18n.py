@@ -144,6 +144,10 @@ PAGES = {
    'uk': ('Демо AI-асистента для бізнесу — спробуйте наживо | Bilan Design',
           'Спробуйте AI-асистента для сайту чи Telegram просто зараз і подивіться, як нічна заявка проходить через бізнес без ручної роботи: миттєва відповідь, заявка в базі, менеджер отримав задачу.'),
    'og': 'automation', 'type': 'page', 'name': ('AI demo', 'AI-демо')},
+ 'game.html': {
+   'type': 'page', 'og': 'site', 'name': ('Mini game', 'Міні-гра'),
+   'en': ('Retro Maze Mini Game: Cursor vs Bugs | Bilan Design', 'A small retro browser game: move the mouse, collect pixels, dodge the bugs. A new maze every level. Free, no sign-up, works on a phone.'),
+   'uk': ('Ретро міні-гра: курсор проти багів | Bilan Design', 'Маленька ретро-гра в браузері: ведіть мишкою, збирайте пікселі, оминайте багів. Щорівня новий лабіринт. Безкоштовно, працює і на телефоні.')},
  'privacy.html': {
    'en': ('Privacy & Cookie Policy | Bilan Design',
           'What data bilandesign.site collects, why, who receives it, which cookies are used (only with consent) and how to exercise your GDPR rights.'),
@@ -372,7 +376,7 @@ def to_uk(s, f, d):
     s = re.sub(r'<link rel="preload" href="fonts/instrument-serif-latin-400-italic\.woff2"[^>]*>\n', lambda m: m.group(0) + UK_FONTS, s, count=1)
     s = s.replace('<html lang="en"', '<html lang="uk" data-base="../"', 1)
     s = re.sub(r'(?<=[\s"\'(,])(assets|fonts|vendor)/', r'../\1/', s)
-    s = re.sub(r'(?<=["\'])(all\.css|theme\.js|app\.js|pages\.css|pages\.js|site\.css|site\.js)', r'../\1', s)
+    s = re.sub(r'(?<=["\'])(all\.css|theme\.js|app\.js|pages\.css|pages\.js|site\.css|site\.js|game\.js)', r'../\1', s)
     return s
 
 
@@ -388,7 +392,7 @@ def bust(s):
             p = os.path.join(ROOT, f)
             _HASH[f] = hashlib.md5(open(p, 'rb').read()).hexdigest()[:8] if os.path.exists(p) else ''
         return f'{f}?v={_HASH[f]}"' if _HASH[f] else m.group(0)
-    return re.sub(r'(?<=["/])((?:all|app|site|theme|pages)\.(?:js|css))(?:\?v=[^"]*)?"', h, s)
+    return re.sub(r'(?<=["/])((?:all|app|site|theme|pages|game)\.(?:js|css))(?:\?v=[^"]*)?"', h, s)
 
 
 def prerender_work(s, lang):
