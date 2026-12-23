@@ -5,7 +5,7 @@ BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 
 LIVE = ('Live example', 'Живий приклад')
 STAGE_BUILD = (LIVE, ('From sketch to a live site', 'Від ескізу до готового сайту'), [
-    ('Wireframe: structure and the path to the button', 'Прототип: структура й шлях до кнопки'),
+    ('Structure: what the client sees and in what order', 'Прототип: структура й шлях до кнопки'),
     ('Design: type, colour and motion for your brand', 'Дизайн: шрифти, колір і моушен під ваш бренд'),
     ('Live site: fast, responsive, ready for Google', 'Готовий сайт: швидкий, адаптивний, готовий для Google')])
 STAGE_SHOP = (LIVE, ('An order that handles itself', 'Замовлення, що обробляється саме'), [
@@ -14,7 +14,7 @@ STAGE_SHOP = (LIVE, ('An order that handles itself', 'Замовлення, що
     ('Order lands in your Telegram, stock updates itself', 'Замовлення приходить у Telegram, залишок оновлюється сам')])
 STAGE_LAND = (LIVE, ('Ad traffic → leads in Telegram', 'Трафік з реклами → заявки в Telegram'), [
     ('Visitors come from Google or Instagram ads', 'Відвідувачі приходять з реклами в Google чи Instagram'),
-    ('A story that leads every visitor to the offer', 'Історія, що веде кожного до пропозиції'),
+    ('The page answers their questions and shows the benefit', 'Історія, що веде кожного до пропозиції'),
     ('Form → lead in Telegram in a second', 'Форма → заявка в Telegram за секунду')])
 STAGE_BOT = (LIVE, ('One bot, every channel', 'Один бот у всіх каналах'), [
     ('A client writes in Telegram, Instagram or on the site', 'Клієнт пише в Telegram, Instagram чи на сайті'),
@@ -63,33 +63,33 @@ def websites(P, assemble):
                   [("Turnkey", "Під ключ"), ("Unique design", "Унікальний дизайн"), ("Motion", "Анімація"), ("SEO-ready", "SEO з першого дня")],
                   ('<span class="l"><span class="mk">Website</span> development</span> <span class="l"><span class="ser">that sells and</span> stands out<span class="acc">.</span></span>',
                    '<span class="l"><span class="mk">Розробка</span> сайтів,</span> <span class="l"><span class="ser">які продають і</span> виділяються<span class="acc">.</span></span>'),
-                  ("I design and build <b>custom websites for business</b> — from the first sketch to launch: unique design, smooth animation, fast loading and a simple admin. A site that looks premium and brings clients.",
+                  ("I make <b>turnkey websites for business</b>: design, development, launch. In a few seconds the client understands why you are better and leaves a request. And you change texts and photos yourself.",
                    "Проєктую й розробляю <b>сайти для бізнесу під ключ</b> — від першого ескізу до запуску: унікальний дизайн, плавна анімація, швидке завантаження й проста адмінка. Сайт, що виглядає преміально і приводить клієнтів."),
                   scene_build(p), [("90+", "PageSpeed score I build for", "бал PageSpeed, на який орієнтуюсь"), ("2–6", "weeks from brief to launch", "тижнів від брифу до запуску"),
-                                   ("0", "templates — every design is unique", "шаблонів — кожен дизайн унікальний"), ("24 h", "to get an estimate", "до вашої оцінки проєкту")],
+                                   ("0", "templates — every design is unique", "шаблонів — кожен дизайн унікальний"), ("24 h", "and you know the exact price", "до вашої оцінки проєкту")],
                   cta2=('#included', 'What you get', 'Що ви отримаєте'), stage=STAGE_BUILD)
-    main += p.cards(("Who it's for", "Для кого"), ('Sites for those who <span class="ser">want to be noticed.</span>', 'Сайти для тих, <span class="ser">кого мають помітити.</span>'), [
-        (("Companies & studios", "Компанії та студії"), ("A website that matches the level of your work and shows it from the first screen.", "Сайт, що відповідає рівню вашої роботи й показує його з першого екрана.")),
+    main += p.cards(("Who it's for", "Для кого"), ('For those whose <span class="ser">website has to bring clients.</span>', 'Сайти для тих, <span class="ser">кого мають помітити.</span>'), [
+        (("Companies & studios", "Компанії та студії"), ("The website shows your level at once, and clients haggle less over the price.", "Сайт, що відповідає рівню вашої роботи й показує його з першого екрана.")),
         (("Brands & products", "Бренди й продукти"), ("Brand sites with a story, motion and a clear path from interest to purchase.", "Сайти брендів з історією, моушеном і зрозумілим шляхом від інтересу до покупки.")),
         (("Service businesses", "Сфера послуг"), ("A clear offer, prices and a form that sends leads straight to your Telegram.", "Зрозуміла пропозиція, ціни й форма, яка надсилає заявки одразу у ваш Telegram."))], 1)
     main = main.replace('<section class="sec wrap">', '<section class="sec wrap" id="included">', 0)
-    main += '<div id="included"></div>' + p.included(("What's included", "Що входить"), ('Everything a modern site needs — <span class="ser">in one project.</span>', 'Усе, що потрібно сучасному сайту — <span class="ser">в одному проєкті.</span>'), [
+    main += '<div id="included"></div>' + p.included(("What's included", "Що входить"), ('Everything for launch <span class="ser">in one project.</span>', 'Усе, що потрібно сучасному сайту — <span class="ser">в одному проєкті.</span>'), [
         (("Unique design in Figma", "Унікальний дизайн у Figma"), ("No templates: layout, type and visuals made for your brand.", "Без шаблонів: сітка, шрифти й візуал, створені під ваш бренд.")),
-        (("Responsive for every screen", "Адаптив під усі екрани"), ("Desktop, tablet and mobile are designed, not just squeezed.", "Десктоп, планшет і мобільна версія продумані окремо, а не просто стиснуті.")),
+        (("Convenient on a phone", "Адаптив під усі екрани"), ("Desktop, tablet and mobile are designed, not just squeezed.", "Десктоп, планшет і мобільна версія продумані окремо, а не просто стиснуті.")),
         (("Animation & motion", "Анімація й моушен"), ("Smooth scroll effects that guide attention instead of distracting.", "Плавні ефекти на скролі, які ведуть увагу, а не відволікають.")),
         (("Fast loading, PageSpeed 90+", "Швидке завантаження, PageSpeed 90+"), ("Optimized images, clean code, no heavy builders.", "Оптимізовані зображення, чистий код, без важких конструкторів.")),
         (("SEO from day one", "SEO з першого дня"), ("Meta tags, sitemap, structured data and a fast, indexable site.", "Мета-теги, sitemap, структуровані дані й швидкий сайт, який добре індексується.")),
         (("Simple admin", "Проста адмінка"), ("WordPress, Shopify or a light custom admin — edit texts and photos yourself.", "WordPress, Shopify або легка власна адмінка — редагуєте тексти й фото самі.")),
         (("Forms & integrations", "Форми й інтеграції"), ("Leads to Telegram, email or CRM; Google Analytics and Meta Pixel.", "Заявки в Telegram, на пошту чи в CRM; Google Analytics і Meta Pixel.")),
         (("Launch & 30 days of support", "Запуск і 30 днів підтримки"), ("Domain, hosting, SSL — and free fixes during the first month.", "Домен, хостинг, SSL — і безкоштовні правки протягом першого місяця."))], 2)
-    main += p.steps(('From idea to launch <span class="ser">without chaos.</span>', 'Від ідеї до запуску <span class="ser">без хаосу.</span>'), STEPS, 3)
-    main += p.pricing(('Clear prices <span class="ser">before we start.</span>', 'Зрозумілі ціни <span class="ser">ще до старту.</span>'), [
+    main += p.steps(('From a talk to launch <span class="ser">in four steps.</span>', 'Від ідеї до запуску <span class="ser">без хаосу.</span>'), STEPS, 3)
+    main += p.pricing(('You know the price <span class="ser">before we start.</span>', 'Зрозумілі ціни <span class="ser">ще до старту.</span>'), [
         (("Landing page", "Лендінг"), ("$400", True), ("One page, one goal: leads from ads or a launch.", "Одна сторінка, одна ціль: заявки з реклами чи запуск."), [("Custom design", "Унікальний дизайн"), ("Scroll animation", "Анімація на скролі"), ("Leads → Telegram", "Заявки → Telegram")], False),
-        (("Signature website", "Креативний сайт"), ("$1,750", True), ("A bold multi-page site with motion that sets you apart.", "Сміливий багатосторінковий сайт з моушеном, що вирізняє вас."), [("5–10 pages", "5–10 сторінок"), ("Advanced GSAP motion", "Складна GSAP-анімація"), ("SEO + analytics", "SEO + аналітика"), ("Admin + training", "Адмінка + навчання")], True),
+        (("Large animated website", "Креативний сайт"), ("$1,750", True), ("A bold multi-page site with motion that sets you apart.", "Сміливий багатосторінковий сайт з моушеном, що вирізняє вас."), [("5–10 pages", "5–10 сторінок"), ("Advanced GSAP motion", "Складна GSAP-анімація"), ("SEO + analytics", "SEO + аналітика"), ("Admin + training", "Адмінка + навчання")], True),
         (("Business website", "Сайт для бізнесу"), ("$950", True), ("A clear multi-page site for a company or service.", "Зрозумілий багатосторінковий сайт для компанії чи послуги."), [("Up to 7 pages", "До 7 сторінок"), ("Blog & SEO basics", "Блог і базове SEO"), ("Simple admin", "Проста адмінка")], False)],
         4, ("Starting prices. You get an exact quote within 24 hours after a short brief.", "Стартові ціни. Точну оцінку ви отримаєте протягом 24 годин після короткого брифу."))
     main += p.related(['immortality', 'monolit', 'ronin'], 5)
-    main += p.faq(('Questions <span class="ser">clients ask.</span>', 'Що питають <span class="ser">клієнти.</span>'), [
+    main += p.faq(('What people ask <span class="ser">before ordering a website.</span>', 'Що питають <span class="ser">клієнти.</span>'), [
         (("How much does a website cost?", "Скільки коштує створення сайту?"), ("A landing page starts at $400, a business website at $950, a creative multi-page site with advanced animation at $1,750. The exact price depends on pages, features and content.", "Лендінг — від $400, сайт для бізнесу — від $950, креативний багатосторінковий сайт зі складною анімацією — від $1 750. Точна ціна залежить від кількості сторінок, функцій і контенту.")),
         (("How long does it take?", "Скільки часу займає розробка?"), ("A landing page takes 1–2 weeks, a multi-page site 3–6 weeks — including design, development and testing.", "Лендінг — 1–2 тижні, багатосторінковий сайт — 3–6 тижнів разом із дизайном, розробкою й тестуванням.")),
         (("WordPress or custom code?", "WordPress чи власний код?"), ("I choose for the task: custom code with a simple admin for maximum speed and design freedom, WordPress when you need plugins and a familiar admin, Shopify for stores.", "Обираю під задачу: власний код із простою адмінкою — для максимальної швидкості й свободи дизайну, WordPress — коли потрібні плагіни й звична адмінка, Shopify — для магазинів.")),
@@ -109,16 +109,16 @@ def store(P, assemble):
                   [("WooCommerce", "WooCommerce"), ("Shopify", "Shopify"), ("Payments & delivery", "Оплата й доставка"), ("Order automation", "Автоматизація замовлень")],
                   ('<span class="l"><span class="mk">Online store</span> development</span> <span class="l"><span class="ser">that</span> sells 24/7<span class="acc">.</span></span>',
                    '<span class="l"><span class="mk">Розробка</span> інтернет-магазину,</span> <span class="l"><span class="ser">що</span> працює 24/7<span class="acc">.</span></span>'),
-                  ("A fast, beautiful store on <b>WooCommerce or Shopify</b> — with online payment, delivery, order notifications and stock that syncs itself. You sell, the store does the routine.",
+                  ("I build stores on <b>WooCommerce or Shopify</b> with payment, delivery and stock that updates itself. The buyer orders easily, and you don't copy orders by hand.",
                    "Швидкий і красивий магазин на <b>WooCommerce або Shopify</b> — з онлайн-оплатою, доставкою, сповіщеннями про замовлення й залишками, що оновлюються самі. Ви продаєте, магазин робить рутину."),
                   scene_shop(p), [("3–6", "weeks to launch", "тижнів до запуску"), ("24/7", "accepts orders without you", "приймає замовлення без вас"),
                                   ("0", "manual order copying", "ручного переписування замовлень"), ("90+", "PageSpeed on product pages", "PageSpeed на сторінках товарів")],
                   cta2=('#included', 'What you get', 'Що ви отримаєте'), stage=STAGE_SHOP)
-    main += p.cards(("Who it's for", "Для кого"), ('A store for those <span class="ser">ready to grow.</span>', 'Магазин для тих, <span class="ser">хто готовий рости.</span>'), [
-        (("New brands", "Нові бренди"), ("Launch your first store with a look that makes people remember the brand.", "Запустіть перший магазин з виглядом, який запамʼятовують.")),
+    main += p.cards(("Who it's for", "Для кого"), ('For those who want <span class="ser">to sell more without chaos.</span>', 'Магазин для тих, <span class="ser">хто готовий рости.</span>'), [
+        (("New brands", "Нові бренди"), ("A first store that looks like a brand, not a template.", "Запустіть перший магазин з виглядом, який запамʼятовують.")),
         (("Offline shops going online", "Офлайн-магазини, що виходять онлайн"), ("Your catalogue, prices and stock online — with delivery across Ukraine.", "Ваш каталог, ціни й залишки онлайн — з доставкою по всій Україні.")),
         (("Stores outgrowing a template", "Магазини, що переросли шаблон"), ("Faster pages, better design and automation instead of manual work.", "Швидші сторінки, кращий дизайн і автоматизація замість ручної роботи."))], 1)
-    main += '<div id="included"></div>' + p.included(("What's included", "Що входить"), ('A store that works <span class="ser">from day one.</span>', 'Магазин, що працює <span class="ser">з першого дня.</span>'), [
+    main += '<div id="included"></div>' + p.included(("What's included", "Що входить"), ('Ready to sell <span class="ser">from day one.</span>', 'Магазин, що працює <span class="ser">з першого дня.</span>'), [
         (("Catalogue & filters", "Каталог і фільтри"), ("Categories, search and filters that help find a product in seconds.", "Категорії, пошук і фільтри, щоб знайти товар за секунди.")),
         (("Product pages that sell", "Картки товарів, що продають"), ("Gallery, variants, reviews and a clear «buy» button on every screen.", "Галерея, варіанти, відгуки й помітна кнопка «купити» на кожному екрані.")),
         (("Cart & quick checkout", "Кошик і швидке оформлення"), ("Minimum fields, one page — fewer abandoned carts.", "Мінімум полів, одна сторінка — менше покинутих кошиків.")),
@@ -129,8 +129,8 @@ def store(P, assemble):
         (("SEO & Google Shopping", "SEO та Google Shopping"), ("Optimized categories and products, feed for Google Merchant Center.", "Оптимізовані категорії й товари, фід для Google Merchant Center."))], 2)
     main += p.steps(('Launching a store <span class="ser">step by step.</span>', 'Запуск магазину <span class="ser">крок за кроком.</span>'), STEPS, 3)
     main += p.pricing(('Store prices <span class="ser">without surprises.</span>', 'Ціни на магазин <span class="ser">без сюрпризів.</span>'), [
-        (("Store", "Магазин"), ("$1,100", True), ("A complete store on WooCommerce or Shopify.", "Повноцінний магазин на WooCommerce або Shopify."), [("Catalogue, cart, checkout", "Каталог, кошик, оформлення"), ("Payments & delivery", "Оплата й доставка"), ("Order alerts in Telegram", "Замовлення в Telegram")], False),
-        (("Brand store", "Брендовий магазин"), ("$1,900", True), ("A store with custom design and motion that sells the brand.", "Магазин з унікальним дизайном і моушеном, що продає бренд."), [("Unique design", "Унікальний дизайн"), ("Product storytelling & motion", "Сторітелінг і анімація товарів"), ("SEO + Google Shopping", "SEO + Google Shopping"), ("Order & stock automation", "Автоматизація замовлень і залишків")], True),
+        (("Store", "Магазин"), ("$1,100", True), ("A complete store ready to take orders.", "Повноцінний магазин на WooCommerce або Shopify."), [("Catalogue, cart, checkout", "Каталог, кошик, оформлення"), ("Payments & delivery", "Оплата й доставка"), ("Order alerts in Telegram", "Замовлення в Telegram")], False),
+        (("Brand store", "Брендовий магазин"), ("$1,900", True), ("Custom design and motion, so people buy from you.", "Магазин з унікальним дизайном і моушеном, що продає бренд."), [("Unique design", "Унікальний дизайн"), ("Product storytelling & motion", "Сторітелінг і анімація товарів"), ("SEO + Google Shopping", "SEO + Google Shopping"), ("Order & stock automation", "Автоматизація замовлень і залишків")], True),
         (("Store care", "Супровід магазину"), ("$50", False), ("Updates, backups, small edits and monitoring every month.", "Оновлення, бекапи, дрібні правки й моніторинг щомісяця."), [("Updates & backups", "Оновлення й бекапи"), ("Small content edits", "Дрібні правки"), ("Monthly report", "Щомісячний звіт")], False)],
         4, ("Starting prices; care is per month. The exact quote depends on the number of products, integrations and design.", "Стартові ціни; супровід — за місяць. Точна вартість залежить від кількості товарів, інтеграцій і дизайну."))
     main = main.replace('<div class="pr">$50</div>', '<div class="pr">$50<small>/mo</small></div>')
@@ -155,16 +155,16 @@ def landing(P, assemble):
                   [("One goal", "Одна ціль"), ("For ads", "Під рекламу"), ("1–2 weeks", "1–2 тижні"), ("Leads → Telegram", "Заявки → Telegram")],
                   ('<span class="l"><span class="mk">Landing page</span> design</span> <span class="l"><span class="ser">that turns ads</span> into leads<span class="acc">.</span></span>',
                    '<span class="l"><span class="mk">Дизайн</span> лендінгу,</span> <span class="l"><span class="ser">який перетворює рекламу</span> на заявки<span class="acc">.</span></span>'),
-                  ("A one-page site with <b>one clear goal</b>: a strong offer, a story that leads to the button and a form that sends leads to your Telegram — ready for Google and Meta ads.",
+                  ("A one-page website with <b>one goal</b>: a person from the ad leaves a request. A strong offer, a clear structure, and the client's contact is in your Telegram at once.",
                    "Односторінковий сайт з <b>однією чіткою ціллю</b>: сильна пропозиція, історія, що веде до кнопки, і форма, яка надсилає заявки у ваш Telegram — готовий під рекламу в Google і Meta."),
                   scene_land(p), [("$400", "starting price", "стартова ціна"), ("1–2", "weeks to launch", "тижні до запуску"),
-                                  ("1", "goal — every block leads to it", "ціль — кожен блок веде до неї"), ("90+", "PageSpeed for cheaper ads", "PageSpeed — дешевша реклама")],
+                                  ("1", "goal — every block leads to it", "ціль — кожен блок веде до неї"), ("90+", "PageSpeed, so you don't pay for those who didn't wait", "PageSpeed — дешевша реклама")],
                   cta2=('#included', 'What you get', 'Що ви отримаєте'), stage=STAGE_LAND)
-    main += p.cards(("Who it's for", "Для кого"), ('When you need results <span class="ser">fast.</span>', 'Коли результат потрібен <span class="ser">швидко.</span>'), [
+    main += p.cards(("Who it's for", "Для кого"), ('When you need <span class="ser">leads now.</span>', 'Коли результат потрібен <span class="ser">швидко.</span>'), [
         (("Ad campaigns", "Рекламні кампанії"), ("A page built for one offer converts better than a home page.", "Сторінка під одну пропозицію конвертує краще, ніж головна сайту.")),
         (("Product launches", "Запуски продуктів"), ("Show the product, its benefits and collect pre-orders before launch.", "Покажіть продукт, переваги й зберіть передзамовлення ще до старту.")),
         (("Experts, courses & events", "Експерти, курси й події"), ("Registration, payment or booking a consultation in a few taps.", "Реєстрація, оплата чи запис на консультацію в кілька дотиків."))], 1)
-    main += '<div id="included"></div>' + p.included(("What's included", "Що входить"), ('A landing page that <span class="ser">does its job.</span>', 'Лендінг, що <span class="ser">робить свою роботу.</span>'), [
+    main += '<div id="included"></div>' + p.included(("What's included", "Що входить"), ('What’s in a landing page <span class="ser">that brings leads.</span>', 'Лендінг, що <span class="ser">робить свою роботу.</span>'), [
         (("Offer & structure", "Пропозиція й структура"), ("We define the main offer and the order of blocks that leads to action.", "Визначаємо головну пропозицію й порядок блоків, що веде до дії.")),
         (("Help with copy", "Допомога з текстами"), ("Short, clear texts about benefits — not about «quality and reliability».", "Короткі зрозумілі тексти про вигоди, а не про «якість і надійність».")),
         (("Unique design", "Унікальний дизайн"), ("A look that stands out among competitors' ads.", "Вигляд, що вирізняється серед реклами конкурентів.")),
@@ -204,12 +204,12 @@ def chatbots(P, assemble):
                   [("AI chatbots", "AI чат-боти"), ("Telegram", "Telegram"), ("Instagram", "Instagram"), ("WhatsApp · Viber · Website", "WhatsApp · Viber · Сайт")],
                   ('<span class="l"><span class="mk">AI chatbots</span> <span class="ser">for business</span></span> <span class="l"><span class="ser">that</span> reply in seconds<span class="acc">.</span></span>',
                    '<span class="l"><span class="mk">AI чат-боти</span> <span class="ser">для бізнесу,</span></span> <span class="l"><span class="ser">які відповідають</span> за лічені секунди<span class="acc">.</span></span>'),
-                  ("A chatbot trained on <b>your prices, catalogue and FAQ</b> answers clients in Telegram, Instagram, WhatsApp, Viber and on your site — day and night, and passes hot leads to your manager.",
+                  ("The chatbot knows <b>your prices, catalogue and common questions</b> and answers in Telegram, Instagram, WhatsApp, Viber and on your site. The client doesn't wait, and those ready to buy go straight to a manager.",
                    "Чат-бот, навчений на <b>ваших цінах, каталозі й FAQ</b>, відповідає клієнтам у Telegram, Instagram, WhatsApp, Viber і на сайті — вдень і вночі, а гарячі заявки передає менеджеру."),
                   scene_bot(p), [("24/7", "replies with no days off", "відповіді без вихідних"), ("~2 s", "to answer a typical question", "на відповідь на типове питання"),
                                  ("4+", "channels in one bot", "канали в одному боті"), ("1–2", "weeks to launch", "тижні до запуску")],
                   cta2=('#included', 'What you get', 'Що ви отримаєте'), stage=STAGE_BOT)
-    main += p.cards(("What bots do", "Що роблять боти"), ('One bot — <span class="ser">many jobs.</span>', 'Один бот — <span class="ser">багато задач.</span>'), [
+    main += p.cards(("What bots do", "Що роблять боти"), ('What a bot can <span class="ser">do for you.</span>', 'Один бот — <span class="ser">багато задач.</span>'), [
         (("Sales bot", "Бот продажів"), ("Picks products, answers about price and stock, sends a payment link.", "Підбирає товари, відповідає про ціну й наявність, надсилає посилання на оплату.")),
         (("Support bot", "Бот підтримки"), ("Order status, delivery, returns and warranty — without waiting for a manager.", "Статус замовлення, доставка, повернення й гарантія — без очікування менеджера.")),
         (("Booking bot", "Бот запису"), ("Shows free slots and books clients straight into your calendar.", "Показує вільний час і записує клієнтів одразу у ваш календар.")),

@@ -152,9 +152,9 @@ PAGES = {
    'og': 'site', 'type': 'page', 'name': ('Privacy policy', 'Політика конфіденційності')},
  'automation.html': {
    'en': ('AI Automation for Business — AI Agents & Chatbots | Bilan Design',
-          'Business automation with AI: AI agents, chatbots for Telegram, Instagram and websites, lead processing, CRM integrations and reports on n8n and Make. Free process audit.'),
+          'Business automation with AI: AI agents, chatbots for Telegram, Instagram and websites, lead processing, CRM integrations and reports on n8n and Make. Free review.'),
    'uk': ('Автоматизація бізнесу з AI: AI-агенти й чат-боти | Bilan Design',
-          'Автоматизація бізнес-процесів з AI: AI-агенти, чат-боти для Telegram, Instagram і сайту, обробка заявок, інтеграції з CRM і звіти на n8n та Make. Безкоштовний аудит.'),
+          'Автоматизація бізнес-процесів з AI: AI-агенти, чат-боти для Telegram, Instagram і сайту, обробка заявок, інтеграції з CRM і звіти на n8n та Make. Безкоштовний розбір.'),
    'og': 'automation', 'type': 'automation'},
 }
 for f, c in CASES.items():
@@ -247,7 +247,7 @@ def faq_pairs(s, qkey, akey, n, d=None):
         a = re.search(r'data-i="%s"[^>]*>(.*?)</' % (akey % i), s, re.S)
         if not q or not a: continue
         qt, at = q.group(1), a.group(1)
-        if d: qt, at = d.get(qkey % i, qt), d.get(akey % i, at)
+        if d: qt, at = DEEPL.get(qt.strip()) or d.get(qkey % i, qt), DEEPL.get(at.strip()) or d.get(akey % i, at)   # same words as on the page
         strip = lambda x: re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', '', x))).strip()
         out.append({'@type': 'Question', 'name': strip(qt), 'acceptedAnswer': {'@type': 'Answer', 'text': strip(at)}})
     return out
@@ -270,7 +270,7 @@ def jsonld(f, lang, s, d):
     elif meta['type'] == 'work':
         g.append({'@type': 'CollectionPage', 'name': t, 'url': u, 'inLanguage': il,
                   'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': url(cf, lang), 'name': c[0]} for i, (cf, c) in enumerate(CASES.items())]}})
-        g.append(crumbs([(home, url('index.html', lang)), ('Роботи' if lang == 'uk' else 'Work', u)]))
+        g.append(crumbs([(home, url('index.html', lang)), ('Портфоліо' if lang == 'uk' else 'Work', u)]))
     elif meta['type'] == 'automation':
         g.append({'@type': 'Service', 'name': 'Автоматизація бізнесу з AI' if lang == 'uk' else 'AI business automation', 'url': u, 'description': desc,
                   'serviceType': ['AI agents', 'Chatbots', 'Workflow automation', 'CRM integration'], 'provider': {'@id': BASE + '#org'},
@@ -311,7 +311,7 @@ def jsonld(f, lang, s, d):
         g.append({'@type': 'CreativeWork', 'name': c[0] + ' — ' + (c[3] if lang == 'uk' else c[2]), 'url': u, 'description': desc, 'inLanguage': il,
                   'image': BASE + 'assets/og/case-%s.jpg' % c[1], 'dateCreated': '2026', 'creator': {'@id': BASE + '#valentyn'},
                   'genre': 'Web design', 'keywords': 'web design, website development, UI/UX, GSAP animation'})
-        g.append(crumbs([(home, url('index.html', lang)), ('Роботи' if lang == 'uk' else 'Work', url('work.html', lang)), (c[0], u)]))
+        g.append(crumbs([(home, url('index.html', lang)), ('Портфоліо' if lang == 'uk' else 'Work', url('work.html', lang)), (c[0], u)]))
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False, separators=(',', ':'))
 
 
@@ -364,6 +364,7 @@ ALT_UK = [(' — website design case"', ' — кейс вебдизайну"'), 
 def to_uk(s, f, d):
     s = translate(s, d)
     for a, b in ALT_UK: s = s.replace(a, b)
+    s = s.replace('<b>24 h</b>', '<b>24 год</b>')
     s = re.sub(r'\$(\d{1,2}),(\d{3})(?=\D)', '$\\1\u00a0\\2', s)   # $1,100 → $1 100
     # Ukrainian pages paint their headline in the Cyrillic subsets: preload those too (the Latin serif still sets the line box)
     s = re.sub(r'<link rel="preload" href="fonts/instrument-serif-latin-400-italic\.woff2"[^>]*>\n', lambda m: m.group(0) + UK_FONTS, s, count=1)

@@ -15,7 +15,7 @@ GO = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1
 DOWN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>'
 BACK = '<svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 9H3M8 4 3 9l5 5"/></svg>'
 
-COMMON_UK = {'nav.auto': 'Автоматизація', 'ft.ct': 'Контакти', 'nav.work': 'Роботи', 'nav.services': 'Послуги', 'nav.blog': 'Блог',
+COMMON_UK = {'nav.auto': 'Автоматизація', 'ft.ct': 'Контакти', 'nav.work': 'Портфоліо', 'nav.services': 'Послуги', 'nav.blog': 'Блог',
              'nav.process': 'Процес', 'nav.about': 'Про мене', 'cta.talk': 'Обговорити', 'cta.start': 'Почати проєкт', 'ft.top': 'Нагору ↑',
              'w.home': 'Головна', 'x.audit': 'Безкоштовна консультація', 'x.disc': 'Обговорити', 'x.from': 'від', 'x.pop': 'Популярне',
              'x.more': 'Інші послуги', 'x.faq': 'Питання', 'x.cases': 'Кейси', 'x.casesh': 'Роботи, <span class="ser">що говорять за мене.</span>',
@@ -104,7 +104,7 @@ class Page:
         for k in keys:
             n, url, img, q, en, uk = CASES[k]
             out.append(f'<a href="{url}" data-r><span class="cv"><img src="{img}-sm.webp{q}" srcset="{img}-th.webp{q} 800w, {img}-sm.webp{q} 1200w" sizes="(max-width:700px) 100vw, 32vw" alt="{n} — {en}" loading="lazy" decoding="async" width="1200" height="825"></span><b>{n}</b>' + self.tx('span', en, uk) + '</a>')
-        return '<section class="sec wrap tight">' + self.head(('Cases', 'Кейси'), 'Work that <span class="ser">speaks for me.</span>', 'Роботи, <span class="ser">що говорять за мене.</span>', idx, key='x.cases') + '<div class="grid"><div class="rel">' + ''.join(out) + '</div></div></section>'
+        return '<section class="sec wrap tight">' + self.head(('Cases', 'Кейси'), 'See <span class="ser">what I’ve already made.</span>', 'Роботи, <span class="ser">що говорять за мене.</span>', idx, key='x.cases') + '<div class="grid"><div class="rel">' + ''.join(out) + '</div></div></section>'
     def faq(self, h, items):
         d = ''.join('<details><summary data-i="fq%d.q">%s</summary><p data-i="fq%d.a">%s</p></details>' % (i + 1, q[0], i + 1, a[0]) for i, (q, a) in enumerate(items))
         for i, (q, a) in enumerate(items): self.uk['fq%d.q' % (i + 1)] = q[1]; self.uk['fq%d.a' % (i + 1)] = a[1]
@@ -112,7 +112,7 @@ class Page:
                 self.tx('h2', h[0], h[1], attrs='class="h2" style="margin-top:18px"') + f'</div><div class="fq">{d}</div></div></section>')
     def more(self, idx):
         a = ''.join(f'<a href="{f}">' + self.tx('span', en, uk) + GO + '</a>' for f, en, uk in SERVICES if f != self.f)
-        return '<section class="sec wrap tight">' + self.head(('More services', 'Інші послуги'), 'Everything for a business <span class="ser">that grows online.</span>', 'Усе для бізнесу, <span class="ser">що росте онлайн.</span>', idx, key='x.more') + f'<div class="grid"><div class="more">{a}</div></div></section>'
+        return '<section class="sec wrap tight">' + self.head(('More services', 'Інші послуги'), 'What else I can <span class="ser">do for you.</span>', 'Усе для бізнесу, <span class="ser">що росте онлайн.</span>', idx, key='x.more') + f'<div class="grid"><div class="more">{a}</div></div></section>'
     def endcta(self):
         return ('<section class="endcta wrap" aria-labelledby="ec-h">' + self.tx('h2', "Let's talk about <span class=\"ser\">your project?</span>", COMMON_UK['x.ech'], key='x.ech', attrs='class="h2" id="ec-h"') +
                 self.tx('p', "Tell me about your task — I'll reply within 24 hours with ideas, timeline and price.", COMMON_UK['x.ecp'], key='x.ecp') +

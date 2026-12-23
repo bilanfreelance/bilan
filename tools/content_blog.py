@@ -260,7 +260,7 @@ def blog(P, assemble):
     p = P('blog.html')
     head = ('<section class="wrap grid art-h bl-h"><div class="crumbs"><a href="./">' + BACK + p.tx('span', 'Home', 'Головна', key='w.home') + '</a></div>' +
             p.tx('h1', *H1['blog.html'], attrs='class="h1"') +
-            p.tx('p', 'Practical articles for business owners: website prices, online stores, chatbots, AI agents and process automation — without jargon.',
+            p.tx('p', 'What a website costs, what to automate first and whether you need a chatbot. Short and without complicated words, for business owners.',
                  'Практичні статті для власників бізнесу: ціни на сайти, інтернет-магазини, чат-боти, AI-агенти й автоматизація процесів — без жаргону.', attrs='class="art-lead"') +
             '<div class="bl-tk" aria-hidden="true"><div>' + ' · '.join(['WEBSITES', 'ONLINE STORES', 'LANDING PAGES', 'AI CHATBOTS', 'AI AGENTS', 'AUTOMATION'] * 2) + ' · </div></div></section>')
     cards = ''.join(card(p, a) for a in ARTICLES)

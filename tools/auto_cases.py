@@ -186,9 +186,9 @@ def main():
             + head(('Automation cases', 'Кейси автоматизації'), ('5 business headaches <span class="ser">I’ve already cured.</span>', '5 головних болів бізнесу, <span class="ser">які я вже зняв.</span>'), 2, 'ac-h')
             + '<div class="grid">' + t('p', 'Posting, sending lessons, watching carts, answering the same questions: people usually do all this by hand. I made a system do it. Recognise your problem? I’ll do the same for you.', 'Публікувати пости, надсилати уроки, стежити за кошиками, відповідати на ті самі питання: усе це зазвичай роблять вручну. Я зробив так, щоб це робила система. Впізнали свою проблему? Зроблю так само для вас.', attrs='class="ac-in" data-r') + '</div>'
             + '<div class="acs">' + '\n'.join(case(i, c) for i, c in enumerate(CASES)) + '</div></section>\n' + reliability() + '\n' + LB + '\n<script>\n' + JS + '\n</script>')
-    s = put(s, 'cases', html, '<section class="sec wrap" aria-labelledby="vs-h"')
+    s = put(s, 'cases', html, '<section class="sec wrap" aria-labelledby="in-h"')
     n = 3                                             # the sections after the cases are numbered again
-    for h in ('vs-h', 'in-h', 'st-h', 'tl-h', 'pz-h', 'fq-h'):
+    for h in ('in-h', 'vs-h', 'st-h', 'tl-h', 'pz-h', 'fq-h'):
         n += 1; i = s.index(f'aria-labelledby="{h}"')
         s = s[:i] + re.sub(r'(<div class="lbl mute idx">\()\d\d(\)</div>)', lambda m: f'{m.group(1)}{n:02d}{m.group(2)}', s[i:], count=1) if 'idx">(' in s[i:s.index('</section>', i)] else s
     open(p, 'w', encoding='utf-8').write(s)

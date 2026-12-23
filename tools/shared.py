@@ -45,7 +45,23 @@ def parts():
     return ct, ft
 
 
+# the contact form closes every page on its own subject: page → (English, Ukrainian)
+S_ = '<span class="ser">%s</span>'
+CT_H = {
+ 'auto': ('Let’s automate ' + S_ % 'your business.', 'Давайте автоматизуємо ' + S_ % 'ваш бізнес.'),
+ 'site': ('Need a website? ' + S_ % 'I’ll name the price within 24 hours.', 'Потрібен сайт? ' + S_ % 'Назву ціну за 24 години.'),
+ 'shop': ('Let’s launch ' + S_ % 'your store.', 'Давайте запустимо ' + S_ % 'ваш магазин.'),
+ 'land': ('Let’s make a landing page ' + S_ % 'that brings leads.', 'Давайте зробимо лендінг, ' + S_ % 'який приносить заявки.'),
+ 'bot': ('Let’s build a bot ' + S_ % 'that answers for you.', 'Давайте зробимо бота, ' + S_ % 'який відповідає за вас.'),
+ 'ask': ('Any questions? ' + S_ % 'Write to me.', 'Залишилися питання? ' + S_ % 'Напишіть мені.'),
+}
+CT_P = {'automation.html': 'auto', 'blog-business-automation.html': 'auto', 'online-store.html': 'shop', 'case-raven.html': 'shop', 'case-akumori.html': 'shop', 'landing-page.html': 'land', 'blog-landing-vs-website.html': 'land',
+        'chatbots.html': 'bot', 'ai-demo.html': 'bot', 'blog-chatbot-vs-ai-agent.html': 'bot', 'privacy.html': 'ask', '404.html': 'ask', 'blog.html': 'ask'}
+
+
 def inject(path, ct, ft):
+    en = CT_H[CT_P.get(os.path.basename(path), 'site')][0]
+    ct = re.sub(r'(data-i="ct\.h">).*?(</h2>)', lambda m: m.group(1) + en + m.group(2), ct, count=1, flags=re.S)
     s = open(path, encoding='utf-8').read(); o = s
     s = re.sub(r'\n?<!-- shared:contact -->.*?<!-- /shared:contact -->\n?', '\n', s, flags=re.S)
     s = re.sub(r'<footer class="(cft wrap|ft)">.*?</footer>\n?', '', s, flags=re.S)
