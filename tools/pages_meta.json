@@ -118,10 +118,214 @@
    "Блог"
   ],
   "posts": [
+   "blog-telegram-bot-cost.html",
+   "blog-online-store-cost.html",
+   "blog-shopify-vs-woocommerce.html",
+   "blog-automation-cost.html",
    "blog-website-cost.html",
    "blog-business-automation.html",
    "blog-chatbot-vs-ai-agent.html",
    "blog-landing-vs-website.html"
+  ]
+ },
+ "blog-telegram-bot-cost.html": {
+  "type": "article",
+  "og": "blog-telegram-bot-cost",
+  "en": [
+   "How Much Does a Telegram Bot Cost in 2027? | Bilan Design",
+   "Telegram bot prices for business: a simple bot, a bot with payment and booking, a bot with AI. What affects the cost, what you pay monthly and how to save."
+  ],
+  "uk": [
+   "Скільки коштує Telegram-бот у 2027: ціни на розробку | Bilan Design",
+   "Ціна Telegram-бота для бізнесу: простий бот, бот з оплатою і записом, бот з AI. Від чого залежить вартість, що платити щомісяця і як заощадити."
+  ],
+  "name": [
+   "How much does a Telegram bot cost: prices, monthly fees and ways to save",
+   "Скільки коштує Telegram-бот: ціни, щомісячні витрати і як заощадити"
+  ],
+  "date": "2026-12-24",
+  "mod": "2026-12-24",
+  "faq": [
+   [
+    [
+     "How much does a simple Telegram bot cost?",
+     "Скільки коштує простий Telegram-бот?"
+    ],
+    [
+     "From $280: a menu, answers to common questions and requests sent to your Telegram.",
+     "Від $280: меню, відповіді на часті питання й заявки у ваш Telegram."
+    ]
+   ],
+   [
+    [
+     "How long does it take to make a bot?",
+     "Скільки часу займає розробка бота?"
+    ],
+    [
+     "A simple bot takes about a week, a bot with payment, booking or AI up to two weeks.",
+     "Простий бот — приблизно тиждень, бот з оплатою, записом чи AI — до двох тижнів."
+    ]
+   ],
+   [
+    [
+     "Do I have to pay for the bot every month?",
+     "Чи треба платити за бота щомісяця?"
+    ],
+    [
+     "Not to me, unless you want support. You pay directly for the services the bot uses: the server, AI and the payment service.",
+     "Мені — ні, якщо вам не потрібен супровід. Ви платите напряму сервісам, які використовує бот: серверу, AI і платіжній системі."
+    ]
+   ]
+  ]
+ },
+ "blog-online-store-cost.html": {
+  "type": "article",
+  "og": "blog-online-store-cost",
+  "en": [
+   "How Much Does an Online Store Cost in 2027? | Bilan Design",
+   "Online store cost in full: development, platform, payment, delivery, photos and support. What to pay for at the start and what can wait."
+  ],
+  "uk": [
+   "Скільки коштує інтернет-магазин у 2027: повний розрахунок | Bilan Design",
+   "Повна вартість інтернет-магазину: розробка, платформа, оплата, доставка, фото й супровід. За що платити на старті, а що може зачекати."
+  ],
+  "name": [
+   "How much does an online store cost: development, launch and monthly costs",
+   "Скільки коштує інтернет-магазин: розробка, запуск і щомісячні витрати"
+  ],
+  "date": "2026-12-24",
+  "mod": "2026-12-24",
+  "faq": [
+   [
+    [
+     "What is the minimum budget for an online store?",
+     "Який мінімальний бюджет на інтернет-магазин?"
+    ],
+    [
+     "Development starts at $1,100. Add the domain, hosting or a platform plan, product photos and a budget for the first ads.",
+     "Розробка — від $1 100. Додайте домен, хостинг або тариф платформи, фото товарів і бюджет на першу рекламу."
+    ]
+   ],
+   [
+    [
+     "Can I start with a landing page instead of a store?",
+     "Чи можна почати з лендінгу замість магазину?"
+    ],
+    [
+     "Yes, if you have one or a few products. A landing page starts at $400 and quickly shows whether people buy.",
+     "Так, якщо у вас один чи кілька товарів. Лендінг коштує від $400 і швидко покаже, чи є попит."
+    ]
+   ],
+   [
+    [
+     "Is a store builder cheaper?",
+     "Чи дешевше взяти конструктор?"
+    ],
+    [
+     "At the start, yes. It suits you if you want to test demand. Over time the monthly fee adds up, and the design and functions are limited by the service.",
+     "На старті так. Він підходить, щоб перевірити попит. Але з часом щомісячна плата накопичується, а дизайн і функції обмежує сам сервіс."
+    ]
+   ]
+  ]
+ },
+ "blog-shopify-vs-woocommerce.html": {
+  "type": "article",
+  "og": "blog-shopify-vs-woocommerce",
+  "en": [
+   "Shopify vs WooCommerce: Cost & How to Choose | Bilan Design",
+   "Shopify vs WooCommerce in plain words: monthly cost, payment fees, delivery and ease of use. Which one suits a store in Ukraine and which one suits sales abroad."
+  ],
+  "uk": [
+   "Shopify чи WooCommerce: порівняння і ціна для України | Bilan Design",
+   "Shopify чи WooCommerce простими словами: щомісячна вартість, комісії, доставка, зручність. Що краще для магазину в Україні, а що для продажів за кордон."
+  ],
+  "name": [
+   "Shopify or WooCommerce: what to choose for your store",
+   "Shopify чи WooCommerce: що обрати для магазину"
+  ],
+  "date": "2026-12-24",
+  "mod": "2026-12-24",
+  "faq": [
+   [
+    [
+     "Which is cheaper, Shopify or WooCommerce?",
+     "Що дешевше, Shopify чи WooCommerce?"
+    ],
+    [
+     "Usually WooCommerce: there is no platform fee or percentage of sales. But count hosting and support too.",
+     "Зазвичай WooCommerce: немає плати за платформу й відсотка з продажів. Але врахуйте хостинг і супровід."
+    ]
+   ],
+   [
+    [
+     "Does Shopify work in Ukraine?",
+     "Чи працює Shopify в Україні?"
+    ],
+    [
+     "Yes, you can open a store. But Shopify Payments is not available for Ukraine, so another payment service is connected.",
+     "Так, магазин відкрити можна. Але Shopify Payments для України недоступний, тому підключають інший платіжний сервіс."
+    ]
+   ],
+   [
+    [
+     "Which platform is better for Google?",
+     "Яка платформа краща для Google?"
+    ],
+    [
+     "Both can rank well. Speed, clear product pages and useful texts matter more than the platform.",
+     "Добрі позиції можливі на обох. Важливіші швидкість, зрозумілі сторінки товарів і корисні тексти."
+    ]
+   ]
+  ]
+ },
+ "blog-automation-cost.html": {
+  "type": "article",
+  "og": "blog-automation-cost",
+  "en": [
+   "Business Automation Cost & Payback for Small Business | Bilan Design",
+   "Business automation cost for small companies: one process, a system or an AI agent. Monthly service fees, a simple payback formula and cases when you should not automate."
+  ],
+  "uk": [
+   "Скільки коштує автоматизація бізнесу: ціни й окупність | Bilan Design",
+   "Вартість автоматизації для малого бізнесу: один процес, система чи AI-агент. Щомісячні витрати, проста формула окупності і коли автоматизувати не варто."
+  ],
+  "name": [
+   "How much does business automation cost and when does it pay off",
+   "Скільки коштує автоматизація бізнесу і коли вона окупиться"
+  ],
+  "date": "2026-12-24",
+  "mod": "2026-12-24",
+  "faq": [
+   [
+    [
+     "What is the cheapest automation?",
+     "Яка автоматизація найдешевша?"
+    ],
+    [
+     "One process that links up to three services, for example leads from the site to Telegram and a table: from $200.",
+     "Один процес, що звʼязує до трьох сервісів, наприклад заявки з сайту в Telegram і таблицю: від $200."
+    ]
+   ],
+   [
+    [
+     "How long does it take?",
+     "Скільки часу це займає?"
+    ],
+    [
+     "One process takes a few days, a system or an AI agent 1–3 weeks.",
+     "Один процес — кілька днів, система чи AI-агент — 1–3 тижні."
+    ]
+   ],
+   [
+    [
+     "Are there monthly payments?",
+     "Чи є щомісячні платежі?"
+    ],
+    [
+     "Yes, for the services: usually $10–50 a month for a small business. You pay them directly. Care for $50 a month is optional.",
+     "Так, за сервіси: зазвичай $10–50 на місяць для малого бізнесу. Платите їм напряму. Супровід за $50 на місяць — за бажанням."
+    ]
+   ]
   ]
  },
  "blog-website-cost.html": {
@@ -140,6 +344,7 @@
    "Скільки коштує сайт у 2027 році: лендінг, інтернет-магазин, сайт для бізнесу"
   ],
   "date": "2026-12-16",
+  "mod": "2026-12-24",
   "faq": [
    [
     [
@@ -189,6 +394,7 @@
    "Автоматизація бізнесу: 7 процесів, які варто автоматизувати першими"
   ],
   "date": "2026-12-16",
+  "mod": "2026-12-24",
   "faq": [
    [
     [
@@ -238,6 +444,7 @@
    "Чат-бот чи AI-агент: що насправді потрібно вашому бізнесу"
   ],
   "date": "2026-12-16",
+  "mod": "2026-12-24",
   "faq": [
    [
     [
@@ -287,6 +494,7 @@
    "Лендінг чи багатосторінковий сайт: що обрати"
   ],
   "date": "2026-12-16",
+  "mod": "2026-12-24",
   "faq": [
    [
     [

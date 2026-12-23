@@ -40,6 +40,10 @@
 - [AI assistant in Telegram](https://bilandesign.site/automation.html#case-assistant): ChatGPT inside a Telegram bot
 
 ## Blog
+- [How much does a Telegram bot cost: prices, monthly fees and ways to save](https://bilandesign.site/blog-telegram-bot-cost.html): Telegram bot prices for business: a simple bot, a bot with payment and booking, a bot with AI. What affects the cost, what you pay monthly and how to save.
+- [How much does an online store cost: development, launch and monthly costs](https://bilandesign.site/blog-online-store-cost.html): Online store cost in full: development, platform, payment, delivery, photos and support. What to pay for at the start and what can wait.
+- [Shopify or WooCommerce: what to choose for your store](https://bilandesign.site/blog-shopify-vs-woocommerce.html): Shopify vs WooCommerce in plain words: monthly cost, payment fees, delivery and ease of use. Which one suits a store in Ukraine and which one suits sales abroad.
+- [How much does business automation cost and when does it pay off](https://bilandesign.site/blog-automation-cost.html): Business automation cost for small companies: one process, a system or an AI agent. Monthly service fees, a simple payback formula and cases when you should not automate.
 - [How much does a website cost in 2027: landing page, online store, business site](https://bilandesign.site/blog-website-cost.html): Real prices for a landing page, business website and online store in 2027, what affects the cost and what you pay after launch. A freelancer's honest breakdown.
 - [Business automation: 7 processes to automate first](https://bilandesign.site/blog-business-automation.html): Which business processes to automate first: lead handling, order notifications, replies to clients, reports and more. Practical examples for small business.
 - [Chatbot or AI agent: what your business really needs](https://bilandesign.site/blog-chatbot-vs-ai-agent.html): The difference between a chatbot and an AI agent in plain words: what each can do, when it is enough, how much it costs and how to choose for your business.

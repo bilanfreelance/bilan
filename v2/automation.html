@@ -581,7 +581,7 @@ html:not(.js) .dots{display:none}
 
 <section class="sec wrap" aria-labelledby="fq-h" style="padding-top:0">
   <div class="grid">
-    <div class="fq-l"><div class="lbl sq" data-i="fq.l">FAQ</div><h2 class="h2" id="fq-h" data-i="fq.h" style="margin-top:18px">What people ask <span class="ser">before we start.</span></h2></div>
+    <div class="fq-l"><div class="lbl sq" data-i="fq.l">FAQ</div><h2 class="h2" id="fq-h" data-i="fq.h" style="margin-top:18px">What people ask <span class="ser">before we start.</span></h2><p data-i="fq.rd" style="margin-top:18px;max-width:34ch;color:var(--mute);line-height:1.6">Worth reading: <a href="blog-automation-cost.html" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px">how much automation costs and when it pays off</a>, <a href="blog-business-automation.html" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px">what to automate first</a> and <a href="blog-telegram-bot-cost.html" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px">Telegram bot prices</a>.</p></div>
     <div class="fq" id="faq">
       <details><summary data-i="f1.q">Do I need to change the programs I already use?</summary><p data-i="f1.a">No. I connect what you already use: your website, messengers, Google Sheets, CRM, delivery services.</p></details>
       <details><summary data-i="f2.q">How long does it take?</summary><p data-i="f2.a">One process takes a few days. A system of 3–5 processes or an AI agent is ready in 1–3 weeks, including testing.</p></details>
@@ -707,6 +707,7 @@ html:not(.js) .dots{display:none}
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const UK = {
+'fq.rd': 'Варто прочитати: <a href="blog-automation-cost.html" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px">скільки коштує автоматизація і коли окупиться</a>, <a href="blog-business-automation.html" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px">що автоматизувати першим</a> і <a href="blog-telegram-bot-cost.html" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px">ціни на Telegram-ботів</a>.',
   'nav.blog': 'Блог',
   'nav.auto': 'Автоматизація', 'ft.ct': 'Контакти', 'nav.work': 'Портфоліо', 'nav.services': 'Послуги', 'nav.ai': 'AI', 'nav.stack': 'Стек', 'nav.process': 'Процес', 'nav.about': 'Про мене', 'cta.talk': 'Обговорити', 'cta.start': 'Почати проєкт', 'ft.top': 'Нагору ↑', 'w.home': 'Головна',
   'a.crumb': 'Автоматизація бізнесу', 'a.p1': 'AI-агенти', 'a.p2': 'Чат-боти', 'a.p3': 'Автоматизація процесів', 'a.p4': 'Інтеграції з CRM',

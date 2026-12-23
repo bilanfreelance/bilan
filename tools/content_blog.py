@@ -17,6 +17,14 @@ H1 = {
         '<span class="l"><span class="mk">Лендінг</span> чи багато&shy;сторінковий веб-сайт:</span> <span class="l sub"><span class="ser">що вибрати</span></span>'),
     'blog-website-cost.html': ('<span class="l"><span class="mk">How much</span> does a website cost in 2027:</span> <span class="l sub"><span class="ser">landing page, online store, business site</span></span>',
         '<span class="l"><span class="mk">Скільки</span> коштує веб-сайт у 2027 році:</span> <span class="l sub"><span class="ser">лендінг, інтернет-магазин, бізнес-сайт</span></span>'),
+    'blog-telegram-bot-cost.html': ('<span class="l"><span class="mk">How much</span> does a Telegram bot cost:</span> <span class="l sub"><span class="ser">prices, monthly fees and ways to save</span></span>',
+        '<span class="l"><span class="mk">Скільки</span> коштує Telegram-бот:</span> <span class="l sub"><span class="ser">ціни, щомісячні витрати і як заощадити</span></span>'),
+    'blog-online-store-cost.html': ('<span class="l"><span class="mk">How much</span> does an online store cost:</span> <span class="l sub"><span class="ser">development, launch and monthly costs</span></span>',
+        '<span class="l"><span class="mk">Скільки</span> коштує інтернет-магазин:</span> <span class="l sub"><span class="ser">розробка, запуск і щомісячні витрати</span></span>'),
+    'blog-shopify-vs-woocommerce.html': ('<span class="l"><span class="mk">Shopify</span> or WooCommerce:</span> <span class="l sub"><span class="ser">what to choose for your store</span></span>',
+        '<span class="l"><span class="mk">Shopify</span> чи WooCommerce:</span> <span class="l sub"><span class="ser">що обрати для магазину</span></span>'),
+    'blog-automation-cost.html': ('<span class="l"><span class="mk">How much</span> does business automation cost</span> <span class="l sub"><span class="ser">and when does it pay off</span></span>',
+        '<span class="l"><span class="mk">Скільки</span> коштує автоматизація бізнесу</span> <span class="l sub"><span class="ser">і коли вона окупиться</span></span>'),
 }
 
 def ul(*items):
@@ -210,6 +218,236 @@ ARTICLES.append(dict(
     rel=('landing-page.html', 'Landing pages', 'Лендінги')))
 
 
+# ---------------------------------------------------------------- money articles (Dec 2026)
+def a_(href, text):
+    return '<a href="%s">%s</a>' % (href, text)
+
+
+ARTICLES.append(dict(
+    f='blog-telegram-bot-cost.html', tag=('Prices', 'Ціни'), read=5, date='2026-12-24', date_h=('24 Dec 2026', '24 грудня 2026'),
+    next=['blog-chatbot-vs-ai-agent.html', 'blog-automation-cost.html'],
+    title=('How much does a Telegram bot cost: prices, monthly fees and ways to save', 'Скільки коштує Telegram-бот: ціни, щомісячні витрати і як заощадити'),
+    seo=('How Much Does a Telegram Bot Cost in 2027? | Bilan Design', 'Скільки коштує Telegram-бот у 2027: ціни на розробку | Bilan Design'),
+    desc=('Telegram bot prices for business: a simple bot, a bot with payment and booking, a bot with AI. What affects the cost, what you pay monthly and how to save.',
+          'Ціна Telegram-бота для бізнесу: простий бот, бот з оплатою і записом, бот з AI. Від чого залежить вартість, що платити щомісяця і як заощадити.'),
+    lead=('One developer asks for $100, another for $2,000, and both say "a Telegram bot". Here is what the price is made of, so you can compare offers and not pay for extras.',
+          'Один виконавець просить $100, інший $2 000, і обидва кажуть «Telegram-бот». Розбираю, з чого складається ціна, щоб ви могли порівняти пропозиції й не платити за зайве.'),
+    body=[
+        ('tldr', ('A simple bot costs from $280, a bot with payment or booking from $550, a bot with an AI agent from $700. Launch takes 1–2 weeks. After that you pay only for the services the bot runs on.',
+                  'Простий бот коштує від $280, бот з оплатою чи записом від $550, бот з AI-агентом від $700. Запуск займає 1–2 тижні. Далі ви платите лише за сервіси, на яких бот працює.')),
+        ('h2', 'prices', ('Prices by type of bot', 'Ціни за типом бота')),
+        ('p', ('These are my starting prices for ' + a_('telegram-bot.html', 'turnkey Telegram bot development') + ': script, building, connecting services, testing and instructions.',
+               'Це мої стартові ціни на ' + a_('telegram-bot.html', 'розробку Telegram-бота під ключ') + ': сценарій, збірка, підключення сервісів, тестування й інструкція.')),
+        ('raw', table([('Bot', 'Бот'), ('What it does', 'Що робить'), ('Price', 'Ціна')], [
+            (('Simple', 'Простий'), ('answers common questions, collects requests', 'відповідає на часті питання, збирає заявки'), ('from $280', 'від $280')),
+            (('Sales and bookings', 'Продажі та запис'), ('catalogue, payment, booking, reminders', 'каталог, оплата, запис, нагадування'), ('from $550', 'від $550')),
+            (('With an AI agent', 'З AI-агентом'), ('understands free text, creates orders and bookings', 'розуміє звичайну мову, створює замовлення й записи'), ('from $700', 'від $700'))])),
+        ('h2', 'factors', ('What affects the price', 'Від чого залежить ціна')),
+        ('raw', ul(('<strong>The script.</strong> Five questions and one form is a day of work. Ten branches with different conditions is a week.', '<strong>Сценарій.</strong> Пʼять питань і одна форма — це день роботи. Десять гілок з різними умовами — тиждень.'),
+                   ('<strong>Payment.</strong> The bot has to take the money, check it arrived and react if it did not.', '<strong>Оплата.</strong> Бот має прийняти гроші, перевірити, що вони надійшли, і зреагувати, якщо ні.'),
+                   ('<strong>Links to your services.</strong> Google Sheets is quick. A CRM, a calendar or a store takes longer.', '<strong>Звʼязок з вашими сервісами.</strong> Google Таблиці підключаються швидко. CRM, календар чи магазин — довше.'),
+                   ('<strong>AI.</strong> It needs your prices, terms and answers, and then testing on real client questions.', '<strong>AI.</strong> Йому потрібні ваші ціни, умови й відповіді, а потім перевірка на реальних питаннях клієнтів.'))),
+        ('p', ('Not sure whether you need AI at all? I compared both options in the article ' + a_('blog-chatbot-vs-ai-agent.html', 'chatbot or AI agent') + '.',
+               'Не впевнені, чи потрібен вам AI? Я порівняв обидва варіанти у статті ' + a_('blog-chatbot-vs-ai-agent.html', '«Чат-бот чи AI-агент»') + '.')),
+        ('h2', 'monthly', ('What you pay every month', 'Що платити щомісяця')),
+        ('raw', ul(('<strong>Telegram:</strong> free. Creating a bot costs nothing.', '<strong>Telegram:</strong> безкоштовно. За створення бота нічого платити не треба.'),
+                   ('<strong>Where the bot runs:</strong> a small server or an automation service, depending on the number of messages.', '<strong>Місце, де працює бот:</strong> невеликий сервер або сервіс автоматизації, залежно від кількості повідомлень.'),
+                   ('<strong>AI, if there is one:</strong> usually $10–40 a month for a small business.', '<strong>AI, якщо він є:</strong> зазвичай $10–40 на місяць для малого бізнесу.'),
+                   ('<strong>Payment service:</strong> a percentage of each payment, by its own rates.', '<strong>Платіжний сервіс:</strong> відсоток з кожної оплати за його тарифом.'))),
+        ('p', ('One thing to know in advance: Telegram allows digital goods inside a bot to be sold only for its own currency, Stars. Physical goods and services can be paid for by card. If you sell courses, the payment can be taken on your website, and the bot then gives access.',
+               'Варто знати заздалегідь: цифрові товари всередині бота Telegram дозволяє продавати лише за власну валюту, Stars. Фізичні товари й послуги можна оплачувати карткою. Якщо ви продаєте курси, оплату можна приймати на сайті, а бот після цього відкриє доступ.')),
+        ('h2', 'builder', ('Free builder or a custom bot', 'Безкоштовний конструктор чи бот на замовлення')),
+        ('p', ('If you need a menu with a few buttons and a phone number, take a builder and do not spend money on a developer. A custom bot makes sense when there is payment, booking, a link to a spreadsheet or CRM, or AI: this is exactly where builders put limits or ask for a monthly plan.',
+               'Якщо потрібне меню з кількома кнопками й номером телефону, беріть конструктор і не витрачайте гроші на розробника. Бот на замовлення має сенс, коли є оплата, запис, звʼязок з таблицею чи CRM або AI: саме тут конструктори ставлять обмеження чи просять щомісячну плату.')),
+        ('h2', 'save', ('How to save', 'Як заощадити')),
+        ('raw', ul(('Start with one task, for example only booking. Add the rest when you see it works.', 'Почніть з однієї задачі, наприклад лише із запису. Решту додасте, коли побачите, що це працює.'),
+                   ('Write down the 10–15 questions clients ask most often, with your answers. This is half of the script.', 'Запишіть 10–15 питань, які клієнти ставлять найчастіше, разом з відповідями. Це вже половина сценарію.'),
+                   ('Keep prices in a Google Sheet: you will change them yourself, without a developer.', 'Тримайте ціни в Google Таблиці: змінюватимете їх самі, без розробника.'))),
+        ('p', ('A bot is only one of the routines that can be handed over. What else to look at is in the list of ' + a_('blog-business-automation.html', '7 processes to automate first') + '.',
+               'Бот — лише одна з рутин, яку можна віддати системі. На що ще звернути увагу, читайте у списку ' + a_('blog-business-automation.html', '7 процесів, які варто автоматизувати першими') + '.')),
+        ('cta', ('Describe what the bot should do, and I will name the price within 24 hours.', 'Опишіть, що має робити бот, і я назву ціну протягом 24 годин.'), 'telegram-bot.html'),
+    ],
+    faq=[(("How much does a simple Telegram bot cost?", "Скільки коштує простий Telegram-бот?"), ("From $280: a menu, answers to common questions and requests sent to your Telegram.", "Від $280: меню, відповіді на часті питання й заявки у ваш Telegram.")),
+         (("How long does it take to make a bot?", "Скільки часу займає розробка бота?"), ("A simple bot takes about a week, a bot with payment, booking or AI up to two weeks.", "Простий бот — приблизно тиждень, бот з оплатою, записом чи AI — до двох тижнів.")),
+         (("Do I have to pay for the bot every month?", "Чи треба платити за бота щомісяця?"), ("Not to me, unless you want support. You pay directly for the services the bot uses: the server, AI and the payment service.", "Мені — ні, якщо вам не потрібен супровід. Ви платите напряму сервісам, які використовує бот: серверу, AI і платіжній системі."))],
+    rel=('telegram-bot.html', 'Telegram bots', 'Telegram-боти')))
+
+ARTICLES.append(dict(
+    f='blog-online-store-cost.html', tag=('Prices', 'Ціни'), read=6, date='2026-12-24', date_h=('24 Dec 2026', '24 грудня 2026'),
+    next=['blog-shopify-vs-woocommerce.html', 'blog-website-cost.html'],
+    title=('How much does an online store cost: development, launch and monthly costs', 'Скільки коштує інтернет-магазин: розробка, запуск і щомісячні витрати'),
+    seo=('How Much Does an Online Store Cost in 2027? | Bilan Design', 'Скільки коштує інтернет-магазин у 2027: повний розрахунок | Bilan Design'),
+    desc=('Online store cost in full: development, platform, payment, delivery, photos and support. What to pay for at the start and what can wait.',
+          'Повна вартість інтернет-магазину: розробка, платформа, оплата, доставка, фото й супровід. За що платити на старті, а що може зачекати.'),
+    lead=('The price of development is only part of the budget. Here is everything a store owner pays for, before the launch and after it.',
+          'Ціна розробки — лише частина бюджету. Розбираю все, за що платить власник магазину: і до запуску, і після.'),
+    body=[
+        ('tldr', ('A ready-to-sell store costs from $1,100, a brand store with custom design from $1,900. Launch takes 3–8 weeks. Set money aside for product photos, the domain, hosting or a platform plan, and advertising.',
+                  'Готовий до продажів магазин коштує від $1 100, брендовий з унікальним дизайном — від $1 900. Запуск займає 3–8 тижнів. Окремо закладіть гроші на фото товарів, домен, хостинг або тариф платформи й рекламу.')),
+        ('h2', 'prices', ('Development prices', 'Ціни на розробку')),
+        ('p', ('My starting prices for ' + a_('online-store.html', 'turnkey online store development') + '. Speed, basic SEO and security are already included in both options.',
+               'Мої стартові ціни на ' + a_('online-store.html', 'розробку інтернет-магазину під ключ') + '. Швидкість, базове SEO й захист уже входять в обидва варіанти.')),
+        ('raw', table([('Store', 'Магазин'), ('What you get', 'Що отримуєте'), ('Price', 'Ціна'), ('Timeline', 'Термін')], [
+            (('Ready to sell', 'Готовий до продажів'), ('catalogue, cart, payment, delivery, order alerts', 'каталог, кошик, оплата, доставка, сповіщення про замовлення'), ('from $1,100', 'від $1 100'), ('3–6 weeks', '3–6 тижнів')),
+            (('Brand store', 'Брендовий'), ('unique design, animation, Google Shopping, automation', 'унікальний дизайн, анімація, Google Shopping, автоматизація'), ('from $1,900', 'від $1 900'), ('5–8 weeks', '5–8 тижнів'))])),
+        ('h2', 'factors', ('What makes a store more expensive', 'Що робить магазин дорожчим')),
+        ('raw', ul(('<strong>The catalogue.</strong> What matters is less the number of products than their variants, filters and the state of your spreadsheet.', '<strong>Каталог.</strong> Важлива не так кількість товарів, як варіанти, фільтри й стан вашої таблиці.'),
+                   ('<strong>Design.</strong> A tidy design on a ready base is cheaper. A unique one costs more, but people remember the brand.', '<strong>Дизайн.</strong> Акуратний дизайн на готовій основі дешевший. Унікальний коштує більше, зате бренд запамʼятовують.'),
+                   ('<strong>Links to other systems.</strong> Accounting software, a CRM, a supplier feed, stock synchronisation.', '<strong>Звʼязок з іншими системами.</strong> Облікова програма, CRM, прайс постачальника, синхронізація залишків.'),
+                   ('<strong>Selling abroad.</strong> A second language, another currency, other payment and delivery services.', '<strong>Продажі за кордон.</strong> Друга мова, інша валюта, інші сервіси оплати й доставки.'))),
+        ('h2', 'hidden', ('Costs people forget about', 'Витрати, про які забувають')),
+        ('raw', ul(('<strong>Photos and descriptions.</strong> Without them even a beautiful store does not sell.', '<strong>Фото й описи.</strong> Без них не продає навіть гарний магазин.'),
+                   ('<strong>Payment service fee.</strong> A percentage of every online payment.', '<strong>Комісія платіжного сервісу.</strong> Відсоток з кожної онлайн-оплати.'),
+                   ('<strong>Hosting or a platform plan.</strong> A store needs stronger hosting than a landing page; Shopify takes a monthly fee instead.', '<strong>Хостинг або тариф платформи.</strong> Магазину потрібен потужніший хостинг, ніж лендінгу; у Shopify замість нього щомісячна плата.'),
+                   ('<strong>Advertising.</strong> A new store has no search traffic yet, so the first buyers usually come from ads.', '<strong>Реклама.</strong> У нового магазину ще немає трафіку з пошуку, тому перші покупці зазвичай приходять з реклами.'),
+                   ('<strong>Support.</strong> From $50 a month for updates, backups and small edits, if you do not want to do it yourself.', '<strong>Супровід.</strong> Від $50 на місяць за оновлення, резервні копії й дрібні правки, якщо не хочете робити це самі.'))),
+        ('h2', 'platform', ('How the platform changes the budget', 'Як платформа впливає на бюджет')),
+        ('p', ('WooCommerce has no monthly fee, but needs hosting and updates. Shopify is simpler to run, but you pay for it every month. A detailed calculation is in the article ' + a_('blog-shopify-vs-woocommerce.html', 'Shopify or WooCommerce') + '.',
+               'У WooCommerce немає щомісячної плати, але потрібні хостинг і оновлення. Shopify простіший в роботі, але за нього платите щомісяця. Детальний розрахунок у статті ' + a_('blog-shopify-vs-woocommerce.html', '«Shopify чи WooCommerce»') + '.')),
+        ('h2', 'start', ('What to do now and what can wait', 'Що зробити одразу, а що може зачекати')),
+        ('raw', table([('At the start', 'На старті'), ('Later', 'Пізніше')], [
+            (('Clear product pages', 'Зрозумілі сторінки товарів'), ('Reviews and loyalty programme', 'Відгуки й програма лояльності')),
+            (('Payment and delivery', 'Оплата й доставка'), ('Second language', 'Друга мова')),
+            (('Order alerts in Telegram', 'Сповіщення про замовлення в Telegram'), ('Stock and CRM synchronisation', 'Синхронізація залишків і CRM')),
+            (('Fast work on phones', 'Швидка робота на телефоні'), ('Abandoned-cart reminders', 'Нагадування про покинутий кошик'))])),
+        ('p', ('When there are more orders, the routine grows too. How much it costs to remove it, I explain in the article about ' + a_('blog-automation-cost.html', 'the price of business automation') + '.',
+               'Коли замовлень більшає, росте й рутина. Скільки коштує її прибрати, пояснюю у статті про ' + a_('blog-automation-cost.html', 'вартість автоматизації бізнесу') + '.')),
+        ('cta', ('Tell me what you sell and how many products you have. I will name the price within 24 hours.', 'Розкажіть, що продаєте і скільки маєте товарів. Назву ціну протягом 24 годин.'), 'online-store.html'),
+    ],
+    faq=[(("What is the minimum budget for an online store?", "Який мінімальний бюджет на інтернет-магазин?"), ("Development starts at $1,100. Add the domain, hosting or a platform plan, product photos and a budget for the first ads.", "Розробка — від $1 100. Додайте домен, хостинг або тариф платформи, фото товарів і бюджет на першу рекламу.")),
+         (("Can I start with a landing page instead of a store?", "Чи можна почати з лендінгу замість магазину?"), ("Yes, if you have one or a few products. A landing page starts at $400 and quickly shows whether people buy.", "Так, якщо у вас один чи кілька товарів. Лендінг коштує від $400 і швидко покаже, чи є попит.")),
+         (("Is a store builder cheaper?", "Чи дешевше взяти конструктор?"), ("At the start, yes. It suits you if you want to test demand. Over time the monthly fee adds up, and the design and functions are limited by the service.", "На старті так. Він підходить, щоб перевірити попит. Але з часом щомісячна плата накопичується, а дизайн і функції обмежує сам сервіс."))],
+    rel=('online-store.html', 'Online stores', 'Інтернет-магазини')))
+
+ARTICLES.append(dict(
+    f='blog-shopify-vs-woocommerce.html', tag=('Online stores', 'Магазини'), read=5, date='2026-12-24', date_h=('24 Dec 2026', '24 грудня 2026'),
+    next=['blog-online-store-cost.html', 'blog-landing-vs-website.html'],
+    title=('Shopify or WooCommerce: what to choose for your store', 'Shopify чи WooCommerce: що обрати для магазину'),
+    seo=('Shopify vs WooCommerce: Cost & How to Choose | Bilan Design', 'Shopify чи WooCommerce: порівняння і ціна для України | Bilan Design'),
+    desc=('Shopify vs WooCommerce in plain words: monthly cost, payment fees, delivery and ease of use. Which one suits a store in Ukraine and which one suits sales abroad.',
+          'Shopify чи WooCommerce простими словами: щомісячна вартість, комісії, доставка, зручність. Що краще для магазину в Україні, а що для продажів за кордон.'),
+    lead=('I build stores on both, so I have no favourite. The choice depends on where you sell and who will look after the store.',
+          'Я роблю магазини на обох платформах, тому улюбленої не маю. Вибір залежить від того, де ви продаєте і хто доглядатиме за магазином.'),
+    body=[
+        ('tldr', ('You sell mainly in Ukraine: WooCommerce is usually more profitable. You sell in Europe or the US and want fewer technical worries: Shopify.',
+                  'Продаєте переважно в Україні — зазвичай вигідніший WooCommerce. Продаєте в Європу чи США й хочете менше технічних турбот — Shopify.')),
+        ('h2', 'compare', ('Side-by-side comparison', 'Порівняння')),
+        ('raw', table([('', ''), ('Shopify', 'Shopify'), ('WooCommerce', 'WooCommerce')], [
+            (('Platform fee', 'Плата за платформу'), ('from $39 a month, or $29 if paid yearly', 'від $39 на місяць або $29 при оплаті за рік'), ('none', 'немає')),
+            (('Hosting', 'Хостинг'), ('included', 'входить у тариф'), ('paid separately', 'оплачується окремо')),
+            (('Updates and protection', 'Оновлення й захист'), ('done by the platform', 'робить платформа'), ('done by you or a developer', 'робите ви або розробник')),
+            (('Ukrainian payment and delivery', 'Українська оплата й доставка'), ('through additional apps', 'через додаткові застосунки'), ('ready plugins', 'готові плагіни')),
+            (('Freedom to change things', 'Свобода змін'), ('within the platform’s rules', 'у межах правил платформи'), ('almost unlimited', 'майже без обмежень'))])),
+        ('h2', 'money', ('How much each one costs', 'Скільки коштує кожна')),
+        ('p', ('The basic Shopify plan paid yearly is $29 a month, that is $348 a year. There is one more detail: Shopify’s own payment system does not work for businesses in Ukraine, so you connect another one, and the platform takes 2% of each sale on the basic plan on top of the payment service fee. With sales of $5,000 a month that is another $100.',
+               'Базовий тариф Shopify при оплаті за рік — $29 на місяць, тобто $348 на рік. Є ще одна деталь: власна платіжна система Shopify не працює для бізнесу в Україні, тому ви підключаєте іншу, а платформа на базовому тарифі бере 2% з кожного продажу понад комісію платіжного сервісу. При продажах $5 000 на місяць це ще $100.')),
+        ('p', ('WooCommerce itself is free. You pay for hosting, the domain and, if needed, support and paid plugins. But if nobody updates the store, sooner or later it breaks or gets hacked, so include care in the budget.',
+               'Сам WooCommerce безкоштовний. Ви платите за хостинг, домен і, за потреби, супровід та платні плагіни. Але якщо магазин ніхто не оновлює, рано чи пізно він зламається або його зламають, тож закладіть догляд у бюджет.')),
+        ('p', ('Development costs the same with me on either platform. All amounts are in the article ' + a_('blog-online-store-cost.html', 'how much an online store costs') + '.',
+               'Розробка на обох платформах у мене коштує однаково. Усі суми є у статті ' + a_('blog-online-store-cost.html', '«Скільки коштує інтернет-магазин»') + '.')),
+        ('h2', 'shopify', ('When to choose Shopify', 'Коли обрати Shopify')),
+        ('raw', ul(('Your buyers are in Europe, the US or Canada.', 'Ваші покупці в Європі, США чи Канаді.'),
+                   ('You want to launch quickly and not think about hosting and updates.', 'Хочете швидко запуститися й не думати про хостинг та оновлення.'),
+                   ('You have a company in a country where Shopify Payments works, for example Poland.', 'Маєте компанію в країні, де працює Shopify Payments, наприклад у Польщі.'))),
+        ('h2', 'woo', ('When to choose WooCommerce', 'Коли обрати WooCommerce')),
+        ('raw', ul(('You sell in Ukraine and need Nova Poshta, LiqPay, WayForPay or Monobank.', 'Продаєте в Україні й потрібні Нова пошта, LiqPay, WayForPay чи Monobank.'),
+                   ('You need unusual logic: complex prices, wholesale, a link with accounting software.', 'Потрібна нестандартна логіка: складні ціни, опт, звʼязок з обліковою програмою.'),
+                   ('You already have a WordPress site and want to add a store to it.', 'Уже маєте сайт на WordPress і хочете додати до нього магазин.'))),
+        ('h2', 'move', ('Can you move later?', 'Чи можна потім переїхати?')),
+        ('p', ('Yes. Products, clients and orders are transferred, but the design has to be made again and the page addresses redirected so as not to lose positions in Google. So it is cheaper to choose correctly at once. Not sure you need a store at all? See ' + a_('blog-landing-vs-website.html', 'landing page or website') + '.',
+               'Так. Товари, клієнтів і замовлення перенести можна, але дизайн доведеться робити заново, а адреси сторінок перенаправити, щоб не втратити позиції в Google. Тому дешевше одразу обрати правильно. Не впевнені, що вам узагалі потрібен магазин? Почитайте ' + a_('blog-landing-vs-website.html', '«Лендінг чи багатосторінковий сайт»') + '.')),
+        ('cta', ('Tell me what you sell and where. I will suggest a platform and calculate the cost.', 'Розкажіть, що й де продаєте. Підкажу платформу й порахую вартість.'), 'online-store.html'),
+    ],
+    faq=[(("Which is cheaper, Shopify or WooCommerce?", "Що дешевше, Shopify чи WooCommerce?"), ("Usually WooCommerce: there is no platform fee or percentage of sales. But count hosting and support too.", "Зазвичай WooCommerce: немає плати за платформу й відсотка з продажів. Але врахуйте хостинг і супровід.")),
+         (("Does Shopify work in Ukraine?", "Чи працює Shopify в Україні?"), ("Yes, you can open a store. But Shopify Payments is not available for Ukraine, so another payment service is connected.", "Так, магазин відкрити можна. Але Shopify Payments для України недоступний, тому підключають інший платіжний сервіс.")),
+         (("Which platform is better for Google?", "Яка платформа краща для Google?"), ("Both can rank well. Speed, clear product pages and useful texts matter more than the platform.", "Добрі позиції можливі на обох. Важливіші швидкість, зрозумілі сторінки товарів і корисні тексти."))],
+    rel=('online-store.html', 'Online stores', 'Інтернет-магазини')))
+
+ARTICLES.append(dict(
+    f='blog-automation-cost.html', tag=('Automation', 'Автоматизація'), read=5, date='2026-12-24', date_h=('24 Dec 2026', '24 грудня 2026'),
+    next=['blog-business-automation.html', 'blog-telegram-bot-cost.html'],
+    title=('How much does business automation cost and when does it pay off', 'Скільки коштує автоматизація бізнесу і коли вона окупиться'),
+    seo=('Business Automation Cost & Payback for Small Business | Bilan Design', 'Скільки коштує автоматизація бізнесу: ціни й окупність | Bilan Design'),
+    desc=('Business automation cost for small companies: one process, a system or an AI agent. Monthly service fees, a simple payback formula and cases when you should not automate.',
+          'Вартість автоматизації для малого бізнесу: один процес, система чи AI-агент. Щомісячні витрати, проста формула окупності і коли автоматизувати не варто.'),
+    lead=('Automation is worth the money only if it saves more than it costs. Here are the prices and a formula to check that for your business in five minutes.',
+          'Автоматизація варта грошей, лише якщо економить більше, ніж коштує. Ось ціни й формула, щоб за пʼять хвилин перевірити це на своєму бізнесі.'),
+    body=[
+        ('tldr', ('One process costs from $200, a system of 3–5 processes from $400, an AI agent from $700. The services it runs on usually take another $10–50 a month. If the routine takes less than an hour a week, automating it is rarely worth it.',
+                  'Один процес коштує від $200, система з 3–5 процесів від $400, AI-агент від $700. Сервіси, на яких усе працює, зазвичай беруть ще $10–50 на місяць. Якщо рутина забирає менше години на тиждень, автоматизувати її рідко є сенс.')),
+        ('h2', 'prices', ('Prices', 'Ціни')),
+        ('p', ('Starting prices for ' + a_('automation.html', 'business automation') + ' with testing and instructions for the team.',
+               'Стартові ціни на ' + a_('automation.html', 'автоматизацію бізнесу') + ' разом з тестуванням і поясненням для команди.')),
+        ('raw', table([('Option', 'Варіант'), ('Example', 'Приклад'), ('Price', 'Ціна')], [
+            (('One process', 'Один процес'), ('leads from the site go to Telegram and a table', 'заявки з сайту йдуть у Telegram і таблицю'), ('from $200', 'від $200')),
+            (('System of 3–5 processes', 'Система з 3–5 процесів'), ('leads, replies and a weekly report work together', 'заявки, відповіді й тижневий звіт працюють разом'), ('from $400', 'від $400')),
+            (('AI agent', 'AI-агент'), ('advises clients, creates orders, books visits', 'консультує клієнтів, створює замовлення, записує на візит'), ('from $700', 'від $700')),
+            (('Care', 'Супровід'), ('checks, fixes, small changes', 'перевірка, виправлення, дрібні зміни'), ('$50 a month', '$50 на місяць'))])),
+        ('h2', 'payback', ('How to calculate the payback', 'Як порахувати окупність')),
+        ('p', ('Multiply the hours a month spent on the routine by the cost of an hour of work. Subtract the monthly fee for services. Divide the price of automation by the result: that is the number of months.',
+               'Помножте години на місяць, які йдуть на рутину, на вартість години роботи. Відніміть щомісячну плату за сервіси. Поділіть ціну автоматизації на результат — це і буде кількість місяців.')),
+        ('p', ('<strong>Example.</strong> A manager spends an hour a day copying orders, about 22 hours a month. An hour costs $6, so the routine costs $132. Services take $20, leaving $112 of savings. Automation for $400 pays off in under four months, not counting the leads that are no longer lost.',
+               '<strong>Приклад.</strong> Менеджер щодня годину переносить замовлення, це приблизно 22 години на місяць. Година коштує $6, отже рутина обходиться у $132. Сервіси беруть $20, лишається $112 економії. Автоматизація за $400 окупиться менш ніж за чотири місяці, і це без урахування заявок, які більше не губляться.')),
+        ('h2', 'factors', ('What affects the price', 'Від чого залежить ціна')),
+        ('raw', ul(('<strong>The number of services.</strong> Linking a form and Telegram is simple. A store, a CRM and delivery together take longer.', '<strong>Кількість сервісів.</strong> Звʼязати форму й Telegram просто. Магазин, CRM і доставка разом — довше.'),
+                   ('<strong>Exceptions.</strong> “Always the same” is cheap. “It depends on the client” needs additional rules.', '<strong>Винятки.</strong> «Завжди однаково» — дешево. «Залежить від клієнта» потребує додаткових правил.'),
+                   ('<strong>Order in the data.</strong> If prices are kept in three different files, they have to be put in order first.', '<strong>Порядок у даних.</strong> Якщо ціни живуть у трьох різних файлах, спершу їх треба звести.'),
+                   ('<strong>AI.</strong> It is needed only where text has to be understood or written. Simple rules work without it.', '<strong>AI.</strong> Він потрібен лише там, де треба зрозуміти чи написати текст. Прості правила працюють і без нього.'))),
+        ('h2', 'not', ('When you should not automate', 'Коли автоматизувати не варто')),
+        ('raw', ul(('The process changes every week. Settle it first.', 'Процес змінюється щотижня. Спершу визначтеся з ним.'),
+                   ('It happens a few times a month and takes minutes.', 'Він трапляється кілька разів на місяць і займає хвилини.'),
+                   ('Personal contact is what the client pays for.', 'Клієнт платить саме за особисте спілкування.'))),
+        ('h2', 'start', ('Where to start', 'З чого почати')),
+        ('p', ('Choose the one routine that takes the most time or loses the most clients. If you do not know which, look at ' + a_('blog-business-automation.html', '7 processes to automate first') + '. If clients mostly write in Telegram, it is often reasonable to start with a bot: see ' + a_('blog-telegram-bot-cost.html', 'how much a Telegram bot costs') + '.',
+               'Оберіть одну рутину, яка забирає найбільше часу або втрачає найбільше клієнтів. Якщо не знаєте, яку саме, перегляньте ' + a_('blog-business-automation.html', '7 процесів, які варто автоматизувати першими') + '. Якщо клієнти пишуть переважно в Telegram, часто логічно почати з бота: ось ' + a_('blog-telegram-bot-cost.html', 'скільки коштує Telegram-бот') + '.')),
+        ('cta', ('Tell me about your routine. I will say honestly whether it is worth automating.', 'Розкажіть про свою рутину. Чесно скажу, чи варто її автоматизувати.'), 'automation.html'),
+    ],
+    faq=[(("What is the cheapest automation?", "Яка автоматизація найдешевша?"), ("One process that links up to three services, for example leads from the site to Telegram and a table: from $200.", "Один процес, що звʼязує до трьох сервісів, наприклад заявки з сайту в Telegram і таблицю: від $200.")),
+         (("How long does it take?", "Скільки часу це займає?"), ("One process takes a few days, a system or an AI agent 1–3 weeks.", "Один процес — кілька днів, система чи AI-агент — 1–3 тижні.")),
+         (("Are there monthly payments?", "Чи є щомісячні платежі?"), ("Yes, for the services: usually $10–50 a month for a small business. You pay them directly. Care for $50 a month is optional.", "Так, за сервіси: зазвичай $10–50 на місяць для малого бізнесу. Платите їм напряму. Супровід за $50 на місяць — за бажанням."))],
+    rel=('automation.html', 'AI automation', 'AI-автоматизація')))
+
+
+# contextual links inside the first four articles: article → [(id of the h2 the paragraph goes before, text)]
+INLINE = {
+    'blog-website-cost.html': [
+        ('factors', ('More detail on each type: ' + a_('landing-page.html', 'landing pages') + ', ' + a_('websites.html', 'business websites') + ' and ' + a_('blog-online-store-cost.html', 'the full cost of an online store') + '.',
+                     'Детальніше про кожен тип: ' + a_('landing-page.html', 'лендінги') + ', ' + a_('websites.html', 'сайти для бізнесу') + ' і ' + a_('blog-online-store-cost.html', 'повна вартість інтернет-магазину') + '.')),
+        ('cheap', ('For a store, the platform affects these costs the most: compare ' + a_('blog-shopify-vs-woocommerce.html', 'Shopify and WooCommerce') + '.',
+                   'Для магазину на ці витрати найбільше впливає платформа: порівняйте ' + a_('blog-shopify-vs-woocommerce.html', 'Shopify і WooCommerce') + '.')),
+        ('END', ('Still deciding on the format? Read ' + a_('blog-landing-vs-website.html', 'landing page or multi-page website') + ' or get a quick figure in the ' + a_('pricing.html', 'price calculator') + '.',
+                 'Ще обираєте формат? Прочитайте ' + a_('blog-landing-vs-website.html', '«Лендінг чи багатосторінковий сайт»') + ' або швидко порахуйте суму в ' + a_('pricing.html', 'калькуляторі цін') + '.'))],
+    'blog-business-automation.html': [
+        ('tools', ('Many of these tasks can be given to one ' + a_('telegram-bot.html', 'Telegram bot') + ': it takes requests, books clients and sends reminders. For replies in several messengers there are ' + a_('chatbots.html', 'AI chatbots') + '.',
+                   'Багато з цих задач може взяти на себе один ' + a_('telegram-bot.html', 'Telegram-бот') + ': приймає заявки, записує клієнтів і нагадує про візит. Для відповідей у кількох месенджерах є ' + a_('chatbots.html', 'AI чат-боти') + '.')),
+        ('END', ('Before you start, check whether it pays off: the formula and prices are in the article ' + a_('blog-automation-cost.html', 'how much business automation costs') + '.',
+                 'Перед стартом перевірте, чи це окупиться: формула й ціни є у статті ' + a_('blog-automation-cost.html', '«Скільки коштує автоматизація бізнесу»') + '.'))],
+    'blog-chatbot-vs-ai-agent.html': [
+        ('when-bot', ('What the price depends on, with monthly costs: ' + a_('blog-telegram-bot-cost.html', 'how much a Telegram bot costs') + '.',
+                      'Від чого залежить ціна, разом зі щомісячними витратами: ' + a_('blog-telegram-bot-cost.html', 'скільки коштує Telegram-бот') + '.')),
+        ('END', ('Want to see it work? Write a question to the ' + a_('ai-demo.html', 'live AI assistant demo') + ' or look at ' + a_('automation.html', 'automations I have already built') + '.',
+                 'Хочете побачити, як це працює? Поставте питання в ' + a_('ai-demo.html', 'демо AI-асистента') + ' або перегляньте ' + a_('automation.html', 'автоматизації, які я вже зробив') + '.'))],
+    'blog-landing-vs-website.html': [
+        ('choose', ('What each option costs and what you pay after launch: ' + a_('blog-website-cost.html', 'how much a website costs') + '.',
+                    'Скільки коштує кожен варіант і що платити після запуску: ' + a_('blog-website-cost.html', 'скільки коштує сайт') + '.')),
+        ('END', ('If you sell many products, you need neither a landing page nor a business site but a store: see ' + a_('blog-online-store-cost.html', 'how much an online store costs') + '. If one site for all services suits you, look at ' + a_('websites.html', 'website development') + '.',
+                 'Якщо у вас багато товарів, потрібен не лендінг і не сайт-візитка, а магазин: ось ' + a_('blog-online-store-cost.html', 'скільки коштує інтернет-магазин') + '. Якщо ж підходить один сайт під усі послуги, перегляньте ' + a_('websites.html', 'розробку сайтів') + '.'))],
+}
+NEXT = {
+    'blog-website-cost.html': ['blog-online-store-cost.html', 'blog-landing-vs-website.html'],
+    'blog-business-automation.html': ['blog-automation-cost.html', 'blog-chatbot-vs-ai-agent.html'],
+    'blog-chatbot-vs-ai-agent.html': ['blog-telegram-bot-cost.html', 'blog-business-automation.html'],
+    'blog-landing-vs-website.html': ['blog-website-cost.html', 'blog-shopify-vs-woocommerce.html'],
+}
+for _a in ARTICLES:
+    _a.setdefault('next', NEXT.get(_a['f']))
+    for _id, _txt in INLINE.get(_a['f'], []):
+        _i = next(i for i, b in enumerate(_a['body']) if (b[0] == 'cta' if _id == 'END' else b[0] == 'h2' and b[1] == _id))
+        _a['body'].insert(_i, ('p', _txt))
+        _a['mod'] = '2026-12-24'
+ARTICLES.sort(key=lambda a: a.get('date', DATE), reverse=True)   # newest first in the blog
+
+
 def article(P, assemble, a, others):
     p = P(a['f'])
     toc, prose = [], []
@@ -238,7 +476,7 @@ def article(P, assemble, a, others):
     auth = ('<div class="auth"><img src="assets/valentyn-xs.webp" alt="Valentyn Bilan" width="52" height="52" loading="lazy"><div><b>Valentyn Bilan</b>' +
             p.tx('span', 'Web designer & developer, AI automation · Bilan Design', 'Веб-дизайнер і розробник, AI-автоматизація · Bilan Design') + '</div></div>')
     head = ('<div class="prog" aria-hidden="true"></div><section class="wrap grid art-h"><div class="crumbs"><a href="blog.html">' + BACK + p.tx('span', 'Blog', 'Блог', key='nav.blog') + '</a></div>'
-            '<div class="mt"><span>' + p.tx('span', *a['tag']) + '</span><span>' + p.tx('span', *DATE_H) + f'</span><span>{a["read"]} ' + p.tx('span', 'min read', 'хв читання') + '</span></div>' +
+            '<div class="mt"><span>' + p.tx('span', *a['tag']) + '</span><span>' + p.tx('span', *a.get('date_h', DATE_H)) + f'</span><span>{a["read"]} ' + p.tx('span', 'min read', 'хв читання') + '</span></div>' +
             p.tx('h1', *H1[a['f']], attrs='class="h1"') + p.tx('p', *a['lead'], attrs='class="art-lead"') + '</section>')
     body = (f'<article class="wrap grid art"><nav class="toc" aria-label="Contents"><b data-i="x.toc">Contents</b>{"".join(toc)}</nav>'
             f'<div class="prose">{"".join(prose)}</div>{auth}</article>')
@@ -247,7 +485,7 @@ def article(P, assemble, a, others):
     body += ('<section class="sec wrap tight">' + p.head(('Read next', 'Читайте також'), 'More <span class="ser">from the blog.</span>', 'Ще <span class="ser">з блогу.</span>', 1, key='x.next') +
              f'<div class="grid"><div class="bl-g">{more}</div></div></section>' + p.endcta())
     info = {'type': 'article', 'og': a['f'][:-5], 'en': (a['seo'][0], a['desc'][0]), 'uk': (a['seo'][1], a['desc'][1]),
-            'name': a['title'], 'date': DATE, 'faq': [(q, an) for q, an in a['faq']]}
+            'name': a['title'], 'date': a.get('date', DATE), 'mod': a.get('mod', a.get('date', DATE)), 'faq': [(q, an) for q, an in a['faq']]}
     return assemble(p, head + body), info
 
 
@@ -275,6 +513,7 @@ def blog(P, assemble):
 def build(P, assemble):
     out = {'blog.html': blog(P, assemble)}
     for a in ARTICLES:
-        others = [o for o in ARTICLES if o is not a][:2]
+        by = {o['f']: o for o in ARTICLES}
+        others = [by[f] for f in a['next']]
         out[a['f']] = article(P, assemble, a, others)
     return out

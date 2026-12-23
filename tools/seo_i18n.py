@@ -310,7 +310,7 @@ def jsonld(f, lang, s, d):
             g.append(crumbs([(home, url('index.html', lang)), (nm, u)]))
         else:
             g.append({'@type': 'BlogPosting', 'headline': nm, 'description': desc, 'url': u, 'mainEntityOfPage': u, 'inLanguage': il,
-                      'datePublished': m['date'], 'dateModified': m['date'], 'author': {'@id': BASE + '#valentyn'}, 'publisher': {'@id': BASE + '#org'},
+                      'datePublished': m['date'], 'dateModified': m.get('mod', m['date']), 'author': {'@id': BASE + '#valentyn'}, 'publisher': {'@id': BASE + '#org'},
                       'image': BASE + 'assets/og/%s-%s.jpg' % (meta['og'], lang)})
             g.append(crumbs([(home, url('index.html', lang)), ('Блог' if lang == 'uk' else 'Blog', url('blog.html', lang)), (nm, u)]))
         if fq: g.append({'@type': 'FAQPage', 'mainEntity': fq, 'inLanguage': il})

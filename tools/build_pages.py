@@ -47,7 +47,11 @@ SERVICES = [('websites.html', 'Websites', 'Створення сайтів'), ('
 READS = {'cost': ('blog-website-cost.html', 'How much does a website cost?', 'Скільки коштує сайт?'),
          'land': ('blog-landing-vs-website.html', 'Landing page or website?', 'Лендінг чи багатосторінковий сайт?'),
          'bot': ('blog-chatbot-vs-ai-agent.html', 'Chatbot or AI agent?', 'Чат-бот чи AI-агент?'),
-         'auto': ('blog-business-automation.html', 'What to automate first?', 'Що автоматизувати першим?')}
+         'auto': ('blog-business-automation.html', 'What to automate first?', 'Що автоматизувати першим?'),
+         'tgcost': ('blog-telegram-bot-cost.html', 'How much does a Telegram bot cost?', 'Скільки коштує Telegram-бот?'),
+         'shopcost': ('blog-online-store-cost.html', 'How much does an online store cost?', 'Скільки коштує інтернет-магазин?'),
+         'plat': ('blog-shopify-vs-woocommerce.html', 'Shopify or WooCommerce?', 'Shopify чи WooCommerce?'),
+         'autocost': ('blog-automation-cost.html', 'How much does automation cost?', 'Скільки коштує автоматизація?')}
 
 
 class Page:

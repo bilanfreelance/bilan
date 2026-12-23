@@ -145,7 +145,7 @@ def store(P, assemble):
         (("Do you connect Nova Poshta?", "Чи підключаєте Нову пошту?"), ("Yes: city and branch selection at checkout, tracking numbers and delivery statuses for the client.", "Так: вибір міста й відділення при оформленні, ТТН і статуси доставки для клієнта.")),
         (("Can you import my products?", "Чи можна перенести мої товари?"), ("Yes — from Excel/CSV, another platform or a 1C export. Photos and descriptions are moved too.", "Так — з Excel/CSV, іншої платформи чи вивантаження 1С. Фото й описи теж переносяться.")),
         (("How long does it take to launch?", "Скільки часу займає запуск?"), ("Usually 3–6 weeks depending on the catalogue, design and integrations.", "Зазвичай 3–6 тижнів залежно від каталогу, дизайну й інтеграцій."))])
-    main += p.reads(['cost', 'auto'], 6)
+    main += p.reads(['shopcost', 'plat', 'auto'], 6)
     main += p.more(7) + p.endcta()
     return assemble(p, main), {'type': 'service', 'og': 'store',
         'en': ('Online Store Development — WooCommerce & Shopify | Bilan Design', 'Turnkey online store on WooCommerce or Shopify: custom design, online payment, delivery, order notifications and stock automation. From $1,100.'),
@@ -248,7 +248,7 @@ def chatbots(P, assemble):
         (("What if the bot doesn't know the answer?", "А якщо бот не знає відповіді?"), ("It doesn't invent: it says it will clarify and passes the conversation to a manager with full context.", "Він не вигадує: каже, що уточнить, і передає розмову менеджеру з усім контекстом.")),
         (("Chatbot or AI agent — what's the difference?", "Чат-бот чи AI-агент — у чому різниця?"), ("A chatbot answers questions; an AI agent also acts — checks stock, creates orders, books calls, updates CRM.", "Чат-бот відповідає на питання; AI-агент ще й діє — перевіряє наявність, створює замовлення, записує на дзвінок, оновлює CRM.")),
         (("How long does it take?", "Скільки часу займає запуск?"), ("A FAQ bot takes a few days; an AI sales bot or agent takes 1–2 weeks including testing.", "FAQ-бот — кілька днів; AI-бот продажів чи агент — 1–2 тижні разом із тестуванням."))])
-    main += p.reads(['bot', 'auto'], 5)
+    main += p.reads(['bot', 'tgcost', 'auto'], 5)
     main += p.more(6) + p.endcta()
     return assemble(p, main), {'type': 'service', 'og': 'chatbots',
         'en': ('AI Chatbots for Business — Telegram, Instagram, WhatsApp | Bilan Design', 'AI chatbots for business in Telegram, Instagram, WhatsApp, Viber and on your website: sales, support, booking and lead qualification 24/7. From $280.'),
@@ -305,7 +305,7 @@ def telegram(P, assemble):
         (("Can the bot take payments?", "Чи може бот приймати оплату?"), ("Yes. The client pays by card right from the chat, and you see the paid order at once. We choose the payment service for your type of business.", "Так. Клієнт платить карткою просто з чату, а ви одразу бачите оплачене замовлення. Платіжний сервіс підбираємо під ваш бізнес.")),
         (("Will I be able to change texts and prices?", "Чи зможу я сам змінювати тексти й ціни?"), ("Yes. Texts and prices can be kept in a Google Sheet, so you change a line there and the bot answers in the new way.", "Так. Тексти й ціни можна тримати в Google Таблиці: змінюєте рядок, і бот відповідає вже по-новому.")),
         (("Do I need a website if I have a bot?", "Чи потрібен сайт, якщо є бот?"), ("A bot serves those who already know you. New clients search in Google, so a website and a bot work best together: the site brings people, the bot takes the order.", "Бот обслуговує тих, хто про вас уже знає. Нові клієнти шукають у Google, тому найкраще працюють разом: сайт приводить людей, а бот приймає замовлення."))])
-    main += p.reads(['bot', 'auto'], 6)
+    main += p.reads(['tgcost', 'bot', 'auto'], 6)
     main += p.more(7) + p.endcta()
     return assemble(p, main), {'type': 'service', 'og': 'chatbots',
         'en': ('Telegram Bot Development for Business — Price | Bilan Design', 'Custom Telegram bots for business: bookings, payments, orders and answers 24/7. Real cases, clear prices from $280, launch in 1–2 weeks.'),
