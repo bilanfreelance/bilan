@@ -250,6 +250,23 @@ html.mopen,html.mopen body{overflow:hidden}
 
 <!-- auto:list -->
 <style>
+/* shots */
+.sh{display:grid;gap:12px;min-width:0}
+.shl{margin:0;font-size:var(--t-sm);font-weight:600;color:var(--ink)}
+.shg{display:grid;gap:clamp(10px,1vw,18px)}.n2 .shg{grid-template-columns:repeat(2,minmax(0,1fr))}#case-content .shg{grid-template-columns:2fr 3fr}.n3 .shg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;align-content:start;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;color:var(--mute);font-size:var(--t-sm);line-height:1.35}
+.shi{grid-column:1/-1;position:relative;display:block;height:clamp(150px,13vw,230px);padding:12px;border-radius:16px;background:#f5f5f5;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line2)}
+.shi img{width:100%;height:100%;object-fit:contain;transition:transform .7s var(--ease)}
+.shc{display:flex;justify-content:space-between;align-items:center;gap:10px}.shb>i{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--s3);color:var(--ink);transition:background .3s,color .3s}.shb>i svg{width:14px;height:14px}
+.shb:hover img{transform:scale(1.04)}.shb:hover i{background:var(--acc);color:#050505}.shb:hover{color:var(--ink)}
+.ac.lg .sh{order:3;grid-column:1/-1;padding:clamp(20px,2.2vw,40px);border-top:1px solid var(--line)}
+.ac:not(.lg) .shi{height:132px;padding:10px}.ac:not(.lg) .shb{font-size:var(--t-xs)}
+.lb{width:min(96vw,1600px);max-width:none;max-height:94svh;padding:0;border:0;border-radius:20px;background:#f5f5f5;color:#111;overflow:hidden}
+.lb::backdrop{background:rgba(0,0,0,.82)}
+.lb-b{overflow:auto;padding:clamp(16px,2.4vw,40px);display:grid}.lb-b img{width:100%;height:auto;max-height:74svh;object-fit:contain}
+.lb-f{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px 12px 24px;background:#fff;border-top:1px solid #e3e3e3}.lb-f p{margin:0;font-size:var(--t-base);font-weight:600;line-height:1.3}
+.lb-f p{flex:1}.lb-f span{flex:none;display:flex;gap:8px}.lb-f button{flex:none;width:44px;padding:0;height:44px;border:0;border-radius:50%;background:#ececec;color:#111;cursor:pointer;font-size:var(--t-base)}.lb-f button:hover{background:var(--acc)}
+@media (max-width:700px){.lb-f{padding:10px 12px 10px 16px}.lb-f p{font-size:var(--t-sm)}#case-content .shg,.n2 .shg,.n3 .shg{grid-template-columns:1fr}.shi{height:150px}.lb-b{justify-content:start}.lb-b img{width:auto;max-width:none;height:min(52svh,300px);max-height:none}}
 /* work list */
 .wl{padding-top:clamp(20px,3vw,60px);padding-bottom:var(--sec)}
 .wl .grid{row-gap:clamp(28px,3vw,56px)}
@@ -257,12 +274,47 @@ html.mopen,html.mopen body{overflow:hidden}
 .wl ol{grid-column:1/-1;list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
 .wl a{display:grid;grid-template-columns:60px 1fr 1fr 44px;gap:var(--g);align-items:center;padding:clamp(18px,1.7vw,30px) 0;border-top:1px solid var(--line);transition:padding .5s var(--ease),color .3s}
 .wl a:hover{padding-left:14px;color:var(--acc-t,var(--acc))}
-.wl i{font:400 var(--t-xs)/1 var(--mono);color:var(--mute)}.wl li b{font-size:var(--t-h4);line-height:1.05;font-weight:700;letter-spacing:-.04em}.wl li span{font-size:var(--t-base);line-height:1.4;color:var(--mute)}
+.wl a>i{font:400 var(--t-xs)/1 var(--mono);color:var(--mute)}.wl li b{font-size:var(--t-h4);line-height:1.05;font-weight:700;letter-spacing:-.04em}.wl a>span{font-size:var(--t-base);line-height:1.4;color:var(--mute)}
 .wl em{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line2);transition:background .3s,color .3s}.wl em svg{width:16px;height:16px}.wl a:hover em{background:var(--acc);color:#050505}
 @media (max-width:1100px){.wl .lbl,.wl .h2{grid-column:1/-1}}
-@media (max-width:700px){.wl a{grid-template-columns:30px 1fr 40px}.wl li span{grid-column:2;grid-row:2}.wl em{grid-column:3;grid-row:1/3;width:40px;height:40px}}
+@media (max-width:700px){.wl a{grid-template-columns:30px 1fr 40px}.wl a>span{grid-column:2;grid-row:2}.wl em{grid-column:3;grid-row:1/3;width:40px;height:40px}}
+.wl .sh{padding:0 0 clamp(22px,2.2vw,38px) calc(60px + var(--g))}.wl .n1 .shg{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){.wl .sh{padding-left:0}.wl .n1 .shg{grid-template-columns:1fr}}
 </style>
-<section class="wrap wl" aria-labelledby="wl-h"><div class="grid"><div class="lbl sq" data-i="ac.103">Automation</div><h2 class="h2" id="wl-h" data-r data-i="ac.104">Not only websites. <span class="ser">Systems that work for you.</span></h2><ol><li><a href="automation.html#case-content"><i>01</i><b data-i="ac.93">Content factory</b><span data-i="ac.94">Posts in three languages, published by themselves</span><em aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></em></a></li><li><a href="automation.html#case-school"><i>02</i><b data-i="ac.95">School on autopilot</b><span data-i="ac.96">Paid, and lessons arrive every day at 9:00</span><em aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></em></a></li><li><a href="automation.html#case-store"><i>03</i><b data-i="ac.97">Store in your pocket</b><span data-i="ac.98">A buyer’s cart in your Telegram at once</span><em aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></em></a></li><li><a href="automation.html#case-channel"><i>04</i><b data-i="ac.99">Telegram channel on autopilot</b><span data-i="ac.100">News found, rewritten and published by AI</span><em aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></em></a></li><li><a href="automation.html#case-assistant"><i>05</i><b data-i="ac.101">AI assistant in Telegram</b><span data-i="ac.102">Answers in seconds, day and night</span><em aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></em></a></li></ol></div></section>
+<section class="wrap wl" aria-labelledby="wl-h"><div class="grid"><div class="lbl sq" data-i="ac.126">Automation</div><h2 class="h2" id="wl-h" data-r data-i="ac.127">Not only websites. <span class="ser">Systems that work for you.</span></h2><ol><li><a href="automation.html#case-content"><i>01</i><b data-i="ac.107">Content factory</b><span data-i="ac.108">Posts in three languages, published by themselves</span><em aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></em></a><div class="sh n2"><div class="shg"><button type="button" class="shb"><span class="shi"><img src="assets/auto/content-1.webp" alt="" width="555" height="550" loading="lazy" decoding="async"></span><span class="shc" data-i="ac.109">Publishing: 3 languages, 9 post designs</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></i></button><button type="button" class="shb"><span class="shi"><img src="assets/auto/content-2.webp" alt="" width="1400" height="210" loading="lazy" decoding="async"></span><span class="shc" data-i="ac.110">Quotes, pictures and design</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></i></button></div></div></li><li><a href="automation.html#case-school"><i>02</i><b data-i="ac.111">School on autopilot</b><span data-i="ac.112">Paid, and lessons arrive every day at 9:00</span><em aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></em></a><div class="sh n3"><div class="shg"><button type="button" class="shb"><span class="shi"><img src="assets/auto/school-1.webp" alt="" width="600" height="190" loading="lazy" decoding="async"></span><span class="shc" data-i="ac.113">1. Payment goes to the table</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></i></button><button type="button" class="shb"><span class="shi"><img src="assets/auto/school-2.webp" alt="" width="1355" height="367" loading="lazy" decoding="async"></span><span class="shc" data-i="ac.114">2. The bot checks payment and opens access</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></i></button><button type="button" class="shb"><span class="shi"><img src="assets/auto/school-3.webp" alt="" width="1365" height="265" loading="lazy" decoding="async"></span><span class="shc" data-i="ac.115">3. A new lesson every day</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></i></button></div></div></li><li><a href="automation.html#case-store"><i>03</i><b data-i="ac.116">Store in your pocket</b><span data-i="ac.117">A buyer’s cart in your Telegram at once</span><em aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></em></a><div class="sh n1"><div class="shg"><button type="button" class="shb"><span class="shi"><img src="assets/auto/store-1.webp" alt="" width="965" height="223" loading="lazy" decoding="async"></span><span class="shc" data-i="ac.118">Cart to Telegram</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></i></button></div></div></li><li><a href="automation.html#case-channel"><i>04</i><b data-i="ac.119">Telegram channel on autopilot</b><span data-i="ac.120">News found, rewritten and published by AI</span><em aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></em></a><div class="sh n1"><div class="shg"><button type="button" class="shb"><span class="shi"><img src="assets/auto/channel-1.webp" alt="" width="1395" height="335" loading="lazy" decoding="async"></span><span class="shc" data-i="ac.121">From a news feed to a post</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></i></button></div></div></li><li><a href="automation.html#case-assistant"><i>05</i><b data-i="ac.122">AI assistant in Telegram</b><span data-i="ac.123">Answers in seconds, day and night</span><em aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></em></a><div class="sh n2"><div class="shg"><button type="button" class="shb"><span class="shi"><img src="assets/auto/assistant-1.webp" alt="" width="960" height="167" loading="lazy" decoding="async"></span><span class="shc" data-i="ac.124">Question and answer</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></i></button><button type="button" class="shb"><span class="shi"><img src="assets/auto/assistant-2.webp" alt="" width="1075" height="415" loading="lazy" decoding="async"></span><span class="shc" data-i="ac.125">Text and voice go separate ways</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></i></button></div></div></li></ol></div></section>
+<dialog class="lb" id="lb" aria-label="Make.com" data-lenis-prevent><div class="lb-b" data-lenis-prevent><img alt=""></div><div class="lb-f"><p></p><span><button type="button" data-d="-1" aria-label="←">←</button><button type="button" data-d="1" aria-label="→">→</button><button type="button" data-x aria-label="✕">✕</button></span></div></dialog>
+<script>
+/* case scenes: steps switch on one by one while the scene is on screen, then start again */
+(function () {
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.scn').forEach(function (sc) {
+    var el = [].slice.call(sc.querySelectorAll('[data-s]')), n = +sc.dataset.n, k = 0, id = 0;
+    var draw = function () {
+      el.forEach(function (e) { e.classList.toggle('on', +e.dataset.s <= k); if (e.dataset.off) e.classList.toggle('off', +e.dataset.off <= k); });
+    };
+    if (still) { k = 99; draw(); return; }
+    var step = function () { k += .5; if (k > n + 4) k = 0; draw(); };
+    new IntersectionObserver(function (es) {
+      var v = es[es.length - 1].isIntersecting; sc.classList.toggle('run', v); clearInterval(id);
+      if (v) id = setInterval(step, 420);
+    }, { threshold: .25 }).observe(sc);
+  });
+})();
+/* Make.com screenshots: click → full screen, arrows inside one case */
+(function () {
+  var lb = document.getElementById('lb'); if (!lb || !lb.showModal) return;
+  var im = lb.querySelector('img'), cap = lb.querySelector('p'), nav = [].slice.call(lb.querySelectorAll('[data-d]')), set = [], i = 0;
+  var show = function () { im.src = set[i].querySelector('img').src; cap.textContent = im.alt = set[i].querySelector('.shc').textContent; nav.forEach(function (b) { b.hidden = set.length < 2; }); lb.firstElementChild.scrollLeft = 0; };
+  document.querySelectorAll('.shb').forEach(function (b) {
+    b.addEventListener('click', function () { set = [].slice.call(b.parentNode.children); i = set.indexOf(b); show(); lb.showModal(); if (window.lenis) lenis.stop(); });
+  });
+  var go = function (d) { if (set.length > 1) { i = (i + d + set.length) % set.length; show(); } };
+  nav.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.d); }); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('[data-x]')) lb.close(); });
+  lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+  lb.addEventListener('close', function () { if (window.lenis) lenis.start(); });
+})();
+</script>
 <!-- /auto:list -->
 
 <!-- shared:contact -->

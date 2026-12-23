@@ -109,14 +109,32 @@ CASES = [
 ]
 SEEN = []
 
+# real Make.com screenshots (v2/assets/auto/*.webp, client names removed): file, width, height, caption
+SHOTS = {
+ 'content': [('content-1', 555, 550, ('Publishing: 3 languages, 9 post designs', 'Публікація: 3 мови, 9 варіантів посту')), ('content-2', 1400, 210, ('Quotes, pictures and design', 'Цитати, картинки й оформлення'))],
+ 'school': [('school-1', 600, 190, ('1. Payment goes to the table', '1. Оплата потрапляє в таблицю')), ('school-2', 1355, 367, ('2. The bot checks payment and opens access', '2. Бот перевіряє оплату й відкриває доступ')), ('school-3', 1365, 265, ('3. A new lesson every day', '3. Щодня новий урок'))],
+ 'store': [('store-1', 965, 223, ('Cart to Telegram', 'Кошик у Telegram'))],
+ 'channel': [('channel-1', 1395, 335, ('From a news feed to a post', 'Від стрічки новин до посту'))],
+ 'assistant': [('assistant-1', 960, 167, ('Question and answer', 'Запитання й відповідь')), ('assistant-2', 1075, 415, ('Text and voice go separate ways', 'Текст і голос ідуть різними шляхами'))],
+}
+ZOOM = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>'
+
+
+def shots(cid, label=True):
+    b = ''.join(f'<button type="button" class="shb"><span class="shi"><img src="assets/auto/{f}.webp" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"></span>' + t('span', *cap, attrs='class="shc"') + f'<i>{ZOOM}</i></button>' for f, w, h, cap in SHOTS[cid])
+    return f'<div class="sh n{len(SHOTS[cid])}">' + (t('p', 'The real scenario in Make.com', 'Справжній сценарій у Make.com', attrs='class="shl"') if label else '') + f'<div class="shg">{b}</div></div>'
+
+
+LB = ('<dialog class="lb" id="lb" aria-label="Make.com" data-lenis-prevent><div class="lb-b" data-lenis-prevent><img alt=""></div><div class="lb-f"><p></p><span><button type="button" data-d="-1" aria-label="←">←</button><button type="button" data-d="1" aria-label="→">→</button><button type="button" data-x aria-label="✕">✕</button></span></div></dialog>')
+
 
 def case(i, c):
     big = c.get('big'); k = f'{i + 1:02d}'
     li = '<ul>' + ''.join(f'<li>{OK}' + t('span', *x) + '</li>' for x in c['li']) + '</ul>' if big else ''
     chips = ''.join(f'<span>{x}</span>' for x in c['st'])
-    txt = (f'<div class="ac-t"><div class="ac-k"><i>{k}</i>' + t('span', *c['name']) + '</div>' + t('p', *c['pain'], attrs='class="pain ser"') + t('h3', *c['h']) + t('p', *c['p'], attrs='class="d"') + li
+    txt = (f'<div class="ac-t"><div class="ac-k"><i>{k}</i>' + t('span', *c['name']) + '</div>' + t('p', *c['pain'], attrs='class="pain ser"') + t('h3', *c['h']) + t('p', *c['p'], attrs='class="d"') + li + ('' if big else shots(c['id']))
            + f'<div class="ac-f"><div class="stk">{chips}</div>{btn(c["name"], not big)}</div></div>')
-    return f'<article class="ac{" lg" if big else ""}{" rev" if big and i % 2 else ""}" id="case-{c["id"]}" data-r><div class="ac-v" aria-hidden="true">{c["sc"]()}</div>{txt}</article>'
+    return f'<article class="ac{" lg" if big else ""}{" rev" if big and i % 2 else ""}" id="case-{c["id"]}" data-r><div class="ac-v" aria-hidden="true">{c["sc"]()}</div>{txt}{shots(c["id"]) if big else ""}</article>'
 
 
 def head(lab, h, idx, hid):
@@ -153,7 +171,7 @@ def main():
     html = ('<style>\n' + CSS + '\n</style>\n<section class="sec wrap" id="cases" aria-labelledby="ac-h" style="padding-top:0">'
             + head(('Automation cases', 'Кейси автоматизації'), ('Not promises. <span class="ser">Systems I’ve built.</span>', 'Не обіцянки. <span class="ser">Системи, які я зібрав.</span>'), 2, 'ac-h')
             + '<div class="grid">' + t('p', 'Each of them began with a routine somebody was tired of. Find yours.', 'Кожна почалася з рутини, яка комусь набридла. Знайдіть серед них свою.', attrs='class="ac-in" data-r') + '</div>'
-            + '<div class="acs">' + '\n'.join(case(i, c) for i, c in enumerate(CASES)) + '</div></section>\n' + reliability() + '\n<script>\n' + JS + '\n</script>')
+            + '<div class="acs">' + '\n'.join(case(i, c) for i, c in enumerate(CASES)) + '</div></section>\n' + reliability() + '\n' + LB + '\n<script>\n' + JS + '\n</script>')
     s = put(s, 'cases', html, '<section class="sec wrap" aria-labelledby="vs-h"')
     n = 3                                             # the sections after the cases are numbered again
     for h in ('vs-h', 'in-h', 'st-h', 'tl-h', 'pz-h', 'fq-h'):
@@ -162,10 +180,10 @@ def main():
     open(p, 'w', encoding='utf-8').write(s)
 
     p = os.path.join(ROOT, 'work.html'); s = open(p, encoding='utf-8').read()
-    rows = ''.join(f'<li><a href="automation.html#case-{c["id"]}"><i>{i + 1:02d}</i>' + t('b', *c['name']) + t('span', *c['short']) + f'<em aria-hidden="true">{GO}</em></a></li>' for i, c in enumerate(CASES))
-    css = re.search(r'/\* work list \*/.*', CSS, re.S).group(0)
+    rows = ''.join(f'<li><a href="automation.html#case-{c["id"]}"><i>{i + 1:02d}</i>' + t('b', *c['name']) + t('span', *c['short']) + f'<em aria-hidden="true">{GO}</em></a>{shots(c["id"], False)}</li>' for i, c in enumerate(CASES))
+    css = re.search(r'/\* shots \*/.*', CSS, re.S).group(0)
     s = put(s, 'list', f'<style>\n{css}\n</style>\n<section class="wrap wl" aria-labelledby="wl-h"><div class="grid">' + t('div', 'Automation', 'Автоматизація', attrs='class="lbl sq"')
-            + t('h2', 'Not only websites. <span class="ser">Systems that work for you.</span>', 'Не тільки сайти. <span class="ser">Системи, що працюють за вас.</span>', attrs='class="h2" id="wl-h" data-r') + f'<ol>{rows}</ol></div></section>', '<!-- shared:contact -->')
+            + t('h2', 'Not only websites. <span class="ser">Systems that work for you.</span>', 'Не тільки сайти. <span class="ser">Системи, що працюють за вас.</span>', attrs='class="h2" id="wl-h" data-r') + f'<ol>{rows}</ol></div></section>\n' + LB + '\n<script>\n' + JS + '\n</script>', '<!-- shared:contact -->')
     open(p, 'w', encoding='utf-8').write(s)
 
     f = os.path.join(HERE, 'uk_deepl.json'); d = json.load(open(f, encoding='utf-8'))

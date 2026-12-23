@@ -14,3 +14,17 @@
     }, { threshold: .25 }).observe(sc);
   });
 })();
+/* Make.com screenshots: click → full screen, arrows inside one case */
+(function () {
+  var lb = document.getElementById('lb'); if (!lb || !lb.showModal) return;
+  var im = lb.querySelector('img'), cap = lb.querySelector('p'), nav = [].slice.call(lb.querySelectorAll('[data-d]')), set = [], i = 0;
+  var show = function () { im.src = set[i].querySelector('img').src; cap.textContent = im.alt = set[i].querySelector('.shc').textContent; nav.forEach(function (b) { b.hidden = set.length < 2; }); lb.firstElementChild.scrollLeft = 0; };
+  document.querySelectorAll('.shb').forEach(function (b) {
+    b.addEventListener('click', function () { set = [].slice.call(b.parentNode.children); i = set.indexOf(b); show(); lb.showModal(); if (window.lenis) lenis.stop(); });
+  });
+  var go = function (d) { if (set.length > 1) { i = (i + d + set.length) % set.length; show(); } };
+  nav.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.d); }); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('[data-x]')) lb.close(); });
+  lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+  lb.addEventListener('close', function () { if (window.lenis) lenis.start(); });
+})();
