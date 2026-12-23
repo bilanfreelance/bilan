@@ -106,3 +106,7 @@ html .sent .grp input:checked+.urg{border-color:var(--acc)}
 html h1.h1 .sel::before{content:"\200b"}
 /* room for a two-line caption in narrow slider cards, reserved before the script runs */
 @container (max-width:480px){html .hs-track{min-height:calc(45cqw + 90px)}}
+/* scroll accent on every page (home, prices and AI demo have it in app.js; the rest get it from site.js) */
+@property --sacc{syntax:"<color>";inherits:true;initial-value:#6aa6ff}
+html:root.sx{--acc:var(--sacc)}
+@media (hover:hover){html:root.sx:not(.notr){transition:--sacc .9s cubic-bezier(.4,0,.2,1)}}

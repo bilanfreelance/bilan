@@ -235,3 +235,23 @@
     const k = KIND.find(([re]) => re.test(a.href)); if (k) { send({ e: k[1] }); if (window.gtag) gtag('event', 'contact_click', { channel: k[1] }); }
   }, { capture: true, passive: true });
 })();
+
+/* ---------- scroll accent (blue → violet → yellow) on pages without app.js; case pages keep their own colour ---------- */
+(function () {
+  const root = document.documentElement;
+  if (document.querySelector('script[src*="app.js"], main[style*="--case"]') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ZONES = [[0, '#6aa6ff'], [0.24, '#9d8cff'], [0.74, '#eafd06']];
+  let id = 0, cur = 0;
+  const paint = () => {
+    const max = root.scrollHeight - innerHeight, t = max > 0 ? scrollY / max : 0;
+    let i = 0; while (i < ZONES.length - 1 && t >= ZONES[i + 1][0]) i++;
+    if (i === cur) return;
+    cur = i; root.style.setProperty('--sacc', ZONES[i][1]); if (window.bdText) bdText('--sacc-t', ZONES[i][1]);
+  };
+  root.classList.add('sx');
+  if (window.bdText) bdText('--sacc-t', ZONES[0][1]);
+  addEventListener('scroll', () => { clearTimeout(id); id = setTimeout(paint, 120); }, { passive: true });   // after the scroll settles: no dropped frames
+  addEventListener('resize', paint);
+  addEventListener('themechange', () => { if (window.bdText) bdText('--sacc-t', ZONES[cur][1]); });
+  paint();
+})();
