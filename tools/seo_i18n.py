@@ -374,8 +374,9 @@ def to_uk(s, f, d):
     for a, b in ALT_UK: s = s.replace(a, b)
     s = s.replace('<b>24 h</b>', '<b>24 год</b>')
     # the texts are already in the HTML: an empty dictionary keeps the page script from putting the older wording back
+    # (only on pages whose script re-applies it; brief.js reads its messages from the dictionary)
     i = s.find('const UK = {')
-    if i >= 0:
+    if i >= 0 and '\napply(lang)' in s:
         j = s.index('{', i); depth = 0; q = None; k = j
         while True:
             ch = s[k]
