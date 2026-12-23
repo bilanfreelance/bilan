@@ -29,14 +29,14 @@ $all = array_filter((array) @json_decode(@file_get_contents($gf), true), fn($t) 
 if (count($all) >= 40) out(429, ['ok' => false, 'e' => 'rate']);
 $all[] = time(); @file_put_contents($gf, json_encode(array_values($all)));
 
-$f = function ($k, $n = 300) use ($in) { return mb_substr(trim(strip_tags((string) ($in[$k] ?? ''))), 0, $n); };
+$f = function ($k, $n = 300) use ($in) { return mb_substr(trim((string) ($in[$k] ?? '')), 0, $n); };
 $name = $f('name', 120); $contact = $f('contact', 160);
 if ($name === '' || $contact === '') out(422, ['ok' => false, 'e' => 'fields']);
 
 $TYPES = ['Landing' => 'Лендінг', 'Store' => 'Інтернет-магазин', 'Signature' => 'Креативний сайт', 'AI' => 'AI-асистент',
           'Automation' => 'Автоматизація бізнесу', 'Audit' => 'Безкоштовний розбір: що автоматизувати'];
 $type = $f('type', 40); $typeName = $TYPES[$type] ?? ($type ?: '—');
-$budget = $f('budget', 20); $urgent = (bool) $f('urgent', 5);
+$BUD = ['0-1k' => 'до $1k', '<1k' => 'до $1k', '1-3k' => '$1–3k', '3k+' => '$3k+']; $budget = $f('budget', 20); $budget = $BUD[$budget] ?? $budget;   // no strip_tags: it ate "<1k"; h() escapes on output $urgent = (bool) $f('urgent', 5);
 $CALL = ['am' => 'дзвінок зранку', 'day' => 'дзвінок удень', 'pm' => 'дзвінок увечері']; $call = $CALL[$f('call', 5)] ?? ''; $tz = $f('tz', 60);
 $msg = $f('msg', 2000); $page = $f('page', 300); $lang = $f('lang', 2) ?: 'en';
 $test = stripos($name . ' ' . $msg, '[test]') !== false;
@@ -62,7 +62,7 @@ $tgOk = bd_send(implode("\n", $lines));
 // copy to email (works even if Telegram is down)
 $mailTo = 'bilan.webdesign@gmail.com';
 $subj = ($test ? '[TEST] ' : '') . 'Нова заявка — ' . $name . ' · ' . $typeName;
-$body = strip_tags(html_entity_decode(implode("\n", $lines), ENT_QUOTES, 'UTF-8'));
+$body = html_entity_decode(strip_tags(implode("\n", $lines)), ENT_QUOTES, 'UTF-8');
 $hdr = "From: Bilan Design <no-reply@bilandesign.site>\r\nContent-Type: text/plain; charset=UTF-8\r\nMIME-Version: 1.0";
 if (filter_var($contact, FILTER_VALIDATE_EMAIL)) $hdr .= "\r\nReply-To: " . $contact;
 $mailOk = @mail($mailTo, '=?UTF-8?B?' . base64_encode($subj) . '?=', $body, $hdr, '-fno-reply@bilandesign.site');
