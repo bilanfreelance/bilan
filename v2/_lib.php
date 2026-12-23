@@ -102,6 +102,21 @@ function bd_send($text) {
   return (bool) ($r['ok'] ?? false);
 }
 
+// form guard: per-IP limit (5 / 10 min) + global flood cap (40 / hour); shared by send.php and brief.php
+function bd_limited() {
+  foreach ([[sys_get_temp_dir() . '/bd_rl_' . md5($_SERVER['REMOTE_ADDR'] ?? '0'), 600, 5], [sys_get_temp_dir() . '/bd_rl_all', 3600, 40]] as [$file, $sec, $max]) {
+    $hits = array_filter((array) @json_decode(@file_get_contents($file), true), fn($t) => $t > time() - $sec);
+    if (count($hits) >= $max) return true;
+    $hits[] = time(); @file_put_contents($file, json_encode(array_values($hits)));
+  }
+  return false;
+}
+function bd_mail($subj, $text, $replyTo = '') {
+  $hdr = "From: Bilan Design <no-reply@bilandesign.site>\r\nContent-Type: text/plain; charset=UTF-8\r\nMIME-Version: 1.0";
+  if (filter_var($replyTo, FILTER_VALIDATE_EMAIL)) $hdr .= "\r\nReply-To: " . $replyTo;
+  return @mail('bilan.webdesign@gmail.com', '=?UTF-8?B?' . base64_encode($subj) . '?=', $text, $hdr, '-fno-reply@bilandesign.site');
+}
+
 function bd_is_bot($ua) {
   return $ua === '' || (bool) preg_match('~bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|facebookexternalhit|curl|wget|python|java/|go-http|axios|node-fetch|monitor|uptime~i', $ua);
 }

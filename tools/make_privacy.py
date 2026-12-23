@@ -24,7 +24,7 @@ SECTIONS = [
   f'<p>Цей сайт веде <strong>Валентин Білан</strong> (Bilan Design), веб-дизайнер і розробник-фрилансер з Волинської області, Україна. '
   f'Я є контролером персональних даних, описаних нижче. З будь-яких питань щодо даних пишіть на <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'),
  ('data', 'What data I collect and why', 'Які дані я збираю і навіщо',
-  '<ul><li><strong>Contact form and messages.</strong> Your name, contact (phone, email or messenger), project type, budget, message and the page you wrote from. '
+  '<ul><li><strong>Contact form and messages.</strong> Your name, contact (phone, email or messenger), project type, budget, message, answers in the project brief and the page you wrote from. '
   'I use them only to reply and prepare an offer. Legal basis: steps before a contract at your request and my legitimate interest in answering (GDPR Art. 6(1)(b), (f)).</li>'
   '<li><strong>Analytics — only with your consent.</strong> Google Analytics 4 and Microsoft Clarity show which pages are visited, from which device and source, '
   'how far people scroll and where they click (Clarity also records anonymised sessions; text you type into fields is masked). Legal basis: consent (Art. 6(1)(a)).</li>'
@@ -32,7 +32,7 @@ SECTIONS = [
   'unique visits are counted with a hash that changes every day. Legal basis: legitimate interest in knowing that the site works (Art. 6(1)(f)).</li>'
   '<li><strong>Server logs.</strong> The hosting provider keeps standard technical logs (IP address, browser, time of request) for security and to keep the site running.</li></ul>'
   '<p>I do not sell data, use advertising cookies or build marketing profiles.</p>',
-  '<ul><li><strong>Форма заявки й повідомлення.</strong> Ваше ім’я, контакт (телефон, email чи месенджер), тип проєкту, бюджет, повідомлення і сторінка, з якої ви написали. '
+  '<ul><li><strong>Форма заявки й повідомлення.</strong> Ваше ім’я, контакт (телефон, email чи месенджер), тип проєкту, бюджет, повідомлення, відповіді в брифі і сторінка, з якої ви написали. '
   'Я використовую їх лише для відповіді та підготовки пропозиції. Правова підстава: дії до укладення договору на ваш запит і мій законний інтерес відповісти (GDPR ст. 6(1)(b), (f)).</li>'
   '<li><strong>Аналітика — лише з вашої згоди.</strong> Google Analytics 4 і Microsoft Clarity показують, які сторінки відвідують, з якого пристрою й джерела, '
   'як далеко гортають і куди клікають (Clarity також записує знеособлені сесії; текст, який ви вводите в поля, прихований). Правова підстава: згода (ст. 6(1)(a)).</li>'
@@ -44,7 +44,7 @@ SECTIONS = [
   '<p>Analytics cookies are set <strong>only after you click “Accept”</strong> in the banner. Without consent the site works fully, and no analytics scripts are loaded.</p>'
   '<table><thead><tr><th>Name</th><th>Purpose</th><th>Kept</th></tr></thead><tbody>'
   '<tr><td>ck</td><td>Remembers your cookie choice (necessary, local storage)</td><td>6 months</td></tr>'
-  '<tr><td>theme, lang</td><td>Light/dark theme and language (necessary, local storage)</td><td>Until you clear the browser</td></tr>'
+  '<tr><td>theme, lang</td><td>Light/dark theme and language (necessary, local storage)</td><td>Until you clear the browser</td></tr><tr><td>brief</td><td>Draft of your project brief, stays in your browser (necessary, local storage)</td><td>Until you send it or clear the browser</td></tr>'
   '<tr><td>_ga, _ga_*</td><td>Google Analytics — distinguishes visits (consent)</td><td>Up to 2 years</td></tr>'
   '<tr><td>_clck, _clsk, CLID, MUID</td><td>Microsoft Clarity — links pages of one visit (consent)</td><td>1 day – 1 year</td></tr>'
   '</tbody></table>'
@@ -52,7 +52,7 @@ SECTIONS = [
   '<p>Аналітичні cookie ставляться <strong>лише після того, як ви натиснете «Прийняти»</strong> в банері. Без згоди сайт працює повністю, а скрипти аналітики не завантажуються.</p>'
   '<table><thead><tr><th>Назва</th><th>Для чого</th><th>Термін</th></tr></thead><tbody>'
   '<tr><td>ck</td><td>Пам’ятає ваш вибір щодо cookie (необхідне, локальне сховище)</td><td>6 місяців</td></tr>'
-  '<tr><td>theme, lang</td><td>Світла/темна тема й мова (необхідне, локальне сховище)</td><td>Поки не очистите браузер</td></tr>'
+  '<tr><td>theme, lang</td><td>Світла/темна тема й мова (необхідне, локальне сховище)</td><td>Поки не очистите браузер</td></tr><tr><td>brief</td><td>Чернетка вашого брифу, лежить у вашому браузері (необхідне, локальне сховище)</td><td>Поки не надішлете або не очистите браузер</td></tr>'
   '<tr><td>_ga, _ga_*</td><td>Google Analytics — розрізняє візити (за згодою)</td><td>До 2 років</td></tr>'
   '<tr><td>_clck, _clsk, CLID, MUID</td><td>Microsoft Clarity — пов’язує сторінки одного візиту (за згодою)</td><td>1 день – 1 рік</td></tr>'
   '</tbody></table>'

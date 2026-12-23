@@ -92,7 +92,8 @@ def inject(path, ct, ft):
     s = open(path, encoding='utf-8').read(); o = s
     s = re.sub(r'\n?<!-- shared:contact -->.*?<!-- /shared:contact -->\n?', '\n', s, flags=re.S)
     s = re.sub(r'<footer class="(cft wrap|ft)">.*?</footer>\n?', '', s, flags=re.S)
-    s = s.replace('</main>', '<!-- shared:contact -->\n' + ct + '\n<!-- /shared:contact -->\n</main>', 1)
+    if os.path.basename(path) != 'brief.html':   # the brief is a form itself
+        s = s.replace('</main>', '<!-- shared:contact -->\n' + ct + '\n<!-- /shared:contact -->\n</main>', 1)
     s = s.replace('</main>\n', '</main>\n' + ft + '\n', 1)
     s = s.replace('href="index.html#contact"', 'href="#contact"').replace('href="./#contact"', 'href="#contact"')
     s = re.sub(r'<section class="endcta wrap"[^>]*>.*?</section>\n?', '', s, flags=re.S)   # the contact form replaces the old end CTA

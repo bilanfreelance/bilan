@@ -144,6 +144,10 @@ PAGES = {
    'uk': ('Демо AI-асистента для бізнесу — спробуйте наживо | Bilan Design',
           'Спробуйте AI-асистента для сайту чи Telegram просто зараз і подивіться, як нічна заявка проходить через бізнес без ручної роботи: миттєва відповідь, заявка в базі, менеджер отримав задачу.'),
    'og': 'automation', 'type': 'page', 'name': ('AI demo', 'AI-демо')},
+ 'brief.html': {
+   'type': 'page', 'og': 'site', 'name': ('Project brief', 'Бриф'),
+   'en': ('Website Brief: Online Form for a Site, Store or Automation | Bilan Design', 'Fill in a short website brief online in about 7 minutes: simple questions about your business and task. You get the price and timeline within 24 hours. Free, no obligation.'),
+   'uk': ('Бриф на створення сайту онлайн: сайт, магазин, автоматизація | Bilan Design', 'Заповніть короткий бриф на створення сайту, інтернет-магазину чи автоматизації за 7 хвилин. Ціну й термін назву за 24 години. Безкоштовно.')},
  'game.html': {
    'type': 'page', 'og': 'site', 'name': ('Mini game', 'Міні-гра'),
    'en': ('Retro Maze Mini Game: Cursor vs Bugs | Bilan Design', 'A small retro browser game: move the mouse, collect pixels, dodge the bugs. A new maze every level. Free, no sign-up, works on a phone.'),
@@ -376,7 +380,7 @@ def to_uk(s, f, d):
     s = re.sub(r'<link rel="preload" href="fonts/instrument-serif-latin-400-italic\.woff2"[^>]*>\n', lambda m: m.group(0) + UK_FONTS, s, count=1)
     s = s.replace('<html lang="en"', '<html lang="uk" data-base="../"', 1)
     s = re.sub(r'(?<=[\s"\'(,])(assets|fonts|vendor)/', r'../\1/', s)
-    s = re.sub(r'(?<=["\'])(all\.css|theme\.js|app\.js|pages\.css|pages\.js|site\.css|site\.js|game\.js)', r'../\1', s)
+    s = re.sub(r'(?<=["\'])(all\.css|theme\.js|app\.js|pages\.css|pages\.js|site\.css|site\.js|game\.js|brief\.js)', r'../\1', s)
     return s
 
 
@@ -519,6 +523,7 @@ def llms():
          '- [Website development in Lutsk and Volyn](%swebsites-lutsk.html): from $400' % BASE,
          '- [AI business automation](%sautomation.html): single flow from $200, Autopilot package from $400' % BASE,
          '- [All prices and a project cost calculator](%spricing.html)' % BASE,
+         '- [Project brief](%sbrief.html): takes about 7 minutes, price and timeline within 24 hours' % BASE,
          '- [Live AI assistant demo](%sai-demo.html)' % BASE, '',
          '## Portfolio', '- [All work](%swork.html)' % BASE]
     L += ['- [%s](%s): %s' % (c[0], url(cf, 'en'), c[4]) for cf, c in CASES.items()]
