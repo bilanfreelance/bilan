@@ -105,7 +105,7 @@ section{position:relative}
 html{transition:--acc 1.4s cubic-bezier(.2,.7,.1,1)}
 html.case-theme{--acc:#e4eb23}
 </style>
-<link rel="stylesheet" href="all.css?v=98f3eff4">
+<link rel="stylesheet" href="all.css?v=a657875d">
 </head>
 <body>
 
@@ -534,16 +534,24 @@ html.mopen,html.mopen body{overflow:hidden}
         </span>
         <span data-i="fm.s3">with a budget of</span>
         <span class="grp" role="group" aria-label="Budget">
-          <input type="radio" name="budget" id="b1" value="<1k" checked><label for="b1">&lt; $1k</label>
+          <input type="radio" name="budget" id="b1" value="<1k"><label for="b1">&lt; $1k</label>
           <input type="radio" name="budget" id="b2" value="1-3k"><label for="b2">$1–3k</label>
           <input type="radio" name="budget" id="b3" value="3k+"><label for="b3">$3k+</label>
           <input type="checkbox" name="urgent" id="u1" value="yes"><label for="u1" class="urg" data-i="fm.urg">it's urgent</label>
         </span><span class="pd2">.</span> <span data-i="fm.s4">You can reach me at</span>
-        <span class="fx"><input id="fc" name="contact" autocomplete="email" aria-label="Telegram or email" data-ph="fm.pc" placeholder="@telegram or email" style="--w:9.8em"><span class="pd">.</span></span>
+        <span class="fx"><input id="fc" name="contact" autocomplete="email" aria-label="Telegram, email or phone" data-ph="fm.pc" placeholder="@telegram or email" style="--w:11em"><span class="pd">.</span></span>
+        <span data-i="fm.s5">I prefer</span>
+        <span class="grp" role="group" aria-label="How to reach you">
+          <input type="radio" name="call" id="k1" value="msg" checked><label for="k1" data-i="fm.c1">a message</label>
+          <input type="radio" name="call" id="k2" value="am"><label for="k2" data-i="fm.c2">a morning call</label>
+          <input type="radio" name="call" id="k3" value="day"><label for="k3" data-i="fm.c3">an afternoon call</label>
+          <input type="radio" name="call" id="k4" value="pm"><label for="k4" data-i="fm.c4">an evening call</label>
+        </span><span class="pd2">.</span>
         <textarea id="fm" name="msg" rows="2" aria-label="About the project" data-ph="fm.pm" placeholder="A few words about the project (optional)"></textarea>
       </p>
       <div class="mad-f">
-        <p class="note" id="note" role="status"></p>
+        <div class="mad-n"><p class="note" id="note" role="status"></p>
+        <p class="pvn" data-i="fm.pv">By sending this, you agree to the <a class="link" href="privacy.html">privacy policy</a>.</p></div>
         <button class="btn" type="submit"><span class="t"><span data-i="fm.s">Send request</span><span data-i="fm.s">Send request</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></button>
       </div>
     </form>
@@ -684,7 +692,7 @@ fpb.addEventListener('click', () => {
 
 </script>
 <script src="theme.js?v=30ba373a" defer></script>
-<script src="site.js?v=98e32afe" defer></script>
+<script src="site.js?v=403967a7" defer></script>
 <script>
 document.querySelectorAll('.nxc').forEach(function (a) {
   var th = a.querySelector('.nxc-th');

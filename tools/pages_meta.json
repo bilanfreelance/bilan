@@ -4,11 +4,11 @@
   "og": "websites",
   "en": [
    "Website Development — Custom Websites for Business | Bilan Design",
-   "Custom website development: unique design, motion, PageSpeed 90+, SEO and a simple admin. Business websites from $1,200, landing pages from $450."
+   "Custom website development: unique design, motion, PageSpeed 90+, SEO and a simple admin. Business websites from $950, landing pages from $400."
   ],
   "uk": [
    "Створення сайтів під ключ — розробка сайту для бізнесу | Bilan Design",
-   "Створення сайтів під ключ: унікальний дизайн, анімація, швидкість 90+, SEO й проста адмінка. Сайт для бізнесу від $1 200, лендінг від $450. Оцінка за 24 години."
+   "Створення сайтів під ключ: унікальний дизайн, анімація, швидкість 90+, SEO й проста адмінка. Сайт для бізнесу від $950, лендінг від $400. Оцінка за 24 години."
   ],
   "name": [
    "Website development",
@@ -21,11 +21,11 @@
   "og": "store",
   "en": [
    "Online Store Development — WooCommerce & Shopify | Bilan Design",
-   "Turnkey online store on WooCommerce or Shopify: custom design, online payment, delivery, order notifications and stock automation. From $1,400."
+   "Turnkey online store on WooCommerce or Shopify: custom design, online payment, delivery, order notifications and stock automation. From $1,100."
   ],
   "uk": [
    "Інтернет-магазин під ключ — створення на WooCommerce і Shopify | Bilan Design",
-   "Створення інтернет-магазину під ключ на WooCommerce чи Shopify: дизайн, онлайн-оплата, Нова пошта, сповіщення в Telegram і автоматизація залишків. Від $1 400."
+   "Створення інтернет-магазину під ключ на WooCommerce чи Shopify: дизайн, онлайн-оплата, Нова пошта, сповіщення в Telegram і автоматизація залишків. Від $1 100."
   ],
   "name": [
    "Online store development",
@@ -37,12 +37,12 @@
   "type": "service",
   "og": "landing",
   "en": [
-   "Landing Page Design & Development — From $450 | Bilan Design",
-   "Landing page design and development for ads and launches: strong offer, scroll animation, lead form to Telegram, analytics and PageSpeed 90+. From $450, 1–2 weeks."
+   "Landing Page Design & Development — From $400 | Bilan Design",
+   "Landing page design and development for ads and launches: strong offer, scroll animation, lead form to Telegram, analytics and PageSpeed 90+. From $400, 1–2 weeks."
   ],
   "uk": [
-   "Лендінг під ключ — створення landing page від $450 | Bilan Design",
-   "Створення лендінгу під ключ для реклами й запусків: сильна пропозиція, анімація, форма з заявками в Telegram, аналітика й швидкість 90+. Від $450, за 1–2 тижні."
+   "Лендінг під ключ — створення landing page від $400 | Bilan Design",
+   "Створення лендінгу під ключ для реклами й запусків: сильна пропозиція, анімація, форма з заявками в Telegram, аналітика й швидкість 90+. Від $400, за 1–2 тижні."
   ],
   "name": [
    "Landing page development",
@@ -55,11 +55,11 @@
   "og": "chatbots",
   "en": [
    "AI Chatbots for Business — Telegram, Instagram, WhatsApp | Bilan Design",
-   "AI chatbots for business in Telegram, Instagram, WhatsApp, Viber and on your website: sales, support, booking and lead qualification 24/7. From $350."
+   "AI chatbots for business in Telegram, Instagram, WhatsApp, Viber and on your website: sales, support, booking and lead qualification 24/7. From $280."
   ],
   "uk": [
    "Чат-боти для бізнесу з AI — Telegram, Instagram, WhatsApp | Bilan Design",
-   "Створення чат-ботів для бізнесу з AI в Telegram, Instagram, WhatsApp, Viber і на сайті: продажі, підтримка, запис і кваліфікація заявок 24/7. Від $350."
+   "Створення чат-ботів для бізнесу з AI в Telegram, Instagram, WhatsApp, Viber і на сайті: продажі, підтримка, запис і кваліфікація заявок 24/7. Від $280."
   ],
   "name": [
    "AI chatbot development",
@@ -112,8 +112,8 @@
      "Скільки коштує простий сайт?"
     ],
     [
-     "A landing page starts at $450, a business website with up to 7 pages at $1,200.",
-     "Лендінг — від $450, сайт для бізнесу до 7 сторінок — від $1 200."
+     "A landing page starts at $400, a business website with up to 7 pages at $950.",
+     "Лендінг — від $400, сайт для бізнесу до 7 сторінок — від $950."
     ]
    ],
    [
@@ -122,8 +122,8 @@
      "Скільки коштує інтернет-магазин?"
     ],
     [
-     "A complete store on WooCommerce or Shopify starts at $1,400; a brand store with custom design starts at $2,400.",
-     "Повноцінний магазин на WooCommerce чи Shopify — від $1 400; брендовий магазин з унікальним дизайном — від $2 400."
+     "A complete store on WooCommerce or Shopify starts at $1,100; a brand store with custom design starts at $1,900.",
+     "Повноцінний магазин на WooCommerce чи Shopify — від $1 100; брендовий магазин з унікальним дизайном — від $1 900."
     ]
    ],
    [
@@ -171,8 +171,8 @@
      "Скільки коштує автоматизація?"
     ],
     [
-     "A single flow starts at $250; a set of flows with an AI assistant starts at $500.",
-     "Один процес — від $250; набір процесів з AI-асистентом — від $500."
+     "A single flow starts at $200; a set of flows with an AI assistant starts at $400.",
+     "Один процес — від $200; набір процесів з AI-асистентом — від $400."
     ]
    ],
    [
@@ -220,8 +220,8 @@
      "Скільки коштує чат-бот?"
     ],
     [
-     "From $350 for a FAQ bot and from $700 for an AI sales bot in several channels. AI model fees are usually $10–40 a month for a small business.",
-     "Від $350 за FAQ-бота і від $700 за AI-бота продажів у кількох каналах. Оплата AI-моделі для малого бізнесу зазвичай $10–40 на місяць."
+     "From $280 for a FAQ bot and from $550 for an AI sales bot in several channels. AI model fees are usually $10–40 a month for a small business.",
+     "Від $280 за FAQ-бота і від $550 за AI-бота продажів у кількох каналах. Оплата AI-моделі для малого бізнесу зазвичай $10–40 на місяць."
     ]
    ],
    [
@@ -269,8 +269,8 @@
      "Що дешевше — лендінг чи сайт?"
     ],
     [
-     "A landing page: from $450 versus from $1,200 for a business website.",
-     "Лендінг: від $450 проти від $1 200 за сайт для бізнесу."
+     "A landing page: from $400 versus from $950 for a business website.",
+     "Лендінг: від $400 проти від $950 за сайт для бізнесу."
     ]
    ],
    [

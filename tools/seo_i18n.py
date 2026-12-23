@@ -260,8 +260,8 @@ def jsonld(f, lang, s, d):
     g = [ORG, PERSON]
     if meta['type'] == 'home':
         g.append({'@type': 'WebSite', '@id': BASE + '#site', 'url': BASE, 'name': 'Bilan Design', 'inLanguage': ['en', 'uk-UA'], 'publisher': {'@id': BASE + '#org'}})
-        svc = [('Website design & development', 'Створення сайтів під ключ', 450), ('Online store development', 'Створення інтернет-магазинів', 1400),
-               ('Landing page', 'Лендінг під ключ', 450), ('Business automation with AI', 'Автоматизація бізнесу з AI', 500), ('Website & automation support', 'Супровід сайту й автоматизацій', 60)]
+        svc = [('Website design & development', 'Створення сайтів під ключ', 400), ('Online store development', 'Створення інтернет-магазинів', 1100),
+               ('Landing page', 'Лендінг під ключ', 400), ('Business automation with AI', 'Автоматизація бізнесу з AI', 400), ('Website & automation support', 'Супровід сайту й автоматизацій', 50)]
         g.append({'@type': 'OfferCatalog', 'name': 'Послуги' if lang == 'uk' else 'Services', 'itemListElement': [
             {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': (b if lang == 'uk' else a), 'provider': {'@id': BASE + '#org'}},
              'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': p, 'priceCurrency': 'USD'}} for a, b, p in svc]})
@@ -440,6 +440,16 @@ def prerender_slide(s, appjs, lang):
     return re.sub(r'(<div class="hs-track" id="hst" tabindex="0">).*?</div>(?=\n\s*<div class="hs-ctl">)', lambda m: m.group(1) + card + '</div>', s, count=1, flags=re.S)
 
 
+def prerender_packages(s, appjs, lang):
+    """home + prices: the package list with prices goes into the HTML for bots without JS (app.js draws it again)"""
+    i = appjs.index('const PKG = ['); src = appjs[i:appjs.index('\n];', i) + 3]
+    out = subprocess.run(['node', '-e', src + ';process.stdout.write(JSON.stringify(PKG))'], capture_output=True, text=True)
+    if out.returncode: sys.exit('packages prerender failed: ' + out.stderr)
+    b = ''.join('<button type="button" class="pb" role="tab" id="tab-%s" aria-controls="pp" aria-selected="%s" tabindex="%d"><span class="n">0%d</span><span class="nm">%s<span class="ser">%s</span></span><span class="pr">%s</span></button>'
+                % (p['id'], 'true' if n == 3 else 'false', 0 if n == 3 else -1, n + 1, p['name'], p[lang]['k'], p[lang]['pr']) for n, p in enumerate(json.loads(out.stdout)))
+    return re.sub(r'(<div class="pl" id="pl"[^>]*>).*?</div>(?=\n\s*<div class="pp" id="pp")', lambda m: m.group(1) + b + '</div>', s, count=1, flags=re.S)
+
+
 def main():
     # design system guard: any raw font-size that slipped in becomes a --t-* token before the build
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'type_scale.py')], check=True)
@@ -461,11 +471,13 @@ def main():
         s0 = s
         if f == 'work.html': s = prerender_work(s, 'en')
         if f == 'index.html': s = prerender_slide(s, appjs, 'en')
+        if f in ('index.html', 'pricing.html'): s = prerender_packages(s, appjs, 'en')
         en = bust(put_seo(s, seo_block(f, 'en', s)))
         if en != s0: open(p, 'w', encoding='utf-8').write(en)
         uk = to_uk(en, f, d)
         if f == 'work.html': uk = prerender_work(uk, 'uk')
         if f == 'index.html': uk = prerender_slide(uk, appjs, 'uk')
+        if f in ('index.html', 'pricing.html'): uk = prerender_packages(uk, appjs, 'uk')
         uk = put_seo(uk, seo_block(f, 'uk', en, d))
         open(os.path.join(ROOT, 'uk', f), 'w', encoding='utf-8').write(uk)
         urls.append(f)
@@ -491,11 +503,11 @@ def llms():
          'Turnkey websites, online stores (WooCommerce, Shopify), landing pages with motion design, AI chatbots, AI agents and business process automation (n8n, Make.com). '
          'Site in English and Ukrainian (/uk/). Contact: Telegram @bilan_valentyn, Instagram @bilan.valentyn.', '',
          '## Services and starting prices (USD)',
-         '- [Website development](%swebsites.html): business website from $1,200, creative multi-page site from $2,200' % BASE,
-         '- [Online store development](%sonline-store.html): store from $1,400, brand store from $2,400, store care $60/month' % BASE,
-         '- [Landing page development](%slanding-page.html): from $450, premium with advanced animation from $900' % BASE,
-         '- [AI chatbots for business](%schatbots.html): FAQ bot from $350, AI sales bot from $700, AI agent from $900' % BASE,
-         '- [AI business automation](%sautomation.html): single flow from $250, Autopilot package from $500' % BASE,
+         '- [Website development](%swebsites.html): business website from $950, creative multi-page site from $1,750' % BASE,
+         '- [Online store development](%sonline-store.html): store from $1,100, brand store from $1,900, store care $50/month' % BASE,
+         '- [Landing page development](%slanding-page.html): from $400, premium with advanced animation from $700' % BASE,
+         '- [AI chatbots for business](%schatbots.html): FAQ bot from $280, AI sales bot from $550, AI agent from $700' % BASE,
+         '- [AI business automation](%sautomation.html): single flow from $200, Autopilot package from $400' % BASE,
          '- [All prices and a project cost calculator](%spricing.html)' % BASE,
          '- [Live AI assistant demo](%sai-demo.html)' % BASE, '',
          '## Portfolio', '- [All work](%swork.html)' % BASE]

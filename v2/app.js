@@ -83,9 +83,10 @@ const UK = {
   'q6': 'Що підготувати перед стартом?', 'a6': 'Лише вашу мету й кілька сайтів, які подобаються. Тексти, фото й структуру опрацюємо разом під час брифу.',
   'ct.l': 'Контакти · (07)', 'ct.24': '&lt; 24 год', 'ct.24s': 'Середній час відповіді. Перший крок — короткий дзвінок.',
   'fm.l': 'Заповніть пропуски — 30 секунд',
-  'fm.s1': 'Привіт, Валентине, мене звати', 'fm.s2': 'Мені потрібен', 'fm.s3': 'з бюджетом', 'fm.s4': 'Мій контакт:',
+  'fm.s1': 'Привіт, Валентине, мене звати', 'fm.s2': 'Мені потрібен', 'fm.s3': 'з бюджетом', 'fm.s4': 'Мій контакт:', 'fm.s5': 'Мені зручніше', 'fm.c1': 'повідомлення', 'fm.c2': 'дзвінок зранку', 'fm.c3': 'дзвінок удень', 'fm.c4': 'дзвінок увечері',
+  'fm.pv': 'Надсилаючи запит, ви погоджуєтеся з <a class="link" href="privacy.html">політикою приватності</a>.',
   'fm.o1': 'лендінг', 'fm.o2': 'інтернет-магазин', 'fm.o3': 'флагманський сайт', 'fm.o4': 'AI-асистент', 'fm.o5': 'автоматизація бізнесу',
-  'fm.pn': 'ваше ім\'я', 'fm.pc': '@telegram або email', 'fm.pm': 'Кілька слів про проєкт (необов\'язково)',
+  'fm.pn': 'ваше ім\'я', 'fm.pc': '@telegram або телефон', 'fm.pm': 'Кілька слів про проєкт (необов\'язково)',
   'nav.work': 'Роботи', 'nav.services': 'Послуги', 'nav.ai': 'AI', 'nav.stack': 'Стек', 'nav.auto': 'Автоматизація', 'nav.process': 'Процес', 'nav.about': 'Про мене',
   'cta.talk': 'Обговорити',
   'hero.m2': 'Вебдизайн<br>Розробка<br>AI-асистенти',
@@ -113,11 +114,11 @@ const UK = {
   'c4.t': 'Бренд догляду за авто', 'c4.p': 'Інтернет-магазин засобів для детейлінгу в темному технічному стилі.',
   'c5.t': 'Доставка ялинок', 'c5.p': 'Магазин на WooCommerce з доставкою по Варшаві та Вроцлаву.',
   'svc.l': 'Послуги й пакети', 'svc.h': 'Оберіть пакет. <span class="ser">Старт за кілька днів.</span>',
-  's1.k': 'лендінг', 's1.p': 'Лендінг для продукту, послуги чи рекламної кампанії. Індивідуальний дизайн, анімації, форма → Telegram, базове SEO.', 's1.pr': 'від $450', 's1.tm': '1–2 тижні',
-  's2.k': 'магазин', 's2.p': 'WooCommerce або Shopify з оплатою, доставкою Новою поштою / InPost, сповіщеннями і зрозумілою адмінкою.', 's2.pr': 'від $1 400', 's2.tm': '3–5 тижнів',
-  's3.tag': 'Флагман', 's3.p': 'Преміальний сайт з анімацією для брендів, студій і архітекторів: сторітелінг на скролі, нестандартні взаємодії, рівень Awwwards.', 's3.pr': 'від $2 200', 's3.tm': '4–6 тижнів',
-  's4.k': 'асистент', 's4.p': 'Чат-бот 24/7 на сайті чи в Telegram, навчений на ваших цінах, каталозі й FAQ. Відповідає, збирає заявки, складне передає вам.', 's4.pr': 'від $350', 's4.tm': '+ щомісяця · 1 тиждень',
-  's5.k': 'підтримка', 's5.p': 'Хостинг, оновлення, бекапи, дрібні правки — плюс щотижневий звіт у Telegram про заявки, продажі й трафік з коротким висновком AI.', 's5.pr': 'від $60', 's5.tm': 'на місяць',
+  's1.k': 'лендінг', 's1.p': 'Лендінг для продукту, послуги чи рекламної кампанії. Індивідуальний дизайн, анімації, форма → Telegram, базове SEO.', 's1.pr': 'від $400', 's1.tm': '1–2 тижні',
+  's2.k': 'магазин', 's2.p': 'WooCommerce або Shopify з оплатою, доставкою Новою поштою / InPost, сповіщеннями і зрозумілою адмінкою.', 's2.pr': 'від $1 100', 's2.tm': '3–6 тижнів',
+  's3.tag': 'Флагман', 's3.p': 'Преміальний сайт з анімацією для брендів, студій і архітекторів: сторітелінг на скролі, нестандартні взаємодії, рівень Awwwards.', 's3.pr': 'від $1 750', 's3.tm': '4–6 тижнів',
+  's4.k': 'асистент', 's4.p': 'Чат-бот 24/7 на сайті чи в Telegram, навчений на ваших цінах, каталозі й FAQ. Відповідає, збирає заявки, складне передає вам.', 's4.pr': 'від $280', 's4.tm': '+ щомісяця · 1 тиждень',
+  's5.k': 'підтримка', 's5.p': 'Хостинг, оновлення, бекапи, дрібні правки — плюс щотижневий звіт у Telegram про заявки, продажі й трафік з коротким висновком AI.', 's5.pr': 'від $50', 's5.tm': 'на місяць',
   'ai.l': 'AI-асистенти', 'ai.h': 'Не читайте про це. <span class="ser">Спробуйте.</span>',
   'ai.t': 'Клієнти щодня ставлять ті самі питання. <b>Асистент відповідає миттєво</b> — о третій ночі, у вихідні, їхньою мовою.',
   'ai.f1': '<b>Навчений на ваших даних</b>Ціни, каталог, доставка, FAQ — і нічого вигаданого.',
@@ -140,7 +141,7 @@ const UK = {
   'f1': 'років проєктую й розробляю сайти', 'f2': 'запущених проєктів', 'f3': 'тижнів від брифу до запуску',
   'fq.h': 'Добрі <span class="ser">питання.</span>',
   'q1': 'Скільки коштує сайт?', 'a1': 'Залежить від обсягу. Пакети вище показують стартові ціни; точну оцінку ви отримаєте протягом 24 годин після короткого брифу.',
-  'q2': 'Скільки часу займає розробка?', 'a2': 'Зазвичай лендінг — 1–2 тижні, інтернет-магазин — 3–5 тижнів, флагманський сайт з анімацією — 4–6 тижнів. Якщо терміново, є експрес-формат: лендінг від 2 днів і простий магазин від 5 днів, коли тексти й фото готові.',
+  'q2': 'Скільки часу займає розробка?', 'a2': 'Зазвичай лендінг — 1–2 тижні, інтернет-магазин — 3–6 тижнів, флагманський сайт з анімацією — 4–6 тижнів. Якщо терміново, є експрес-формат: лендінг від 2 днів і простий магазин від 5 днів, коли тексти й фото готові.',
   'q3': 'Чи зможу я сам редагувати сайт?', 'a3': 'Так. Ви отримуєте просту адмінку — WordPress, Shopify або власну, зроблену саме під ваш сайт, — плюс редагування текстів, фото й відео прямо на сторінці.',
   'q4': 'Як AI-асистент дізнається про мій бізнес?', 'a4': 'Я завантажую в нього ваші ціни, каталог, умови доставки й FAQ. Він відповідає лише з цих даних, а незрозуміле передає вам.',
   'q5': 'Чи працюєте з клієнтами з-за кордону?', 'a5': 'Так — клієнти з України, Польщі та США. Спілкуємося українською чи англійською, міжнародна оплата не проблема.',
@@ -155,8 +156,8 @@ const MSG = {
     hi: "Hi! I'm Valentyn's assistant. Ask me about services, prices or timing.",
     q: ['How much is a store?', 'How fast?', 'What can AI do?', 'How to start?'],
     a: [
-      [/(price|cost|much|budget|\$)/i, 'Landing from $450, online store from $1,400, signature website from $2,200. You get an exact quote within 24h after a short brief.'],
-      [/(fast|long|time|week|deadline|urgent)/i, 'Landing: 1–2 weeks. Store: 3–5 weeks. Signature motion site: 4–6 weeks. Urgent? Express launch: landing from 2 days, simple store from 5 days, when content is ready.'],
+      [/(price|cost|much|budget|\$)/i, 'Landing from $400, online store from $1,100, signature website from $1,750. You get an exact quote within 24h after a short brief.'],
+      [/(fast|long|time|week|deadline|urgent)/i, 'Landing: 1–2 weeks. Store: 3–6 weeks. Signature motion site: 4–6 weeks. Urgent? Express launch: landing from 2 days, simple store from 5 days, when content is ready.'],
       [/(ai|bot|assistant|chat)/i, 'An assistant like me answers clients 24/7 from your prices, catalog and FAQ, collects leads to your Telegram and passes tricky questions to you.'],
       [/(store|shop|woo|shopify|commerce)/i, 'Stores are built on WooCommerce or Shopify: payments, Nova Poshta / InPost delivery, order alerts, an admin you can use alone.'],
       [/(start|contact|hire|talk|call|telegram)/i, 'Fill in the form below or write on Telegram @bilan_valentyn — a 20-minute call is the first step.']
@@ -167,8 +168,8 @@ const MSG = {
     hi: 'Привіт! Я асистент Валентина. Питайте про послуги, ціни чи терміни.',
     q: ['Скільки коштує магазин?', 'Як швидко?', 'Що вміє AI?', 'З чого почати?'],
     a: [
-      [/(ціна|цін|кошт|скільки|бюджет|\$)/i, 'Лендінг від $450, інтернет-магазин від $1 400, флагманський сайт від $2 200. Точну оцінку отримаєте протягом 24 год після брифу.'],
-      [/(швидко|термін|час|тижн|дедлайн)/i, 'Лендінг: 1–2 тижні. Магазин: 3–5 тижнів. Флагманський сайт з анімацією: 4–6 тижнів. Терміново? Експрес: лендінг від 2 днів, простий магазин від 5 днів, коли контент готовий.'],
+      [/(ціна|цін|кошт|скільки|бюджет|\$)/i, 'Лендінг від $400, інтернет-магазин від $1 100, флагманський сайт від $1 750. Точну оцінку отримаєте протягом 24 год після брифу.'],
+      [/(швидко|термін|час|тижн|дедлайн)/i, 'Лендінг: 1–2 тижні. Магазин: 3–6 тижнів. Флагманський сайт з анімацією: 4–6 тижнів. Терміново? Експрес: лендінг від 2 днів, простий магазин від 5 днів, коли контент готовий.'],
       [/(ai|аі|бот|асистент|чат|вміє)/i, 'Асистент, як я, відповідає клієнтам 24/7 з ваших цін, каталогу й FAQ, збирає заявки у ваш Telegram і передає складні питання вам.'],
       [/(магазин|woo|shopify|товар)/i, 'Магазини роблю на WooCommerce або Shopify: оплата, доставка Новою поштою / InPost, сповіщення про замовлення, проста адмінка.'],
       [/(почат|старт|зв.яз|telegram|телеграм|написати)/i, 'Заповніть форму нижче або напишіть у Telegram @bilan_valentyn — першим кроком буде дзвінок на 20 хвилин.']
@@ -211,29 +212,29 @@ $$('.lang button').forEach(b => b.addEventListener('click', () => { if (b.datase
 const CHECK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 8.5 3 3 7-7"/></svg>';
 const PKG = [
   { id: 'launch', form: 't1', name: 'Launch',
-    en: { k: 'landing page', pr: 'from $450', tm: '1–2 weeks', xp: 'Express launch available', ds: 'A focused landing page for a product, service or ad campaign. One goal: turn visitors into leads.',
+    en: { k: 'landing page', pr: 'from $400', tm: '1–2 weeks', xp: 'Express launch available', ds: 'A focused landing page for a product, service or ad campaign. One goal: turn visitors into leads.',
       inc: ['Custom design for desktop & mobile', 'Scroll animation', 'Leads → Telegram & client base automatically', 'Basic SEO & analytics', 'PageSpeed 90+'], fr: 'Product launches, ad campaigns, new services.' },
-    uk: { k: 'лендінг', pr: 'від $450', tm: '1–2 тижні', xp: 'Можливий експрес-запуск', ds: 'Лендінг для продукту, послуги чи рекламної кампанії. Одна мета — перетворити відвідувачів на заявки.',
+    uk: { k: 'лендінг', pr: 'від $400', tm: '1–2 тижні', xp: 'Можливий експрес-запуск', ds: 'Лендінг для продукту, послуги чи рекламної кампанії. Одна мета — перетворити відвідувачів на заявки.',
       inc: ['Індивідуальний дизайн для десктопа й мобільних', 'Анімація на скролі', 'Заявки автоматично → Telegram і база клієнтів', 'Базове SEO й аналітика', 'PageSpeed 90+'], fr: 'Запуск продукту, рекламні кампанії, нові послуги.' } },
   { id: 'store', form: 't2', name: 'Store',
-    en: { k: 'online shop', pr: 'from $1,400', tm: '3–5 weeks', xp: 'Express launch available', ds: 'A WooCommerce or Shopify store you can run on your own — from catalog to delivery.',
+    en: { k: 'online shop', pr: 'from $1,100', tm: '3–6 weeks', xp: 'Express launch available', ds: 'A WooCommerce or Shopify store you can run on your own — from catalog to delivery.',
       inc: ['Catalog, filters, cart & checkout', 'Online payments', 'Nova Poshta / InPost delivery', 'Order & stock automation', 'Simple admin + training'], fr: 'Brands, shops and Instagram stores moving to their own site.' },
-    uk: { k: 'інтернет-магазин', pr: 'від $1 400', tm: '3–5 тижнів', xp: 'Можливий експрес-запуск', ds: 'Магазин на WooCommerce чи Shopify, яким ви керуєте самі — від каталогу до доставки.',
+    uk: { k: 'інтернет-магазин', pr: 'від $1 100', tm: '3–6 тижнів', xp: 'Можливий експрес-запуск', ds: 'Магазин на WooCommerce чи Shopify, яким ви керуєте самі — від каталогу до доставки.',
       inc: ['Каталог, фільтри, кошик і оформлення', 'Онлайн-оплата', 'Доставка Новою поштою / InPost', 'Автоматизація замовлень і залишків', 'Проста адмінка + навчання'], fr: 'Бренди, магазини та Instagram-магазини, що переходять на власний сайт.' } },
   { id: 'signature', form: 't3', name: 'Signature', badge: { en: 'Flagship', uk: 'Флагман' },
-    en: { k: 'creative website', pr: 'from $2,200', tm: '4–6 weeks', ds: 'A premium multi-page website with motion — the one people remember and share.',
+    en: { k: 'creative website', pr: 'from $1,750', tm: '4–6 weeks', ds: 'A premium multi-page website with motion — the one people remember and share.',
       inc: ['Unique art direction', 'Scroll storytelling', 'Custom interactions & cursor', 'Page transitions', 'Multi-page with CMS'], fr: 'Studios, architects and premium brands.' },
-    uk: { k: 'креативний сайт', pr: 'від $2 200', tm: '4–6 тижнів', ds: 'Преміальний багатосторінковий сайт з анімацією — той, який запам\'ятовують і яким діляться.',
+    uk: { k: 'креативний сайт', pr: 'від $1 750', tm: '4–6 тижнів', ds: 'Преміальний багатосторінковий сайт з анімацією — той, який запам\'ятовують і яким діляться.',
       inc: ['Унікальний арт-дирекшн', 'Сторітелінг на скролі', 'Нестандартні взаємодії й курсор', 'Переходи між сторінками', 'Багатосторінковий з CMS'], fr: 'Студії, архітектори та преміальні бренди.' } },
   { id: 'autopilot', form: 't5', name: 'Autopilot', badge: { en: 'New', uk: 'Новинка' },
-    en: { k: 'business automation', pr: 'from $500', tm: '1–3 weeks', ds: 'Routine that runs itself: leads from every channel in one place, instant replies, reminders and reports — without extra staff.',
+    en: { k: 'business automation', pr: 'from $400', tm: '1–3 weeks', ds: 'Routine that runs itself: leads from every channel in one place, instant replies, reminders and reports — without extra staff.',
       inc: ['Free 30-min process review', 'Leads from all channels in one base', 'AI assistant for typical questions', 'Order, payment & stock notifications', 'Weekly report on your phone'], fr: 'Shops, services and teams buried in repetitive work.' },
-    uk: { k: 'автоматизація бізнесу', pr: 'від $500', tm: '1–3 тижні', ds: 'Рутина, що працює сама: заявки з усіх каналів в одному місці, миттєві відповіді, нагадування й звіти — без нових працівників.',
+    uk: { k: 'автоматизація бізнесу', pr: 'від $400', tm: '1–3 тижні', ds: 'Рутина, що працює сама: заявки з усіх каналів в одному місці, миттєві відповіді, нагадування й звіти — без нових працівників.',
       inc: ['Безкоштовний розбір процесів (30 хв)', 'Заявки з усіх каналів в одній базі', 'AI-асистент для типових питань', 'Сповіщення про замовлення, оплати й залишки', 'Щотижневий звіт вам на телефон'], fr: 'Магазини, сервіси й команди, які тонуть у повторюваній роботі.' } },
   { id: 'care', form: null, name: 'Care',
-    en: { k: 'site & automation care', pr: 'from $60/mo', tm: 'ongoing', ds: 'Your site and automations keep working, stay fast and get better — and every week you get a short report.',
+    en: { k: 'site & automation care', pr: 'from $50/mo', tm: 'ongoing', ds: 'Your site and automations keep working, stay fast and get better — and every week you get a short report.',
       inc: ['Hosting, updates & backups', 'Automations monitored & tuned', 'Small edits and new scenarios', 'Uptime monitoring', 'Weekly Telegram report'], fr: 'Any site or automation after launch.' },
-    uk: { k: 'супровід сайту й автоматизацій', pr: 'від $60/міс', tm: 'постійно', ds: 'Сайт і автоматизації працюють без збоїв, залишаються швидкими й стають кращими — а щотижня ви отримуєте короткий звіт.',
+    uk: { k: 'супровід сайту й автоматизацій', pr: 'від $50/міс', tm: 'постійно', ds: 'Сайт і автоматизації працюють без збоїв, залишаються швидкими й стають кращими — а щотижня ви отримуєте короткий звіт.',
       inc: ['Хостинг, оновлення й бекапи', 'Моніторинг і налаштування автоматизацій', 'Дрібні правки й нові сценарії', 'Моніторинг доступності', 'Щотижневий звіт у Telegram'], fr: 'Будь-який сайт чи автоматизація після запуску.' } }
 ];
 const PKL = { launch: 'landing-page.html', store: 'online-store.html', signature: 'websites.html', autopilot: 'automation.html' };
@@ -278,7 +279,7 @@ pp.addEventListener('click', e => {
   const s = e.target.closest('[data-step]');
   if (s) { selectPkg(pi + +s.dataset.step); return; }
   const c = e.target.closest('[data-choose]');
-  if (c) { const f = PKG[+c.dataset.choose].form; if (f) { const r = document.getElementById(f); if (r) r.checked = true; } }
+  if (c) { const f = PKG[+c.dataset.choose].form; if (window.bdPick) bdPick(f, PKG[+c.dataset.choose].name, PKG[+c.dataset.choose][lang].pr); }
 });
 }
 
@@ -569,24 +570,24 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 /* ---------- project calculator ---------- */
 const CT = [
-  { id: 'launch', form: 't1', p: 450, d: [7, 14], n: { en: 'Landing page', uk: 'Лендінг' }, s: { en: 'from $450', uk: 'від $450' },
+  { id: 'launch', form: 't1', p: 400, d: [7, 14], n: { en: 'Landing page', uk: 'Лендінг' }, s: { en: 'from $400', uk: 'від $400' },
     sz: [{ en: 'Up to 5 sections', uk: 'До 5 блоків' }, { en: '6–10 sections', uk: '6–10 блоків' }, { en: '10+ sections', uk: '10+ блоків' }] },
-  { id: 'store', form: 't2', p: 1400, d: [21, 35], n: { en: 'Online store', uk: 'Інтернет-магазин' }, s: { en: 'from $1,400', uk: 'від $1 400' },
+  { id: 'store', form: 't2', p: 1100, d: [21, 42], n: { en: 'Online store', uk: 'Інтернет-магазин' }, s: { en: 'from $1,100', uk: 'від $1 100' },
     sz: [{ en: 'Up to 50 products', uk: 'До 50 товарів' }, { en: '50–300 products', uk: '50–300 товарів' }, { en: '300+ products', uk: '300+ товарів' }] },
-  { id: 'signature', form: 't3', p: 2200, d: [28, 42], n: { en: 'Creative website', uk: 'Креативний сайт' }, s: { en: 'from $2,200', uk: 'від $2 200' },
+  { id: 'signature', form: 't3', p: 1750, d: [28, 42], n: { en: 'Creative website', uk: 'Креативний сайт' }, s: { en: 'from $1,750', uk: 'від $1 750' },
     sz: [{ en: 'Up to 5 pages', uk: 'До 5 сторінок' }, { en: '6–10 pages', uk: '6–10 сторінок' }, { en: '10+ pages', uk: '10+ сторінок' }] },
-  { id: 'autopilot', form: 't5', p: 500, d: [7, 21], n: { en: 'Business automation', uk: 'Автоматизація бізнесу' }, s: { en: 'from $500', uk: 'від $500' },
+  { id: 'autopilot', form: 't5', p: 400, d: [7, 21], n: { en: 'Business automation', uk: 'Автоматизація бізнесу' }, s: { en: 'from $400', uk: 'від $400' },
     sz: [{ en: '1–2 processes', uk: '1–2 процеси' }, { en: '3–5 processes', uk: '3–5 процесів' }, { en: 'Full system, 6+', uk: 'Уся система, 6+' }] }
 ];
 const CSZ = [[1, 1], [1.35, 1.25], [1.8, 1.5]];
 const CLG = [{ v: 1, t: 0, n: { en: '1 language', uk: '1 мова' } }, { v: 1.2, t: .1, n: { en: '2 languages', uk: '2 мови' } }, { v: 1.35, t: .2, n: { en: '3+ languages', uk: '3+ мови' } }];
 const CEX = [
-  { id: 'ai', add: 350, mo: true, n: { en: 'AI assistant', uk: 'AI-асистент' }, s: { en: '+$350 + monthly', uk: '+$350 + щомісяця' } },
-  { id: 'auto', add: 250, n: { en: 'Lead & order automation', uk: 'Автоматизація заявок і замовлень' }, s: { en: '+$250', uk: '+$250' } },
+  { id: 'ai', add: 280, mo: true, n: { en: 'AI assistant', uk: 'AI-асистент' }, s: { en: '+$280 + monthly', uk: '+$280 + щомісяця' } },
+  { id: 'auto', add: 200, n: { en: 'Lead & order automation', uk: 'Автоматизація заявок і замовлень' }, s: { en: '+$200', uk: '+$200' } },
   { id: 'motion', pct: .2, n: { en: 'Advanced motion', uk: 'Розширена анімація' }, s: { en: '+20%', uk: '+20%' } },
-  { id: 'copy', add: 150, n: { en: 'Copywriting', uk: 'Тексти' }, s: { en: '+$150', uk: '+$150' } },
-  { id: 'seo', add: 200, n: { en: 'Extended SEO', uk: 'Розширене SEO' }, s: { en: '+$200', uk: '+$200' } },
-  { id: 'care', care: 60, n: { en: 'Monthly care', uk: 'Супровід' }, s: { en: '$60/mo', uk: '$60/міс' } }
+  { id: 'copy', add: 120, n: { en: 'Copywriting', uk: 'Тексти' }, s: { en: '+$120', uk: '+$120' } },
+  { id: 'seo', add: 160, n: { en: 'Extended SEO', uk: 'Розширене SEO' }, s: { en: '+$160', uk: '+$160' } },
+  { id: 'care', care: 50, n: { en: 'Monthly care', uk: 'Супровід' }, s: { en: '$50/mo', uk: '$50/міс' } }
 ];
 const CTM = [{ id: 'std', n: { en: 'Standard', uk: 'Стандартно' }, s: { en: 'regular timeline', uk: 'звичайний термін' } }, { id: 'exp', n: { en: 'Express', uk: 'Експрес' }, s: { en: 'priority, about 2× faster', uk: 'пріоритет, приблизно вдвічі швидше' } }];
 const CTX = { en: { once: 'one-time', days: 'days', weeks: 'weeks', none: '—', ai: 'AI plan', msg: 'Estimate from the calculator' },
@@ -611,7 +612,7 @@ function calcUpdate() {
   let total = base * (1 + pct) + add;
   let d0 = t.d[0] * tm * (1 + L.t), d1 = t.d[1] * tm * (1 + L.t);
   if (cs.time === 1) { total *= 1.3; d0 = Math.max(2, d0 * .3); d1 = Math.max(4, d1 * .5); }
-  const lo = r50(total * .92), hi = r50(total * 1.15);
+  const lo = Math.max(t.p, r50(total * .92)), hi = r50(total * 1.15);
   const tl = d1 <= 12 ? `${Math.round(d0)}–${Math.round(d1)} ${x.days}` : `${Math.max(1, Math.round(d0 / 7))}–${Math.round(d1 / 7)} ${x.weeks}`;
   const mo = [care ? money(care) : '', ai ? x.ai : ''].filter(Boolean).join(' + ') || x.none;
   $('#c-sum').innerHTML = `${money(lo)} – ${money(hi)}<small>${x.once}</small>`;

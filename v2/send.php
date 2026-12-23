@@ -37,6 +37,7 @@ $TYPES = ['Landing' => 'Лендінг', 'Store' => 'Інтернет-магаз
           'Automation' => 'Автоматизація бізнесу', 'Audit' => 'Безкоштовний розбір: що автоматизувати'];
 $type = $f('type', 40); $typeName = $TYPES[$type] ?? ($type ?: '—');
 $budget = $f('budget', 20); $urgent = (bool) $f('urgent', 5);
+$CALL = ['am' => 'дзвінок зранку', 'day' => 'дзвінок удень', 'pm' => 'дзвінок увечері']; $call = $CALL[$f('call', 5)] ?? ''; $tz = $f('tz', 60);
 $msg = $f('msg', 2000); $page = $f('page', 300); $lang = $f('lang', 2) ?: 'en';
 $test = stripos($name . ' ' . $msg, '[test]') !== false;
 // link spam: real enquiries rarely carry more than 2 links
@@ -51,6 +52,7 @@ $lines = [
   '🧩 ' . h($typeName),
   '💰 Бюджет: ' . h($budget ?: '—') . ($urgent ? '  ·  🔥 <b>ТЕРМІНОВО</b>' : ''),
 ];
+if ($call) $lines[] = '☎️ Зручно: <b>' . $call . '</b>' . ($tz && !in_array($tz, ['Europe/Kyiv', 'Europe/Kiev'], true) ? ' (час клієнта: ' . h($tz) . ')' : '');
 if ($msg !== '') $lines[] = "\n💬 " . h($msg);
 $lines[] = '';
 $lines[] = '🌐 ' . h($path) . ' · ' . strtoupper(h($lang)) . ' · ' . date('d.m.Y H:i');

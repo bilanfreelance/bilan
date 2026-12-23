@@ -92,3 +92,11 @@ RedirectMatch 404 "/\.(?!well-known)"
 <FilesMatch "\.(bak|old|orig|swp|sql|log|ini|sh|py|md|zip|tar|gz)$">
   Require all denied
 </FilesMatch>
+
+# the host shows its own grey 404 instead of ErrorDocument → missing pages go through 404.php (status stays 404)
+<IfModule mod_rewrite.c>
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} (/|\.html?|/[^./]*)$ [NC]
+  RewriteRule ^ 404.php [L]
+</IfModule>

@@ -45,18 +45,18 @@ ARTICLES.append(dict(
     lead=('Prices on the market range from "a site for $100" to tens of thousands. Here is what really sits behind the number — and how much you should plan for each type of site.',
           'Ціни на ринку — від «сайту за $100» до десятків тисяч. Розбираю, що насправді стоїть за цифрою, і скільки варто закладати на кожен тип сайту.'),
     body=[
-        ('tldr', ('A landing page costs from $450, a business website from $1,200, a creative multi-page site from $2,200, an online store from $1,400. After launch, plan $25–60 a year for a domain and hosting, plus optional support.',
-                  'Лендінг — від $450, сайт для бізнесу — від $1 200, креативний багатосторінковий сайт — від $2 200, інтернет-магазин — від $1 400. Після запуску закладіть $25–60 на рік за домен і хостинг та, за бажанням, супровід.')),
+        ('tldr', ('A landing page costs from $400, a business website from $950, a creative multi-page site from $1,750, an online store from $1,100. After launch, plan $25–60 a year for a domain and hosting, plus optional support.',
+                  'Лендінг — від $400, сайт для бізнесу — від $950, креативний багатосторінковий сайт — від $1 750, інтернет-магазин — від $1 100. Після запуску закладіть $25–60 на рік за домен і хостинг та, за бажанням, супровід.')),
         ('h2', 'prices', ('Prices by type of site', 'Ціни за типом сайту')),
         ('p', ('These are my own starting prices for turnkey work — design, development, launch and basic SEO included. The final number depends on the scope, but they give a realistic picture.',
                'Це мої стартові ціни на роботу під ключ — з дизайном, розробкою, запуском і базовим SEO. Фінальна сума залежить від обсягу, але картина реалістична.')),
         ('raw', table([('Type', 'Тип'), ('Price', 'Ціна'), ('Timeline', 'Термін')], [
-            (('Landing page', 'Лендінг'), ('from $450', 'від $450'), ('1–2 weeks', '1–2 тижні')),
-            (('Premium landing page with motion', 'Преміум-лендінг з анімацією'), ('from $900', 'від $900'), ('2–3 weeks', '2–3 тижні')),
-            (('Business website (up to 7 pages)', 'Сайт для бізнесу (до 7 сторінок)'), ('from $1,200', 'від $1 200'), ('3–4 weeks', '3–4 тижні')),
-            (('Online store', 'Інтернет-магазин'), ('from $1,400', 'від $1 400'), ('3–6 weeks', '3–6 тижнів')),
-            (('Creative multi-page website', 'Креативний багатосторінковий сайт'), ('from $2,200', 'від $2 200'), ('4–6 weeks', '4–6 тижнів')),
-            (('Brand store with custom design', 'Брендовий магазин з унікальним дизайном'), ('from $2,400', 'від $2 400'), ('5–8 weeks', '5–8 тижнів'))])),
+            (('Landing page', 'Лендінг'), ('from $400', 'від $400'), ('1–2 weeks', '1–2 тижні')),
+            (('Premium landing page with motion', 'Преміум-лендінг з анімацією'), ('from $700', 'від $700'), ('2–3 weeks', '2–3 тижні')),
+            (('Business website (up to 7 pages)', 'Сайт для бізнесу (до 7 сторінок)'), ('from $950', 'від $950'), ('3–4 weeks', '3–4 тижні')),
+            (('Online store', 'Інтернет-магазин'), ('from $1,100', 'від $1 100'), ('3–6 weeks', '3–6 тижнів')),
+            (('Creative multi-page website', 'Креативний багатосторінковий сайт'), ('from $1,750', 'від $1 750'), ('4–6 weeks', '4–6 тижнів')),
+            (('Brand store with custom design', 'Брендовий магазин з унікальним дизайном'), ('from $1,900', 'від $1 900'), ('5–8 weeks', '5–8 тижнів'))])),
         ('h2', 'factors', ('What affects the price', 'Від чого залежить ціна')),
         ('raw', ul(('<strong>Design.</strong> A template is cheaper; a unique design in Figma costs more but makes you stand out.', '<strong>Дизайн.</strong> Шаблон дешевший; унікальний дизайн у Figma дорожчий, зате вирізняє вас серед конкурентів.'),
                    ('<strong>Number of pages and templates.</strong> Ten pages built on two templates cost less than five unique ones.', '<strong>Кількість сторінок і шаблонів.</strong> Десять сторінок на двох шаблонах коштують менше, ніж пʼять унікальних.'),
@@ -69,7 +69,7 @@ ARTICLES.append(dict(
         ('raw', ul(('<strong>Domain:</strong> usually $10–20 a year for .com or .com.ua.', '<strong>Домен:</strong> зазвичай $10–20 на рік за .com чи .com.ua.'),
                    ('<strong>Hosting:</strong> $15–40 a year for a landing page or business site; stores need more.', '<strong>Хостинг:</strong> $15–40 на рік для лендінгу чи сайту-візитки; магазинам потрібно більше.'),
                    ('<strong>Platform:</strong> Shopify has a monthly plan; WooCommerce and custom sites do not.', '<strong>Платформа:</strong> у Shopify щомісячний тариф; WooCommerce і власний код — без нього.'),
-                   ('<strong>Support:</strong> from $60 a month for updates, backups and small edits — optional.', '<strong>Супровід:</strong> від $60 на місяць за оновлення, бекапи й дрібні правки — за бажанням.'))),
+                   ('<strong>Support:</strong> from $50 a month for updates, backups and small edits — optional.', '<strong>Супровід:</strong> від $50 на місяць за оновлення, бекапи й дрібні правки — за бажанням.'))),
         ('h2', 'cheap', ('Why a "$100 website" ends up expensive', 'Чому «сайт за $100» обходиться дорого')),
         ('p', ('A cheap template site is usually slow, looks like hundreds of others and is hard to change. Slow pages lose visitors and make ads more expensive; a generic look does not build trust. In a year, such a site is often rebuilt from scratch — so you pay twice.',
                'Дешевий шаблонний сайт зазвичай повільний, схожий на сотні інших і складний у змінах. Повільні сторінки втрачають відвідувачів і здорожчують рекламу, а типовий вигляд не викликає довіри. Через рік такий сайт часто переробляють з нуля — тобто ви платите двічі.')),
@@ -80,8 +80,8 @@ ARTICLES.append(dict(
                    ('Automate routine from day one — order notifications and lead forms pay back fast.', 'Автоматизуйте рутину з першого дня — сповіщення про замовлення й форми заявок окупаються швидко.'))),
         ('cta', ('Want an exact price for your project? I reply within 24 hours.', 'Хочете точну ціну саме для вашого проєкту? Відповім протягом 24 годин.'), './#contact'),
     ],
-    faq=[(("How much does a simple website cost?", "Скільки коштує простий сайт?"), ("A landing page starts at $450, a business website with up to 7 pages at $1,200.", "Лендінг — від $450, сайт для бізнесу до 7 сторінок — від $1 200.")),
-         (("How much does an online store cost?", "Скільки коштує інтернет-магазин?"), ("A complete store on WooCommerce or Shopify starts at $1,400; a brand store with custom design starts at $2,400.", "Повноцінний магазин на WooCommerce чи Shopify — від $1 400; брендовий магазин з унікальним дизайном — від $2 400.")),
+    faq=[(("How much does a simple website cost?", "Скільки коштує простий сайт?"), ("A landing page starts at $400, a business website with up to 7 pages at $950.", "Лендінг — від $400, сайт для бізнесу до 7 сторінок — від $950.")),
+         (("How much does an online store cost?", "Скільки коштує інтернет-магазин?"), ("A complete store on WooCommerce or Shopify starts at $1,100; a brand store with custom design starts at $1,900.", "Повноцінний магазин на WooCommerce чи Shopify — від $1 100; брендовий магазин з унікальним дизайном — від $1 900.")),
          (("What do I pay every year?", "Що потрібно платити щороку?"), ("A domain (about $10–20) and hosting (about $15–40 for a small site). Support is optional.", "Домен (приблизно $10–20) і хостинг (приблизно $15–40 для невеликого сайту). Супровід — за бажанням."))],
     rel=('websites.html', 'Website development', 'Створення сайтів')))
 
@@ -124,7 +124,7 @@ ARTICLES.append(dict(
         ('cta', ('Not sure what to automate first? I\'ll suggest 2–3 quick wins for your business for free.', 'Не знаєте, що автоматизувати першим? Безкоштовно підкажу 2–3 швидкі рішення для вашого бізнесу.'), 'automation.html'),
     ],
     faq=[(("What is business automation?", "Що таке автоматизація бізнесу?"), ("Setting up services to do repeated tasks automatically: pass leads, send notifications, reply to typical questions, create documents and reports.", "Налаштування сервісів, які автоматично виконують повторювані задачі: передають заявки, надсилають сповіщення, відповідають на типові питання, формують документи й звіти.")),
-         (("How much does automation cost?", "Скільки коштує автоматизація?"), ("A single flow starts at $250; a set of flows with an AI assistant starts at $500.", "Один процес — від $250; набір процесів з AI-асистентом — від $500.")),
+         (("How much does automation cost?", "Скільки коштує автоматизація?"), ("A single flow starts at $200; a set of flows with an AI assistant starts at $400.", "Один процес — від $200; набір процесів з AI-асистентом — від $400.")),
          (("Do I need to change my CRM or services?", "Чи потрібно міняти CRM чи сервіси?"), ("Usually not — automation connects the tools you already use.", "Зазвичай ні — автоматизація зʼєднує інструменти, якими ви вже користуєтесь."))],
     rel=('automation.html', 'AI automation', 'AI-автоматизація')))
 
@@ -152,7 +152,7 @@ ARTICLES.append(dict(
             (('Checks stock and orders live', 'Перевіряє наявність і замовлення наживо'), '—', '✓'),
             (('Creates orders, bookings, invoices', 'Створює замовлення, записи, рахунки'), '—', '✓'),
             (('Launch time', 'Термін запуску'), ('a few days', 'кілька днів'), ('1–2 weeks', '1–2 тижні')),
-            (('Starting price', 'Стартова ціна'), ('$350', '$350'), ('$900', '$900'))])),
+            (('Starting price', 'Стартова ціна'), ('$280', '$280'), ('$700', '$700'))])),
         ('h2', 'when-bot', ('When a chatbot is enough', 'Коли достатньо чат-бота')),
         ('raw', ul(('Most messages are about price, delivery, hours and availability.', 'Більшість повідомлень — про ціну, доставку, графік і наявність.'),
                    ('You want to reply instantly at night and on weekends.', 'Ви хочете відповідати миттєво вночі й на вихідних.'),
@@ -167,7 +167,7 @@ ARTICLES.append(dict(
         ('cta', ('Tell me how clients write to you — I\'ll suggest a bot or an agent and estimate the price.', 'Розкажіть, як вам пишуть клієнти, — підкажу, бот чи агент, і оціню вартість.'), 'chatbots.html'),
     ],
     faq=[(("What is the difference between a chatbot and an AI agent?", "У чому різниця між чат-ботом і AI-агентом?"), ("A chatbot answers questions; an AI agent also performs actions in your systems — orders, bookings, CRM updates.", "Чат-бот відповідає на питання; AI-агент ще й виконує дії у ваших системах — замовлення, записи, оновлення CRM.")),
-         (("How much does a chatbot cost?", "Скільки коштує чат-бот?"), ("From $350 for a FAQ bot and from $700 for an AI sales bot in several channels. AI model fees are usually $10–40 a month for a small business.", "Від $350 за FAQ-бота і від $700 за AI-бота продажів у кількох каналах. Оплата AI-моделі для малого бізнесу зазвичай $10–40 на місяць.")),
+         (("How much does a chatbot cost?", "Скільки коштує чат-бот?"), ("From $280 for a FAQ bot and from $550 for an AI sales bot in several channels. AI model fees are usually $10–40 a month for a small business.", "Від $280 за FAQ-бота і від $550 за AI-бота продажів у кількох каналах. Оплата AI-моделі для малого бізнесу зазвичай $10–40 на місяць.")),
          (("Can I start with a chatbot and upgrade later?", "Чи можна почати з чат-бота, а потім розширити?"), ("Yes — the knowledge base and channels stay, and actions are added step by step.", "Так — база знань і канали залишаються, а дії додаються поступово."))],
     rel=('chatbots.html', 'Chatbots for business', 'Чат-боти для бізнесу')))
 
@@ -194,7 +194,7 @@ ARTICLES.append(dict(
             (('Traffic', 'Трафік'), ('ads', 'реклама'), ('ads + Google + AI search', 'реклама + Google + AI-пошук')),
             (('SEO potential', 'SEO-потенціал'), ('low', 'низький'), ('high', 'високий')),
             (('Launch', 'Запуск'), ('1–2 weeks', '1–2 тижні'), ('3–6 weeks', '3–6 тижнів')),
-            (('Starting price', 'Стартова ціна'), ('$450', '$450'), ('$1,200', '$1 200'))])),
+            (('Starting price', 'Стартова ціна'), ('$400', '$400'), ('$950', '$950'))])),
         ('h2', 'choose', ('How to choose in 3 questions', 'Як обрати за 3 питання')),
         ('raw', ul(('<strong>How many offers do you sell?</strong> One — landing page. Several — website.', '<strong>Скільки пропозицій ви продаєте?</strong> Одну — лендінг. Кілька — сайт.'),
                    ('<strong>Where will clients come from?</strong> Only ads — landing page. Search too — website.', '<strong>Звідки прийдуть клієнти?</strong> Лише з реклами — лендінг. Ще й з пошуку — сайт.'),
@@ -205,7 +205,7 @@ ARTICLES.append(dict(
         ('cta', ('Not sure which format fits you? Describe your business — I\'ll recommend one in 24 hours.', 'Не впевнені, який формат вам підходить? Опишіть бізнес — порекомендую протягом 24 годин.'), 'landing-page.html'),
     ],
     faq=[(("Is a landing page good for SEO?", "Чи підходить лендінг для SEO?"), ("Only for one narrow query. For steady search traffic you need separate pages for each service and articles.", "Лише під один вузький запит. Для стабільного пошукового трафіку потрібні окремі сторінки під кожну послугу й статті.")),
-         (("What is cheaper, a landing page or a website?", "Що дешевше — лендінг чи сайт?"), ("A landing page: from $450 versus from $1,200 for a business website.", "Лендінг: від $450 проти від $1 200 за сайт для бізнесу.")),
+         (("What is cheaper, a landing page or a website?", "Що дешевше — лендінг чи сайт?"), ("A landing page: from $400 versus from $950 for a business website.", "Лендінг: від $400 проти від $950 за сайт для бізнесу.")),
          (("Can a landing page be turned into a website later?", "Чи можна згодом перетворити лендінг на сайт?"), ("Yes — the design system and texts are reused, so you do not pay for the same work twice.", "Так — дизайн-система й тексти використовуються повторно, тож ви не платите двічі за ту саму роботу."))],
     rel=('landing-page.html', 'Landing pages', 'Лендінги')))
 

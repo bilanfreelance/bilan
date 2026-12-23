@@ -3,11 +3,11 @@
 > Ukrainian web designer & developer (Volyn, Ukraine; works with clients in Ukraine, Poland and worldwide). Turnkey websites, online stores (WooCommerce, Shopify), landing pages with motion design, AI chatbots, AI agents and business process automation (n8n, Make.com). Site in English and Ukrainian (/uk/). Contact: Telegram @bilan_valentyn, Instagram @bilan.valentyn.
 
 ## Services and starting prices (USD)
-- [Website development](https://bilandesign.site/websites.html): business website from $1,200, creative multi-page site from $2,200
-- [Online store development](https://bilandesign.site/online-store.html): store from $1,400, brand store from $2,400, store care $60/month
-- [Landing page development](https://bilandesign.site/landing-page.html): from $450, premium with advanced animation from $900
-- [AI chatbots for business](https://bilandesign.site/chatbots.html): FAQ bot from $350, AI sales bot from $700, AI agent from $900
-- [AI business automation](https://bilandesign.site/automation.html): single flow from $250, Autopilot package from $500
+- [Website development](https://bilandesign.site/websites.html): business website from $950, creative multi-page site from $1,750
+- [Online store development](https://bilandesign.site/online-store.html): store from $1,100, brand store from $1,900, store care $50/month
+- [Landing page development](https://bilandesign.site/landing-page.html): from $400, premium with advanced animation from $700
+- [AI chatbots for business](https://bilandesign.site/chatbots.html): FAQ bot from $280, AI sales bot from $550, AI agent from $700
+- [AI business automation](https://bilandesign.site/automation.html): single flow from $200, Autopilot package from $400
 - [All prices and a project cost calculator](https://bilandesign.site/pricing.html)
 - [Live AI assistant demo](https://bilandesign.site/ai-demo.html)
 

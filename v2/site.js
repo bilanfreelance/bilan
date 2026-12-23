@@ -39,12 +39,38 @@
   const f = $('#lead'), note = $('#note'); if (!f) return;
   const T = (en, u) => uk() ? u : en;
   const say = (t, ok) => { note.textContent = t; note.classList.toggle('ok', !!ok); };
+
+  // the form knows which page it is on, and which package was clicked
+  const page = location.pathname.split('/').pop().replace(/\.html$/, '');
+  const DEF = { websites: 't3', 'online-store': 't2', chatbots: 't4', 'ai-demo': 't4', automation: 't5', 'blog-business-automation': 't5', 'blog-chatbot-vs-ai-agent': 't4' };
+  const CARD = { websites: ['t1', 't3', 't3'], 'landing-page': ['t1', 't1', 't4'], automation: ['t5', 't5', 't4', 't5'] };
+  const def = document.getElementById(DEF[page] || 't1');
+  if (def) f.querySelectorAll('input[name=type]').forEach(r => { r.defaultChecked = r === def; r.checked = r === def; });
+  let auto = '';
+  window.bdPick = (type, name, price) => {
+    const t = type && document.getElementById(type); if (t) t.checked = true;
+    const sum = +String(price).replace(/\D/g, ''), sub = /\/|month|mo\b|міс/.test(price);
+    f.querySelectorAll('input[name=budget]').forEach(b => { b.checked = false; });
+    const b = !sub && sum && document.getElementById(sum < 1000 ? 'b1' : sum <= 3000 ? 'b2' : 'b3'); if (b) b.checked = true;
+    const m = $('#fm');
+    if (m && (!m.value.trim() || m.value === auto)) m.value = auto = T('Package: ', 'Пакет: ') + name + ' (' + price + ')';
+  };
+  document.querySelectorAll('.price > div, .pz > div').forEach(card => {
+    const a = card.querySelector('a[href$="#contact"]'), h = card.querySelector('h3'), p = card.querySelector('.pr'); if (!a || !h || !p) return;
+    a.addEventListener('click', () => bdPick((CARD[page] || [])[[...card.parentElement.children].indexOf(card)] || DEF[page] || 't1', h.textContent.trim(), p.textContent.replace(/\s+/g, ' ').trim()));
+  });
+
+  // email, phone or @username — something I can really answer to
+  const okContact = c => /[^\s@]@/.test(c) ? /[^\s@]+@[^\s@]+\.[^\s@.]{2,}/.test(c)
+    : /[a-z][\w.]{4,}/i.test(c) || /@[\w.]{3,}/.test(c) || c.replace(/\D/g, '').length >= 9;
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const n = $('#fn').value.trim(), c = $('#fc').value.trim();
     if (!n || !c) { say(T('Please fill in your name and a contact.', 'Заповніть ім\'я та контакт.')); (!n ? $('#fn') : $('#fc')).focus(); return; }
+    if (!okContact(c)) { say(T('Please check your contact: @telegram, email or phone number.', 'Перевірте контакт: @telegram, email або номер телефону.')); $('#fc').focus(); return; }
     const fd = new FormData(f), data = Object.fromEntries(fd.entries());
     data.page = location.href; data.lang = uk() ? 'uk' : 'en'; data.t = Math.round(performance.now());
+    try { data.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
     say(T('Sending…', 'Надсилаю…'), true);
     try {
@@ -52,6 +78,10 @@
       const r = await fetch(base + 'send.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.e || r.status);
+      if (!/\[test\]/i.test(data.name + ' ' + data.msg)) {   // analytics exist only after cookie consent
+        if (window.gtag) gtag('event', 'generate_lead', { lead_type: data.type, lead_budget: data.budget || 'not set', lead_page: location.pathname });
+        if (window.clarity) clarity('event', 'lead');
+      }
       f.reset(); say(T('Thank you! I\'ll reply within 24 hours.', 'Дякую! Відповім протягом 24 годин.'), true);
     } catch (err) {
       say(T('Couldn\'t send right now — please message me on Telegram @bilan_valentyn.', 'Не вдалося надіслати — напишіть мені в Telegram @bilan_valentyn.'));
@@ -196,6 +226,6 @@
                 [/instagram\.com/, 'ig'], [/behance\.net/, 'be'], [/freelancehunt\.com/, 'fh']];
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
-    const k = KIND.find(([re]) => re.test(a.href)); if (k) send({ e: k[1] });
+    const k = KIND.find(([re]) => re.test(a.href)); if (k) { send({ e: k[1] }); if (window.gtag) gtag('event', 'contact_click', { channel: k[1] }); }
   }, { capture: true, passive: true });
 })();
