@@ -109,6 +109,20 @@ CASES = [
 ]
 SEEN = []
 
+# figures under each case: only what the scenarios themselves show (30 min interval = 48 checks a day)
+NUM = {
+ 'content': [('3', ('languages from one idea', 'мови з однієї ідеї')), ('9', ('post designs', 'варіантів дизайну постів')), ('3', ('networks at once', 'соцмережі одразу'))],
+ 'school': [('0', ('lessons sent by hand', 'уроків вручну')), ('24/7', ('sales and access', 'продаж і доступ')), ('09:00', ('a new lesson daily', 'щодня новий урок'))],
+ 'store': [('1', ('message with the whole cart', 'повідомлення з усім кошиком')), ('0', ('trips to the admin panel', 'заходів в адмінку'))],
+ 'channel': [('48', ('news checks a day', 'перевірок новин на добу')), ('0', ('posts written by hand', 'постів вручну'))],
+ 'assistant': [('24/7', ('no days off', 'без вихідних')), ('0', ('new apps for the client', 'нових програм для клієнта'))],
+}
+
+
+def nums(cid):
+    return f'<div class="nb">' + ''.join(f'<div><b>{n}</b>' + t('span', *x) + '</div>' for n, x in NUM[cid]) + '</div>'
+
+
 # real Make.com screenshots (v2/assets/auto/*.webp, client names removed): file, width, height, caption
 SHOTS = {
  'content': [('content-1', 555, 550, ('Publishing: 3 languages, 9 post designs', 'Публікація: 3 мови, 9 варіантів посту')), ('content-2', 1400, 210, ('Quotes, pictures and design', 'Цитати, картинки й оформлення'))],
@@ -132,7 +146,7 @@ def case(i, c):
     big = c.get('big'); k = f'{i + 1:02d}'
     li = '<ul>' + ''.join(f'<li>{OK}' + t('span', *x) + '</li>' for x in c['li']) + '</ul>' if big else ''
     chips = ''.join(f'<span>{x}</span>' for x in c['st'])
-    txt = (f'<div class="ac-t"><div class="ac-k"><i>{k}</i>' + t('span', *c['name']) + '</div>' + t('p', *c['pain'], attrs='class="pain ser"') + t('h3', *c['h']) + t('p', *c['p'], attrs='class="d"') + li + ('' if big else shots(c['id']))
+    txt = (f'<div class="ac-t"><div class="ac-k"><i>{k}</i>' + t('span', *c['name']) + '</div>' + t('p', *c['pain'], attrs='class="pain ser"') + t('h3', *c['h']) + t('p', *c['p'], attrs='class="d"') + nums(c['id']) + li + ('' if big else shots(c['id']))
            + f'<div class="ac-f"><div class="stk">{chips}</div>{btn(c["name"], not big)}</div></div>')
     return f'<article class="ac{" lg" if big else ""}{" rev" if big and i % 2 else ""}" id="case-{c["id"]}" data-r><div class="ac-v" aria-hidden="true">{c["sc"]()}</div>{txt}{shots(c["id"]) if big else ""}</article>'
 
@@ -152,7 +166,7 @@ def reliability():
     q = ('Very happy with our collaboration — I got all the help I needed, plus great, clear explanations of how the automation works.', 'Дуже задоволена співпрацею, вся потрібна мені допомога була надана. Також чудові та чіткі пояснення про роботу автоматизації.')
     rev = ('<figure data-r><span class="stars" role="img" aria-label="5 / 5">★★★★★</span>' + t('blockquote', *q) + '<figcaption>' + t('b', 'Maryna Shvets', 'Марина Швець') + t('span', 'Eywa, AI automation setup', 'Eywa, налаштування AI-автоматизації')
            + '<a class="link" href="https://freelancehunt.com/freelancer/bilanfreelance.html#reviews" target="_blank" rel="noopener">Freelancehunt ↗</a></figcaption></figure>')
-    return ('<section class="sec wrap ac-r" aria-labelledby="rl-h" style="padding-top:0">' + head(('Why it works', 'Чому це працює'), ('Connecting services is easy. <span class="ser">Making it reliable is harder.</span>', 'З’єднати сервіси легко. <span class="ser">Зробити надійно складніше.</span>'), 3, 'rl-h')
+    return ('<section class="sec wrap ac-r" aria-labelledby="rl-h" style="padding-top:0">' + head(('Why it works', 'Чому це працює'), ('Set up once. <span class="ser">Then it works without you.</span>', 'Налаштував раз. <span class="ser">Далі працює без вас.</span>'), 3, 'rl-h')
             + f'<div class="grid"><ol class="rl">{cards}</ol><div class="rl-b"><div class="rl-s" data-r>{stats}</div>{rev}</div></div></section>')
 
 
@@ -169,8 +183,8 @@ def put(s, name, html, before):
 def main():
     p = os.path.join(ROOT, 'automation.html'); s = open(p, encoding='utf-8').read()
     html = ('<style>\n' + CSS + '\n</style>\n<section class="sec wrap" id="cases" aria-labelledby="ac-h" style="padding-top:0">'
-            + head(('Automation cases', 'Кейси автоматизації'), ('Not promises. <span class="ser">Systems I’ve built.</span>', 'Не обіцянки. <span class="ser">Системи, які я зібрав.</span>'), 2, 'ac-h')
-            + '<div class="grid">' + t('p', 'Each of them began with a routine somebody was tired of. Find yours.', 'Кожна почалася з рутини, яка комусь набридла. Знайдіть серед них свою.', attrs='class="ac-in" data-r') + '</div>'
+            + head(('Automation cases', 'Кейси автоматизації'), ('5 business headaches <span class="ser">I’ve already cured.</span>', '5 головних болів бізнесу, <span class="ser">які я вже зняв.</span>'), 2, 'ac-h')
+            + '<div class="grid">' + t('p', 'Posting, sending lessons, watching carts, answering the same questions: people usually do all this by hand. I made a system do it. Recognise your problem? I’ll do the same for you.', 'Публікувати пости, надсилати уроки, стежити за кошиками, відповідати на ті самі питання: усе це зазвичай роблять вручну. Я зробив так, щоб це робила система. Впізнали свою проблему? Зроблю так само для вас.', attrs='class="ac-in" data-r') + '</div>'
             + '<div class="acs">' + '\n'.join(case(i, c) for i, c in enumerate(CASES)) + '</div></section>\n' + reliability() + '\n' + LB + '\n<script>\n' + JS + '\n</script>')
     s = put(s, 'cases', html, '<section class="sec wrap" aria-labelledby="vs-h"')
     n = 3                                             # the sections after the cases are numbered again
