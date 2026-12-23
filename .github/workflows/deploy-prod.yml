@@ -46,14 +46,16 @@ jobs:
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          DOCS_PASSWORD: ${{ secrets.DOCS_PASSWORD }}   # password of the private page /docs/
         run: |
           python3 - <<'PY'
-          import os, re
+          import base64, os, re
+          d = base64.b64encode(os.environ.get('DOCS_PASSWORD', '').strip().encode()).decode()
           t, c = os.environ.get('TG_BOT_TOKEN', '').strip(), os.environ.get('TG_CHAT_ID', '').strip()
           if t:
               assert re.fullmatch(r'\d+:[\w-]+', t), 'bad TG_BOT_TOKEN format'
               assert not c or re.fullmatch(r'-?\d+', c), 'bad TG_CHAT_ID format'
-              open('v2/send-config.php', 'w').write("<?php return ['token' => '%s', 'chat' => '%s'];\n" % (t, c))
+              open('v2/send-config.php', 'w').write("<?php return ['token' => '%s', 'chat' => '%s', 'docs' => base64_decode('%s')];\n" % (t, c, d))
               print('telegram config written')
           else:
               print('TG_BOT_TOKEN not set — form will ask visitors to use Telegram')

@@ -81,7 +81,7 @@ REQ = {'name', 'contact'}
 FREE = ('Included in the price', 'Входить у ціну'), [
  ('Design for phone and computer', 'Дизайн для телефона й комп’ютера'), ('Help with structure and texts', 'Допомога зі структурою й текстами'),
  ('An admin panel to edit texts and photos yourself', 'Адмінка, де ви самі міняєте тексти й фото'), ('Speed, security and basic SEO', 'Швидкість, безпека й базове SEO'),
- ('Setting up the domain and hosting', 'Підключення домену й хостингу'), ('30 days of free fixes after launch', '30 днів безкоштовних виправлень після запуску')]
+ ('Setting up the domain and hosting', 'Підключення домену й хостингу'), ('2 revision rounds', '2 кола правок'), ('30 days of free fixes after launch', '30 днів безкоштовних виправлень після запуску')]
 PAID = ('Paid separately', 'Оплачується окремо'), [
  ('Domain and hosting: about $25–60 a year for a small site', 'Домен і хостинг: приблизно $25–60 на рік для невеликого сайту'),
  ('Subscriptions to services and AI, if the project needs them: usually $10–50 a month', 'Підписки на сервіси й AI, якщо вони потрібні: зазвичай $10–50 на місяць'),
@@ -148,7 +148,7 @@ def build():
     # ---- after the brief
     main += p.steps(('What happens <span class="ser">after the brief.</span>', 'Що буде <span class="ser">після брифу.</span>'), [
         (('I read the brief', 'Читаю бриф'), ('If something is unclear, I write to you with short questions.', 'Якщо чогось бракує, напишу вам і коротко уточню.'), ('within 24 hours', 'до 24 годин')),
-        (('You get the price', 'Називаю ціну'), ('The exact sum, the timeline and a list of what is included. The price stays the same unless the task changes.', 'Точна сума, термін і список того, що входить. Ціна не зміниться, якщо не зміниться сама задача.'), ('before the start', 'до початку роботи')),
+        (('You get the price', 'Називаю ціну'), ('The exact sum, the timeline and a list of what is included. The price stays the same unless the task changes.', 'Точна сума, термін і список того, що входить. Ціна не зміниться, якщо не зміниться сама задача.'), ('50% to start, 50% before launch', '50% на старті, 50% перед запуском')),
         (('Design and development', 'Дизайн і розробка'), ('You see the work by link at every stage and tell me what to change.', 'На кожному етапі бачите роботу за посиланням і кажете, що змінити.'), ('1–6 weeks', '1–6 тижнів')),
         (('Launch', 'Запуск'), ('I check everything, launch and show you how to use it.', 'Усе перевіряю, запускаю й показую, як користуватися.'), ('+30 days of free fixes', '+30 днів виправлень'))], 1)
     col = lambda c, d, ic: f'<div class="io {c}" data-r>' + tx('h3', *d[0]) + '<ul>' + ''.join(f'<li>{ic}' + tx('span', *x) + '</li>' for x in d[1]) + '</ul></div>'

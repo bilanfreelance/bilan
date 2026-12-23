@@ -1,0 +1,2 @@
+# GitHub Pages: keep the build tools and the private documents off the public github.io copy
+exclude: [v2/docs, tools, README.md]
