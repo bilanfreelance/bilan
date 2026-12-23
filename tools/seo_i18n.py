@@ -373,6 +373,22 @@ def to_uk(s, f, d):
     s = translate(s, d)
     for a, b in ALT_UK: s = s.replace(a, b)
     s = s.replace('<b>24 h</b>', '<b>24 год</b>')
+    # the texts are already in the HTML: an empty dictionary keeps the page script from putting the older wording back
+    i = s.find('const UK = {')
+    if i >= 0:
+        j = s.index('{', i); depth = 0; q = None; k = j
+        while True:
+            ch = s[k]
+            if q:
+                if ch == '\\': k += 2; continue
+                if ch == q: q = None
+            elif ch in '\'"`': q = ch
+            elif ch == '{': depth += 1
+            elif ch == '}':
+                depth -= 1
+                if depth == 0: break
+            k += 1
+        s = s[:j] + '{}' + s[k + 1:]
     if f == 'index.html':   # headline without JS (search engines, first paint)
         s = s.replace('id="sel">Website<', 'id="sel">Сайт<').replace('aria-label="Website development and business automation. Your business on autopilot."', 'aria-label="Створення сайтів під ключ і автоматизація бізнесу. Ваш бізнес на автопілоті."')
     s = re.sub(r'\$(\d{1,2}),(\d{3})(?=\D)', '$\\1\u00a0\\2', s)   # $1,100 → $1 100
