@@ -30,6 +30,9 @@ const TECH = [
 ];
 
 const UK = {
+  'hero.k': 'Створення сайтів під ключ і автоматизація бізнесу', 'nav.tg': 'Telegram-боти', 'sv.lutsk': 'Створення сайтів у Луцьку',
+  't.ct1': 'Корпоративний сайт', 't.ct2': 'Сайт агенції', 't.ct3': 'Сайт студії', 't.ct4': 'Лендінг продукту', 't.ct5': 'Інтернет-магазин', 
+  'rd.l': 'Корисне', 'rd.cost': 'Скільки коштує сайт?', 'rd.land': 'Лендінг чи багатосторінковий сайт?', 'rd.auto': 'Що автоматизувати першим?', 'rd.bot': 'Чат-бот чи AI-агент?',
   'nav.price': 'Ціни', 'nav.faq': 'Питання', 'nav.web': 'Створення сайтів', 'nav.shop': 'Інтернет-магазини', 'nav.land': 'Лендінги', 'nav.bots': 'AI чат-боти',
   'nav.demo': 'AI-демо', 'work.swipe': 'Гортайте', 'fm.o6': 'безкоштовний розбір автоматизації',
   'hero.audit': 'Безкоштовний розбір: що у вашому бізнесі можна автоматизувати', 'hero.proof': '· 10+ відгуків клієнтів, 0 спорів',
@@ -197,8 +200,8 @@ function applyLang(l, init) {
   if (!init) ph.forEach((n, i) => { n.placeholder = l === 'uk' ? (UK[n.dataset.ph] || PH_EN[i]) : PH_EN[i]; });
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   if ($('.hl')) $('.hl').setAttribute('aria-label', l === 'uk'
-    ? 'Ваш бізнес, продажі, заявки й сайт — на автопілоті.'
-    : 'Your business, sales, leads and website on autopilot.');
+    ? 'Створення сайтів під ключ і автоматизація бізнесу. Ваш бізнес на автопілоті.'
+    : 'Website development and business automation. Your business on autopilot.');
   if (tcs) renderTech();
   if (sel) resetRot(); else { renderFT(); if (pl && pp) renderPkgs(); }
   if (msgs) resetChat();

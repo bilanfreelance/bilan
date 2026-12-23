@@ -83,7 +83,7 @@ CT_H = {
  'ask': ('Any questions? ' + S_ % 'Write to me.', 'Залишилися питання? ' + S_ % 'Напишіть мені.'),
 }
 CT_P = {'automation.html': 'auto', 'blog-business-automation.html': 'auto', 'online-store.html': 'shop', 'case-raven.html': 'shop', 'case-akumori.html': 'shop', 'landing-page.html': 'land', 'blog-landing-vs-website.html': 'land',
-        'chatbots.html': 'bot', 'ai-demo.html': 'bot', 'blog-chatbot-vs-ai-agent.html': 'bot', 'privacy.html': 'ask', '404.html': 'ask', 'blog.html': 'ask'}
+        'chatbots.html': 'bot', 'telegram-bot.html': 'bot', 'ai-demo.html': 'bot', 'blog-chatbot-vs-ai-agent.html': 'bot', 'privacy.html': 'ask', '404.html': 'ask', 'blog.html': 'ask'}
 
 
 def inject(path, ct, ft):
@@ -103,7 +103,7 @@ def inject(path, ct, ft):
 
 
 SVC = [('websites.html', 'nav.web', 'Websites'), ('online-store.html', 'nav.shop', 'Online stores'), ('landing-page.html', 'nav.land', 'Landing pages'),
-       ('chatbots.html', 'nav.bots', 'AI chatbots'), ('ai-demo.html', 'nav.demo', 'AI demo')]
+       ('chatbots.html', 'nav.bots', 'AI chatbots'), ('telegram-bot.html', 'nav.tg', 'Telegram bots'), ('ai-demo.html', 'nav.demo', 'AI demo')]
 CARET = '<svg class="dd-c" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg>'
 
 

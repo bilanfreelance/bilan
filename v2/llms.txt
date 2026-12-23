@@ -7,6 +7,8 @@
 - [Online store development](https://bilandesign.site/online-store.html): store from $1,100, brand store from $1,900, store care $50/month
 - [Landing page development](https://bilandesign.site/landing-page.html): from $400, premium with advanced animation from $700
 - [AI chatbots for business](https://bilandesign.site/chatbots.html): FAQ bot from $280, AI sales bot from $550, AI agent from $700
+- [Telegram bots for business](https://bilandesign.site/telegram-bot.html): simple bot from $280, bot with payments or bookings from $550, bot with an AI agent from $700
+- [Website development in Lutsk and Volyn](https://bilandesign.site/websites-lutsk.html): from $400
 - [AI business automation](https://bilandesign.site/automation.html): single flow from $200, Autopilot package from $400
 - [All prices and a project cost calculator](https://bilandesign.site/pricing.html)
 - [Live AI assistant demo](https://bilandesign.site/ai-demo.html)

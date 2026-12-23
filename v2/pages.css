@@ -248,3 +248,4 @@ html[data-theme=light] .scn::before{background-image:radial-gradient(#00000010 1
 .stage-r .scn{aspect-ratio:16/11;box-shadow:none;background:var(--bg)}
 @media (max-width:1100px){.pg-h>h1,.pg-r{grid-column:1/-1}.stage-l,.stage-r{grid-column:1/-1}.stage-l{border-right:0;border-bottom:1px solid var(--line)}.stage-l ol{margin-top:6px}}
 @media (max-width:700px){.stage-r .scn{aspect-ratio:4/4.4}}
+.nb{white-space:nowrap}

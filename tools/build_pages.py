@@ -41,7 +41,13 @@ CASES = {
 }
 SERVICES = [('websites.html', 'Websites', 'Створення сайтів'), ('online-store.html', 'Online stores', 'Інтернет-магазини'),
             ('landing-page.html', 'Landing pages', 'Лендінги'), ('chatbots.html', 'Chatbots for business', 'Чат-боти для бізнесу'),
+            ('telegram-bot.html', 'Telegram bots', 'Telegram-боти'),
             ('automation.html', 'AI automation', 'AI-автоматизація'), ('blog.html', 'Blog', 'Блог')]
+
+READS = {'cost': ('blog-website-cost.html', 'How much does a website cost?', 'Скільки коштує сайт?'),
+         'land': ('blog-landing-vs-website.html', 'Landing page or website?', 'Лендінг чи багатосторінковий сайт?'),
+         'bot': ('blog-chatbot-vs-ai-agent.html', 'Chatbot or AI agent?', 'Чат-бот чи AI-агент?'),
+         'auto': ('blog-business-automation.html', 'What to automate first?', 'Що автоматизувати першим?')}
 
 
 class Page:
@@ -110,6 +116,9 @@ class Page:
         for i, (q, a) in enumerate(items): self.uk['fq%d.q' % (i + 1)] = q[1]; self.uk['fq%d.a' % (i + 1)] = a[1]
         return ('<section class="sec wrap tight"><div class="grid"><div class="fq-l">' + self.tx('div', 'FAQ', 'Питання', key='x.faq', attrs='class="lbl sq"') +
                 self.tx('h2', h[0], h[1], attrs='class="h2" style="margin-top:18px"') + f'</div><div class="fq">{d}</div></div></section>')
+    def reads(self, keys, idx):
+        a = ''.join(f'<a href="{READS[k][0]}">' + self.tx('span', READS[k][1], READS[k][2], key='rd.' + k) + GO + '</a>' for k in keys)
+        return '<section class="sec wrap tight">' + self.head(('Worth reading', 'Корисне'), 'Before you order, <span class="ser">read this.</span>', 'Варто прочитати <span class="ser">перед замовленням.</span>', idx) + f'<div class="grid"><div class="more">{a}</div></div></section>'
     def more(self, idx):
         a = ''.join(f'<a href="{f}">' + self.tx('span', en, uk) + GO + '</a>' for f, en, uk in SERVICES if f != self.f)
         return '<section class="sec wrap tight">' + self.head(('More services', 'Інші послуги'), 'What else I can <span class="ser">do for you.</span>', 'Усе для бізнесу, <span class="ser">що росте онлайн.</span>', idx, key='x.more') + f'<div class="grid"><div class="more">{a}</div></div></section>'

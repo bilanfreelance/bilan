@@ -67,6 +67,41 @@
   ],
   "price": 350
  },
+ "telegram-bot.html": {
+  "type": "service",
+  "og": "chatbots",
+  "en": [
+   "Telegram Bot Development for Business — Price | Bilan Design",
+   "Custom Telegram bots for business: bookings, payments, orders and answers 24/7. Real cases, clear prices from $280, launch in 1–2 weeks."
+  ],
+  "uk": [
+   "Telegram-бот для бізнесу на замовлення: розробка й ціна | Bilan Design",
+   "Розробка Telegram-ботів для бізнесу: запис клієнтів, оплата, заявки й відповіді 24/7. Приклади робіт, ціна від $280, запуск за 1–2 тижні."
+  ],
+  "name": [
+   "Telegram bot development",
+   "Розробка Telegram-ботів"
+  ],
+  "price": 280
+ },
+ "websites-lutsk.html": {
+  "type": "service",
+  "og": "websites",
+  "area": "Lutsk",
+  "en": [
+   "Website Development in Lutsk, Ukraine — From $400 | Bilan Design",
+   "Turnkey websites for business in Lutsk and Volyn: landing pages, company websites and online stores. You work directly with the designer. From $400."
+  ],
+  "uk": [
+   "Створення сайтів Луцьк — розробка сайту під ключ від $400 | Bilan Design",
+   "Створення сайтів у Луцьку та на Волині: лендінги, сайти компаній, інтернет-магазини під ключ. Працюєте напряму з розробником. Ціна від $400."
+  ],
+  "name": [
+   "Website development in Lutsk",
+   "Створення сайтів у Луцьку"
+  ],
+  "price": 400
+ },
  "blog.html": {
   "type": "blog",
   "og": "blog",

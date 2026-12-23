@@ -97,7 +97,8 @@ def websites(P, assemble):
         (("Can I edit the site myself?", "Чи зможу я сам редагувати сайт?"), ("Yes. You get an admin panel and a short video guide; texts, photos and prices are edited without a developer.", "Так. Ви отримуєте адмінку й коротку відеоінструкцію — тексти, фото й ціни змінюєте без розробника.")),
         (("Do you write the texts?", "Ви пишете тексти?"), ("I help with structure and offer, and can prepare texts with you; product details and facts come from you.", "Допомагаю зі структурою й пропозицією і можу підготувати тексти разом з вами; деталі продукту й факти — від вас.")),
         (("Will the site be visible in Google?", "Чи буде сайт видно в Google?"), ("Every site gets technical SEO: speed, meta tags, sitemap, structured data and clean code. Promotion to the top needs content and time — I can advise on that.", "Кожен сайт отримує технічне SEO: швидкість, мета-теги, sitemap, структуровані дані й чистий код. Для виходу в топ потрібні контент і час — підкажу, з чого почати."))])
-    main += p.more(6) + p.endcta()
+    main += p.reads(['cost', 'land'], 6)
+    main += p.more(7) + p.endcta()
     return assemble(p, main), {'type': 'service', 'og': 'websites',
         'en': ('Website Development — Custom Websites for Business | Bilan Design', 'Custom website development: unique design, motion, PageSpeed 90+, SEO and a simple admin. Business websites from $950, landing pages from $400.'),
         'uk': ('Створення сайтів під ключ — розробка сайту для бізнесу | Bilan Design', 'Створення сайтів під ключ: унікальний дизайн, анімація, швидкість 90+, SEO й проста адмінка. Сайт для бізнесу від $950, лендінг від $400. Оцінка за 24 години.'),
@@ -144,7 +145,8 @@ def store(P, assemble):
         (("Do you connect Nova Poshta?", "Чи підключаєте Нову пошту?"), ("Yes: city and branch selection at checkout, tracking numbers and delivery statuses for the client.", "Так: вибір міста й відділення при оформленні, ТТН і статуси доставки для клієнта.")),
         (("Can you import my products?", "Чи можна перенести мої товари?"), ("Yes — from Excel/CSV, another platform or a 1C export. Photos and descriptions are moved too.", "Так — з Excel/CSV, іншої платформи чи вивантаження 1С. Фото й описи теж переносяться.")),
         (("How long does it take to launch?", "Скільки часу займає запуск?"), ("Usually 3–6 weeks depending on the catalogue, design and integrations.", "Зазвичай 3–6 тижнів залежно від каталогу, дизайну й інтеграцій."))])
-    main += p.more(6) + p.endcta()
+    main += p.reads(['cost', 'auto'], 6)
+    main += p.more(7) + p.endcta()
     return assemble(p, main), {'type': 'service', 'og': 'store',
         'en': ('Online Store Development — WooCommerce & Shopify | Bilan Design', 'Turnkey online store on WooCommerce or Shopify: custom design, online payment, delivery, order notifications and stock automation. From $1,100.'),
         'uk': ('Інтернет-магазин під ключ — створення на WooCommerce і Shopify | Bilan Design', 'Створення інтернет-магазину під ключ на WooCommerce чи Shopify: дизайн, онлайн-оплата, Нова пошта, сповіщення в Telegram і автоматизація залишків. Від $1 100.'),
@@ -194,7 +196,8 @@ def landing(P, assemble):
         (("Will it work with Google and Meta ads?", "Чи підійде під рекламу в Google і Meta?"), ("Yes — I set up Google Analytics 4, Meta Pixel and conversion goals so your ads can optimize for leads.", "Так — налаштовую Google Analytics 4, Meta Pixel і цілі конверсій, щоб реклама оптимізувалась під заявки.")),
         (("Where do leads go?", "Куди приходять заявки?"), ("To your Telegram, email, Google Sheets or CRM — instantly and without manual copying.", "У ваш Telegram, на пошту, в Google Sheets чи CRM — миттєво й без ручного копіювання.")),
         (("Can I change texts later?", "Чи можна потім змінити тексти?"), ("Yes, through a simple admin or I'll update them for you within the support plan.", "Так, через просту адмінку — або я оновлю їх у межах супроводу."))])
-    main += p.more(6) + p.endcta()
+    main += p.reads(['land', 'cost'], 6)
+    main += p.more(7) + p.endcta()
     return assemble(p, main), {'type': 'service', 'og': 'landing',
         'en': ('Landing Page Design & Development — From $400 | Bilan Design', 'Landing page design and development for ads and launches: strong offer, scroll animation, lead form to Telegram, analytics and PageSpeed 90+. From $400, 1–2 weeks.'),
         'uk': ('Лендінг під ключ — створення landing page від $400 | Bilan Design', 'Створення лендінгу під ключ для реклами й запусків: сильна пропозиція, анімація, форма з заявками в Telegram, аналітика й швидкість 90+. Від $400, за 1–2 тижні.'),
@@ -245,15 +248,117 @@ def chatbots(P, assemble):
         (("What if the bot doesn't know the answer?", "А якщо бот не знає відповіді?"), ("It doesn't invent: it says it will clarify and passes the conversation to a manager with full context.", "Він не вигадує: каже, що уточнить, і передає розмову менеджеру з усім контекстом.")),
         (("Chatbot or AI agent — what's the difference?", "Чат-бот чи AI-агент — у чому різниця?"), ("A chatbot answers questions; an AI agent also acts — checks stock, creates orders, books calls, updates CRM.", "Чат-бот відповідає на питання; AI-агент ще й діє — перевіряє наявність, створює замовлення, записує на дзвінок, оновлює CRM.")),
         (("How long does it take?", "Скільки часу займає запуск?"), ("A FAQ bot takes a few days; an AI sales bot or agent takes 1–2 weeks including testing.", "FAQ-бот — кілька днів; AI-бот продажів чи агент — 1–2 тижні разом із тестуванням."))])
-    main += p.more(5) + p.endcta()
+    main += p.reads(['bot', 'auto'], 5)
+    main += p.more(6) + p.endcta()
     return assemble(p, main), {'type': 'service', 'og': 'chatbots',
         'en': ('AI Chatbots for Business — Telegram, Instagram, WhatsApp | Bilan Design', 'AI chatbots for business in Telegram, Instagram, WhatsApp, Viber and on your website: sales, support, booking and lead qualification 24/7. From $280.'),
         'uk': ('Чат-боти для бізнесу з AI — Telegram, Instagram, WhatsApp | Bilan Design', 'Створення чат-ботів для бізнесу з AI в Telegram, Instagram, WhatsApp, Viber і на сайті: продажі, підтримка, запис і кваліфікація заявок 24/7. Від $280.'),
         'name': ('AI chatbot development', 'Створення чат-ботів для бізнесу'), 'price': 350}
 
 
+def telegram(P, assemble):
+    p = P('telegram-bot.html')
+    main = p.hero(("Telegram bots", "Telegram-боти"),
+                  [("Turnkey Telegram bot", "Бот під ключ"), ("Bookings", "Запис клієнтів"), ("Payments in chat", "Оплата в чаті"), ("Requests on your phone", "Заявки на телефон")],
+                  ('<span class="l"><span class="mk">Telegram bot</span> for business</span> <span class="l"><span class="ser">that takes</span> orders for you<span class="acc">.</span></span>',
+                   '<span class="l"><span class="mk">Telegram-бот</span> для бізнесу,</span> <span class="l"><span class="ser">який приймає</span> замовлення за вас<span class="acc">.</span></span>'),
+                  ("I build <b>custom Telegram bots</b>: they answer questions, book clients, take payments and send every request to you. The client doesn't install anything: Telegram is already on their phone.",
+                   "Роблю <b>Telegram-ботів на замовлення</b>: бот відповідає на питання, записує клієнтів, приймає оплату й одразу передає вам кожну заявку. Клієнту нічого не треба встановлювати, адже Telegram у нього вже є."),
+                  scene_bot(p), [("$280", "starting price of a bot", "ціна простого бота, від"), ("1–2", "weeks from talk to launch", "тижні від розмови до запуску"),
+                                 ("24/7", "the bot is on duty, nights included", "бот на зв’язку, навіть уночі"), ("0", "requests lost in the chats", "заявок, загублених у чатах")],
+                  cta2=('#included', "What's in the price", 'Що входить у ціну'), stage=(LIVE, ('From the first message to a paid order', 'Від першого повідомлення до оплати'), [
+                      ('A client opens the bot from your site, ads or a QR code', 'Клієнт відкриває бота із сайту, реклами або за QR-кодом'),
+                      ('Picks a service or product and pays in the chat', 'Обирає послугу чи товар і платить просто в чаті'),
+                      ('You get the order with the contact and the details', 'Ви отримуєте замовлення з контактом і всіма деталями')]))
+    main += p.cards(("What the bot takes over", "Що бот бере на себе"), ('Which <span class="nb">Telegram bot</span> <span class="ser">do you need?</span>', 'Який <span class="nb">Telegram-бот</span> <span class="ser">потрібен саме вам?</span>'), [
+        (("Booking bot for clients", "Бот для запису клієнтів"), ("Salon, clinic, car service, tutor. The bot shows free time, books the visit and reminds about it, so fewer people forget to come.", "Для салону, клініки, СТО чи репетитора. Показує вільний час, записує й нагадує про візит, тож клієнти рідше забувають прийти.")),
+        (("Shop bot", "Бот-магазин"), ("Catalogue, cart, payment and delivery inside Telegram. Handy if your buyers already write to you there.", "Каталог, кошик, оплата й доставка просто в Telegram. Зручно, якщо покупці й так пишуть вам туди.")),
+        (("Bot for requests", "Бот для заявок"), ("Asks two or three questions, takes the phone number and sends a ready request to you or the manager.", "Ставить два-три запитання, бере номер телефону й передає готову заявку вам або менеджеру.")),
+        (("AI consultant bot", "AI-консультант"), ("Understands questions in the client's own words and answers from your prices and terms.", "Розуміє запитання, написані звичайною мовою, і відповідає за вашими цінами й умовами.")),
+        (("Bot for courses and paid access", "Бот для курсів і платного доступу"), ("Checks the payment and gives access or the lesson at once. You don't send anything by hand.", "Перевіряє оплату й одразу відкриває доступ або надсилає урок. Вручну нічого відправляти не треба.")),
+        (("Alerts for you and the team", "Сповіщення для вас і команди"), ("New orders, payments, low stock and a daily summary come to one working chat.", "Нові замовлення, оплати, залишки на складі й підсумок дня приходять в один робочий чат."))], 1)
+    main += p.cards(("Already working", "Уже працює"), ('Bots I have <span class="ser">already built.</span>', 'Боти, які я <span class="ser">вже зробив.</span>'), [
+        (("Online school: lessons after payment", "Онлайн-школа: уроки після оплати"), ('The student pays, and the bot sends the first lesson at once, then a new one every day. <a class="link" href="automation.html#case-school">See the case</a>', 'Учень оплачує курс, і бот одразу надсилає перший урок, а далі щодня новий. <a class="link" href="automation.html#case-school">Подивитися кейс</a>')),
+        (("Online store: carts in Telegram", "Інтернет-магазин: кошики в Telegram"), ('As soon as a buyer fills the cart, the whole list of goods comes to the owner in Telegram. <a class="link" href="automation.html#case-store">See how it works</a>', 'Щойно покупець збирає кошик, увесь список товарів приходить власнику в Telegram. <a class="link" href="automation.html#case-store">Подивитися, як це працює</a>')),
+        (("AI assistant: answers at night", "AI-асистент: відповіді вночі"), ('ChatGPT inside a Telegram bot answers in seconds, even at 3 a.m. <a class="link" href="automation.html#case-assistant">Open the case</a>', 'ChatGPT усередині Telegram-бота відповідає за кілька секунд навіть о третій ночі. <a class="link" href="automation.html#case-assistant">Відкрити кейс</a>'))], 2)
+    main += '<div id="included"></div>' + p.included(("What's included", "Що входить"), ('A bot you can use <span class="ser">from day one.</span>', 'Бот, готовий до роботи <span class="ser">з першого дня.</span>'), [
+        (("Dialogue script", "Сценарій розмови"), ("I write the questions, buttons and answers so that the client gets to the order quickly.", "Продумую запитання, кнопки й відповіді так, щоб клієнт швидко дійшов до замовлення.")),
+        (("Payment in the bot", "Оплата в боті"), ("I connect a payment service that suits your business.", "Підключаю платіжний сервіс, який підходить вашому бізнесу.")),
+        (("Requests where you need them", "Заявки туди, де вам зручно"), ("Your personal chat, the team group, Google Sheets or CRM.", "В особистий чат, групу команди, Google Таблиці або CRM.")),
+        (("Calendar and reminders", "Календар і нагадування"), ("Bookings go to your calendar, and the bot reminds the client about the visit.", "Записи потрапляють у ваш календар, а клієнт отримує нагадування про візит.")),
+        (("A live person when needed", "Жива людина, коли треба"), ("The bot calls the manager if the question is not standard.", "Якщо запитання нетипове, бот кличе менеджера.")),
+        (("Launch and instructions", "Запуск та інструкція"), ("I set up the bot, test it with you and show how to change texts and prices.", "Запускаю бота, перевіряємо його разом, показую, як змінювати тексти й ціни."))], 3)
+    main += p.steps(('How the bot <span class="ser">gets made.</span>', 'Як створюємо <span class="ser">Telegram-бота.</span>'), [
+        (("We talk about the task", "Обговорюємо задачу"), ("What clients ask, what takes your time and what the bot should do.", "Що питають клієнти, що забирає ваш час і що має робити бот."), ("1 day", "1 день")),
+        (("I draw the script", "Складаю сценарій"), ("You see the whole conversation before development and make edits.", "Ви бачите всю розмову ще до розробки й вносите правки."), ("2–3 days", "2–3 дні")),
+        (("I build and connect", "Розробляю й підключаю"), ("Buttons, payment, calendar, spreadsheet or CRM.", "Кнопки, оплата, календар, таблиця або CRM."), ("3–7 days", "3–7 днів")),
+        (("We test and launch", "Перевіряємо й запускаємо"), ("We go through all the options together, then the bot meets real clients.", "Разом проходимо всі варіанти, і бот починає працювати з клієнтами."), ("1–2 days", "1–2 дні"))], 4)
+    main += p.pricing(('How much a Telegram bot <span class="ser">costs.</span>', 'Скільки коштує <span class="ser">Telegram-бот.</span>'), [
+        (("Simple bot", "Простий бот"), ("$280", True), ("Answers common questions and collects requests.", "Відповідає на часті питання й збирає заявки."), [("Menu and buttons", "Меню й кнопки"), ("Answers to common questions", "Відповіді на часті питання"), ("Requests to your Telegram", "Заявки у ваш Telegram")], False),
+        (("Bot for sales and bookings", "Бот для продажів і запису"), ("$550", True), ("Leads the client to the payment or a booked visit.", "Доводить клієнта до оплати або запису."), [("Catalogue or service list", "Каталог або перелік послуг"), ("Payment or booking", "Оплата або запис"), ("Client reminders", "Нагадування клієнтам"), ("Google Sheets or CRM", "Google Таблиці або CRM")], True),
+        (("Bot with an AI agent", "Бот з AI-агентом"), ("$700", True), ("Talks freely and does things in your services.", "Вільно спілкується й виконує дії у ваших сервісах."), [("Understands plain language", "Розуміє звичайну мову"), ("Knows your prices and terms", "Знає ваші ціни й умови"), ("Creates orders and bookings", "Створює замовлення й записи")], False)],
+        5, ("Prices are starting ones. I name the exact amount within 24 hours after we talk. Services such as AI or hosting are paid separately, directly to them.", "Це стартові ціни. Точну суму назву за 24 години після розмови. Сторонні сервіси, як-от AI чи хостинг, ви оплачуєте окремо й напряму."))
+    main += p.faq(('Questions about <span class="ser">Telegram bots.</span>', 'Що питають <span class="ser">про Telegram-ботів.</span>'), [
+        (("How much does a custom Telegram bot cost?", "Скільки коштує Telegram-бот на замовлення?"), ("A simple bot with answers and requests costs from $280, a bot with payment or booking from $550, a bot with an AI agent from $700. The price depends on the script and the services we connect.", "Простий бот із відповідями й заявками коштує від $280, бот з оплатою або записом від $550, бот з AI-агентом від $700. Ціна залежить від сценарію та сервісів, які треба підключити.")),
+        (("How long does it take to make a bot?", "За скільки часу можна зробити бота?"), ("A simple bot takes about a week, a bot with payment, booking or AI up to two weeks.", "Простий бот — приблизно за тиждень, бот з оплатою, записом або AI — до двох тижнів.")),
+        (("Isn't it cheaper to make a bot in a free builder?", "Чи не простіше зробити бота в безкоштовному конструкторі?"), ("For a menu with a few buttons a builder is enough. If you need payment, booking, a link to a spreadsheet or CRM, or AI, a custom bot is more convenient and doesn't depend on the builder's limits.", "Для меню з кількома кнопками конструктора вистачить. Якщо ж потрібні оплата, запис, зв’язок із таблицею чи CRM або AI, зручніше зробити бота під себе: він не залежить від обмежень конструктора.")),
+        (("Can the bot take payments?", "Чи може бот приймати оплату?"), ("Yes. The client pays by card right from the chat, and you see the paid order at once. We choose the payment service for your type of business.", "Так. Клієнт платить карткою просто з чату, а ви одразу бачите оплачене замовлення. Платіжний сервіс підбираємо під ваш бізнес.")),
+        (("Will I be able to change texts and prices?", "Чи зможу я сам змінювати тексти й ціни?"), ("Yes. Texts and prices can be kept in a Google Sheet, so you change a line there and the bot answers in the new way.", "Так. Тексти й ціни можна тримати в Google Таблиці: змінюєте рядок, і бот відповідає вже по-новому.")),
+        (("Do I need a website if I have a bot?", "Чи потрібен сайт, якщо є бот?"), ("A bot serves those who already know you. New clients search in Google, so a website and a bot work best together: the site brings people, the bot takes the order.", "Бот обслуговує тих, хто про вас уже знає. Нові клієнти шукають у Google, тому найкраще працюють разом: сайт приводить людей, а бот приймає замовлення."))])
+    main += p.reads(['bot', 'auto'], 6)
+    main += p.more(7) + p.endcta()
+    return assemble(p, main), {'type': 'service', 'og': 'chatbots',
+        'en': ('Telegram Bot Development for Business — Price | Bilan Design', 'Custom Telegram bots for business: bookings, payments, orders and answers 24/7. Real cases, clear prices from $280, launch in 1–2 weeks.'),
+        'uk': ('Telegram-бот для бізнесу на замовлення: розробка й ціна | Bilan Design', 'Розробка Telegram-ботів для бізнесу: запис клієнтів, оплата, заявки й відповіді 24/7. Приклади робіт, ціна від $280, запуск за 1–2 тижні.'),
+        'name': ('Telegram bot development', 'Розробка Telegram-ботів'), 'price': 280}
+
+
+def lutsk(P, assemble):
+    p = P('websites-lutsk.html')
+    main = p.hero(("Websites in Lutsk", "Створення сайтів у Луцьку"),
+                  [("Lutsk and Volyn", "Луцьк і Волинь"), ("Business website", "Сайт для бізнесу"), ("Online store in Lutsk", "Інтернет-магазин"), ("Fixed price", "Ціна відома наперед")],
+                  ('<span class="l"><span class="mk">Website</span> development</span> <span class="l"><span class="ser">in Lutsk</span> and Volyn<span class="acc">.</span></span>',
+                   '<span class="l"><span class="mk">Створення</span> сайтів</span> <span class="l"><span class="ser">у Луцьку</span> та на Волині<span class="acc">.</span></span>'),
+                  ("My name is Valentyn, I live in Volyn and make <b>turnkey websites for local business</b>. You talk directly to the person who designs and builds the site, without managers in between.",
+                   "Мене звати Валентин, я живу на Волині й роблю <b>сайти під ключ для місцевого бізнесу</b>. Ви спілкуєтеся напряму з тим, хто малює й розробляє сайт, без менеджерів-посередників."),
+                  scene_build(p), [("$400", "price of a landing page, from", "ціна лендінгу, від"), ("1–6", "weeks, depending on the site", "тижнів, залежно від сайту"),
+                                   ("5.0", "rating from clients on Freelancehunt", "оцінка від клієнтів на Freelancehunt"), ("90+", "Google PageSpeed, guaranteed", "Google PageSpeed, гарантовано")],
+                  cta2=('#included', "What's in the price", 'Що входить у ціну'), stage=STAGE_BUILD)
+    main += p.cards(("For local business", "Для місцевого бізнесу"), ('Who needs a website <span class="ser">in Lutsk.</span>', 'Кому в Луцьку <span class="ser">потрібен сайт.</span>'), [
+        (("Services", "Послуги"), ("Repairs, beauty, medicine, car service. People look for you in Google and choose the one whose prices and work they can see.", "Ремонт, краса, медицина, автосервіс. Вас шукають у Google й обирають того, у кого видно ціни та роботи.")),
+        (("Shops", "Магазини"), ("Show your goods online and sell not only in Lutsk but all over Ukraine, with payment and Nova Poshta.", "Покажіть товар онлайн і продавайте не лише в Луцьку, а й по всій Україні: з оплатою та Новою поштою.")),
+        (("Manufacturers and companies", "Виробники й компанії"), ("A website where partners quickly understand what you make, for whom and how to order.", "Сайт, де партнер швидко зрозуміє, що ви виробляєте, для кого і як замовити."))], 1)
+    main += '<div id="included"></div>' + p.included(("What's included", "Що входить"), ('Everything a local <span class="ser">business needs.</span>', 'Усе, що потрібно <span class="ser">місцевому бізнесу.</span>'), [
+        (("Your own design", "Власний дизайн"), ("Not a template that three competitors in the city already have.", "Не шаблон, який уже стоїть у конкурентів із сусідньої вулиці.")),
+        (("Local search in Google", "Пошук у вашому місті"), ("Your city, services, address and map are on the pages, so Google understands where you work.", "Місто, послуги, адреса й мапа є на сторінках, тож Google розуміє, де ви працюєте.")),
+        (("Calls and messages in one tap", "Дзвінок і повідомлення в один дотик"), ("Phone, Telegram and Viber buttons are always at hand on a phone.", "Кнопки телефону, Telegram і Viber на смартфоні завжди під рукою.")),
+        (("Requests in your Telegram", "Заявки у ваш Telegram"), ("You see a new request right away and can call back while the client is still choosing.", "Ви одразу бачите нову заявку й можете передзвонити, поки клієнт ще обирає.")),
+        (("You edit it yourself", "Редагуєте самі"), ("Prices, photos and texts change in a simple admin panel.", "Ціни, фото й тексти змінюєте у простій адмінці.")),
+        (("Help after launch", "Допомога після запуску"), ("30 days of free fixes, and then I stay in touch.", "30 днів безкоштовних виправлень, а далі я залишаюся на зв’язку."))], 2)
+    main += '<!-- shared:std --><!-- /shared:std -->'
+    main += p.steps(('How we work <span class="ser">on your website.</span>', 'Як ми працюємо <span class="ser">над сайтом.</span>'), STEPS, 3)
+    main += p.pricing(('Website prices <span class="ser">in Lutsk.</span>', 'Ціни на сайти <span class="ser">в Луцьку.</span>'), [
+        (("Landing page", "Лендінг"), ("$400", True), ("One page for one service or advertising.", "Одна сторінка для однієї послуги або реклами."), [("Your own design", "Власний дизайн"), ("Requests in your Telegram", "Заявки у ваш Telegram"), ("1–2 weeks", "1–2 тижні")], False),
+        (("Company website", "Сайт компанії"), ("$950", True), ("Services, prices, works and contacts, each on its own page.", "Послуги, ціни, роботи й контакти, кожне на своїй сторінці."), [("Up to 7 pages", "До 7 сторінок"), ("A page for each main service", "Окрема сторінка під головні послуги"), ("Simple admin panel", "Проста адмінка"), ("Blog", "Блог")], True),
+        (("Online store", "Інтернет-магазин"), ("$1,100", True), ("Catalogue, payment and delivery.", "Каталог, оплата й доставка."), [("Catalogue and cart", "Каталог і кошик"), ("Online payment and Nova Poshta", "Онлайн-оплата й Нова пошта"), ("Orders in your Telegram", "Замовлення у ваш Telegram")], False)],
+        4, ("Prices are starting ones. I name the exact amount within 24 hours after we talk, and it doesn't change along the way unless the task changes.", "Це стартові ціни. Точну суму назву за 24 години після розмови, і вона не зміниться, якщо не зміниться сама задача."))
+    main += p.related(['raven', 'sitaz', 'monolit'], 5)
+    main += p.faq(('Questions from <span class="ser">Lutsk businesses.</span>', 'Що питають <span class="ser">підприємці з Луцька.</span>'), [
+        (("How much does a website cost in Lutsk?", "Скільки коштує створити сайт у Луцьку?"), ("A landing page costs from $400, a company website from $950, an online store from $1,100. The price depends on the number of pages and functions, not on the city.", "Лендінг коштує від $400, сайт компанії від $950, інтернет-магазин від $1 100. Ціна залежить від кількості сторінок і функцій, а не від міста.")),
+        (("Do we have to meet in person?", "Чи потрібно зустрічатися особисто?"), ("No. We discuss everything online: by phone or in a messenger. You see the design and the site by link at every stage.", "Ні. Усе обговорюємо онлайн: телефоном або в месенджері. Дизайн і сам сайт ви бачите за посиланням на кожному етапі.")),
+        (("Will clients from Lutsk find me in Google?", "Чи знайдуть мене в Google клієнти з Луцька?"), ("I prepare the site for local search: titles with your service and city, contacts, a map, fast loading. The place in the results also depends on competitors, reviews and time, so nobody can honestly promise first place.", "Я готую сайт до місцевого пошуку: заголовки з послугою й містом, контакти, мапа, швидке завантаження. Місце у видачі залежить ще й від конкурентів, відгуків і часу, тому перше місце чесно не пообіцяє ніхто.")),
+        (("Do you work with other towns in Volyn?", "Чи працюєте ви з іншими містами Волині?"), ("Yes: Kovel, Volodymyr, Novovolynsk, Manevychi, Kamin-Kashyrskyi and any other town. We work online, so distance doesn't matter.", "Так: Ковель, Володимир, Нововолинськ, Маневичі, Камінь-Каширський та будь-яке інше місто. Працюємо онлайн, тож відстань не має значення.")),
+        (("I already have an old website. Can you redo it?", "У мене вже є старий сайт. Можна його переробити?"), ("Yes. I look at what works, keep the useful pages and their addresses so that you don't lose positions in Google, and renew the design and speed.", "Так. Подивлюся, що працює, збережу корисні сторінки та їхні адреси, щоб не втратити позиції в Google, і оновлю дизайн та швидкість."))])
+    main += p.reads(['cost', 'land'], 6)
+    main += p.more(7) + p.endcta()
+    return assemble(p, main), {'type': 'service', 'og': 'websites', 'area': 'Lutsk',
+        'en': ('Website Development in Lutsk, Ukraine — From $400 | Bilan Design', 'Turnkey websites for business in Lutsk and Volyn: landing pages, company websites and online stores. You work directly with the designer. From $400.'),
+        'uk': ('Створення сайтів Луцьк — розробка сайту під ключ від $400 | Bilan Design', 'Створення сайтів у Луцьку та на Волині: лендінги, сайти компаній, інтернет-магазини під ключ. Працюєте напряму з розробником. Ціна від $400.'),
+        'name': ('Website development in Lutsk', 'Створення сайтів у Луцьку'), 'price': 400}
+
+
 def build(P, assemble):
     out = {}
-    for fn, f in [(websites, 'websites.html'), (store, 'online-store.html'), (landing, 'landing-page.html'), (chatbots, 'chatbots.html')]:
+    for fn, f in [(websites, 'websites.html'), (store, 'online-store.html'), (landing, 'landing-page.html'), (chatbots, 'chatbots.html'), (telegram, 'telegram-bot.html'), (lutsk, 'websites-lutsk.html')]:
         out[f] = fn(P, assemble)
     return out

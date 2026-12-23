@@ -220,9 +220,9 @@ html.mopen,html.mopen body{overflow:hidden}
 /* the hero is painted under the preloader right away (early LCP); the reveal plays when the preloader leaves */
 @keyframes heroin{from{clip-path:inset(0 0 100% 0);transform:translateY(40px)}}
 .hero-in .hero .hl .l,.hero-in .hero .pills,.hero-in .hero .hs,.hero-in .hero-b>*{animation:heroin 1.15s var(--ease) backwards}
-.hero-in .hero .hl .l:nth-child(2),.hero-in .hero .hs{animation-delay:.08s}.hero-in .hero-b>*{animation-delay:.16s}
+.hero-in .hero .hl .l:nth-child(3),.hero-in .hero .hs{animation-delay:.08s}.hero-in .hero-b>*{animation-delay:.16s}
 .hero .hl .l{clip-path:inset(-30% -10% -30% -10%);transition:clip-path 1.1s var(--ease),transform 1.2s var(--ease)}.hero .pills,.hero .hs,.hero-b>*{clip-path:inset(-20px -20px -20px -20px);transition:clip-path 1.1s var(--ease),transform 1.2s var(--ease)}
-.hero .hl .l:nth-child(2),.hero .hs{transition-delay:.08s}.hero-b>*{transition-delay:.16s}
+.hero .hl .l:nth-child(3),.hero .hs{transition-delay:.08s}.hero-b>*{transition-delay:.16s}
 html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:#0a0a0a}::-webkit-scrollbar-thumb{background:var(--acc);border-radius:6px}
 </style>
@@ -230,7 +230,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
   <nav class="wrap mnav-in" aria-label="Mobile">
     <a href="work.html" style="--i:0"><span class="k">01</span><span data-i="nav.work">Work</span></a>
     <a href="#services" style="--i:1"><span class="k">02</span><span data-i="nav.services">Services</span></a>
-    <div class="mnav-sub" style="--i:1"><a href="websites.html" data-i="nav.web">Websites</a><a href="online-store.html" data-i="nav.shop">Online stores</a><a href="landing-page.html" data-i="nav.land">Landing pages</a><a href="chatbots.html" data-i="nav.bots">AI chatbots</a><a href="ai-demo.html" data-i="nav.demo">AI demo</a></div>
+    <div class="mnav-sub" style="--i:1"><a href="websites.html" data-i="nav.web">Websites</a><a href="online-store.html" data-i="nav.shop">Online stores</a><a href="landing-page.html" data-i="nav.land">Landing pages</a><a href="chatbots.html" data-i="nav.bots">AI chatbots</a><a href="telegram-bot.html" data-i="nav.tg">Telegram bots</a><a href="ai-demo.html" data-i="nav.demo">AI demo</a></div>
     <a href="automation.html" style="--i:2"><span class="k">03</span><span data-i="nav.auto">Automation</span></a>
     <a href="pricing.html" style="--i:3"><span class="k">04</span><span data-i="nav.price">Prices</span></a>
     <a href="blog.html" style="--i:4"><span class="k">05</span><span data-i="nav.blog">Blog</span></a>
@@ -245,7 +245,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
     <nav class="nav" aria-label="Main">
       <i aria-hidden="true"></i>
       <a href="work.html" data-i="nav.work">Work</a>
-      <div class="dd"><a class="dd-t" href="#services" aria-haspopup="true"><span data-i="nav.services">Services</span><svg class="dd-c" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></a><div class="dd-m"><a href="websites.html" data-i="nav.web">Websites</a><a href="online-store.html" data-i="nav.shop">Online stores</a><a href="landing-page.html" data-i="nav.land">Landing pages</a><a href="chatbots.html" data-i="nav.bots">AI chatbots</a><a href="ai-demo.html" data-i="nav.demo">AI demo</a></div></div>
+      <div class="dd"><a class="dd-t" href="#services" aria-haspopup="true"><span data-i="nav.services">Services</span><svg class="dd-c" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></a><div class="dd-m"><a href="websites.html" data-i="nav.web">Websites</a><a href="online-store.html" data-i="nav.shop">Online stores</a><a href="landing-page.html" data-i="nav.land">Landing pages</a><a href="chatbots.html" data-i="nav.bots">AI chatbots</a><a href="telegram-bot.html" data-i="nav.tg">Telegram bots</a><a href="ai-demo.html" data-i="nav.demo">AI demo</a></div></div>
       <a href="automation.html" data-i="nav.auto">Automation</a>
       <a href="pricing.html" data-i="nav.price">Prices</a>
       <a href="blog.html" data-i="nav.blog">Blog</a>
@@ -310,6 +310,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 .hs-ctl .arw:hover{box-shadow:inset 0 0 0 1px var(--acc);transform:translateY(-2px)}
 .hl{grid-column:1/-1;margin:clamp(22px,2.6vw,48px) 0 0;font-weight:850;font-size:var(--t-h1);line-height:1.04;letter-spacing:-.05em}
 .hl .l{display:block;padding-block:.02em}
+.rd{display:grid;gap:12px;justify-items:start;margin-top:28px;font-size:var(--t-base)}.rd b{font-weight:600}
+.hl .hl-k{word-spacing:normal;display:block;font-size:var(--t-lead);font-weight:500;line-height:1.3;letter-spacing:-.02em;color:var(--mute);margin-bottom:.7em}
 .sel{display:inline-block;padding:0 .09em .03em;margin-left:-.09em;background:var(--acc);color:#050505;border-radius:.06em;white-space:nowrap;line-height:1.04;min-width:.3em}
 .caret{display:inline-block;width:.055em;height:.84em;margin-left:.07em;vertical-align:-.05em;background:var(--ink);animation:blink 1.05s steps(1) infinite}
 .typing .caret{animation:none}
@@ -340,8 +342,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
       <span class="pill" data-i="hero.world">Worldwide</span>
     </div>
     <div class="status"><span class="who"><img decoding="async" src="assets/valentyn-sm.webp" alt="Valentyn Bilan" width="34" height="34"><span>Valentyn Bilan<small data-i="hero.loc">Volyn, Ukraine</small></span></span><span id="time">--:--</span></div>
-    <h1 class="hl h1" id="hl" aria-label="Your business, sales, leads and website on autopilot.">
-      <span class="l" aria-hidden="true"><span class="sel" id="sel">Websites</span><span class="caret"></span></span>
+    <h1 class="hl h1" id="hl" aria-label="Website development and business automation. Your business on autopilot.">
+      <span class="hl-k" aria-hidden="true" data-i="hero.k">Website development and business automation</span>
+      <span class="l" aria-hidden="true"><span class="sel" id="sel">Website</span><span class="caret"></span></span>
       <span class="l" aria-hidden="true" data-i="hero.l2"><span class="ser">on</span> autopilot<span class="acc">.</span></span>
     </h1>
   </div>
@@ -440,39 +443,39 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
   </div>
   <div class="grid cards">
     <a class="case w7" data-r href="case-sitaz.html" data-c="#4b9fff">
-      <div class="cv"><img decoding="async" class="art" src="assets/cases/sitaz/cover-sm.webp" srcset="assets/cases/sitaz/cover-th.webp 800w, assets/cases/sitaz/cover-sm.webp 1200w, assets/cases/sitaz/cover-md.webp 1800w, assets/cases/sitaz/cover.webp 2400w" sizes="(max-width:900px) 86vw, 52vw" width="2400" height="2375" loading="lazy" alt="SIT.AZ case cover" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%"><div class="tg"><span data-i="t.client">Client</span><span>Corporate website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/sitaz/cover-sm.webp" srcset="assets/cases/sitaz/cover-th.webp 800w, assets/cases/sitaz/cover-sm.webp 1200w, assets/cases/sitaz/cover-md.webp 1800w, assets/cases/sitaz/cover.webp 2400w" sizes="(max-width:900px) 86vw, 52vw" width="2400" height="2375" loading="lazy" alt="SIT.AZ case cover" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%"><div class="tg"><span data-i="t.client">Client</span><span data-i="t.ct1">Corporate website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c12.t">AI automation company</h3><span class="n">01</span><p data-i="c12.p">SIT.AZ: six AI products on one clear page. A corporate website for a Baku company in three languages.</p></div>
     </a>
     <a class="case w5" data-r href="case-immortality.html" data-c="#eafd06">
-      <div class="cv"><img decoding="async" class="art" src="assets/cases/immortality/cover-sm.webp?v=2" srcset="assets/cases/immortality/cover-th.webp?v=2 800w, assets/cases/immortality/cover-sm.webp?v=2 1200w, assets/cases/immortality/cover-md.webp?v=2 1800w, assets/cases/immortality/cover.webp?v=2 2400w" sizes="(max-width:900px) 86vw, 36vw" width="1920" height="1500" loading="lazy" alt="IMMORTALITY case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Agency website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/immortality/cover-sm.webp?v=2" srcset="assets/cases/immortality/cover-th.webp?v=2 800w, assets/cases/immortality/cover-sm.webp?v=2 1200w, assets/cases/immortality/cover-md.webp?v=2 1800w, assets/cases/immortality/cover.webp?v=2 2400w" sizes="(max-width:900px) 86vw, 36vw" width="1920" height="1500" loading="lazy" alt="IMMORTALITY case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span data-i="t.ct2">Agency website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c1.t">Creative agency website</h3><span class="n">02</span><p data-i="c1.p">IMMORTALITY® — marble sculpture vs. acid-lime paint, giant type and cinematic scroll motion.</p></div>
     </a>
     <a class="case w5" data-r href="case-ronin.html" data-c="#e30100">
-      <div class="cv"><img decoding="async" class="art" src="assets/cases/ronin/cover-sm.webp" srcset="assets/cases/ronin/cover-th.webp 800w, assets/cases/ronin/cover-sm.webp 1200w, assets/cases/ronin/cover-md.webp 1800w, assets/cases/ronin/cover.webp 2400w" sizes="(max-width:900px) 86vw, 36vw" width="1920" height="1200" loading="lazy" alt="RONIN case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Studio website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/ronin/cover-sm.webp" srcset="assets/cases/ronin/cover-th.webp 800w, assets/cases/ronin/cover-sm.webp 1200w, assets/cases/ronin/cover-md.webp 1800w, assets/cases/ronin/cover.webp 2400w" sizes="(max-width:900px) 86vw, 36vw" width="1920" height="1200" loading="lazy" alt="RONIN case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span data-i="t.ct3">Studio website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c6.t">Creative studio website</h3><span class="n">03</span><p data-i="c6.p">RONIN® — ink-black, blood-red and bushido: a masterless studio from Tokyo.</p></div>
     </a>
     <a class="case w7" data-r href="case-nox.html" data-c="#f59e33">
-      <div class="cv"><img decoding="async" class="art" src="assets/cases/nox/cover-sm.webp" srcset="assets/cases/nox/cover-th.webp 800w, assets/cases/nox/cover-sm.webp 1200w, assets/cases/nox/cover-md.webp 1800w, assets/cases/nox/cover.webp 2400w" sizes="(max-width:900px) 86vw, 52vw" width="2400" height="1900" loading="lazy" alt="NOX case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Product landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/nox/cover-sm.webp" srcset="assets/cases/nox/cover-th.webp 800w, assets/cases/nox/cover-sm.webp 1200w, assets/cases/nox/cover-md.webp 1800w, assets/cases/nox/cover.webp 2400w" sizes="(max-width:900px) 86vw, 52vw" width="2400" height="1900" loading="lazy" alt="NOX case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span data-i="t.ct4">Product landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c8.t">AI night-vision camera</h3><span class="n">04</span><p data-i="c8.p">NOX® — a landing that sees in the dark like a cat: WebGL hero, thermal slider and amber eyes.</p></div>
     </a>
     <a class="case w7" data-r href="case-vectra.html" data-c="#e5322d">
-      <div class="cv"><img decoding="async" class="art" src="assets/cases/vectra/cover-sm.webp" srcset="assets/cases/vectra/cover-th.webp 800w, assets/cases/vectra/cover-sm.webp 1200w, assets/cases/vectra/cover-md.webp 1800w, assets/cases/vectra/cover.webp 2400w" sizes="(max-width:900px) 86vw, 52vw" width="2400" height="1877" loading="lazy" alt="VECTRA case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Product landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/vectra/cover-sm.webp" srcset="assets/cases/vectra/cover-th.webp 800w, assets/cases/vectra/cover-sm.webp 1200w, assets/cases/vectra/cover-md.webp 1800w, assets/cases/vectra/cover.webp 2400w" sizes="(max-width:900px) 86vw, 52vw" width="2400" height="1877" loading="lazy" alt="VECTRA case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span data-i="t.ct4">Product landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c9.t">FPV drone platform</h3><span class="n">05</span><p data-i="c9.p">VECTRA® — engineering that feels cinematic: precise type, macro shots and spinning props.</p></div>
     </a>
     <a class="case w5" data-r href="case-akumori.html" data-c="#d62329">
-      <div class="cv"><img decoding="async" class="art" src="assets/cases/akumori/cover-sm.webp" srcset="assets/cases/akumori/cover-th.webp 800w, assets/cases/akumori/cover-sm.webp 1200w, assets/cases/akumori/cover-md.webp 1800w, assets/cases/akumori/cover.webp 2400w" sizes="(max-width:900px) 86vw, 36vw" width="2400" height="1550" loading="lazy" alt="AKUMORI case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>E-commerce</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/akumori/cover-sm.webp" srcset="assets/cases/akumori/cover-th.webp 800w, assets/cases/akumori/cover-sm.webp 1200w, assets/cases/akumori/cover-md.webp 1800w, assets/cases/akumori/cover.webp 2400w" sizes="(max-width:900px) 86vw, 36vw" width="2400" height="1550" loading="lazy" alt="AKUMORI case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span data-i="t.ct5">E-commerce</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c3.t">Limited clothing drop</h3><span class="n">06</span><p data-i="c3.p">AKUMORI® — one hoodie, 666 pieces: a neo-brutalist store that runs like a ritual.</p></div>
     </a>
     <a class="case w4" data-r href="case-nexum.html" data-c="#ff6b35">
-      <div class="cv"><img decoding="async" class="art" src="assets/cases/nexum/cover-sm.webp" srcset="assets/cases/nexum/cover-th.webp 800w, assets/cases/nexum/cover-sm.webp 1200w, assets/cases/nexum/cover-md.webp 1800w, assets/cases/nexum/cover.webp 2400w" sizes="(max-width:900px) 86vw, 30vw" width="2400" height="1975" loading="lazy" alt="NEXUM M1 case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Product landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/nexum/cover-sm.webp" srcset="assets/cases/nexum/cover-th.webp 800w, assets/cases/nexum/cover-sm.webp 1200w, assets/cases/nexum/cover-md.webp 1800w, assets/cases/nexum/cover.webp 2400w" sizes="(max-width:900px) 86vw, 30vw" width="2400" height="1975" loading="lazy" alt="NEXUM M1 case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span data-i="t.ct4">Product landing</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c2.t">Digital microscope</h3><span class="n">07</span><p data-i="c2.p">NEXUM M1 — ten orders of magnitude in one scroll: from the device down to the atom.</p></div>
     </a>
     <a class="case w4" data-r href="case-monolit.html" data-c="#ecebe6">
-      <div class="cv"><img decoding="async" class="art" src="assets/cases/monolit/cover-sm.webp" srcset="assets/cases/monolit/cover-th.webp 800w, assets/cases/monolit/cover-sm.webp 1200w, assets/cases/monolit/cover-md.webp 1800w, assets/cases/monolit/cover.webp 2380w" sizes="(max-width:900px) 86vw, 30vw" width="2380" height="1864" loading="lazy" alt="MONOLIT case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Studio website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/monolit/cover-sm.webp" srcset="assets/cases/monolit/cover-th.webp 800w, assets/cases/monolit/cover-sm.webp 1200w, assets/cases/monolit/cover-md.webp 1800w, assets/cases/monolit/cover.webp 2380w" sizes="(max-width:900px) 86vw, 30vw" width="2380" height="1864" loading="lazy" alt="MONOLIT case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span data-i="t.ct3">Studio website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c11.t">Design &amp; build studio</h3><span class="n">08</span><p data-i="c11.p">MONOLIT — one continuous WebGL take: you walk through the site instead of scrolling past it.</p></div>
     </a>
     <a class="case w4" data-r href="case-meduza.html" data-c="#a597ff">
-      <div class="cv"><img decoding="async" class="art" src="assets/cases/meduza/cover-sm.webp" srcset="assets/cases/meduza/cover-th.webp 800w, assets/cases/meduza/cover-th.webp 800w, assets/cases/meduza/cover-sm.webp 1200w, assets/cases/meduza/cover-md.webp 1800w" sizes="(max-width:900px) 86vw, 30vw" width="2400" height="1799" loading="lazy" alt="MEDUZA case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span>Agency website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
+      <div class="cv"><img decoding="async" class="art" src="assets/cases/meduza/cover-sm.webp" srcset="assets/cases/meduza/cover-th.webp 800w, assets/cases/meduza/cover-th.webp 800w, assets/cases/meduza/cover-sm.webp 1200w, assets/cases/meduza/cover-md.webp 1800w" sizes="(max-width:900px) 86vw, 30vw" width="2400" height="1799" loading="lazy" alt="MEDUZA case cover" style="width:100%;height:100%;object-fit:cover"><div class="tg"><span data-i="t.concept">Concept</span><span data-i="t.ct2">Agency website</span></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
       <div class="cinfo"><h3 data-i="c13.t">Branding agency</h3><span class="n">09</span><p data-i="c13.p">MEDUZA — a deep-sea home for a bold agency: glowing jellyfish, violet glass UI and smooth motion.</p></div>
     </a>
   </div>
@@ -1167,6 +1170,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
         <p data-i="fq.ap">Write to me on Telegram — I reply within a day, usually much faster.</p>
         <a class="btn" href="https://t.me/bilan_valentyn" target="_blank" rel="noopener"><span class="t"><span data-i="fq.btn">Ask on Telegram</span><span data-i="fq.btn">Ask on Telegram</span></span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
       </div>
+      <nav class="rd" aria-labelledby="rd-l"><b id="rd-l" data-i="rd.l">Worth reading</b><a class="link" href="blog-website-cost.html" data-i="rd.cost">How much does a website cost?</a><a class="link" href="blog-landing-vs-website.html" data-i="rd.land">Landing page or website?</a><a class="link" href="blog-business-automation.html" data-i="rd.auto">What to automate first?</a><a class="link" href="blog-chatbot-vs-ai-agent.html" data-i="rd.bot">Chatbot or AI agent?</a></nav>
     </div>
     <div class="faq-r">
       <details class="qa" data-r open><summary><span class="n">01</span><span class="q" data-i="q1">How much does a website cost?</span><span class="x" aria-hidden="true"></span></summary><div class="a"><p data-i="a1">It depends on scope. The packages above show starting prices; you get an exact quote within 24 hours after a short brief.</p></div></details>
@@ -1313,7 +1317,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
       </nav>
       <nav class="ft-c" aria-label="Services">
         <span class="lbl mute" data-i="ft.svc">Services</span>
-        <a href="websites.html" data-i="sv.web">Websites</a><a href="online-store.html" data-i="sv.shop">Online stores</a><a href="landing-page.html" data-i="sv.land">Landing pages</a><a href="chatbots.html" data-i="sv.bot">Chatbots</a><a href="automation.html" data-i="sv.auto">AI automation</a><a href="blog.html" data-i="sv.blog">Blog</a>
+        <a href="websites.html" data-i="sv.web">Websites</a><a href="online-store.html" data-i="sv.shop">Online stores</a><a href="landing-page.html" data-i="sv.land">Landing pages</a><a href="chatbots.html" data-i="sv.bot">Chatbots</a><a href="telegram-bot.html" data-i="nav.tg">Telegram bots</a><a href="automation.html" data-i="sv.auto">AI automation</a><a href="websites-lutsk.html" data-i="sv.lutsk">Websites in Lutsk</a><a href="blog.html" data-i="sv.blog">Blog</a>
       </nav>
       <div class="ft-c">
         <span class="lbl mute" data-i="ft.ct">Contact</span>
@@ -1343,7 +1347,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--acc) #0a0a0a}
 <script src="vendor/smooth.js" defer></script>
 <script>document.documentElement.classList.add('js')</script>
 <script src="theme.js?v=30ba373a" defer></script>
-<script src="app.js?v=41717f38" defer></script>
+<script src="app.js?v=020107fd" defer></script>
 <script src="site.js?v=307c8ab9" defer></script>
 </body>
 </html>

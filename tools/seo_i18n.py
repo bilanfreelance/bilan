@@ -293,7 +293,7 @@ def jsonld(f, lang, s, d):
         fq = faq_pairs(s, 'fq%d.q', 'fq%d.a', 9, d)
         if meta['type'] == 'service':
             g.append({'@type': 'Service', 'name': nm, 'serviceType': nm, 'url': u, 'description': desc, 'provider': {'@id': BASE + '#org'},
-                      'areaServed': ORG['areaServed'], 'inLanguage': il,
+                      'areaServed': [{'@type': 'City', 'name': 'Луцьк' if lang == 'uk' else 'Lutsk'}, {'@type': 'AdministrativeArea', 'name': 'Волинська область' if lang == 'uk' else 'Volyn Oblast'}] if m.get('area') else ORG['areaServed'], 'inLanguage': il,
                       'offers': {'@type': 'Offer', 'priceCurrency': 'USD', 'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': m['price'], 'priceCurrency': 'USD'}}})
             g.append(crumbs([(home, url('index.html', lang)), (nm, u)]))
         elif meta['type'] == 'blog':
@@ -365,6 +365,8 @@ def to_uk(s, f, d):
     s = translate(s, d)
     for a, b in ALT_UK: s = s.replace(a, b)
     s = s.replace('<b>24 h</b>', '<b>24 год</b>')
+    if f == 'index.html':   # headline without JS (search engines, first paint)
+        s = s.replace('id="sel">Website<', 'id="sel">Сайт<').replace('aria-label="Website development and business automation. Your business on autopilot."', 'aria-label="Створення сайтів під ключ і автоматизація бізнесу. Ваш бізнес на автопілоті."')
     s = re.sub(r'\$(\d{1,2}),(\d{3})(?=\D)', '$\\1\u00a0\\2', s)   # $1,100 → $1 100
     # Ukrainian pages paint their headline in the Cyrillic subsets: preload those too (the Latin serif still sets the line box)
     s = re.sub(r'<link rel="preload" href="fonts/instrument-serif-latin-400-italic\.woff2"[^>]*>\n', lambda m: m.group(0) + UK_FONTS, s, count=1)
@@ -509,6 +511,8 @@ def llms():
          '- [Online store development](%sonline-store.html): store from $1,100, brand store from $1,900, store care $50/month' % BASE,
          '- [Landing page development](%slanding-page.html): from $400, premium with advanced animation from $700' % BASE,
          '- [AI chatbots for business](%schatbots.html): FAQ bot from $280, AI sales bot from $550, AI agent from $700' % BASE,
+         '- [Telegram bots for business](%stelegram-bot.html): simple bot from $280, bot with payments or bookings from $550, bot with an AI agent from $700' % BASE,
+         '- [Website development in Lutsk and Volyn](%swebsites-lutsk.html): from $400' % BASE,
          '- [AI business automation](%sautomation.html): single flow from $200, Autopilot package from $400' % BASE,
          '- [All prices and a project cost calculator](%spricing.html)' % BASE,
          '- [Live AI assistant demo](%sai-demo.html)' % BASE, '',
