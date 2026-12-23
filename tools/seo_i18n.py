@@ -364,6 +364,7 @@ ALT_UK = [(' — website design case"', ' — кейс вебдизайну"'), 
 def to_uk(s, f, d):
     s = translate(s, d)
     for a, b in ALT_UK: s = s.replace(a, b)
+    s = re.sub(r'\$(\d{1,2}),(\d{3})(?=\D)', '$\\1\u00a0\\2', s)   # $1,100 → $1 100
     # Ukrainian pages paint their headline in the Cyrillic subsets: preload those too (the Latin serif still sets the line box)
     s = re.sub(r'<link rel="preload" href="fonts/instrument-serif-latin-400-italic\.woff2"[^>]*>\n', lambda m: m.group(0) + UK_FONTS, s, count=1)
     s = s.replace('<html lang="en"', '<html lang="uk" data-base="../"', 1)
