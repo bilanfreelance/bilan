@@ -82,6 +82,7 @@ def websites(P, assemble):
         (("Simple admin", "Проста адмінка"), ("WordPress, Shopify or a light custom admin — edit texts and photos yourself.", "WordPress, Shopify або легка власна адмінка — редагуєте тексти й фото самі.")),
         (("Forms & integrations", "Форми й інтеграції"), ("Leads to Telegram, email or CRM; Google Analytics and Meta Pixel.", "Заявки в Telegram, на пошту чи в CRM; Google Analytics і Meta Pixel.")),
         (("Launch & 30 days of support", "Запуск і 30 днів підтримки"), ("Domain, hosting, SSL — and free fixes during the first month.", "Домен, хостинг, SSL — і безкоштовні правки протягом першого місяця."))], 2)
+    main += '<!-- shared:std --><!-- /shared:std -->'
     main += p.steps(('From a talk to launch <span class="ser">in four steps.</span>', 'Від ідеї до запуску <span class="ser">без хаосу.</span>'), STEPS, 3)
     main += p.pricing(('You know the price <span class="ser">before we start.</span>', 'Зрозумілі ціни <span class="ser">ще до старту.</span>'), [
         (("Landing page", "Лендінг"), ("$400", True), ("One page, one goal: leads from ads or a launch.", "Одна сторінка, одна ціль: заявки з реклами чи запуск."), [("Custom design", "Унікальний дизайн"), ("Scroll animation", "Анімація на скролі"), ("Leads → Telegram", "Заявки → Telegram")], False),
@@ -127,6 +128,7 @@ def store(P, assemble):
         (("Order notifications", "Сповіщення про замовлення"), ("Every order instantly in your Telegram and email; status updates to the client.", "Кожне замовлення миттєво у вашому Telegram і на пошті; статуси — клієнту.")),
         (("Stock & admin", "Залишки й адмінка"), ("Products, prices and stock in a simple admin; import from Excel or 1C export.", "Товари, ціни й залишки у простій адмінці; імпорт з Excel чи вивантаження 1С.")),
         (("SEO & Google Shopping", "SEO та Google Shopping"), ("Optimized categories and products, feed for Google Merchant Center.", "Оптимізовані категорії й товари, фід для Google Merchant Center."))], 2)
+    main += '<!-- shared:std --><!-- /shared:std -->'
     main += p.steps(('Launching a store <span class="ser">step by step.</span>', 'Запуск магазину <span class="ser">крок за кроком.</span>'), STEPS, 3)
     main += p.pricing(('Store prices <span class="ser">without surprises.</span>', 'Ціни на магазин <span class="ser">без сюрпризів.</span>'), [
         (("Store", "Магазин"), ("$1,100", True), ("A complete store ready to take orders.", "Повноцінний магазин на WooCommerce або Shopify."), [("Catalogue, cart, checkout", "Каталог, кошик, оформлення"), ("Payments & delivery", "Оплата й доставка"), ("Order alerts in Telegram", "Замовлення в Telegram")], False),
@@ -173,6 +175,7 @@ def landing(P, assemble):
         (("Analytics & pixels", "Аналітика й пікселі"), ("Google Analytics 4, Meta Pixel and conversion goals set up.", "Налаштовані Google Analytics 4, Meta Pixel і цілі конверсій.")),
         (("Speed 90+", "Швидкість 90+"), ("A fast page costs less per click and loses fewer visitors.", "Швидка сторінка дешевша за клік і втрачає менше відвідувачів.")),
         (("Easy to test", "Легко тестувати"), ("Blocks you can swap to test offers and headlines.", "Блоки, які легко міняти, щоб тестувати пропозиції й заголовки."))], 2)
+    main += '<!-- shared:std --><!-- /shared:std -->'
     main += p.steps(('Launch in <span class="ser">two weeks.</span>', 'Запуск <span class="ser">за два тижні.</span>'), [
         (("Brief", "Бриф"), ("Offer, audience, ads and the action we want.", "Пропозиція, аудиторія, реклама й дія, яку чекаємо."), ("1 day", "1 день")),
         (("Structure & copy", "Структура й тексти"), ("Blocks, headlines and the path to the form.", "Блоки, заголовки й шлях до форми."), ("2–3 days", "2–3 дні")),

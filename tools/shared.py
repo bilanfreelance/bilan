@@ -45,6 +45,33 @@ def parts():
     return ct, ft
 
 
+# "included in every website" (speed, security, SEO): one block, injected between <!-- shared:std --> markers
+# (index.html, pricing.html and the website / store / landing pages). Ukrainian: tools/uk_deepl.json
+def std():
+    ring = lambda k, n: ('<li><span class="std-o" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><circle class="v" cx="50" cy="50" r="45" pathLength="100"/></svg><b>90+</b></span>'
+                         f'<span data-i="std.{k}">{n}</span></li>')
+    ul = lambda k, xs: '<ul class="std-l">' + ''.join(f'<li data-i="std.{k}{i + 1}">{x}</li>' for i, x in enumerate(xs)) + '</ul>'
+    return ('<section class="sec wrap tight" id="standard" aria-labelledby="std-h">\n  <div class="grid sec-head">\n'
+            '    <div class="lbl sq" data-i="std.l">Included in every website</div>\n'
+            '    <h2 class="h2" id="std-h" data-r data-i="std.h">Fast, secure, ready for Google. <span class="ser">Already in the price.</span></h2>\n  </div>\n'
+            '  <div class="grid std">\n    <div class="std-c std-w" data-r>\n      <div><div class="lbl mute" data-i="std.s">Speed</div>'
+            '<h3 data-i="std.sh">PageSpeed 90+ at launch. Guaranteed.</h3>'
+            '<p data-i="std.sp">People close a slow website before they see your offer. I bring all four Google PageSpeed scores into the green zone, on phones and on computers.</p></div>\n'
+            '      <ul class="std-r">' + ring('r1', 'Performance') + ring('r2', 'Accessibility') + ring('r3', 'Best practices') + ring('r4', 'SEO') + '</ul>\n    </div>\n'
+            '    <div class="std-c" data-r><div class="lbl mute" data-i="std.b">Security</div><h3 data-i="std.bh">The site and your leads are protected.</h3>'
+            + ul('b', ['SSL certificate: data is sent encrypted', 'Admin login protected from password guessing', 'Forms protected from spam bots', 'Backup copy of the finished site']) + '</div>\n'
+            '    <div class="std-c" data-r><div class="lbl mute">SEO</div><h3 data-i="std.gh">Google understands what you sell.</h3>'
+            + ul('g', ['Title and description for every page', 'Sitemap and Google Search Console set up', 'Structured data for Google and AI search', 'Clear headings and image descriptions']) + '</div>\n'
+            '  </div>\n</section>')
+
+
+def put_std(path):
+    s = open(path, encoding='utf-8').read()
+    n = re.sub(r'<!-- shared:std -->.*?<!-- /shared:std -->', lambda _: '<!-- shared:std -->\n' + std() + '\n<!-- /shared:std -->', s, flags=re.S)
+    if n != s: open(path, 'w', encoding='utf-8').write(n)
+    return n != s
+
+
 # the contact form closes every page on its own subject: page → (English, Ukrainian)
 S_ = '<span class="ser">%s</span>'
 CT_H = {
@@ -126,6 +153,8 @@ def put_header(path):
 def main():
     hd = [os.path.basename(p) for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))) if put_header(p)]
     print('header/menu →', len(hd), 'pages')
+    st = [os.path.basename(p) for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))) if put_std(p)]
+    print('speed / security / SEO block →', len(st), 'pages')
     ct, ft = parts()
     n = [os.path.basename(p) for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))) if not p.endswith('index.html') and inject(p, ct, ft)]
     print('shared footer/contact →', len(n), 'pages')
