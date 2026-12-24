@@ -7,8 +7,8 @@
     for (const t in KB.lex) KB.lex[t].split(' ').forEach(w => { if (w) LEX.push(w[0] === '=' ? [t, w.slice(1), 1] : [t, w, 0]); });
     const PHR = KB.phr.map(([re, to]) => [new RegExp('(^|[^\\p{L}\\d])(?:' + re.replace(/\\w/g, '[\\p{L}\\d]') + ')(?![\\p{L}\\d])', 'gu'), to]);
     const ENT = new Set(KB.ent), ATTR = new Set(KB.attr), WEAK = new Set(KB.weak);
-    const STOP = new Set(('а і й в у з із зі до на не по як що це чи та то ти ви я ми мені вас вам ваш ваша ваші мій моя моє мого моєї його її є буде бути для про від за ж же би б ще там тут так ні треба хочу хотів хотіла можна може можете скажіть підкажіть будь ласка якщо коли який яка яке які чим де під над при без через тільки лише дуже більше розробка розробки розробку розробити зробити зробіть зробите робити робите робиться займе займає вийде працюєте працює працювати потрібен потрібна потрібно потрібний мене даєте дає цікавить цікаво сподобається покажи покажіть покажете такий така таке такі ' +
-      'и с к от мне мой есть будет надо нужно можно хочу как что это или для the a an i you your my me we is are be to of for in on and with it this that can could would do does please want need have has how what which who tell about from make build get take takes development work show happens happen media').split(' '));
+    const STOP = new Set(('а і й в у з із зі до на не по як що це чи та то ти ви я ми мені вас вам ваш ваша ваші мій моя моє мого моєї його її є буде бути для про від за ж же би б ще там тут так ні треба хочу хотів хотіла можна може можете скажіть підкажіть будь ласка якщо коли який яка яке які чим де під над при без через тільки лише дуже більше розробка розробки розробку розробити зробити зробіть зробите робити робите робиться займе займає вийде працюєте працює працювати потрібен потрібна потрібно потрібний мене даєте дає цікавить цікаво сподобається зроблені зроблено такий така таке такі ' +
+      'и с к от мне мой есть будет надо нужно можно хочу как что это или для the a an i you your my me we is are be to of for in on and with it this that can could would do does please want need have has how what which who tell about from make build get take takes development work happens happen media').split(' '));
     const clean = s => ' ' + s.toLowerCase().replace(/[’'ʼ`´"«»“”]/g, m => /[’'ʼ`´]/.test(m) ? '' : ' ').replace(/ё/g, 'е').replace(/[^\p{L}\d$+]+/gu, ' ').trim() + ' ';
     function near(a, b) {                                        // one typo: a letter changed, missing, extra or two swapped
       if (a === b) return true; const n = a.length, m = b.length; if (Math.abs(n - m) > 1) return false;
@@ -97,6 +97,14 @@
   let lang = pageLang(), U = KB.ui[lang], st = { log: [], ent: '', asked: [], type: '' }, flow = null, box, log, inp, form, last, opener, lock = 0;
 
   const el = (tag, cls, txt) => { const n = D.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+  const PG = KB.page[location.pathname.split('/').pop().replace(/\.html$/, '')] || ['', ''];       // [first questions, subject] of this page
+  const first = () => (PG[0] ? PG[0].split(' ') : U.quick).map(chipOf);
+  /* only the text of an unanswered question, for the weekly report: no name, no page, contacts are cut out */
+  const missed = q => {
+    if (location.hostname !== 'bilandesign.site') return;
+    q = q.replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]').replace(/(https?:\/\/|www\.)\S+/gi, '[link]').replace(/@[\w.]{3,}/g, '[contact]').replace(/\+?\d(?:[\s().-]*\d){6,}/g, '[phone]').slice(0, 200);
+    try { navigator.sendBeacon((H.dataset.base || '') + 't.php', new Blob([JSON.stringify({ e: 'ask', q })], { type: 'application/json' })); } catch (e) {}
+  };
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ log: st.log.slice(-30), ent: st.ent, asked: st.asked.slice(-12), type: st.type })); } catch (e) {} };
   const load = () => { try { const v = JSON.parse(sessionStorage.getItem(KEY)); if (v && Array.isArray(v.log)) st = v; } catch (e) {} };
   const money = v => '$' + String(v).replace(/\B(?=(\d{3})+$)/g, lang === 'uk' ? '\u00a0' : ',');
@@ -148,8 +156,9 @@
   }
   function question(text) {
     setLang(E.langOf(text, lang)); say(text); st.asked.push(text.slice(0, 200));
-    const r = E.ask(text, { ent: st.ent }, lang);
+    const r = E.ask(text, { ent: st.ent || PG[1] }, lang);
     if (r.id) { open(r.id, r.unsure ? U.unsure : ''); return; }
+    missed(text);
     think(() => {
       reply(U.miss + (r.near.length ? '\n' + U.near : '')); st.log.push(['m', '', lang]); save();
       chips(r.near.map(chipOf).concat([[U.pass_, () => { say(U.pass_); think(() => leadStart(text)); }, true]]));
@@ -158,7 +167,7 @@
 
   /* ---------- request → the same send.php as the contact form ---------- */
   const okContact = c => /[^\s@]@/.test(c) ? /[^\s@]+@[^\s@]+\.[^\s@.]{2,}/.test(c) : /[a-z][\w.]{4,}/i.test(c) || /@[\w.]{3,}/.test(c) || c.replace(/\D/g, '').length >= 9;
-  const cancel = () => [U.cancel, () => { flow = null; mode(); say(U.cancel); think(() => { reply(U.cancelled); chips(U.quick.map(chipOf)); }); }];
+  const cancel = () => [U.cancel, () => { flow = null; mode(); say(U.cancel); think(() => { reply(U.cancelled); chips(first()); }); }];
   function mode(type, auto) { inp.type = type || 'text'; inp.autocomplete = auto || 'off'; inp.placeholder = U.ph; }
   function leadStart(msg, est) {
     flow = { k: 'name', msg: msg || '', est, ready: !!(msg || est) }; mode('text', 'name'); reply(U.askName); chips([cancel()]); inp.focus();
@@ -216,11 +225,11 @@
   }
 
   /* ---------- window ---------- */
-  function hello() { reply(U.hi); chips(U.quick.map(chipOf)); }
+  function hello() { reply(U.hi); chips(first()); }
   function restore() {
     log.textContent = ''; if (!st.log.length) { hello(); return; }
     let l = null; st.log.forEach(x => { setLang(x[2]); if (x[0] === 'me') put('me', x[1]); else if (x[0] === 'a' && entry(x[1])) { show(x[1], x[3]); l = x; } else if (x[0] === 'm') reply(U.miss); else if (x[0] === 't') reply(x[1]); });
-    chips((l && entry(l[1]).n.length ? entry(l[1]).n : U.quick).map(chipOf)); log.scrollTop = log.scrollHeight;
+    chips(PG[0] || !l || !entry(l[1]).n.length ? first() : entry(l[1]).n.map(chipOf)); log.scrollTop = log.scrollHeight;
   }
   function build() {
     const I = d => '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';

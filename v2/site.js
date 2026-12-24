@@ -259,7 +259,7 @@
 /* ---------- site helper: a light button on every page; the chat itself is loaded on the first click ----------
    Answers live in tools/content_bot.py → python3 tools/make_bot.py (it also updates BOT_V) */
 (function () {
-  const BOT_V = 'd320ba16';
+  const BOT_V = 'f7138941';
   if (/\/(brief|game)(\.html)?$/.test(location.pathname)) return;       // nothing may cover the brief form and the game
   const D = document, base = D.documentElement.dataset.base || '';
   const uk = () => (D.documentElement.lang || '').startsWith('uk');

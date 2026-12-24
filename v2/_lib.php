@@ -128,4 +128,25 @@ function bd_log($event, array $extra = []) {
   if (!bd_state('since')) bd_state('since', date('Y-m-d'));
   bd_append('hits-' . date('Y-m'), ['t' => time(), 'e' => $event, 'v' => bd_visitor()] + $extra);
 }
+// removes contacts from a question before it is saved
+function bd_mask($s) {
+  $s = preg_replace('/[\x00-\x1f]+/u', ' ', $s) ?? '';
+  $s = preg_replace('~[^\s@]+@[^\s@]+\.[^\s@]+~u', '[email]', $s);
+  $s = preg_replace('~(https?://|www\.)\S+~iu', '[посилання]', $s);
+  $s = preg_replace('~@[\w.]{3,}~u', '[контакт]', $s);
+  $s = preg_replace('~\+?\d(?:[\s().-]*\d){6,}~u', '[номер]', $s);
+  return trim(preg_replace('/\s+/u', ' ', $s));
+}
+// questions the helper could not answer, the same ones counted together: [question => times]
+function bd_asks($from, $to) {
+  foreach (glob(bd_dir() . '/asks-*.php') ?: [] as $f)                    // kept for 3 months
+    if (basename($f, '.php') < 'asks-' . date('Y-m', strtotime('first day of -3 months'))) @unlink($f);
+  $n = []; $txt = [];
+  for ($m = strtotime(date('Y-m-01', $from)); $m < $to; $m = strtotime('+1 month', $m))
+    foreach (bd_read('asks-' . date('Y-m', $m)) as $r) if ($r['t'] >= $from && $r['t'] < $to) {
+      $k = trim(preg_replace('/[^\p{L}\d]+/u', ' ', mb_strtolower($r['q']))); $txt[$k] ??= $r['q']; $n[$k] = ($n[$k] ?? 0) + 1;
+    }
+  arsort($n); $out = []; foreach ($n as $k => $c) $out[$txt[$k]] = $c;
+  return $out;
+}
 function h($s) { return htmlspecialchars((string) $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }

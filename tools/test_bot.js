@@ -164,6 +164,19 @@ write me a poem|-
 порекомендуй фільм|-
 що думаєш про війну|-
 скільки тобі років|about|human|-
+що таке NERVE|n_nerve
+розкажи про нокс|n_nox
+покажи ронін|n_ronin
+що за проєкт моноліт|n_monolit
+sit.az|n_sitaz
+raven lab|n_raven
+покажи щось схоже на магазин|works_store
+приклади лендінгів|works_land
+є приклади магазинів?|works_store
+покажи сайти агенцій|works_studio
+які роботи для реальних клієнтів|works_real
+скільки коштує такий сайт як NOX|prices
+show me online stores|works_store
 2+2|-
 asdfgh|-`.trim().split('\n');
 let bad = 0; const v = process.argv.includes('-v');

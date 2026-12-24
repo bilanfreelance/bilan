@@ -108,7 +108,7 @@ LEX = {
  'expert': 'експерт эксперт психолог юрист адвокат коуч lawyer coach expert бухгалтер',
  'build': 'ремонт будівел строител будівництв construction renovation меблі мебел вікна repair',
  'factory': 'виробник виробництв виробля производ manufactur factory завод',
- 'freelance': 'студія студии агенц agency studio менеджер посередник',
+ 'freelance': 'студія студії студій студии агенц agenc studio менеджер посередник',
  'why': '=чому почему =why перевага переваги advantage',
  'blogw': 'блог статт стать blog article почитати =read',
  'game': 'гра гру грати игра игру game play',
@@ -138,6 +138,12 @@ PHR = [
  (r'на (чому|чем|якій платформі)|built (on|with)', ' _platform '),
  (r'не (приносить|продає|дає|приводить|приносит)|немає (заявок|клієнтів|продажів)|(no|not enough) (leads|requests|sales|clients)', ' _noleads '),
  (r'make com', ' _auto '),
+ (r'sit az|sitaz|сіт аз', ' _n_sitaz '),
+ (r'raven lab', ' _n_raven '),
+ (r'bilan design|білан дизайн', ' _n_bilan '),
+ (r'(покажи\w*|є|show me|show) (щось |something |any |a |some )?(схож\w+|похож\w*|similar|подібн\w+|like)', ' _work '),
+ (r'покажи\w*|show me|show', ' _show '),
+ (r'(справжн\w+|реальн\w+) клієнт\w*|(для|від) клієнтів|(real|for) clients?', ' _client '),
  (r'(що|чим|что|чем) (ви |ти |вы )?(робите|робиш|вмієте|займаєтесь|займаєтеся|делаете|занимаетесь)|what (do|can|else can) you (do|offer|make)', ' _services '),
  (r'(на|з|для) (телефоні|телефон|телефона|телефону|мобільному|мобільних)|on (a |the |my )?(phone|mobile)s?', ' _mobile '),
  (r'поговорит[иь]|поспілкуватися|get in touch', ' _contact '),
@@ -179,7 +185,54 @@ PHR = [
 ENT = ['landing', 'store', 'biz', 'creative', 'tg', 'bot', 'agent', 'auto', 'care', 'site', 'redesign']
 # questions that are about "that service we were talking about"
 ATTR = ['price', 'time', 'include', 'steps', 'urgent', 'edit', 'monthly', 'prepare']
-WEAK = ['howmany', 'compare', 'services', 'write', 'who', 'yes', 'no', 'reply', 'process', 'client', 'free', 'hello', 'start', 'place', 'after', 'tools', 'about', 'work', 'platform', 'launch', 'self', 'abil', 'ua']
+WEAK = ['howmany', 'compare', 'services', 'write', 'who', 'yes', 'no', 'reply', 'process', 'client', 'free', 'hello', 'start', 'place', 'after', 'tools', 'about', 'work', 'platform', 'launch', 'self', 'abil', 'ua', 'show']
+
+# every case of the portfolio: topic, words for it, name, file, live site, (English, Ukrainian) description
+CASES = [
+ ('sitaz', 'сітаз', 'SIT.AZ', 'case-sitaz.html', 'https://sit.az', 'A real client: a Baku company that builds AI agents. A corporate website in three languages that explains six AI products as one story and leads to a demo request.',
+  'Реальний клієнт: компанія з Баку, яка розробляє AI-агентів. Корпоративний сайт трьома мовами: пояснює шість AI-продуктів як одну історію й веде до заявки на демо.'),
+ ('immortality', 'immortality іморталіті імморталіті', 'IMMORTALITY', 'case-immortality.html', 'https://bilanfreelance.github.io/IMMORTALITY', 'A concept website of a creative agency: classical marble sculpture against acid-lime paint, giant type and cinematic scroll motion.',
+  'Концепт сайту креативної агенції: мармурова скульптура й кислотно-лаймова фарба, гігантський шрифт і кінематографічна анімація на скролі.'),
+ ('ronin', 'ronin ронін ронин', 'RONIN', 'case-ronin.html', 'https://bilanfreelance.github.io/RONIN', 'A concept website of a creative studio from Tokyo: ink black, blood red, ultra-wide type and the spirit of bushido.',
+  'Концепт сайту креативної студії з Токіо: чорнильно-чорний, криваво-червоний, надширокий шрифт і дух бусідо.'),
+ ('graffiton', 'graffiton графітон графіттон', 'GRAFFITON', 'case-graffiton.html', 'https://bilanfreelance.github.io/GRAFFITON', 'A concept landing page of a digital studio from Tokyo: calm, deep black, white type and a single acid-yellow accent.',
+  'Концепт лендінгу digital-студії з Токіо: спокійний, глибокий чорний, біла типографіка і єдиний кислотно-жовтий акцент.'),
+ ('nox', '=nox =нокс', 'NOX', 'case-nox.html', 'https://bilanfreelance.github.io/NOX', 'A concept landing page of an AI camera that sees in the dark like a cat: a first screen that blinks and follows the cursor, and a comparison of ordinary and thermal vision.',
+  'Концепт лендінгу AI-камери, яка бачить у темряві, як кішка: перший екран моргає і стежить за курсором, а звичайне зображення можна порівняти з тепловізором.'),
+ ('vectra', 'vectra вектра', 'VECTRA', 'case-vectra.html', '', 'A concept landing page of a modular FPV drone: precise type, macro shots, spinning propellers and motion that resembles flight.',
+  'Концепт лендінгу модульного FPV-дрона: точна типографіка, макрофото, пропелери, що обертаються, і рух, який нагадує політ.'),
+ ('akumori', 'akumori акуморі акумори', 'AKUMORI', 'case-akumori.html', 'https://bilanfreelance.github.io/AKUMORI', 'A concept store of a limited clothing drop: one hoodie, 666 numbered pieces, neo-brutalism and Japanese tradition.',
+  'Концепт магазину лімітованої серії одягу: одна худі, 666 нумерованих екземплярів, необруталізм і японська традиція.'),
+ ('nerve', '=nerve =нерв', 'NERVE', 'case-nerve.html', 'https://bilanfreelance.github.io/NERVE-Studio', 'A concept website of a loud Kyiv creative studio: levitating creatures that react to the visitor, giant type and hot pink.',
+  'Концепт сайту гучної креативної студії з Києва: персонажі левітують і реагують на відвідувача, гігантський шрифт і яскраво-рожевий колір.'),
+ ('monolit', 'monolit моноліт монолит', 'MONOLIT', 'case-monolit.html', 'https://bilanfreelance.github.io/monolit', 'A concept website of a design and build studio from New York: one continuous 3D shot, the camera flies into the letters, through the rooms and out the door.',
+  'Концепт сайту студії проєктування й будівництва з Нью-Йорка: один безперервний 3D-кадр, камера влітає в літери, пролітає крізь кімнати й виходить за двері.'),
+ ('nexum', 'nexum нексум', 'NEXUM M1', 'case-nexum.html', 'https://bilanfreelance.github.io/NEXUM', 'A concept landing page of a digital microscope: a scroll journey from the device down to the atom with 3D particles. Best on a computer.',
+  'Концепт лендінгу цифрового мікроскопа: подорож на скролі від пристрою до атома з 3D-частинками. Найкраще дивитися на комп’ютері.'),
+ ('meduza', 'meduza медуза медузу', 'MEDUZA', 'case-meduza.html', '', 'A concept website of a branding agency: deep sea, glowing jellyfish and a violet glass interface.',
+  'Концепт сайту брендингової агенції: морська глибина, сяючі медузи й фіолетовий скляний інтерфейс.'),
+ ('synthmind', 'synthmind syncmind синтмайнд', 'SYNTHMIND', 'case-synthmind.html', '', 'A concept landing page of an NFT collection: marble statues in neon light, cyberpunk and one action, Mint Now.',
+  'Концепт лендінгу NFT-колекції: мармурові статуї в неоновому світлі, кіберпанк і одна дія, Mint Now.'),
+ ('bilan', '', 'BILAN DESIGN', 'case-bilan.html', '', 'Valentyn’s own portfolio website from 2025: 10 pages, oversized type, chrome 3D objects and one orchid accent.',
+  'Власний сайт-портфоліо Валентина 2025 року: 10 сторінок, великий шрифт, хромовані 3D-об’єкти й один акцент кольору орхідеї.'),
+ ('wooooo', 'wooo вууу =woo =вуу', 'Wooooo', 'case-wooooo.html', '', 'A concept website of a branding and motion agency: a UFO flies through the page and its beam reveals 10 scenes in one continuous shot.',
+  'Концепт сайту агенції брендингу й анімації: НЛО пролітає крізь сторінку, а його промінь відкриває 10 сцен одним безперервним кадром.'),
+ ('raven', 'raven рейвен равен', 'RAVEN LAB', 'case-raven.html', 'https://bilanfreelance.github.io/RAVEN-LAB', 'A concept online store of premium car care from California: a dark cinematic interface with one acid-lime accent and scroll storytelling.',
+  'Концепт інтернет-магазину преміальної автокосметики з Каліфорнії: темний кінематографічний інтерфейс, один кислотно-лаймовий акцент і розповідь на скролі.'),
+]
+for _k, _w, *_ in CASES: LEX['n_' + _k] = _w
+
+# first questions in the chat depend on the page; the second value: what "how much is it?" means there
+PAGE = {
+ 'websites': ('p_biz p_creative land_or_site calc', ''), 'websites-lutsk': ('p_biz p_land place calc', ''), 'landing-page': ('p_land land_inc ads calc', 'landing'),
+ 'online-store': ('p_store shop_pay woo_shopify calc', 'store'), 'chatbots': ('p_bot bot_agent bot_channels bot_unknown', 'bot'), 'telegram-bot': ('p_tg tg_kinds tg_pay t_bot', 'tg'),
+ 'automation': ('p_auto auto_what payback auto_cases', 'auto'), 'pricing': ('calc included monthly pay', ''), 'about': ('why reviews steps contact', ''),
+ 'work': ('works_store works_land works_studio calc', ''), 'ai-demo': ('p_bot bot_agent bot_unknown human', 'bot'),
+ 'blog-telegram-bot-cost': ('p_tg tg_kinds builder_bot contact', 'tg'), 'blog-online-store-cost': ('p_store woo_shopify calc contact', 'store'), 'blog-shopify-vs-woocommerce': ('woo_shopify p_store shop_pay calc', 'store'),
+ 'blog-automation-cost': ('p_auto payback auto_what contact', 'auto'), 'blog-lead-automation': ('auto_what p_auto bot_channels contact', 'auto'), 'blog-business-automation': ('auto_what p_auto auto_cases contact', 'auto'),
+ 'blog-website-no-leads': ('noleads redesign seo contact', ''), 'blog-website-cost': ('prices calc included monthly', ''), 'blog-chatbot-vs-ai-agent': ('bot_agent p_bot p_agent contact', 'bot'), 'blog-landing-vs-website': ('land_or_site p_land p_biz calc', ''),
+}
+for _k, _w, _n, _f, *_ in CASES: PAGE[_f[:-5]] = ('n_%s %s p_%s calc' % ((_k,) + (('works_store', 'store') if _k in ('raven', 'akumori') else ('works_land', 'land') if _k in ('nox', 'vectra', 'nexum', 'synthmind') else ('works_studio', 'creative'))), '')
 
 LINKS = {  # key: (href, English label, Ukrainian label)
  'price': ('pricing.html', 'All prices', 'Усі ціни'),
@@ -213,14 +266,13 @@ LINKS = {  # key: (href, English label, Ukrainian label)
  'c_store': ('automation.html#case-store', 'Case: store in your pocket', 'Кейс: магазин на зв’язку'),
  'c_chan': ('automation.html#case-channel', 'Case: Telegram channel', 'Кейс: Telegram-канал'),
  'c_ai': ('automation.html#case-assistant', 'Case: AI assistant', 'Кейс: AI-асистент'),
- 'c_sit': ('case-sitaz.html', 'Case: SIT.AZ', 'Кейс: SIT.AZ'),
- 'c_nox': ('case-nox.html', 'Case: NOX', 'Кейс: NOX'),
- 'c_raven': ('case-raven.html', 'Case: RAVEN LAB', 'Кейс: RAVEN LAB'),
- 'c_aku': ('case-akumori.html', 'Case: AKUMORI', 'Кейс: AKUMORI'),
- 'c_mono': ('case-monolit.html', 'Case: MONOLIT', 'Кейс: MONOLIT'),
  'fh': ('https://freelancehunt.com/freelancer/bilanfreelance.html#reviews', 'Reviews on Freelancehunt', 'Відгуки на Freelancehunt'),
  'tgme': ('https://t.me/bilan_valentyn', 'Telegram @bilan_valentyn', 'Telegram @bilan_valentyn'),
 }
+
+for _k, _w, _n, _f, _live, *_ in CASES:
+    LINKS['c_' + _k] = (_f, 'Case: ' + _n, 'Кейс: ' + _n)
+    if _live: LINKS['live_' + _k] = (_live, 'Open the live site', 'Відкрити сайт')
 
 def e(id, m, en, uk, l='', n='', act='', ent='', type=''):
     return dict(id=id, m=[x.strip() for x in m.split('|')], en=en, uk=uk, l=l.split(), n=n.split(), act=act, ent=ent, type=type)
@@ -242,7 +294,7 @@ KB = [
  e('p_creative', 'motion site price | price creative | creative | motion site | price motion | motion | creative site | price creative site',
    ('How much does an animated website cost?', 'A large multi-page site with advanced scroll animation costs from $1,750: 5–10 pages, SEO, analytics, admin and training. It takes 4–6 weeks. A premium landing page with animation costs from $700.'),
    ('Скільки коштує сайт з анімацією?', 'Великий багатосторінковий сайт зі складною анімацією на скролі від $1 750: 5–10 сторінок, SEO, аналітика, адмінка й навчання. Термін 4–6 тижнів. Преміум-лендінг з анімацією від $700.'),
-   'web c_nox c_mono', 'calc works', ent='creative', type='Signature'),
+   'web c_nox c_monolit', 'calc works', ent='creative', type='Signature'),
  e('p_store', 'price store | store | store site | price store site | price goods | store goods | price store goods',
    ('How much does an online store cost?', 'A complete store costs from $1,100: catalogue, cart, payment, delivery and order alerts in Telegram. A brand store with custom design and automation costs from $1,900. The price depends on the catalogue, integrations and design. It usually takes 3–6 weeks.'),
    ('Скільки коштує інтернет-магазин?', 'Повноцінний магазин від $1 100: каталог, кошик, оплата, доставка й сповіщення про замовлення в Telegram. Магазин бренду з власним дизайном та автоматизацією від $1 900. Ціна залежить від каталогу, інтеграцій і дизайну. Зазвичай це 3–6 тижнів.'),
@@ -431,7 +483,7 @@ KB = [
    ('What can be automated?', 'Everything the team repeats every day: collecting requests in one place, typical answers, order and payment alerts, invoices, stock, reminders and reports. Your programs stay the same: site, messengers, Google Sheets, KeyCRM, HubSpot, Pipedrive, delivery services are connected to each other.'),
    ('Що можна автоматизувати?', 'Усе, що команда повторює щодня: збір заявок в одне місце, типові відповіді, сповіщення про замовлення й оплати, рахунки, залишки, нагадування та звіти. Програми міняти не треба: сайт, месенджери, Google Sheets, KeyCRM, HubSpot, Pipedrive і служби доставки поєднуються між собою.'),
    'auto b_7', 'p_auto auto_cases payback', ent='auto', type='Automation'),
- e('auto_cases', 'auto work | work bot | work tg bot | work auto services | work ai | work agent',
+ e('auto_cases', 'show auto | show work auto | show bot | auto work | work bot | work tg bot | work auto services | work ai | work agent',
    ('Show automation examples', 'Already built:\n• posts in three languages that publish themselves\n• an online school: payment, then lessons every day at 9:00\n• a buyer’s cart in the owner’s Telegram\n• a news channel that AI runs\n• an AI assistant in Telegram that replies at night'),
    ('Покажи приклади автоматизації', 'Уже зроблено:\n• пости трьома мовами, які публікуються автоматично\n• онлайн-школа: після оплати уроки щодня о 9:00\n• кошик покупця в Telegram власника\n• канал новин, який веде AI\n• AI-асистент у Telegram, який відповідає навіть уночі'),
    'auto c_school c_store', 'p_auto auto_what', ent='auto', type='Automation'),
@@ -503,14 +555,26 @@ KB = [
    ('Why choose Valentyn?', 'You talk directly to the person who does the work, without managers. You know the price before the start. Unique design without templates, guaranteed PageSpeed 90+, 30 days of free fixes. All 10 projects on Freelancehunt were closed successfully, with 0 disputes.'),
    ('Чому варто обрати Валентина?', 'Ви спілкуєтеся напряму з тим, хто робить роботу, без посередників. Ціну знаєте ще до початку. Унікальний дизайн без шаблонів, гарантований PageSpeed 90+, 30 днів безкоштовних виправлень. Усі 10 проєктів на Freelancehunt завершено успішно, без жодного спору.'),
    'about fh', 'reviews works'),
- e('reviews', 'review | review about | review client | review services | review work | client work | review site | client about',
+ e('reviews', 'review | review about | review client | review services | review work | review site | client about',
    ('Are there reviews?', 'Yes, 10 reviews on Freelancehunt, all 5.0. Only clients who paid for the work can leave them there. Clients are from Ukraine, Poland and the US.'),
    ('Чи є відгуки?', 'Так, 10 відгуків на Freelancehunt, усі 5.0. Залишити їх там може лише замовник, який оплатив роботу. Клієнти з України, Польщі та США.'),
    'fh about', 'works why'),
- e('works', 'work | work site | work landing | work design | work store | work services | work creative | work biz | work motion | work biz site | work about site | work creative site | work design site',
+ e('works', 'show work | show site | show work site | show biz | work | work site | work design | work services | work creative | work biz | work motion | work biz site | work about site | work creative site | work design site',
    ('Show me your work', 'There are 15 works in the portfolio. SIT.AZ is a client site for an AI company in three languages. RAVEN LAB and AKUMORI are store concepts, NOX is a product landing concept, MONOLIT is a studio site you walk through in 3D. Concepts are marked as concepts.'),
    ('Покажи роботи', 'У портфоліо 15 робіт. SIT.AZ — клієнтський сайт AI-компанії трьома мовами. RAVEN LAB і AKUMORI — концепти магазинів, NOX — концепт лендінгу продукту, MONOLIT — сайт студії, крізь який проходиш у 3D. Концепти так і позначені.'),
-   'work c_sit c_raven c_aku c_nox', 'reviews auto_cases calc'),
+   'work c_sitaz c_raven c_nox', 'works_store works_land works_studio auto_cases'),
+ e('works_store', 'show store | show work store | show goods | work store | work goods | work store design | work shopify | work woo', ('Show me online stores', 'RAVEN LAB is a store of premium car care, dark and cinematic. AKUMORI is a store of one limited hoodie in a neo-brutalist style. Both are concepts. From client work there is a redesign of pochoinke.pl, the client’s review is on the site.'),
+   ('Покажи магазини', 'RAVEN LAB — магазин преміальної автокосметики, темний і кінематографічний. AKUMORI — магазин однієї лімітованої худі в стилі необруталізму. Обидва концепти. З клієнтських робіт є редизайн pochoinke.pl, відгук замовника є на сайті.'),
+   'c_raven c_akumori', 'p_store calc works', ent='store', type='Store'),
+ e('works_land', 'show landing | show work landing | work landing | work landing design | work ads', ('Show me landing pages', 'NOX, an AI camera. VECTRA, an FPV drone. NEXUM, a digital microscope. SYNTHMIND, an NFT collection. These are concepts, each with its own idea and motion.'),
+   ('Покажи лендінги', 'NOX — AI-камера. VECTRA — FPV-дрон. NEXUM — цифровий мікроскоп. SYNTHMIND — NFT-колекція. Це концепти, у кожного своя ідея й анімація.'),
+   'c_nox c_vectra c_nexum c_synthmind', 'p_land calc works', ent='landing', type='Landing'),
+ e('works_studio', 'show freelance | show creative | show motion | show freelance site | work freelance | work creative site | work freelance site | work creative | work motion | work motion site | freelance site', ('Show me sites of studios and agencies', 'There are seven concepts: IMMORTALITY, RONIN, GRAFFITON, NERVE, MONOLIT, MEDUZA and Wooooo. The boldest motion is in MONOLIT and Wooooo: the whole site is one continuous shot.'),
+   ('Покажи сайти студій та агенцій', 'Є сім концептів: IMMORTALITY, RONIN, GRAFFITON, NERVE, MONOLIT, MEDUZA і Wooooo. Найсміливіша анімація в MONOLIT і Wooooo: увесь сайт це один безперервний кадр.'),
+   'c_immortality c_ronin c_monolit c_nerve', 'p_creative calc works', ent='creative', type='Signature'),
+ e('works_real', 'work client | work human | work client site | work client human', ('Which works are for real clients?', 'SIT.AZ is a client website from the portfolio, live in three languages. Reviews on Freelancehunt show other client projects: a locksmith landing page, WordPress landing pages, the pochoinke.pl redesign, AI automation. Most other works in the portfolio are concepts, and they are marked so.'),
+   ('Які роботи зроблені для клієнтів?', 'SIT.AZ — клієнтський сайт із портфоліо, працює трьома мовами. У відгуках на Freelancehunt видно інші проєкти клієнтів: лендінг слюсаря, лендінги на WordPress, редизайн pochoinke.pl, AI-автоматизація. Більшість інших робіт у портфоліо — концепти, і вони так позначені.'),
+   'c_sitaz fh', 'reviews works'),
  e('place', 'place | place about | lutsk | lutsk site | place contact | lutsk price site | lutsk place | site place | price lutsk | lutsk store | lutsk landing | place services',
    ('Where are you based?', 'Volyn, Ukraine. Work goes online with any town and country, so there is no need to meet: you see the design and the site by link at every stage. Prices are the same for Lutsk, Volyn and everyone else.'),
    ('Де ви знаходитеся?', 'Волинь, Україна. Робота йде онлайн з будь-яким містом і країною, тож зустрічатися не потрібно: дизайн і сайт ви бачите за посиланням на кожному етапі. Ціна для Луцька й Волині така сама, як для всіх.'),
@@ -538,6 +602,10 @@ KB = [
  e('thanks', 'thanks', ('Thank you', 'You are welcome! If you want, leave a contact, and Valentyn will name the exact price within 24 hours.'), ('Дякую', 'Будь ласка! Якщо хочете, залиште контакт, і Валентин за 24 години назве точну ціну.'), '', 'lead works'),
  e('bye', 'bye', ('Bye', 'Goodbye! The contacts are always here.'), ('До побачення', 'До зустрічі! Контакти завжди тут.'), '', 'contact'),
 ]
+
+for _k, _w, _n, _f, _live, _en, _uk in CASES:
+    _g = 'works_store' if _k in ('raven', 'akumori') else 'works_land' if _k in ('nox', 'vectra', 'nexum', 'synthmind') else 'works_studio'
+    KB.append(e('n_' + _k, 'n_' + _k, ('What is %s?' % _n, _en), ('Що таке %s?' % _n, _uk), 'c_%s%s' % (_k, ' live_' + _k if _live else ''), _g + ' calc lead'))
 
 UI = {
  'en': dict(name='Bilan Design helper', sub='Answers about the site and services', open='Ask a question', close='Close the chat', reset='Start over', ph='Your question…', send='Send',

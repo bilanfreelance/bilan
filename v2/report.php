@@ -80,6 +80,11 @@ function bd_report($type, $from, $to, $pfrom, $pto, $preview = false) {
   } else {
     $L[] = '<i>Поки що відвідувань немає.</i>';
   }
+  if ($asks = bd_asks($from, $to)) {
+    $L[] = ''; $L[] = '❓ <b>Помічник не знав відповіді: ' . array_sum($asks) . '</b>';
+    foreach (array_slice($asks, 0, 12, true) as $q => $n) $L[] = '   • ' . h(mb_strimwidth((string) $q, 0, 120, '…')) . ($n > 1 ? ' ×' . $n : '');
+    if (count($asks) > 12) $L[] = '   … і ще ' . (count($asks) - 12);
+  }
   $since = bd_state('since');
   if ($since && strtotime($since) > $from) $L[] = "\n<i>Статистика збирається з " . date('d.m.Y', strtotime($since)) . '.</i>';
   $L[] = "\n<i>Зміни у % — " . $vs . '. Детальні записи сесій — у Microsoft Clarity.</i>';
