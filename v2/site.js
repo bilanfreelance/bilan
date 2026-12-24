@@ -255,3 +255,25 @@
   addEventListener('themechange', () => { if (window.bdText) bdText('--sacc-t', ZONES[cur][1]); });
   paint();
 })();
+
+/* ---------- site helper: a light button on every page; the chat itself is loaded on the first click ----------
+   Answers live in tools/content_bot.py → python3 tools/make_bot.py (it also updates BOT_V) */
+(function () {
+  const BOT_V = 'd320ba16';
+  if (/\/(brief|game)(\.html)?$/.test(location.pathname)) return;       // nothing may cover the brief form and the game
+  const D = document, base = D.documentElement.dataset.base || '';
+  const uk = () => (D.documentElement.lang || '').startsWith('uk');
+  const add = () => {
+    const b = D.createElement('button'); b.type = 'button'; b.className = 'bh-b'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-haspopup', 'dialog');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11.5h-8.5L7 20.500V16.500H4z"/><path d="M8 9.500h8M8 12.500h5"/></svg><span></span>';
+    const label = () => { b.lastChild.textContent = uk() ? 'Є питання?' : 'Questions?'; }; label(); addEventListener('langchange', label);
+    const js = f => new Promise((ok, no) => { const s = D.createElement('script'); s.src = base + f + '?v=' + BOT_V; s.onload = ok; s.onerror = () => { s.remove(); no(); }; D.head.appendChild(s); });
+    let ready = null;
+    const load = () => ready || (ready = Promise.all([js('bot-kb.js'), new Promise((ok, no) => { const l = D.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'bot.css?v=' + BOT_V; l.onload = ok; l.onerror = no; D.head.appendChild(l); })]).then(() => js('bot-app.js')).catch(e => { ready = null; throw e; }));
+    b.addEventListener('pointerenter', () => load().catch(() => {}), { once: true });
+    b.addEventListener('click', () => load().then(() => bdHelper(b)).catch(() => { location.href = 'https://t.me/bilan_valentyn'; }));
+    D.body.appendChild(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('on')));
+  };
+  const later = () => setTimeout(add, 1200);                             // after the page itself is ready
+  if (D.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+})();

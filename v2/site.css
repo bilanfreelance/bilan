@@ -200,3 +200,13 @@ html[data-theme="light"] .nav .dd-m{background:rgba(250,249,245,.96)}
 .rv-a{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:clamp(18px,1.6vw,28px)}
 @media (max-width:1100px){.rv-s{grid-template-columns:1fr 1fr}.rv-s.all{columns:2}}
 @media (max-width:700px){.rv-s{grid-template-columns:1fr}.rv-s.all{columns:1}.rv-s .rv-c{width:auto}}
+
+/* site helper button (the window is in bot.css, loaded on click) */
+.bh-b{position:fixed;right:20px;bottom:20px;z-index:9980;display:flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border:0;border-radius:28px;background:var(--acc);color:#050505;font:inherit;font-size:var(--t-base);font-weight:600;letter-spacing:-.02em;cursor:pointer;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s var(--ease);box-shadow:0 10px 30px #00000059}
+.bh-b.on{opacity:1;transform:none}
+.bh-b:hover{transform:translateY(-2px)}
+.bh-b:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:600px){.bh-b{right:14px;bottom:max(14px,env(safe-area-inset-bottom));width:56px;padding:0;justify-content:center}.bh-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body:has(#ckb) .bh-b,html.bh-on .bh-b{visibility:hidden}}
+html.mopen .bh-b{visibility:hidden}
+@media print{.bh-b,.bh{display:none}}
+@media (prefers-reduced-motion:reduce){.bh-b{transition:none}}
