@@ -97,7 +97,7 @@ def websites(P, assemble):
         (("Can I edit the site myself?", "Чи зможу я сам редагувати сайт?"), ("Yes. You get an admin panel and a short video guide; texts, photos and prices are edited without a developer.", "Так. Ви отримуєте адмінку й коротку відеоінструкцію — тексти, фото й ціни змінюєте без розробника.")),
         (("Do you write the texts?", "Ви пишете тексти?"), ("I help with structure and offer, and can prepare texts with you; product details and facts come from you.", "Допомагаю зі структурою й пропозицією і можу підготувати тексти разом з вами; деталі продукту й факти — від вас.")),
         (("Will the site be visible in Google?", "Чи буде сайт видно в Google?"), ("Every site gets technical SEO: speed, meta tags, sitemap, structured data and clean code. Promotion to the top needs content and time — I can advise on that.", "Кожен сайт отримує технічне SEO: швидкість, мета-теги, sitemap, структуровані дані й чистий код. Для виходу в топ потрібні контент і час — підкажу, з чого почати."))])
-    main += p.reads(['cost', 'land'], 6)
+    main += p.reads(['cost', 'land', 'noleads'], 6)
     main += p.more(7) + p.endcta()
     return assemble(p, main), {'type': 'service', 'og': 'websites',
         'en': ('Website Development — Custom Websites for Business | Bilan Design', 'Custom website development: unique design, motion, PageSpeed 90+, SEO and a simple admin. Business websites from $950, landing pages from $400.'),
@@ -196,7 +196,7 @@ def landing(P, assemble):
         (("Will it work with Google and Meta ads?", "Чи підійде під рекламу в Google і Meta?"), ("Yes — I set up Google Analytics 4, Meta Pixel and conversion goals so your ads can optimize for leads.", "Так — налаштовую Google Analytics 4, Meta Pixel і цілі конверсій, щоб реклама оптимізувалась під заявки.")),
         (("Where do leads go?", "Куди приходять заявки?"), ("To your Telegram, email, Google Sheets or CRM — instantly and without manual copying.", "У ваш Telegram, на пошту, в Google Sheets чи CRM — миттєво й без ручного копіювання.")),
         (("Can I change texts later?", "Чи можна потім змінити тексти?"), ("Yes, through a simple admin or I'll update them for you within the support plan.", "Так, через просту адмінку — або я оновлю їх у межах супроводу."))])
-    main += p.reads(['land', 'cost'], 6)
+    main += p.reads(['land', 'cost', 'noleads'], 6)
     main += p.more(7) + p.endcta()
     return assemble(p, main), {'type': 'service', 'og': 'landing',
         'en': ('Landing Page Design & Development — From $400 | Bilan Design', 'Landing page design and development for ads and launches: strong offer, scroll animation, lead form to Telegram, analytics and PageSpeed 90+. From $400, 1–2 weeks.'),
@@ -248,7 +248,7 @@ def chatbots(P, assemble):
         (("What if the bot doesn't know the answer?", "А якщо бот не знає відповіді?"), ("It doesn't invent: it says it will clarify and passes the conversation to a manager with full context.", "Він не вигадує: каже, що уточнить, і передає розмову менеджеру з усім контекстом.")),
         (("Chatbot or AI agent — what's the difference?", "Чат-бот чи AI-агент — у чому різниця?"), ("A chatbot answers questions; an AI agent also acts — checks stock, creates orders, books calls, updates CRM.", "Чат-бот відповідає на питання; AI-агент ще й діє — перевіряє наявність, створює замовлення, записує на дзвінок, оновлює CRM.")),
         (("How long does it take?", "Скільки часу займає запуск?"), ("A FAQ bot takes a few days; an AI sales bot or agent takes 1–2 weeks including testing.", "FAQ-бот — кілька днів; AI-бот продажів чи агент — 1–2 тижні разом із тестуванням."))])
-    main += p.reads(['bot', 'tgcost', 'auto'], 5)
+    main += p.reads(['bot', 'tgcost', 'leads', 'auto'], 5)
     main += p.more(6) + p.endcta()
     return assemble(p, main), {'type': 'service', 'og': 'chatbots',
         'en': ('AI Chatbots for Business — Telegram, Instagram, WhatsApp | Bilan Design', 'AI chatbots for business in Telegram, Instagram, WhatsApp, Viber and on your website: sales, support, booking and lead qualification 24/7. From $280.'),

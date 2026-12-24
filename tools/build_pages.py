@@ -51,7 +51,9 @@ READS = {'cost': ('blog-website-cost.html', 'How much does a website cost?', 'С
          'tgcost': ('blog-telegram-bot-cost.html', 'How much does a Telegram bot cost?', 'Скільки коштує Telegram-бот?'),
          'shopcost': ('blog-online-store-cost.html', 'How much does an online store cost?', 'Скільки коштує інтернет-магазин?'),
          'plat': ('blog-shopify-vs-woocommerce.html', 'Shopify or WooCommerce?', 'Shopify чи WooCommerce?'),
-         'autocost': ('blog-automation-cost.html', 'How much does automation cost?', 'Скільки коштує автоматизація?')}
+         'autocost': ('blog-automation-cost.html', 'How much does automation cost?', 'Скільки коштує автоматизація?'),
+         'leads': ('blog-lead-automation.html', 'How to automate leads?', 'Як автоматизувати заявки?'),
+         'noleads': ('blog-website-no-leads.html', 'Why does a website bring no leads?', 'Чому сайт не приносить заявок?')}
 
 
 class Page:

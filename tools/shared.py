@@ -82,7 +82,7 @@ CT_H = {
  'bot': ('Let’s build a bot ' + S_ % 'that answers for you.', 'Давайте зробимо бота, ' + S_ % 'який відповідає за вас.'),
  'ask': ('Any questions? ' + S_ % 'Write to me.', 'Залишилися питання? ' + S_ % 'Напишіть мені.'),
 }
-CT_P = {'automation.html': 'auto', 'blog-business-automation.html': 'auto', 'blog-automation-cost.html': 'auto', 'blog-telegram-bot-cost.html': 'bot', 'blog-online-store-cost.html': 'shop', 'blog-shopify-vs-woocommerce.html': 'shop', 'online-store.html': 'shop', 'case-raven.html': 'shop', 'case-akumori.html': 'shop', 'landing-page.html': 'land', 'blog-landing-vs-website.html': 'land',
+CT_P = {'automation.html': 'auto', 'blog-business-automation.html': 'auto', 'blog-automation-cost.html': 'auto', 'blog-lead-automation.html': 'auto', 'blog-telegram-bot-cost.html': 'bot', 'blog-online-store-cost.html': 'shop', 'blog-shopify-vs-woocommerce.html': 'shop', 'online-store.html': 'shop', 'case-raven.html': 'shop', 'case-akumori.html': 'shop', 'landing-page.html': 'land', 'blog-landing-vs-website.html': 'land',
         'chatbots.html': 'bot', 'telegram-bot.html': 'bot', 'ai-demo.html': 'bot', 'blog-chatbot-vs-ai-agent.html': 'bot', 'privacy.html': 'ask', '404.html': 'ask', 'blog.html': 'ask'}
 
 

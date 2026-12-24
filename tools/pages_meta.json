@@ -122,6 +122,8 @@
    "blog-online-store-cost.html",
    "blog-shopify-vs-woocommerce.html",
    "blog-automation-cost.html",
+   "blog-lead-automation.html",
+   "blog-website-no-leads.html",
    "blog-website-cost.html",
    "blog-business-automation.html",
    "blog-chatbot-vs-ai-agent.html",
@@ -324,6 +326,106 @@
     [
      "Yes, for the services: usually $10–50 a month for a small business. You pay them directly. Care for $50 a month is optional.",
      "Так, за сервіси: зазвичай $10–50 на місяць для малого бізнесу. Платите їм напряму. Супровід за $50 на місяць — за бажанням."
+    ]
+   ]
+  ]
+ },
+ "blog-lead-automation.html": {
+  "type": "article",
+  "og": "blog-lead-automation",
+  "en": [
+   "How to Automate Leads: Website, Instagram, Telegram | Bilan Design",
+   "How to gather leads from your website, Instagram and Telegram in one place, reply at once and lose none of them. Step by step, with prices and a table or CRM comparison."
+  ],
+  "uk": [
+   "Автоматизація заявок із сайту, Instagram і Telegram | Bilan Design",
+   "Як зібрати заявки з сайту, Instagram і Telegram в одному місці, відповідати одразу й не губити клієнтів. Покроково, з цінами: таблиця чи CRM, що доручити боту."
+  ],
+  "name": [
+   "How to automate leads from your website, Instagram and Telegram",
+   "Як автоматизувати заявки з сайту, Instagram і Telegram"
+  ],
+  "date": "2026-12-24",
+  "mod": "2026-12-24",
+  "faq": [
+   [
+    [
+     "Can Instagram be connected to Telegram?",
+     "Чи можна підключити Instagram до Telegram?"
+    ],
+    [
+     "Yes. Messages from a professional Instagram account can be sent to a Telegram group, a spreadsheet or a CRM.",
+     "Так. Повідомлення з професійного акаунта в Instagram можна передавати в групу Telegram, таблицю або CRM."
+    ]
+   ],
+   [
+    [
+     "Will clients realise that a bot is replying?",
+     "Чи зрозуміють клієнти, що їм відповідає бот?"
+    ],
+    [
+     "It is better to say so openly. People do not mind a bot if it replies quickly and calls in a person when needed.",
+     "Краще сказати про це відкрито. Люди не мають нічого проти бота, якщо він швидко відповідає та кличе людину, коли це потрібно."
+    ]
+   ],
+   [
+    [
+     "Do I need a CRM for this?",
+     "Чи потрібна для цього CRM?"
+    ],
+    [
+     "No. A Telegram group and Google Sheets are enough to start with.",
+     "Ні. Для початку достатньо групи в Telegram і Google Таблиць."
+    ]
+   ]
+  ]
+ },
+ "blog-website-no-leads.html": {
+  "type": "article",
+  "og": "blog-website-no-leads",
+  "en": [
+   "Why Your Website Gets No Leads: 7 Things to Check | Bilan Design",
+   "A website but no calls or requests? Seven things to check yourself: form, headline, speed, prices, trust, contacts and reply time. When to fix the site and when to rebuild it."
+  ],
+  "uk": [
+   "Чому сайт не приносить заявок: 7 причин і що робити | Bilan Design",
+   "Сайт є, а заявок немає? Сім речей, які можна перевірити самостійно: форма, заголовок, швидкість, ціни, довіра, контакти. Коли сайт виправити, а коли зробити новий."
+  ],
+  "name": [
+   "Why your website does not bring in leads: 7 things to check",
+   "Чому сайт не приносить заявок: 7 речей, які варто перевірити"
+  ],
+  "date": "2026-12-24",
+  "mod": "2026-12-24",
+  "faq": [
+   [
+    [
+     "How many visitors does a website need to start getting requests?",
+     "Скільки відвідувачів потрібно сайту, щоб почати отримувати заявки?"
+    ],
+    [
+     "It depends on the niche and the offer. But if none of 100–200 interested visitors wrote to you, the reason is most likely the website itself.",
+     "Це залежить від ніші та пропозиції. Але якщо жоден зі 100–200 зацікавлених відвідувачів вам не написав, причина, найімовірніше, у самому сайті."
+    ]
+   ],
+   [
+    [
+     "Will advertising help if there are no requests?",
+     "Чи допоможе реклама, якщо немає заявок?"
+    ],
+    [
+     "Only if the website is in order. Otherwise you will be paying for visitors who leave.",
+     "Тільки якщо сайт у порядку. Інакше ви платитимете за відвідувачів, які одразу йдуть."
+    ]
+   ],
+   [
+    [
+     "Do I definitely need a new website?",
+     "Чи обовʼязково мені потрібен новий сайт?"
+    ],
+    [
+     "No. Often it is enough to improve the first screen, the form and the speed.",
+     "Ні. Часто достатньо вдосконалити перший екран, форму та швидкість роботи."
     ]
    ]
   ]

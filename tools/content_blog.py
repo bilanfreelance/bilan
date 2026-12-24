@@ -25,6 +25,10 @@ H1 = {
         '<span class="l"><span class="mk">Shopify</span> чи WooCommerce:</span> <span class="l sub"><span class="ser">що обрати для магазину</span></span>'),
     'blog-automation-cost.html': ('<span class="l"><span class="mk">How much</span> does business automation cost</span> <span class="l sub"><span class="ser">and when does it pay off</span></span>',
         '<span class="l"><span class="mk">Скільки</span> коштує автоматизація бізнесу</span> <span class="l sub"><span class="ser">і коли вона окупиться</span></span>'),
+    'blog-lead-automation.html': ('<span class="l">How to automate <span class="mk">leads</span></span> <span class="l sub"><span class="ser">from your website, Instagram and Telegram</span></span>',
+        '<span class="l">Як автоматизувати <span class="mk">заявки</span></span> <span class="l sub"><span class="ser">з сайту, Instagram і Telegram</span></span>'),
+    'blog-website-no-leads.html': ('<span class="l"><span class="mk">Why your website</span> does not bring in leads:</span> <span class="l sub"><span class="ser">7 things to check</span></span>',
+        '<span class="l"><span class="mk">Чому сайт</span> не приносить заявок:</span> <span class="l sub"><span class="ser">7 речей, які варто перевірити</span></span>'),
 }
 
 def ul(*items):
@@ -408,9 +412,123 @@ ARTICLES.append(dict(
     rel=('automation.html', 'AI automation', 'AI-автоматизація')))
 
 
+# ---------------------------------------------------------------- leads (Dec 2026, Ukrainian: DeepL + proofreading)
+ARTICLES.append(dict(
+    f='blog-lead-automation.html', tag=('Automation', 'Автоматизація'), read=4, date='2026-12-24', date_h=('24 Dec 2026', '24 грудня 2026'),
+    next=['blog-website-no-leads.html', 'blog-business-automation.html'],
+    title=('How to automate leads from your website, Instagram and Telegram', 'Як автоматизувати заявки з сайту, Instagram і Telegram'),
+    seo=('How to Automate Leads: Website, Instagram, Telegram | Bilan Design', 'Автоматизація заявок із сайту, Instagram і Telegram | Bilan Design'),
+    desc=('How to gather leads from your website, Instagram and Telegram in one place, reply at once and lose none of them. Step by step, with prices and a table or CRM comparison.',
+          'Як зібрати заявки з сайту, Instagram і Telegram в одному місці, відповідати одразу й не губити клієнтів. Покроково, з цінами: таблиця чи CRM, що доручити боту.'),
+    lead=('One client writes on Instagram, another fills in the form, a third messages on Telegram. And one of them gets lost. Here is how to gather all requests in one place and reply to each of them on time.',
+          'Один клієнт пише в Instagram, інший заповнює форму, третій надсилає повідомлення в Telegram. І хтось із них губиться. Ось як зібрати всі заявки в одному місці та вчасно відповісти на кожну.'),
+    body=[
+        ('tldr', ('Send all requests to one place, usually a Telegram group and a spreadsheet. The client gets an instant reply, and the manager gets a reminder. A simple setup costs from $200 and takes a few days.',
+                  'Направляйте всі заявки в одне місце — зазвичай це група в Telegram і таблиця. Клієнт отримує миттєву відповідь, а менеджер — нагадування. Просте налаштування коштує від $200 і займає кілька днів.')),
+        ('h2', 'lost', ('Where leads get lost', 'Де губляться заявки')),
+        ('raw', ul(('The form sends an email. Nobody checks the inbox in the evening, or the message ends up in spam.', 'Форма надсилає електронний лист. Увечері ніхто не перевіряє пошту, або повідомлення потрапляє у спам.'),
+                   ('Messages come to different phones. Nobody knows who has already replied to the client.', 'Повідомлення надходять на різні телефони. Ніхто не знає, хто вже відповів клієнту.'),
+                   ('Comments under posts. The question “How much?” is left unanswered.', 'Коментарі під публікаціями. Питання «Скільки коштує?» залишається без відповіді.'),
+                   ('There are no records. A week later nobody remembers who asked and what they were promised.', 'Немає записів. Через тиждень ніхто не памʼятає, хто запитував і що йому обіцяли.'))),
+        ('h2', 'how', ('How it works after automation', 'Як це працює після автоматизації')),
+        ('raw', table([('Step', 'Крок'), ('What happens', 'Що відбувається')], [
+            (('A request comes in', 'Надходить заявка'), ('from the form on the website, Instagram or Telegram', 'через форму на сайті, в Instagram або Telegram')),
+            (('The client gets a reply', 'Клієнт отримує відповідь'), ('“Thank you, we will reply within 15 minutes”', '«Дякуємо, ми відповімо протягом 15 хвилин»')),
+            (('The manager sees the request', 'Менеджер бачить заявку'), ('a message in the Telegram group with the name, contact and question', 'повідомлення в групі Telegram з імʼям, контактом і запитанням')),
+            (('The request is saved', 'Заявка зберігається'), ('in Google Sheets or a CRM, with the date and source', 'у Google Таблицях або CRM із датою та джерелом')),
+            (('Nobody forgets about it', 'Ніхто про неї не забуває'), ('if there is no reply within 15 minutes, a reminder is sent', 'якщо протягом 15 хвилин немає відповіді, надходить нагадування'))])),
+        ('h2', 'channels', ('What to set up in each channel', 'Що налаштувати в кожному каналі')),
+        ('raw', ul(('<strong>Website.</strong> The form sends the request straight to Telegram and a spreadsheet. Email stays as a backup.', '<strong>Сайт.</strong> Форма надсилає заявку одразу в Telegram і таблицю. Електронна пошта залишається як резерв.'),
+                   ('<strong>Instagram.</strong> You need a professional account, because programs cannot work with messages in a personal one. The bot answers common questions and passes the conversation to a manager.', '<strong>Instagram.</strong> Вам потрібен професійний акаунт, оскільки програми не можуть обробляти повідомлення в особистому. Бот відповідає на типові запитання та передає розмову менеджеру.'),
+                   ('<strong>Telegram.</strong> The bot asks two or three questions and passes on a ready request. More about this on the page about ' + a_('telegram-bot.html', 'Telegram bots') + '.', '<strong>Telegram.</strong> Бот ставить два-три запитання та передає готову заявку. Детальніше про це — на сторінці про ' + a_('telegram-bot.html', 'Telegram-ботів') + '.'))),
+        ('p', ('If clients write to you in several messengers, one ' + a_('chatbots.html', 'AI chatbot') + ' can reply in all of them.',
+               'Якщо клієнти пишуть вам у кількох месенджерах, один ' + a_('chatbots.html', 'AI чат-бот') + ' може відповідати в усіх.')),
+        ('h2', 'crm', ('Where to store requests: a spreadsheet or a CRM', 'Де зберігати заявки: у таблиці чи в CRM')),
+        ('p', ('If you get up to ten requests a day, Google Sheets is enough: it is free and easy to use. When you have several managers or long negotiations, it is time for a CRM. You will not have to redo everything: only the last step changes.',
+               'Якщо ви отримуєте до десяти заявок на день, достатньо Google Таблиць: це безкоштовно й просто. Коли у вас кілька менеджерів або тривалі переговори, настає час для CRM. Усе переробляти не доведеться: зміниться лише останній крок.')),
+        ('h2', 'nobot', ('What not to hand over to a bot', 'Що не варто доручати боту')),
+        ('raw', ul(('<strong>Complaints and difficult situations.</strong> A person should reply to them.', '<strong>Скарги та складні ситуації.</strong> На них має відповідати людина.'),
+                   ('<strong>Personal discounts.</strong> The bot should not promise anything that is not in your rules.', '<strong>Індивідуальні знижки.</strong> Бот не повинен обіцяти нічого, чого немає у ваших правилах.'),
+                   ('<strong>Long questionnaires.</strong> If the bot asks ten questions, the client will leave. A name, a contact and the task are enough.', '<strong>Довгі анкети.</strong> Якщо бот поставить десять запитань, клієнт піде. Достатньо імені, контакту та завдання.'))),
+        ('h2', 'price', ('How much it costs', 'Скільки це коштує')),
+        ('p', ('Connecting one channel to Telegram and a spreadsheet costs from $200. Several channels with automatic replies and a weekly report cost from $400. How to check whether it will pay off is explained in the article about ' + a_('blog-automation-cost.html', 'the cost of automation') + '.',
+               'Підключення одного каналу до Telegram і таблиці коштує від $200. Кілька каналів з автоматичними відповідями та щотижневим звітом — від $400. Як перевірити, чи це окупиться, пояснено в статті про ' + a_('blog-automation-cost.html', 'вартість автоматизації') + '.')),
+        ('h2', 'today', ('What you can do today without a developer', 'Що ви можете зробити вже сьогодні без розробника')),
+        ('raw', ul(('Create one Telegram group for all requests and agree on who replies.', 'Створіть одну групу в Telegram для всіх заявок і домовтеся, хто відповідає.'),
+                   ('Set up saved replies on Instagram for the five most common questions.', 'Налаштуйте збережені відповіді в Instagram на пʼять найпоширеніших запитань.'),
+                   ('Send a test request through your website and see how long the reply takes.', 'Надішліть тестову заявку через свій сайт і подивіться, скільки часу займе відповідь.'))),
+        ('p', ('Do you get few requests from your website? Then first check ' + a_('blog-website-no-leads.html', 'why the website does not bring in leads') + '.',
+               'Отримуєте мало заявок із сайту? Тоді спочатку зʼясуйте, ' + a_('blog-website-no-leads.html', 'чому сайт не приносить заявок') + '.')),
+        ('cta', ('Tell me where clients write to you. I will suggest what to connect first.', 'Розкажіть, де вам пишуть клієнти. Я пораджу, що підключити в першу чергу.'), 'automation.html'),
+    ],
+    faq=[(("Can Instagram be connected to Telegram?", "Чи можна підключити Instagram до Telegram?"), ("Yes. Messages from a professional Instagram account can be sent to a Telegram group, a spreadsheet or a CRM.", "Так. Повідомлення з професійного акаунта в Instagram можна передавати в групу Telegram, таблицю або CRM.")),
+         (("Will clients realise that a bot is replying?", "Чи зрозуміють клієнти, що їм відповідає бот?"), ("It is better to say so openly. People do not mind a bot if it replies quickly and calls in a person when needed.", "Краще сказати про це відкрито. Люди не мають нічого проти бота, якщо він швидко відповідає та кличе людину, коли це потрібно.")),
+         (("Do I need a CRM for this?", "Чи потрібна для цього CRM?"), ("No. A Telegram group and Google Sheets are enough to start with.", "Ні. Для початку достатньо групи в Telegram і Google Таблиць."))],
+    rel=('automation.html', 'AI automation', 'AI-автоматизація')))
+
+ARTICLES.append(dict(
+    f='blog-website-no-leads.html', tag=('Websites', 'Сайти'), read=4, date='2026-12-24', date_h=('24 Dec 2026', '24 грудня 2026'),
+    next=['blog-lead-automation.html', 'blog-landing-vs-website.html'],
+    title=('Why your website does not bring in leads: 7 things to check', 'Чому сайт не приносить заявок: 7 речей, які варто перевірити'),
+    seo=('Why Your Website Gets No Leads: 7 Things to Check | Bilan Design', 'Чому сайт не приносить заявок: 7 причин і що робити | Bilan Design'),
+    desc=('A website but no calls or requests? Seven things to check yourself: form, headline, speed, prices, trust, contacts and reply time. When to fix the site and when to rebuild it.',
+          'Сайт є, а заявок немає? Сім речей, які можна перевірити самостійно: форма, заголовок, швидкість, ціни, довіра, контакти. Коли сайт виправити, а коли зробити новий.'),
+    lead=('You have a website, but no calls or requests. Before you pay for a new one, check these seven things. Some of them can be fixed in one evening.',
+          'У вас є сайт, але немає дзвінків чи заявок. Перш ніж платити за новий, перевірте ці сім речей. Деякі з них можна виправити за один вечір.'),
+    body=[
+        ('tldr', ('First find out whether people visit the website at all. If there are no visitors, you need promotion. If there are visitors but no requests, the reason is the offer, trust, speed or the form. Start with something simple: send a request from your own phone.',
+                  'Спочатку зʼясуйте, чи люди взагалі заходять на сайт. Якщо відвідувачів немає, вам потрібне просування. Якщо відвідувачі є, а заявок немає, причина — у пропозиції, довірі, швидкості або формі. Почніть з простого: надішліть заявку зі свого телефону.')),
+        ('h2', 'where', ('First, find out where the problem is', 'Спочатку зʼясуйте, де проблема')),
+        ('p', ('Open Google Analytics and look at the last month: how many people visited the website and what they did there.',
+               'Відкрийте Google Analytics і подивіться на дані за останній місяць: скільки людей відвідало сайт і що вони там робили.')),
+        ('raw', table([('What you see', 'Що ви бачите'), ('What it means', 'Що це означає'), ('What to work on', 'Над чим працювати')], [
+            (('Almost no visitors', 'Майже немає відвідувачів'), ('people cannot find the website', 'люди не можуть знайти сайт'), ('SEO, Google Maps, advertising', 'SEO, Google Maps, реклама')),
+            (('Visitors leave immediately', 'Відвідувачі одразу йдуть'), ('the website is slow or it is not what they were looking for', 'сайт повільний або це не те, що вони шукали'), ('speed, first screen', 'швидкість, перший екран')),
+            (('People read but do not write', 'Люди читають, але не пишуть'), ('they do not trust you enough or do not understand what to do next', 'вони недостатньо вам довіряють або не розуміють, що робити далі'), ('prices, reviews, buttons', 'ціни, відгуки, кнопки')),
+            (('People write, but you do not know about it', 'Люди пишуть, але ви про це не знаєте'), ('the form is broken or requests get lost', 'форма не працює або заявки губляться'), ('form, notifications', 'форма, сповіщення'))])),
+        ('h2', 'check', ('7 things to check', '7 речей, які варто перевірити')),
+        ('h3', ('1. Does the form work?', '1. Чи працює форма?')),
+        ('p', ('Send a test request from your phone. Make sure it arrived and did not end up in spam. This is the most frustrating reason: you pay for advertising, and the requests go nowhere.',
+               'Надішліть тестову заявку зі свого телефону. Переконайтеся, що вона надійшла і не потрапила у спам. Це найприкріша причина: ви платите за рекламу, а заявки йдуть у нікуди.')),
+        ('h3', ('2. Is it clear what you do?', '2. Чи зрозуміло, чим ви займаєтеся?')),
+        ('p', ('Show the first screen for five seconds to someone who does not know your business. If they cannot say what you sell and to whom, rewrite the headline.',
+               'Покажіть перший екран на пʼять секунд людині, яка не знає вашого бізнесу. Якщо вона не може сказати, що ви продаєте і кому, перепишіть заголовок.')),
+        ('h3', ('3. Is the website fast on a phone?', '3. Чи швидко завантажується сайт на телефоні?')),
+        ('p', ('Check it in Google PageSpeed Insights, it is free. If a page takes a long time to load on mobile internet, some people will simply not wait.',
+               'Перевірте це в Google PageSpeed Insights — це безкоштовно. Якщо сторінка довго завантажується через мобільний інтернет, частина людей просто не чекатиме.')),
+        ('h3', ('4. Are there prices?', '4. Чи вказані ціни?')),
+        ('p', ('At least “from”. Without them, some people will not ask but will go to a competitor who shows prices.',
+               'Хоча б «від». Без них частина людей не запитуватиме, а піде до конкурента, який показує ціни.')),
+        ('h3', ('5. Is there a reason to trust you?', '5. Чи є причина вам довіряти?')),
+        ('p', ('Real photos, reviews with names, completed projects and clear contact details. Stock photos and words about an “individual approach” convince no one.',
+               'Справжні фотографії, відгуки з іменами, реалізовані проєкти та чіткі контакти. Стокові фотографії та слова про «індивідуальний підхід» нікого не переконують.')),
+        ('h3', ('6. Is it easy to contact you?', '6. Чи легко з вами звʼязатися?')),
+        ('p', ('A visible button, a form with two or three fields and a link to a messenger. Every extra field is a reason to close the page.',
+               'Помітна кнопка, форма з двома-трьома полями та посилання на месенджер. Кожне зайве поле — це привід закрити сторінку.')),
+        ('h3', ('7. How quickly do you reply?', '7. Як швидко ви відповідаєте?')),
+        ('p', ('If you reply the next day, the client may have already bought from someone else. Here is ' + a_('blog-lead-automation.html', 'how to automate leads') + ' so that none of them get lost.',
+               'Якщо ви відповісте наступного дня, клієнт, можливо, вже купить у когось іншого. Ось ' + a_('blog-lead-automation.html', 'як автоматизувати заявки') + ', щоб жодна з них не загубилася.')),
+        ('h2', 'fix', ('Fix the old website or build a new one', 'Виправити старий сайт чи створити новий')),
+        ('raw', ul(('<strong>Fix it</strong> if the website is fast, easy to edit, and the problem is in the texts, prices or form.', '<strong>Виправте його,</strong> якщо сайт працює швидко, його легко редагувати, а проблема в текстах, цінах або формі.'),
+                   ('<strong>Build a new one</strong> if the website is slow, inconvenient on a phone, and every small change requires a developer.', '<strong>Створіть новий,</strong> якщо сайт повільний, незручний на телефоні, а для кожної дрібної зміни потрібен розробник.'))),
+        ('p', ('To advertise one service, a ' + a_('landing-page.html', 'landing page') + ' is enough, from $400. If you have several services, compare ' + a_('blog-landing-vs-website.html', 'a landing page and a multi-page website') + '. All prices are in the article about ' + a_('blog-website-cost.html', 'the cost of a website') + '.',
+               'Для реклами однієї послуги достатньо ' + a_('landing-page.html', 'лендінгу') + ' — від $400. Якщо у вас кілька послуг, порівняйте ' + a_('blog-landing-vs-website.html', 'лендінг і багатосторінковий сайт') + '. Усі ціни — у статті про ' + a_('blog-website-cost.html', 'вартість сайту') + '.')),
+        ('cta', ('Tell me about your website and what is not working. I will suggest whether to fix it or build a new one.', 'Розкажіть про свій сайт і про те, що в ньому не працює. Я пораджу, виправити його чи краще створити новий.'), 'websites.html'),
+    ],
+    faq=[(("How many visitors does a website need to start getting requests?", "Скільки відвідувачів потрібно сайту, щоб почати отримувати заявки?"), ("It depends on the niche and the offer. But if none of 100–200 interested visitors wrote to you, the reason is most likely the website itself.", "Це залежить від ніші та пропозиції. Але якщо жоден зі 100–200 зацікавлених відвідувачів вам не написав, причина, найімовірніше, у самому сайті.")),
+         (("Will advertising help if there are no requests?", "Чи допоможе реклама, якщо немає заявок?"), ("Only if the website is in order. Otherwise you will be paying for visitors who leave.", "Тільки якщо сайт у порядку. Інакше ви платитимете за відвідувачів, які одразу йдуть.")),
+         (("Do I definitely need a new website?", "Чи обовʼязково мені потрібен новий сайт?"), ("No. Often it is enough to improve the first screen, the form and the speed.", "Ні. Часто достатньо вдосконалити перший екран, форму та швидкість роботи."))],
+    rel=('websites.html', 'Website development', 'Розробка сайтів')))
+
+
 # contextual links inside the first four articles: article → [(id of the h2 the paragraph goes before, text)]
 INLINE = {
+    'blog-automation-cost.html': [
+        ('END', ('Businesses often start with leads: here is ' + a_('blog-lead-automation.html', 'how to gather requests from all channels in one place') + '.',
+                 'Часто починають саме із заявок: ось ' + a_('blog-lead-automation.html', 'як зібрати заявки з усіх каналів в одному місці') + '.'))],
     'blog-website-cost.html': [
+        ('END', ('Already have a website, but nobody writes to you? Check ' + a_('blog-website-no-leads.html', 'why it does not bring in leads') + '.',
+                 'У вас уже є сайт, але ніхто вам не пише? Перевірте, ' + a_('blog-website-no-leads.html', 'чому він не приносить заявок') + '.')),
         ('factors', ('More detail on each type: ' + a_('landing-page.html', 'landing pages') + ', ' + a_('websites.html', 'business websites') + ' and ' + a_('blog-online-store-cost.html', 'the full cost of an online store') + '.',
                      'Детальніше про кожен тип: ' + a_('landing-page.html', 'лендінги') + ', ' + a_('websites.html', 'сайти для бізнесу') + ' і ' + a_('blog-online-store-cost.html', 'повна вартість інтернет-магазину') + '.')),
         ('cheap', ('For a store, the platform affects these costs the most: compare ' + a_('blog-shopify-vs-woocommerce.html', 'Shopify and WooCommerce') + '.',
@@ -418,6 +536,8 @@ INLINE = {
         ('END', ('Still deciding on the format? Read ' + a_('blog-landing-vs-website.html', 'landing page or multi-page website') + ' or get a quick figure in the ' + a_('pricing.html', 'price calculator') + '.',
                  'Ще обираєте формат? Прочитайте ' + a_('blog-landing-vs-website.html', '«Лендінг чи багатосторінковий сайт»') + ' або швидко порахуйте суму в ' + a_('pricing.html', 'калькуляторі цін') + '.'))],
     'blog-business-automation.html': [
+        ('tools', ('More about the first point: ' + a_('blog-lead-automation.html', 'how to automate leads from your website, Instagram and Telegram') + '.',
+                   'Детальніше про перший пункт: ' + a_('blog-lead-automation.html', 'як автоматизувати заявки з сайту, Instagram і Telegram') + '.')),
         ('tools', ('Many of these tasks can be given to one ' + a_('telegram-bot.html', 'Telegram bot') + ': it takes requests, books clients and sends reminders. For replies in several messengers there are ' + a_('chatbots.html', 'AI chatbots') + '.',
                    'Багато з цих задач може взяти на себе один ' + a_('telegram-bot.html', 'Telegram-бот') + ': приймає заявки, записує клієнтів і нагадує про візит. Для відповідей у кількох месенджерах є ' + a_('chatbots.html', 'AI чат-боти') + '.')),
         ('END', ('Before you start, check whether it pays off: the formula and prices are in the article ' + a_('blog-automation-cost.html', 'how much business automation costs') + '.',
@@ -428,6 +548,8 @@ INLINE = {
         ('END', ('Want to see it work? Write a question to the ' + a_('ai-demo.html', 'live AI assistant demo') + ' or look at ' + a_('automation.html', 'automations I have already built') + '.',
                  'Хочете побачити, як це працює? Поставте питання в ' + a_('ai-demo.html', 'демо AI-асистента') + ' або перегляньте ' + a_('automation.html', 'автоматизації, які я вже зробив') + '.'))],
     'blog-landing-vs-website.html': [
+        ('END', ('Already have a website, but nobody writes to you? Check ' + a_('blog-website-no-leads.html', 'why it does not bring in leads') + '.',
+                 'У вас уже є сайт, але ніхто вам не пише? Перевірте, ' + a_('blog-website-no-leads.html', 'чому він не приносить заявок') + '.')),
         ('choose', ('What each option costs and what you pay after launch: ' + a_('blog-website-cost.html', 'how much a website costs') + '.',
                     'Скільки коштує кожен варіант і що платити після запуску: ' + a_('blog-website-cost.html', 'скільки коштує сайт') + '.')),
         ('END', ('If you sell many products, you need neither a landing page nor a business site but a store: see ' + a_('blog-online-store-cost.html', 'how much an online store costs') + '. If one site for all services suits you, look at ' + a_('websites.html', 'website development') + '.',
@@ -435,9 +557,9 @@ INLINE = {
 }
 NEXT = {
     'blog-website-cost.html': ['blog-online-store-cost.html', 'blog-landing-vs-website.html'],
-    'blog-business-automation.html': ['blog-automation-cost.html', 'blog-chatbot-vs-ai-agent.html'],
+    'blog-business-automation.html': ['blog-lead-automation.html', 'blog-automation-cost.html'],
     'blog-chatbot-vs-ai-agent.html': ['blog-telegram-bot-cost.html', 'blog-business-automation.html'],
-    'blog-landing-vs-website.html': ['blog-website-cost.html', 'blog-shopify-vs-woocommerce.html'],
+    'blog-landing-vs-website.html': ['blog-website-no-leads.html', 'blog-website-cost.html'],
 }
 for _a in ARTICLES:
     _a.setdefault('next', NEXT.get(_a['f']))
