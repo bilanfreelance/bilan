@@ -595,7 +595,7 @@ def article(P, assemble, a, others):
     prose.append(f'<div class="fq art-fq">{faq}</div>')
     rf, ren, ruk = a['rel']
     prose.append('<p class="rel-l">' + p.tx('span', 'Related service:', 'Повʼязана послуга:') + f' <a href="{rf}">' + p.tx('span', ren, ruk) + '</a></p>')
-    auth = ('<div class="auth"><img src="assets/valentyn-xs.webp" alt="Valentyn Bilan" width="52" height="52" loading="lazy"><div><b>Valentyn Bilan</b>' +
+    auth = ('<div class="auth"><img src="assets/valentyn-xs.webp" alt="Valentyn Bilan" width="52" height="52" loading="lazy"><div><b><a href="about.html" rel="author">Valentyn Bilan</a></b>' +
             p.tx('span', 'Web designer & developer, AI automation · Bilan Design', 'Веб-дизайнер і розробник, AI-автоматизація · Bilan Design') + '</div></div>')
     head = ('<div class="prog" aria-hidden="true"></div><section class="wrap grid art-h"><div class="crumbs"><a href="blog.html">' + BACK + p.tx('span', 'Blog', 'Блог', key='nav.blog') + '</a></div>'
             '<div class="mt"><span>' + p.tx('span', *a['tag']) + '</span><span>' + p.tx('span', *a.get('date_h', DATE_H)) + f'</span><span>{a["read"]} ' + p.tx('span', 'min read', 'хв читання') + '</span></div>' +

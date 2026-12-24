@@ -629,5 +629,21 @@
     ]
    ]
   ]
+ },
+ "about.html": {
+  "type": "about",
+  "og": "about",
+  "name": [
+   "About",
+   "Про мене"
+  ],
+  "en": [
+   "Valentyn Bilan — Web Designer & Developer | About",
+   "Valentyn Bilan, web designer and developer from Ukraine: 20+ projects, 5.0 rating, client reviews. Websites, online stores and business automation. How I work and my terms."
+  ],
+  "uk": [
+   "Валентин Білан — вебдизайнер і розробник | Про мене",
+   "Валентин Білан, вебдизайнер і розробник з Волині: 20+ проєктів, рейтинг 5.0, відгуки клієнтів. Сайти, інтернет-магазини й автоматизація бізнесу. Умови роботи."
+  ]
  }
 }

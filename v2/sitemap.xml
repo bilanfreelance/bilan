@@ -400,4 +400,14 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://bilandesign.site/uk/blog-landing-vs-website.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bilandesign.site/blog-landing-vs-website.html"/>
   </url>
+  <url><loc>https://bilandesign.site/about.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bilandesign.site/about.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bilandesign.site/uk/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bilandesign.site/about.html"/>
+  </url>
+  <url><loc>https://bilandesign.site/uk/about.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bilandesign.site/about.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://bilandesign.site/uk/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bilandesign.site/about.html"/>
+  </url>
 </urlset>

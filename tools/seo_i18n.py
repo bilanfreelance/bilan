@@ -64,7 +64,9 @@ def analytics():
     return ['<style>%s</style>' % CONSENT_CSS, '<script>%s</script>' % js]
 
 PERSON = {'@type': 'Person', '@id': BASE + '#valentyn', 'name': 'Valentyn Bilan', 'jobTitle': 'Web designer & developer',
-          'url': BASE, 'sameAs': ['https://instagram.com/bilan.valentyn', 'https://www.behance.net/1d002c84', 'https://github.com/bilanfreelance', 'https://t.me/bilan_valentyn']}
+          'url': BASE + 'about.html', 'image': BASE + 'assets/valentyn.webp', 'worksFor': {'@id': BASE + '#org'}, 'knowsLanguage': ['uk', 'en'],
+          'knowsAbout': ['Web design', 'Web development', 'Landing pages', 'E-commerce', 'WooCommerce', 'Shopify', 'WordPress', 'GSAP animation', 'Chatbots', 'Telegram bots', 'Business process automation', 'Make.com', 'n8n'],
+          'sameAs': ['https://instagram.com/bilan.valentyn', 'https://www.behance.net/1d002c84', 'https://github.com/bilanfreelance', 'https://t.me/bilan_valentyn', 'https://freelancehunt.com/freelancer/bilanfreelance.html']}
 ORG = {'@type': 'ProfessionalService', '@id': BASE + '#org', 'name': 'Bilan Design', 'url': BASE, 'image': BASE + 'assets/og/site-en.jpg',
        'email': 'bilan.webdesign@gmail.com', 'telephone': '+380961109073', 'priceRange': '$$',
        'address': {'@type': 'PostalAddress', 'addressRegion': 'Volyn Oblast', 'addressCountry': 'UA'},
@@ -286,6 +288,9 @@ def jsonld(f, lang, s, d):
         fq = faq_pairs(s, 'f%d.q', 'f%d.a', 9, d)
         if fq: g.append({'@type': 'FAQPage', 'mainEntity': fq, 'inLanguage': il})
         g.append(crumbs([(home, url('index.html', lang)), ('Автоматизація бізнесу' if lang == 'uk' else 'Business automation', u)]))
+    elif meta['type'] == 'about':
+        g.append({'@type': 'ProfilePage', 'name': t, 'url': u, 'description': desc, 'inLanguage': il, 'isPartOf': {'@id': BASE + '#site'}, 'mainEntity': {'@id': BASE + '#valentyn'}})
+        g.append(crumbs([(home, url('index.html', lang)), (GEN[f]['name'][1 if lang == 'uk' else 0], u)]))
     elif meta['type'] in ('page', 'tool'):
         nm = meta['name'][1 if lang == 'uk' else 0]
         if meta['type'] == 'tool':
@@ -541,7 +546,8 @@ def llms():
          '- [AI business automation](%sautomation.html): single flow from $200, Autopilot package from $400' % BASE,
          '- [All prices and a project cost calculator](%spricing.html)' % BASE,
          '- [Project brief](%sbrief.html): takes about 7 minutes, price and timeline within 24 hours' % BASE,
-         '- [Live AI assistant demo](%sai-demo.html)' % BASE, '',
+         '- [Live AI assistant demo](%sai-demo.html)' % BASE,
+         '- [About Valentyn Bilan: experience, working terms, client reviews and profiles](%sabout.html)' % BASE, '',
          '## Portfolio', '- [All work](%swork.html)' % BASE]
     L += ['- [%s](%s): %s' % (c[0], url(cf, 'en'), c[4]) for cf, c in CASES.items()]
     L += ['', '## Automation cases (Make.com, ChatGPT, Telegram, Google Sheets and other services)',

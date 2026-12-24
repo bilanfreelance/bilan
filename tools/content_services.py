@@ -84,6 +84,7 @@ def websites(P, assemble):
         (("Launch & 30 days of support", "Запуск і 30 днів підтримки"), ("Domain, hosting, SSL — and free fixes during the first month.", "Домен, хостинг, SSL — і безкоштовні правки протягом першого місяця."))], 2)
     main += '<!-- shared:std --><!-- /shared:std -->'
     main += p.steps(('From a talk to launch <span class="ser">in four steps.</span>', 'Від ідеї до запуску <span class="ser">без хаосу.</span>'), STEPS, 3)
+    main += p.reviews(['r8', 'r3', 'r5'], 4)
     main += p.pricing(('You know the price <span class="ser">before we start.</span>', 'Зрозумілі ціни <span class="ser">ще до старту.</span>'), [
         (("Landing page", "Лендінг"), ("$400", True), ("One page, one goal: leads from ads or a launch.", "Одна сторінка, одна ціль: заявки з реклами чи запуск."), [("Custom design", "Унікальний дизайн"), ("Scroll animation", "Анімація на скролі"), ("Leads → Telegram", "Заявки → Telegram")], False),
         (("Large animated website", "Креативний сайт"), ("$1,750", True), ("A bold multi-page site with motion that sets you apart.", "Сміливий багатосторінковий сайт з моушеном, що вирізняє вас."), [("5–10 pages", "5–10 сторінок"), ("Advanced GSAP motion", "Складна GSAP-анімація"), ("SEO + analytics", "SEO + аналітика"), ("Admin + training", "Адмінка + навчання")], True),
@@ -131,6 +132,7 @@ def store(P, assemble):
         (("SEO & Google Shopping", "SEO та Google Shopping"), ("Optimized categories and products, feed for Google Merchant Center.", "Оптимізовані категорії й товари, фід для Google Merchant Center."))], 2)
     main += '<!-- shared:std --><!-- /shared:std -->'
     main += p.steps(('Launching a store <span class="ser">step by step.</span>', 'Запуск магазину <span class="ser">крок за кроком.</span>'), STEPS, 3)
+    main += p.reviews(['r1', 'r3', 'r8'], 4)
     main += p.pricing(('Store prices <span class="ser">without surprises.</span>', 'Ціни на магазин <span class="ser">без сюрпризів.</span>'), [
         (("Store", "Магазин"), ("$1,100", True), ("A complete store ready to take orders.", "Повноцінний магазин на WooCommerce або Shopify."), [("Catalogue, cart, checkout", "Каталог, кошик, оформлення"), ("Payments & delivery", "Оплата й доставка"), ("Order alerts in Telegram", "Замовлення в Telegram")], False),
         (("Brand store", "Брендовий магазин"), ("$1,900", True), ("Custom design and motion, so people buy from you.", "Магазин з унікальним дизайном і моушеном, що продає бренд."), [("Unique design", "Унікальний дизайн"), ("Product storytelling & motion", "Сторітелінг і анімація товарів"), ("SEO + Google Shopping", "SEO + Google Shopping"), ("Order & stock automation", "Автоматизація замовлень і залишків")], True),
@@ -183,6 +185,7 @@ def landing(P, assemble):
         (("Structure & copy", "Структура й тексти"), ("Blocks, headlines and the path to the form.", "Блоки, заголовки й шлях до форми."), ("2–3 days", "2–3 дні")),
         (("Design & code", "Дизайн і код"), ("Design, animation, form and analytics.", "Дизайн, анімація, форма й аналітика."), ("5–8 days", "5–8 днів")),
         (("Launch", "Запуск"), ("Domain, tests, pixels — ready for ads.", "Домен, тести, пікселі — готово до реклами."), ("1 day", "1 день"))], 3)
+    main += p.reviews(['r8', 'r5', 'r9'], 4)
     main += p.pricing(('A landing page <span class="ser">for any budget.</span>', 'Лендінг <span class="ser">під будь-який бюджет.</span>'), [
         (("Launch", "Launch"), ("$400", True), ("A clean, fast landing page for one offer.", "Чистий швидкий лендінг під одну пропозицію."), [("Custom design", "Унікальний дизайн"), ("Form → Telegram", "Форма → Telegram"), ("Basic SEO & analytics", "Базове SEO й аналітика")], False),
         (("Signature landing", "Преміум-лендінг"), ("$700", True), ("A bold landing page with advanced motion for launches.", "Сміливий лендінг зі складною анімацією для запусків."), [("Advanced GSAP motion", "Складна GSAP-анімація"), ("Copy help", "Допомога з текстами"), ("Pixels & conversion goals", "Пікселі й цілі конверсій"), ("2 language versions", "2 мовні версії")], True),
@@ -236,6 +239,7 @@ def chatbots(P, assemble):
         (("Knowledge & scenarios", "База знань і сценарії"), ("Prices, catalogue and rules become the bot's knowledge base.", "Ціни, каталог і правила стають базою знань бота."), ("2–4 days", "2–4 дні")),
         (("Build & connect", "Розробка й підключення"), ("Channels, CRM, notifications and hand-off to managers.", "Канали, CRM, сповіщення й передача менеджерам."), ("3–7 days", "3–7 днів")),
         (("Test & improve", "Тест і покращення"), ("Real conversations, fixes and monthly tuning.", "Реальні розмови, виправлення й щомісячне налаштування."), ("ongoing", "постійно"))], 3)
+    main += p.reviews(['r10', 'r3', 'r6'], 4)
     main += p.pricing(('Chatbot prices <span class="ser">that pay back.</span>', 'Ціни на чат-боти, <span class="ser">що окупаються.</span>'), [
         (("FAQ bot", "FAQ-бот"), ("$280", True), ("Answers typical questions in one channel.", "Відповідає на типові питання в одному каналі."), [("1 channel", "1 канал"), ("Trained on your FAQ", "Навчений на вашому FAQ"), ("Leads to Telegram", "Заявки в Telegram")], False),
         (("AI sales bot", "AI-бот продажів"), ("$550", True), ("Sells, consults and collects orders in several channels.", "Продає, консультує й приймає замовлення в кількох каналах."), [("2–4 channels", "2–4 канали"), ("Catalogue & prices", "Каталог і ціни"), ("CRM / Google Sheets", "CRM / Google Sheets"), ("Hand-off to a manager", "Передача менеджеру")], True),
@@ -293,6 +297,7 @@ def telegram(P, assemble):
         (("I draw the script", "Складаю сценарій"), ("You see the whole conversation before development and make edits.", "Ви бачите всю розмову ще до розробки й вносите правки."), ("2–3 days", "2–3 дні")),
         (("I build and connect", "Розробляю й підключаю"), ("Buttons, payment, calendar, spreadsheet or CRM.", "Кнопки, оплата, календар, таблиця або CRM."), ("3–7 days", "3–7 днів")),
         (("We test and launch", "Перевіряємо й запускаємо"), ("We go through all the options together, then the bot meets real clients.", "Разом проходимо всі варіанти, і бот починає працювати з клієнтами."), ("1–2 days", "1–2 дні"))], 4)
+    main += p.reviews(['r10', 'r3', 'r6'], 4)
     main += p.pricing(('How much a Telegram bot <span class="ser">costs.</span>', 'Скільки коштує <span class="ser">Telegram-бот.</span>'), [
         (("Simple bot", "Простий бот"), ("$280", True), ("Answers common questions and collects requests.", "Відповідає на часті питання й збирає заявки."), [("Menu and buttons", "Меню й кнопки"), ("Answers to common questions", "Відповіді на часті питання"), ("Requests to your Telegram", "Заявки у ваш Telegram")], False),
         (("Bot for sales and bookings", "Бот для продажів і запису"), ("$550", True), ("Leads the client to the payment or a booked visit.", "Доводить клієнта до оплати або запису."), [("Catalogue or service list", "Каталог або перелік послуг"), ("Payment or booking", "Оплата або запис"), ("Client reminders", "Нагадування клієнтам"), ("Google Sheets or CRM", "Google Таблиці або CRM")], True),
@@ -337,6 +342,7 @@ def lutsk(P, assemble):
         (("Help after launch", "Допомога після запуску"), ("30 days of free fixes, and then I stay in touch.", "30 днів безкоштовних виправлень, а далі я залишаюся на зв’язку."))], 2)
     main += '<!-- shared:std --><!-- /shared:std -->'
     main += p.steps(('How we work <span class="ser">on your website.</span>', 'Як ми працюємо <span class="ser">над сайтом.</span>'), STEPS, 3)
+    main += p.reviews(['r8', 'r3', 'r5'], 4)
     main += p.pricing(('Website prices <span class="ser">in Lutsk.</span>', 'Ціни на сайти <span class="ser">в Луцьку.</span>'), [
         (("Landing page", "Лендінг"), ("$400", True), ("One page for one service or advertising.", "Одна сторінка для однієї послуги або реклами."), [("Your own design", "Власний дизайн"), ("Requests in your Telegram", "Заявки у ваш Telegram"), ("1–2 weeks", "1–2 тижні")], False),
         (("Company website", "Сайт компанії"), ("$950", True), ("Services, prices, works and contacts, each on its own page.", "Послуги, ціни, роботи й контакти, кожне на своїй сторінці."), [("Up to 7 pages", "До 7 сторінок"), ("A page for each main service", "Окрема сторінка під головні послуги"), ("Simple admin panel", "Проста адмінка"), ("Blog", "Блог")], True),

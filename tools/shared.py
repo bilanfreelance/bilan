@@ -72,6 +72,17 @@ def put_std(path):
     return n != s
 
 
+def put_rev(path):
+    """three client reviews between <!-- shared:rev --> markers (pricing.html)"""
+    s = open(path, encoding='utf-8').read()
+    if '<!-- shared:rev -->' not in s: return False
+    p = bp.Page('pricing.html')
+    b = p.reviews(['r8', 'r3', 'r5'], 0).replace('<div class="lbl mute idx">(00)</div>', '')
+    n = re.sub(r'<!-- shared:rev -->.*?<!-- /shared:rev -->', lambda _: '<!-- shared:rev -->\n' + b + '\n<!-- /shared:rev -->', s, flags=re.S)
+    if n != s: open(path, 'w', encoding='utf-8').write(n)
+    return n != s
+
+
 # the contact form closes every page on its own subject: page → (English, Ukrainian)
 S_ = '<span class="ser">%s</span>'
 CT_H = {
@@ -83,7 +94,7 @@ CT_H = {
  'ask': ('Any questions? ' + S_ % 'Write to me.', 'Залишилися питання? ' + S_ % 'Напишіть мені.'),
 }
 CT_P = {'automation.html': 'auto', 'blog-business-automation.html': 'auto', 'blog-automation-cost.html': 'auto', 'blog-lead-automation.html': 'auto', 'blog-telegram-bot-cost.html': 'bot', 'blog-online-store-cost.html': 'shop', 'blog-shopify-vs-woocommerce.html': 'shop', 'online-store.html': 'shop', 'case-raven.html': 'shop', 'case-akumori.html': 'shop', 'landing-page.html': 'land', 'blog-landing-vs-website.html': 'land',
-        'chatbots.html': 'bot', 'telegram-bot.html': 'bot', 'ai-demo.html': 'bot', 'blog-chatbot-vs-ai-agent.html': 'bot', 'privacy.html': 'ask', '404.html': 'ask', 'blog.html': 'ask'}
+        'chatbots.html': 'bot', 'telegram-bot.html': 'bot', 'ai-demo.html': 'bot', 'blog-chatbot-vs-ai-agent.html': 'bot', 'privacy.html': 'ask', 'about.html': 'ask', '404.html': 'ask', 'blog.html': 'ask'}
 
 
 def inject(path, ct, ft):
@@ -115,7 +126,7 @@ def header_html(f, old):
     blogish = f.startswith('blog')
     svc_on = f in [x[0] for x in SVC] or f == 'automation.html'
     top = [('work.html', 'nav.work', 'Work'), None, ('automation.html', 'nav.auto', 'Automation'), ('pricing.html', 'nav.price', 'Prices'),
-           ('blog.html', 'nav.blog', 'Blog'), (H('about'), 'nav.about', 'About')]
+           ('blog.html', 'nav.blog', 'Blog'), ('about.html', 'nav.about', 'About')]
     links = []
     for t in top:
         if t is None:
@@ -127,7 +138,7 @@ def header_html(f, old):
             links.append(f'<a href="{h}" data-i="{k}"{on}>{n}</a>')
     nav = '<nav class="nav" aria-label="Main">\n      <i aria-hidden="true"></i>\n      ' + '\n      '.join(links) + '\n    </nav>'
     mob_top = [('work.html', 'nav.work', 'Work'), (H('services'), 'nav.services', 'Services'), ('automation.html', 'nav.auto', 'Automation'),
-               ('pricing.html', 'nav.price', 'Prices'), ('blog.html', 'nav.blog', 'Blog'), (H('about'), 'nav.about', 'About'), ('#contact', 'ft.ct', 'Contact')]
+               ('pricing.html', 'nav.price', 'Prices'), ('blog.html', 'nav.blog', 'Blog'), ('about.html', 'nav.about', 'About'), ('#contact', 'ft.ct', 'Contact')]
     mob = []
     for i, (h, k, n) in enumerate(mob_top):
         mob.append(f'<a href="{h}" style="--i:{i}"><span class="k">{i + 1:02d}</span><span data-i="{k}">{n}</span></a>')
@@ -156,6 +167,7 @@ def main():
     print('header/menu →', len(hd), 'pages')
     st = [os.path.basename(p) for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))) if put_std(p)]
     print('speed / security / SEO block →', len(st), 'pages')
+    put_rev(os.path.join(ROOT, 'pricing.html'))
     ct, ft = parts()
     n = [os.path.basename(p) for p in sorted(glob.glob(os.path.join(ROOT, '*.html'))) if not p.endswith('index.html') and inject(p, ct, ft)]
     print('shared footer/contact →', len(n), 'pages')

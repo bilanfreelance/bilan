@@ -56,6 +56,19 @@ READS = {'cost': ('blog-website-cost.html', 'How much does a website cost?', 'С
          'noleads': ('blog-website-no-leads.html', 'Why does a website bring no leads?', 'Чому сайт не приносить заявок?')}
 
 
+# ---------- client reviews: the source is the home page (v2/index.html, #reviews), Ukrainian in app.js ----------
+RV_LINK = 'https://freelancehunt.com/freelancer/bilanfreelance.html#reviews'
+def review_cards(keys):
+    """→ (html of the review cards in the given order, {data-i key: Ukrainian})"""
+    s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    figs = {re.search(r'data-i="rv\.(r\d+)\.t"', f).group(1): f for f in re.findall(r'<figure class="rv-c.*?</figure>', s, re.S)}
+    js = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
+    uk = {k: json.loads('"' + v + '"') for k, v in re.findall(r"'(rv\.r\d+\.\w+)': \"((?:[^\"\\]|\\.)*)\"", js)}
+    out = ''.join(figs[k] for k in keys)
+    return out, {k: v for k, v in uk.items() if k.split('.')[1] in keys}
+REVIEWS_ALL = ['r8', 'r3', 'r10', 'r5', 'r1', 'r6', 'r9', 'r2', 'r4', 'r7']
+
+
 class Page:
     def __init__(self, fname):
         self.f = fname; self.uk = dict(COMMON_UK); self.n = 0
@@ -117,6 +130,12 @@ class Page:
             n, url, img, q, en, uk = CASES[k]
             out.append(f'<a href="{url}" data-r><span class="cv"><img src="{img}-sm.webp{q}" srcset="{img}-th.webp{q} 800w, {img}-sm.webp{q} 1200w" sizes="(max-width:700px) 100vw, 32vw" alt="{n} — {en}" loading="lazy" decoding="async" width="1200" height="825"></span><b>{n}</b>' + self.tx('span', en, uk) + '</a>')
         return '<section class="sec wrap tight">' + self.head(('Cases', 'Кейси'), 'See <span class="ser">what I’ve already made.</span>', 'Роботи, <span class="ser">що говорять за мене.</span>', idx, key='x.cases') + '<div class="grid"><div class="rel">' + ''.join(out) + '</div></div></section>'
+    def reviews(self, keys, idx):
+        """three reviews on a service page + a way to check all of them"""
+        cards, uk = review_cards(keys); self.uk.update(uk)
+        return ('<section class="sec wrap tight">' + self.head(('Client reviews', 'Відгуки клієнтів'), 'What clients say <span class="ser">about my work.</span>', 'Що клієнти кажуть <span class="ser">про мою роботу.</span>', idx) +
+                f'<div class="grid"><div class="rv-s">{cards}</div><div class="rv-a">' + self.btn('about.html#reviews', 'All 10 reviews', 'Усі 10 відгуків', ghost=True, sm=True) +
+                f'<a class="link" href="{RV_LINK}" target="_blank" rel="noopener">' + self.tx('span', 'Verify on Freelancehunt', 'Перевірити на Freelancehunt') + '</a></div></div></section>')
     def faq(self, h, items):
         d = ''.join('<details><summary data-i="fq%d.q">%s</summary><p data-i="fq%d.a">%s</p></details>' % (i + 1, q[0], i + 1, a[0]) for i, (q, a) in enumerate(items))
         for i, (q, a) in enumerate(items): self.uk['fq%d.q' % (i + 1)] = q[1]; self.uk['fq%d.a' % (i + 1)] = a[1]
@@ -148,6 +167,9 @@ def assemble(page, main, extra_head=''):
     for f in ('blog.html',):
         if page.f == f or page.f.startswith('blog-'):
             head = head.replace('<a href="blog.html" data-i="nav.blog">', '<a href="blog.html" class="on" aria-current="page" data-i="nav.blog">')
+    n = [0]
+    def num(m): n[0] += 1; return f'<div class="lbl mute idx">({n[0]:02d})</div>'
+    main = re.sub(r'<div class="lbl mute idx">\(\d+\)</div>', num, main)          # sections are numbered in the order they stand
     uk = json.dumps(page.uk, ensure_ascii=False, indent=0)
     tail = ('<footer class="cft wrap"><span>© 2026 Bilan Design · Valentyn Bilan</span><a class="link" href="./">bilandesign.site</a>'
             '<a class="link" href="#top" data-i="ft.top">Back to top ↑</a></footer>\n'
@@ -159,7 +181,7 @@ def assemble(page, main, extra_head=''):
 
 def main():
     meta = {}
-    for mod in ('content_services', 'content_blog'):
+    for mod in ('content_services', 'content_blog', 'content_about'):
         p = os.path.join(HERE, mod + '.py')
         if not os.path.exists(p): continue
         spec = importlib.util.spec_from_file_location(mod, p); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)

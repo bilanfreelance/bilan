@@ -190,3 +190,13 @@ html[data-theme="light"] .nav .dd-m{background:rgba(250,249,245,.96)}
 @media (max-width:900px){.pgh{grid-template-columns:1fr}.ph-h,.ph-p{grid-column:1/-1}.ph-p{max-width:56ch}}
 .mad-n{display:grid;gap:8px;flex:1 1 260px}.mad-n .note:empty{display:none}
 .pvn{margin:0;font-size:var(--t-sm);line-height:1.45;color:var(--mute)}.pvn .link{color:var(--ink)}
+
+/* client reviews on service pages, prices and About */
+.rv-s{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);align-items:stretch}
+.rv-s .rv-c figcaption{margin-top:auto}
+.rv-s.all{display:block;columns:3;column-gap:var(--g)}.rv-s.all .rv-c{break-inside:avoid;margin-bottom:var(--g)}
+.rv-s:not(.all) .rv-c.long blockquote p+p{display:none}   /* the whole text is on about.html#reviews */
+.rv-s.all .rv-c.long blockquote p+p{display:block}
+.rv-a{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:clamp(18px,1.6vw,28px)}
+@media (max-width:1100px){.rv-s{grid-template-columns:1fr 1fr}.rv-s.all{columns:2}}
+@media (max-width:700px){.rv-s{grid-template-columns:1fr}.rv-s.all{columns:1}.rv-s .rv-c{width:auto}}

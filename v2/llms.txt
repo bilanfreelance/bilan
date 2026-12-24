@@ -13,6 +13,7 @@
 - [All prices and a project cost calculator](https://bilandesign.site/pricing.html)
 - [Project brief](https://bilandesign.site/brief.html): takes about 7 minutes, price and timeline within 24 hours
 - [Live AI assistant demo](https://bilandesign.site/ai-demo.html)
+- [About Valentyn Bilan: experience, working terms, client reviews and profiles](https://bilandesign.site/about.html)
 
 ## Portfolio
 - [All work](https://bilandesign.site/work.html)
